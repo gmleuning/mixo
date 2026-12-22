@@ -45,6 +45,10 @@ Rectangle {
 
     signal hideRequested
 
+    //! Close the dialog and keep the changes. Without withPages the pages don't write what they still hold
+    signal applyRequested(bool withPages)
+    signal restartRequested
+
     function apply() {
         return true
     }

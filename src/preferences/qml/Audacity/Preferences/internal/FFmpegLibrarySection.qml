@@ -63,7 +63,7 @@ BaseSection {
                 navigation.order: 1
 
                 onClicked: {
-                    api.launcher.openUrl("https://www.audacityteam.org/manual/installing-ffmpeg/")
+                    api.launcher.openUrl("https://ffmpeg.org/download.html")
                 }
             }
 

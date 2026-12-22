@@ -12,8 +12,16 @@ qt_add_qml_module(preferences_qml
         advancedpreferencesmodel.h
         appearancepreferencesmodel.cpp
         appearancepreferencesmodel.h
+        archivepreferencesmodel.cpp
+        archivepreferencesmodel.h
+        colorspreferencesmodel.cpp
+        colorspreferencesmodel.h
+        commandlistmodel.cpp
+        commandlistmodel.h
         commonaudioapiconfigurationmodel.cpp
         commonaudioapiconfigurationmodel.h
+        consolemodel.cpp
+        consolemodel.h
         editpreferencesmodel.cpp
         editpreferencesmodel.h
         exportpreferencespagemodel.cpp
@@ -21,6 +29,10 @@ qt_add_qml_module(preferences_qml
         foreign.h
         generalpreferencesmodel.cpp
         generalpreferencesmodel.h
+        interfacesourcemodel.cpp
+        interfacesourcemodel.h
+        menuspreferencesmodel.cpp
+        menuspreferencesmodel.h
         musicpreferencesmodel.cpp
         musicpreferencesmodel.h
         playbackpreferencesmodel.cpp
@@ -31,6 +43,8 @@ qt_add_qml_module(preferences_qml
         preferencepageitem.h
         preferencesmodel.cpp
         preferencesmodel.h
+        rawsettingsmodel.cpp
+        rawsettingsmodel.h
         recordingpreferencesmodel.cpp
         recordingpreferencesmodel.h
         trackspreferencesmodel.cpp
@@ -42,12 +56,17 @@ qt_add_qml_module(preferences_qml
     QML_FILES
         AdvancedPreferencesPage.qml
         AppearancePreferencesPage.qml
+        ArchivePreferencesPage.qml
         AudioPreferencesPage.qml
+        ColorsPreferencesPage.qml
         EditPreferencesPage.qml
         ExportPreferencesPage.qml
         GeneralPreferencesPage.qml
         internal/AccentColorsSection.qml
-        internal/AdvancedTopSection.qml
+        internal/AdvancedConsoleTab.qml
+        internal/AdvancedSourceTab.qml
+        internal/AdvancedTextTab.qml
+        internal/AdvancedValuesTab.qml
         internal/AsioSection.qml
         internal/AsymmetricStereoHeightsSection.qml
         internal/AudioApiSection.qml
@@ -58,7 +77,9 @@ qt_add_qml_module(preferences_qml
         internal/CharsetsSection.qml
         internal/ClipStyleSection.qml
         internal/ColorAndWallpaperSection.qml
+        internal/CodeEditor.qml
         internal/ComboBoxWithTitle.qml
+        internal/CommandPickerPopup.qml
         internal/CrashReportsSection.qml
         internal/CursorSection.qml
         internal/DefaultFilesSection.qml
@@ -79,6 +100,7 @@ qt_add_qml_module(preferences_qml
         internal/MeterDbRangeSection.qml
         internal/MiscellaneousSection.qml
         internal/MixerSection.qml
+        MenusPreferencesPage.qml
         MusicPreferencesPage.qml
         internal/MonoStereoConversionSection.qml
         internal/NumberFormatSection.qml
@@ -87,7 +109,10 @@ qt_add_qml_module(preferences_qml
         internal/PlaybackPerformanceSection.qml
         internal/PluginLocationsSection.qml
         internal/PreferencesButtonsPanel.qml
+        internal/PreferencesListFrame.qml
         internal/PreferencesMenu.qml
+        internal/PreferencesSectionBar.qml
+        internal/PreferencesValueField.qml
         internal/ProgramStartSection.qml
         internal/RecordingBehaviorSection.qml
         internal/RemoteControlSection.qml

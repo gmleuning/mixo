@@ -1,65 +1,79 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-only
- * MuseScore-CLA-applies
- *
- * MuseScore
- * Music Composition & Notation
- *
- * Copyright (C) 2021 MuseScore BVBA and others
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 3 as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-#ifndef AU_APPSHELL_ADVANCEDPREFERENCESMODEL_H
-#define AU_APPSHELL_ADVANCEDPREFERENCESMODEL_H
+#pragma once
 
 #include <QAbstractListModel>
 #include <QtQml/qqmlregistration.h>
 
-#include "settings.h"
+#include "framework/global/settings.h"
 
 namespace au::appshell {
+//! NOTE Every value the program keeps, by its real name: also the ones that no settings page shows
 class AdvancedPreferencesModel : public QAbstractListModel
 {
     Q_OBJECT
     QML_ELEMENT
 
+    Q_PROPERTY(QString searchText READ searchText WRITE setSearchText NOTIFY searchTextChanged)
+    Q_PROPERTY(bool onlyModified READ onlyModified WRITE setOnlyModified NOTIFY onlyModifiedChanged)
+    Q_PROPERTY(QString filePath READ filePath CONSTANT)
+
 public:
     explicit AdvancedPreferencesModel(QObject* parent = nullptr);
 
-    QVariant  data(const QModelIndex& index, int role) const override;
-    bool setData(const QModelIndex& index, const QVariant& value, int role) override;
+    QVariant data(const QModelIndex& index, int role) const override;
     int rowCount(const QModelIndex& parent = QModelIndex()) const override;
     QHash<int, QByteArray> roleNames() const override;
 
+    QString searchText() const;
+    void setSearchText(const QString& text);
+    bool onlyModified() const;
+    void setOnlyModified(bool only);
+    QString filePath() const;
+
     Q_INVOKABLE void load();
-    Q_INVOKABLE void resetToDefault();
+
+    //! Returns false, and changes nothing, if the text doesn't fit the type of the value
+    Q_INVOKABLE bool setValue(int row, const QString& text);
+    Q_INVOKABLE void resetValue(int row);
+
+    //! For a value that the program doesn't know (yet). The type is taken from the text
+    Q_INVOKABLE void addValue(const QString& key, const QString& text);
+
+    static QString toText(const muse::Val& value);
+    static muse::Val fromText(const QString& text, muse::Val::Type type, bool& ok);
+
+signals:
+    void searchTextChanged();
+    void onlyModifiedChanged();
 
 private:
-
     enum Roles {
         KeyRole = Qt::UserRole + 1,
         DescriptionRole,
         TypeRole,
         ValueRole,
-        MinValueRole,
-        MaxValueRole
+        DefaultRole,
+        IsBoolRole,
+        IsModifiedRole,
+        IsMissingRole
     };
 
-    void changeVal(int index, QVariant newVal);
-    QString typeToString(muse::Val::Type type) const;
+    struct Row
+    {
+        muse::Settings::Item item;
+        //! The program asked for it but found nothing, and used a value of its own
+        bool isMissing = false;
+        muse::Val::Type type = muse::Val::Type::Undefined;
+    };
 
-    QList<muse::Settings::Item> m_items;
+    static bool isModified(const muse::Settings::Item& item);
+    void updateRows();
+    void refresh(int row);
+
+    QList<Row> m_rows;
+    QString m_searchText;
+    bool m_onlyModified = false;
 };
 }
-
-#endif // AU_APPSHELL_ADVANCEDPREFERENCESMODEL_H

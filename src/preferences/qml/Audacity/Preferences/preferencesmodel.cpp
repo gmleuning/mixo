@@ -24,6 +24,8 @@
 
 #include "preferencesmodel.h"
 
+#include "appshell/appshellcommands.h"
+
 #include "log.h"
 #include "translation.h"
 #include "ui/view/iconcodes.h"
@@ -199,6 +201,9 @@ void PreferencesModel::load(const QString& currentPageId)
         makeItem("appearance", QT_TRANSLATE_NOOP("preferences", "Appearance"), IconCode::Code::BRUSH,
                  "Preferences/AppearancePreferencesPage.qml"),
 
+        makeItem("colors", QT_TRANSLATE_NOOP("preferences", "Colours"), IconCode::Code::BRUSH,
+                 "Preferences/ColorsPreferencesPage.qml"),
+
         makeItem("audio-settings", QT_TRANSLATE_NOOP("preferences", "Audio settings"), IconCode::Code::AUDIO,
                  "Preferences/AudioPreferencesPage.qml"),
 
@@ -229,13 +234,29 @@ void PreferencesModel::load(const QString& currentPageId)
         makeItem("shortcuts", QT_TRANSLATE_NOOP("preferences", "Shortcuts"), IconCode::Code::SHORTCUTS,
                  "Preferences/ShortcutsPreferencesPage.qml"),
 
+        makeItem("menus", QT_TRANSLATE_NOOP("preferences", "Menus and toolbars"), IconCode::Code::LIST,
+                 "Preferences/MenusPreferencesPage.qml"),
+
         makeItem("plugin", QT_TRANSLATE_NOOP("preferences",
                                              "Plugins"), IconCode::Code::PLUGIN, "Preferences/PluginPreferencesPage.qml"),
 
-        // makeItem("advanced", QT_TRANSLATE_NOOP("preferences", "Advanced options"), IconCode::Code::SETTINGS_COG, ""),
+        makeItem("archive", QT_TRANSLATE_NOOP("preferences", "Archive"), IconCode::Code::EYE_CLOSED,
+                 "Preferences/ArchivePreferencesPage.qml"),
+
+        makeItem("advanced", QT_TRANSLATE_NOOP("preferences", "Advanced"), IconCode::Code::CONFIGURE,
+                 "Preferences/AdvancedPreferencesPage.qml"),
     };
 
     for (PreferencePageItem* item: items) {
+        //! NOTE A page that was asked for by its own command is shown even if it is in the archive
+        const bool isHidden = customization()->isHidden(muse::ui::IUiCustomization::ARCHIVE_SETTINGS_PREFIX + item->id());
+        if (isHidden && item->id() != currentPageId) {
+            if (item->id() == m_currentPageId) {
+                setCurrentPageId("archive");
+            }
+            delete item;
+            continue;
+        }
         m_rootItem->appendChild(item);
     }
 
@@ -295,6 +316,11 @@ void PreferencesModel::cancel()
     configuration()->rollbackSettings();
     audioDriverController()->reload(m_context);
     m_editing = false;
+}
+
+void PreferencesModel::restart()
+{
+    commandDispatcher()->dispatch(APP_RESTART_COMMAND);
 }
 
 void PreferencesModel::selectRow(const QModelIndex& rowIndex)

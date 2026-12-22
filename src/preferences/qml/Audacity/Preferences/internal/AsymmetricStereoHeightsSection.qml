@@ -30,7 +30,7 @@ BaseSection {
 
         layer.enabled: true
         layer.effect: RoundedCornersEffect {
-            radius: 5
+            radius: 0
         }
 
         Image {

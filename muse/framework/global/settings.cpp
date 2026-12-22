@@ -416,6 +416,18 @@ async::Channel<Val>& Settings::findChannel(const Settings::Key& key) const
     return it->second;
 }
 
+void Settings::noteMissing(const Key& key, Val::Type type) const
+{
+    std::lock_guard lock(m_missingMutex);
+    m_missing.emplace(key, type);
+}
+
+std::map<Settings::Key, Val::Type> Settings::missing() const
+{
+    std::lock_guard lock(m_missingMutex);
+    return m_missing;
+}
+
 async::Channel<Val> Settings::valueChanged(const Key& key) const
 {
     return m_channels[key];

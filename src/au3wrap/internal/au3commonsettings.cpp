@@ -87,6 +87,7 @@ bool Au3CommonSettings::Read(const wxString& key, bool* value) const
 {
     muse::Val val = muse::settings()->value(make_key(key));
     if (val.isNull()) {
+        muse::settings()->noteMissing(make_key(key), muse::Val::Type::Bool);
         return false;
     }
 
@@ -98,6 +99,7 @@ bool Au3CommonSettings::Read(const wxString& key, int* value) const
 {
     muse::Val val = muse::settings()->value(make_key(key));
     if (val.isNull()) {
+        muse::settings()->noteMissing(make_key(key), muse::Val::Type::Int);
         return false;
     }
 
@@ -109,6 +111,7 @@ bool Au3CommonSettings::Read(const wxString& key, long* value) const
 {
     muse::Val val = muse::settings()->value(make_key(key));
     if (val.isNull()) {
+        muse::settings()->noteMissing(make_key(key), muse::Val::Type::Int64);
         return false;
     }
 
@@ -120,6 +123,7 @@ bool Au3CommonSettings::Read(const wxString& key, long long* value) const
 {
     muse::Val val = muse::settings()->value(make_key(key));
     if (val.isNull()) {
+        muse::settings()->noteMissing(make_key(key), muse::Val::Type::Int64);
         return false;
     }
 
@@ -131,6 +135,7 @@ bool Au3CommonSettings::Read(const wxString& key, double* value) const
 {
     muse::Val val = muse::settings()->value(make_key(key));
     if (val.isNull()) {
+        muse::settings()->noteMissing(make_key(key), muse::Val::Type::Double);
         return false;
     }
 
@@ -142,6 +147,7 @@ bool Au3CommonSettings::Read(const wxString& key, wxString* value) const
 {
     muse::Val val = muse::settings()->value(make_key(key));
     if (val.isNull()) {
+        muse::settings()->noteMissing(make_key(key), muse::Val::Type::String);
         return false;
     }
 
