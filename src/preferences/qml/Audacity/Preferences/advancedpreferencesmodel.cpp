@@ -245,10 +245,10 @@ void AdvancedPreferencesModel::resetValue(int rowIndex)
     }
 }
 
-void AdvancedPreferencesModel::addValue(const QString& key, const QString& text)
+bool AdvancedPreferencesModel::addValue(const QString& key, const QString& text)
 {
     if (key.trimmed().isEmpty()) {
-        return;
+        return false;
     }
 
     bool ok = false;
@@ -260,6 +260,18 @@ void AdvancedPreferencesModel::addValue(const QString& key, const QString& text)
         settings()->setSharedValue(settingsKey, value);
         updateRows();
     }
+    return ok;
+}
+
+int AdvancedPreferencesModel::rowOf(const QString& key) const
+{
+    const std::string name = key.trimmed().toStdString();
+    for (int i = 0; i < static_cast<int>(m_rows.size()); ++i) {
+        if (m_rows.at(i).item.key.key == name) {
+            return i;
+        }
+    }
+    return -1;
 }
 
 QString AdvancedPreferencesModel::searchText() const

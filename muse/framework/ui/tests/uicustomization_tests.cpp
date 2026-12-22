@@ -106,6 +106,18 @@ TEST_F(UiCustomizationTests, ArchivedItemsAreHiddenUntilTheArchiveIsOpen)
     EXPECT_EQ(m_customization->arrange(MENU, SOURCE), SOURCE);
 }
 
+TEST_F(UiCustomizationTests, ArchiveIsClosedAtTheNextStart)
+{
+    m_customization->setIsArchived(UNDO, true);
+    m_customization->setIsArchiveOpen(true);
+    EXPECT_FALSE(m_customization->isHidden(UNDO));
+
+    UiCustomization next;
+    next.init();
+    EXPECT_FALSE(next.isArchiveOpen());
+    EXPECT_TRUE(next.isHidden(UNDO));
+}
+
 TEST_F(UiCustomizationTests, TheWayBackCannotBeArchived)
 {
     for (const QString& key : { "command://app/preferences", "command://app/toggle-archive", "settings:archive" }) {

@@ -40,6 +40,7 @@ ColumnLayout {
         spacing: 12
 
         SearchField {
+            id: searchField
             Layout.fillWidth: true
             navigation.panel: topPanel
             navigation.order: 1
@@ -209,7 +210,17 @@ ColumnLayout {
             navigation.panel: addPanel
             navigation.order: 3
             onClicked: {
-                valuesModel.addValue(newKey.inputField.text, newValue.inputField.text)
+                const key = newKey.inputField.text
+                if (!valuesModel.addValue(key, newValue.inputField.text)) {
+                    return
+                }
+
+                //! NOTE Show where it went
+                if (valuesModel.rowOf(key) < 0) {
+                    searchField.clear()
+                }
+                view.positionViewAtIndex(valuesModel.rowOf(key), ListView.Center)
+
                 newKey.clear()
                 newValue.clear()
             }

@@ -39,8 +39,12 @@ public:
     Q_INVOKABLE bool setValue(int row, const QString& text);
     Q_INVOKABLE void resetValue(int row);
 
-    //! For a value that the program doesn't know (yet). The type is taken from the text
-    Q_INVOKABLE void addValue(const QString& key, const QString& text);
+    //! For a value that the program doesn't know (yet). The type is taken from the text.
+    //! Returns false, and changes nothing, if the value is known and the text doesn't fit its type
+    Q_INVOKABLE bool addValue(const QString& key, const QString& text);
+
+    //! -1 if it isn't in the list
+    Q_INVOKABLE int rowOf(const QString& key) const;
 
     static QString toText(const muse::Val& value);
     static muse::Val fromText(const QString& text, muse::Val::Type type, bool& ok);
