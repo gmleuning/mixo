@@ -38,7 +38,6 @@ Rectangle {
         readonly property int buttonSize: 28
         readonly property int runButtonWidth: 56
         readonly property int runButtonMargins: 8
-        readonly property int runButtonSpacing: 6
     }
 
     HoverHandler {
@@ -105,23 +104,6 @@ Rectangle {
                 navigation.column: 0
                 navigation.name: "RunMacro"
                 navigation.accessible.name: qsTrc("macromanager", "Run macro “%1”").arg(root.title)
-
-                contentItem: RowLayout {
-                    spacing: prv.runButtonSpacing
-
-                    StyledIconLabel {
-                        Layout.alignment: Qt.AlignVCenter
-                        iconCode: runButton.icon
-                        font: runButton.iconFont
-                        color: runButton.iconColor
-                    }
-
-                    StyledTextLabel {
-                        Layout.alignment: Qt.AlignVCenter
-                        text: runButton.text
-                        font: runButton.textFont
-                    }
-                }
 
                 onClicked: {
                     root.runRequested()
