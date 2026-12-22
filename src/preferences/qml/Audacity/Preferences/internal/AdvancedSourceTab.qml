@@ -42,6 +42,14 @@ ColumnLayout {
             savedText = sourceModel.currentText()
             editor.text = savedText
             shownFile = sourceModel.currentFile
+            editor.textArea.cursorPosition = 0
+            findNext()
+        }
+
+        //! The whole text searched for, or else its first word: a file is found when all the words are in it
+        function findNext() {
+            const searched = sourceModel.searchText.trim()
+            return editor.findNext(searched) || editor.findNext(searched.split(" ")[0])
         }
 
         function save() {
@@ -64,7 +72,7 @@ ColumnLayout {
         wrapMode: Text.WordWrap
         text: sourceModel.isSuspended
               ? qsTrc("preferences", "The program could not start with your changes, so it started without them. Correct them or put the original back, then restart.")
-              : qsTrc("preferences", "The source of the windows, panels and buttons (QML). Search for a text you see on the screen to find its file. Your version is kept beside the original and used from the next start. Cancel doesn't take these changes back.")
+              : qsTrc("preferences", "The source of the windows, panels and buttons (QML). Search for a text you see on the screen to find its file; F3 goes to the next place in it. Your version is kept beside the original and used from the next start. Cancel doesn't take these changes back.")
     }
 
     RowLayout {
@@ -176,6 +184,7 @@ ColumnLayout {
                 enabled: root.visible
             }
             onSaveRequested: prv.save()
+            onFindNextRequested: prv.findNext()
         }
     }
 
