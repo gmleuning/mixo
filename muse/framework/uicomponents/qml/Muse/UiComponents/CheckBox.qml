@@ -85,6 +85,8 @@ FocusScope {
 
             shape: BevelRectangle.Field
             color: clickableArea.containsPress ? ui.theme.buttonColor : ui.theme.textFieldColor
+            //! NOTE Visible on a list too, which has the same color as the box
+            shadowColor: ui.theme.extra["stroke_secondary_color"] ?? ui.theme.strokeColor
 
             NavigationFocusBorder { navigationCtrl: navCtrl }
 

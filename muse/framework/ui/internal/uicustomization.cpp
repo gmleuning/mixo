@@ -141,7 +141,12 @@ void UiCustomization::init()
 
     settings()->setDescription(MENUS_KEY, "Changes to the menus and toolbars (JSON)");
     settings()->setDescription(ARCHIVE_KEY, "What is in the archive (JSON)");
-    settings()->setDescription(ARCHIVE_OPEN_KEY, "Show what is in the archive");
+    settings()->setDescription(ARCHIVE_OPEN_KEY, "Show what is in the archive, until the next start");
+
+    //! NOTE The archive is only opened for a while, so every start begins with a closed one
+    if (settings()->value(ARCHIVE_OPEN_KEY).toBool()) {
+        settings()->setLocalValue(ARCHIVE_OPEN_KEY, Val(false));
+    }
 
     settings()->valueChanged(MENUS_KEY).onReceive(this, [this](const Val&) {
         readMenus();

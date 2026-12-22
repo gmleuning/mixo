@@ -7,7 +7,6 @@
       "background_tertiary_color",
       "background_quarternary_color",
       "popup_background_color",
-      "project_tab_color",
       "text_field_color",
       "accent_color",
       "stroke_color",
@@ -66,8 +65,6 @@
       "timeline_ruler_stroke_color",
       "timeline_gridline_minor_color",
       "timeline_gridline_major_color",
-      "play_region_active_color",
-      "play_region_inactive_color",
       "waveform_ruler_label_color",
       "waveform_ruler_small_step_color",
       "waveform_ruler_tick_extension_color",
@@ -142,8 +139,7 @@
       "classic_waveform_rms_color",
       "classic_waveform_clipping_color",
       "audio_envelope_line",
-      "audio_envelope_point",
-      "audio_envelope_point_centre"
+      "audio_envelope_point"
     ]
   },
   {
@@ -194,9 +190,7 @@
       "dynamics_grid_color",
       "dynamics_emphasis_grid_color",
       "dynamics_timeline_data_fill_color",
-      "dynamics_timeline_data_fill_semitransparent_color",
-      "dynamics_timeline_compression_db_color",
-      "dynamics_timeline_compression_db_semitransparent_color"
+      "dynamics_timeline_compression_db_color"
     ]
   },
   {
@@ -213,8 +207,7 @@
       "callout_error_icon_color",
       "progress_indicator_color",
       "progress_track_color",
-      "save_option_background_color",
-      "logo_main_color"
+      "save_option_background_color"
     ]
   }
 ]
