@@ -16,7 +16,7 @@ TextInputField {
 
     //! Show the value again, when what was entered makes no sense
     function restore() {
-        inputField.text = root.value
+        inputField.text = Qt.binding(() => root.value)
     }
 
     implicitHeight: 24

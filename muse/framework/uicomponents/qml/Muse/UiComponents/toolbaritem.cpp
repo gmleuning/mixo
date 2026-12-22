@@ -88,7 +88,8 @@ QString ToolBarItem::translatedTitle() const
 
 bool ToolBarItem::enabled() const
 {
-    return m_enabled;
+    //! NOTE What can't be used at the moment can still be put away
+    return m_enabled || (customization() && customization()->isPicking());
 }
 
 void ToolBarItem::setEnabled(bool enabled)

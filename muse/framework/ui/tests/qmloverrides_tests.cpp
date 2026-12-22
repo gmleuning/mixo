@@ -122,7 +122,8 @@ TEST_F(QmlOverridesTests, OnlyChangedFilesAreRedirected)
 {
     const auto overrides = make();
     const QStringList files = overrides->files();
-    ASSERT_GE(files.size(), 2);
+    ASSERT_FALSE(files.isEmpty());
+    const QString neighbour = files.at(0).section('/', 0, -2) + "/NotChanged.qml";
     EXPECT_TRUE(overrides->save(files.at(0), overrides->builtInText(files.at(0)) + "\n// changed\n"));
 
     QQmlEngine engine;
@@ -131,11 +132,11 @@ TEST_F(QmlOverridesTests, OnlyChangedFilesAreRedirected)
     QQmlAbstractUrlInterceptor* interceptor = engine.urlInterceptors().first();
 
     const QUrl changed = QUrl::fromLocalFile(overrides->folder().toQString() + '/' + files.at(0));
-    const QUrl changedNeighbour = QUrl::fromLocalFile(overrides->folder().toQString() + '/' + files.at(1));
+    const QUrl changedNeighbour = QUrl::fromLocalFile(overrides->folder().toQString() + '/' + neighbour);
     EXPECT_EQ(interceptor->intercept(QUrl("qrc:/qt/qml/" + files.at(0)), QQmlAbstractUrlInterceptor::QmlFile), changed);
     EXPECT_EQ(interceptor->intercept(changed, QQmlAbstractUrlInterceptor::QmlFile), changed);
 
-    const QUrl other("qrc:/qt/qml/" + files.at(1));
+    const QUrl other("qrc:/qt/qml/" + neighbour);
     EXPECT_EQ(interceptor->intercept(other, QQmlAbstractUrlInterceptor::QmlFile), other);
     // A changed file looks for its neighbours next to itself
     EXPECT_EQ(interceptor->intercept(changedNeighbour, QQmlAbstractUrlInterceptor::QmlFile), other);

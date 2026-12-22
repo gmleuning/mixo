@@ -179,7 +179,8 @@ QString QmlOverrides::check(const QString& file, const QString& text) const
         //! NOTE Wrapped in a function so that it is only read, not run
         QString code = text;
         code.replace(".pragma", "//").replace(".import", "//");
-        const QJSValue result = QJSEngine().evaluate("(function() {" + code + "\n})", file);
+        QJSEngine engine; // has to live as long as its result
+        const QJSValue result = engine.evaluate("(function() {" + code + "\n})", file);
         return result.isError() ? QString("%1: %2").arg(result.property("lineNumber").toInt()).arg(result.toString()) : QString();
     }
 

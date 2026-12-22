@@ -129,8 +129,10 @@ PreferencesPage {
                                 visible: !row.isMenuRole && !row.isSeparatorRole
                             }
 
-                            SeparatorLine {
+                            Rectangle {
                                 Layout.fillWidth: true
+                                Layout.preferredHeight: 1
+                                color: ui.theme.strokeColor
                                 visible: row.isSeparatorRole
                             }
 

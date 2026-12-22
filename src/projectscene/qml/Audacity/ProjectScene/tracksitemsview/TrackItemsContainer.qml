@@ -156,8 +156,8 @@ Item {
         anchors.bottomMargin: root.bottomSeparatorHeight
         anchors.leftMargin: (canvas && canvas.anchors && canvas.anchors.leftMargin) ? -canvas.anchors.leftMargin : 0
 
-        color: ui.theme.accentColor
-        opacity: 0.06
+        color: ui.theme.strokeColor
+        opacity: 0.1
 
         visible: root.isDataSelected || root.isTrackSelected
     }

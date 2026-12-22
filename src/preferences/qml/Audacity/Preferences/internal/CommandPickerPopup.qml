@@ -44,8 +44,9 @@ StyledPopupView {
             }
             onSearchTextChanged: commandsModel.searchText = searchText.split("?")[0]
             onAccepted: {
-                if (commandsModel.isCommand(searchText)) {
-                    root.picked(searchText)
+                const command = commandsModel.isCommand(searchText) ? searchText : commandsModel.firstCommand()
+                if (command) {
+                    root.picked(command)
                     root.close()
                 }
             }

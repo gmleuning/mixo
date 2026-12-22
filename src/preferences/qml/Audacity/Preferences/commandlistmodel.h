@@ -34,6 +34,7 @@ public:
 
     //! NOTE A command can also be typed, with parameters: "command://dock/toggle?dock_name=historyPanel"
     Q_INVOKABLE bool isCommand(const QString& text) const;
+    Q_INVOKABLE QString firstCommand() const;
 
 signals:
     void searchTextChanged();

@@ -345,7 +345,10 @@ MenusPreferencesModel::Target MenusPreferencesModel::addTarget() const
     if (!row) {
         return {};
     }
-    if (row->parentKey.isEmpty() || (row->isMenu && m_expanded.contains(row->menuKey))) {
+    //! NOTE Into an open menu, and into one that has nothing yet, as a new one
+    const bool isInside = row->parentKey.isEmpty()
+                          || (row->isMenu && (m_expanded.contains(row->menuKey) || layout(row->modelId, row->menuKey).isEmpty()));
+    if (isInside) {
         return { row->menuKey, 0 };
     }
     return { row->parentKey, row->position + 1 };
