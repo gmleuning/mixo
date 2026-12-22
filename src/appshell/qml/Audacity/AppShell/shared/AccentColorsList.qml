@@ -100,7 +100,6 @@ Grid {
                 color: "transparent"
                 border.color: ui.theme.fontPrimaryColor
                 border.width: parent.checked ? 1 : 0
-                radius: width / 2
 
                 NavigationFocusBorder {
                     navigationCtrl: button.navigation
@@ -111,7 +110,6 @@ Grid {
 
                     width: root.sampleSize
                     height: width
-                    radius: width / 2
 
                     border.color: ui.theme.strokeColor
                     border.width: 1

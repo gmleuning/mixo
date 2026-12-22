@@ -95,15 +95,8 @@ RowLayout {
             }
 
             color: ui.theme.textFieldColor
-            border.color: ui.theme.extra["field_shadow_color"] ?? ui.theme.strokeColor
+            border.color: ui.theme.strokeColor
             border.width: 1
-
-            Bevel {
-                anchors.fill: parent
-                shape: BevelRectangle.Field
-                color: "transparent"
-                shadowColor: backgroundItem.border.color
-            }
         }
 
         StyledTextLabel {
@@ -146,21 +139,20 @@ RowLayout {
             }
         }
 
-        Bevel {
+        Cell {
             id: dropIconItem
 
             anchors.top: parent.top
             anchors.bottom: parent.bottom
             anchors.right: parent.right
-            anchors.margins: 1
             width: Math.min(18, height)
 
-            shape: mouseAreaItem.pressed ? BevelRectangle.Sunken : BevelRectangle.Raised
-            color: mouseAreaItem.containsMouse ? (ui.theme.extra["button_hover_color"] ?? ui.theme.buttonColor) : ui.theme.buttonColor
+            highlighted: mouseAreaItem.containsMouse
 
             StyledIconLabel {
                 anchors.centerIn: parent
                 iconCode: IconCode.SMALL_ARROW_DOWN
+                color: dropIconItem.contentColor
             }
         }
 

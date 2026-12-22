@@ -66,7 +66,7 @@ Item {
 
     RadioButtonGroup {
         id: radioButtonList
-        spacing: 0
+        spacing: -1
 
         model: toolBarModel
 
@@ -88,6 +88,7 @@ Item {
 
             checked: model.uri === root.currentUri
             title: model.title
+            capitals: true
 
             onToggled: {
                 root.selected(model.uri)

@@ -107,87 +107,26 @@ RadioDelegate {
         Rectangle {
             id: backgroundRect
             anchors.centerIn: parent
-            width: 2 * radius
+            width: 14
             height: width
-            radius: 7
-
-            property real borderColorOpacity: ui.theme.buttonOpacityNormal
 
             NavigationFocusBorder { navigationCtrl: keynavCtrl }
 
             color: ui.theme.textFieldColor
-            border.color: ui.theme.extra["field_shadow_color"] ?? ui.theme.fontPrimaryColor
+            border.color: ui.theme.strokeColor
             border.width: 1
         }
 
         Rectangle {
             id: highlightRect
             anchors.centerIn: parent
-            width: 2 * radius
+            width: 6
             height: width
-            radius: 3
 
             color: ui.theme.fontPrimaryColor
-            visible: root.checked
+            visible: root.checked || root.pressed
         }
     }
 
     background: Item { }
-
-    states: [
-        State {
-            name: "PRESSED"
-            when: root.pressed
-
-            PropertyChanges {
-                target: backgroundRect
-                borderColorOpacity: ui.theme.buttonOpacityHit
-            }
-
-            PropertyChanges {
-                target: highlightRect
-                visible: true
-            }
-        },
-
-        State {
-            name: "SELECTED"
-            when: root.checked && !root.hovered
-
-            PropertyChanges {
-                target: backgroundRect
-                borderColorOpacity: ui.theme.buttonOpacityNormal
-            }
-
-            PropertyChanges {
-                target: highlightRect
-                visible: true
-            }
-        },
-
-        State {
-            name: "HOVERED"
-            when: root.hovered && !root.checked && !root.pressed
-
-            PropertyChanges {
-                target: backgroundRect
-                borderColorOpacity: ui.theme.buttonOpacityHover
-            }
-        },
-
-        State {
-            name: "SELECTED_HOVERED"
-            when: root.hovered && root.checked
-
-            PropertyChanges {
-                target: backgroundRect
-                borderColorOpacity: ui.theme.buttonOpacityHover
-            }
-
-            PropertyChanges {
-                target: highlightRect
-                visible: true
-            }
-        }
-    ]
 }

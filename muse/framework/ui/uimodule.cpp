@@ -148,6 +148,7 @@ static void loadFonts(const muse::IApplication::RunMode& mode)
 
     // Icons that have no glyph in the application's icon font are taken from the original one
     QFont::insertSubstitution("MixoIcon", "MusescoreIcon");
+    QFont::insertSubstitution("MixoIcon Key", "MusescoreIcon");
 }
 
 void UiModule::onPreInit(const IApplication::RunMode& mode)

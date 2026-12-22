@@ -24,24 +24,15 @@ import QtQuick
 import Muse.Ui
 import Muse.UiComponents
 
-Bevel {
+Cell {
     id: root
 
     property bool highlight: false
     property var mouseArea: null
     property bool down: false
 
-    //! Not used: buttons are square. The users of this item still set it
-    property real radius: 0
-
-    shape: {
-        if (down || (mouseArea && mouseArea.pressed)) {
-            return BevelRectangle.Sunken
-        }
-        return mouseArea && mouseArea.containsMouse ? BevelRectangle.Raised : BevelRectangle.Flat
-    }
-
-    color: mouseArea && mouseArea.containsMouse ? (ui.theme.extra["button_hover_color"] ?? ui.theme.buttonColor) : "transparent"
+    transparent: true
+    highlighted: down || (mouseArea && mouseArea.containsMouse)
 
     Rectangle {
         id: focusBorder

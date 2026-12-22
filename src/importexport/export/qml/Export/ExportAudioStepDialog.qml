@@ -133,8 +133,6 @@ StyledDialogView {
             navigation.order: 1
         }
 
-        SeparatorLine {}
-
         BaseSection {
             id: formatSection
 
@@ -156,8 +154,6 @@ StyledDialogView {
                 }
             }
         }
-
-        SeparatorLine {}
 
         BaseSection {
             id: audioSection

@@ -52,8 +52,6 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {}
-
         CursorSection {
             id: cursorSection
 
@@ -71,8 +69,6 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {}
-
         PlayAtSpeedSection {
             playbackPreferencesModel: playbackPreferencesModel
 
@@ -85,8 +81,6 @@ PreferencesPage {
                 }
             }
         }
-
-        SeparatorLine {}
 
         RecordingBehaviorSection {
             id: recordingBehaviorSection
@@ -105,8 +99,6 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {}
-
         LeadInRecordingSection {
             recordingPreferencesModel: recordingPreferencesModel
 
@@ -121,8 +113,6 @@ PreferencesPage {
                 }
             }
         }
-
-        SeparatorLine {}
 
         SoundActivatedRecordingSection {
             recordingPreferencesModel: recordingPreferencesModel

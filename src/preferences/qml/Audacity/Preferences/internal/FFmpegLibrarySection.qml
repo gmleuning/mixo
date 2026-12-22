@@ -12,6 +12,8 @@ import Audacity.Export 1.0
 BaseSection {
     id: root
 
+    title: qsTrc("preferences", "FFmpeg library")
+
     navigation.direction: NavigationPanel.Horizontal
 
     CustomFFmpegPreferencesModel {
@@ -21,14 +23,10 @@ BaseSection {
     Column {
         spacing: 12
 
-        Row {
-            StyledTextLabel {
-                text: qsTrc("preferences", "FFmpeg library version:")
-            }
-
-            StyledTextLabel {
-                text: ffmpegPrefModel.ffmpegVersion
-            }
+        StyledTextLabel {
+            //: %1 is the version, as in "Version: 7.1"
+            text: qsTrc("preferences", "Version: %1").arg(ffmpegPrefModel.ffmpegVersion)
+            visible: ffmpegPrefModel.ffmpegVersion !== ""
         }
 
         Row {
@@ -55,7 +53,7 @@ BaseSection {
             FlatButton {
                 id: downloadBtn
 
-                width: 182
+                width: 200
 
                 text: qsTrc("export", "Download FFmpeg")
 
@@ -68,7 +66,7 @@ BaseSection {
             }
 
             FlatButton {
-                width: 178
+                width: 248
 
                 text: qsTrc("export", "Locate existing installation")
 

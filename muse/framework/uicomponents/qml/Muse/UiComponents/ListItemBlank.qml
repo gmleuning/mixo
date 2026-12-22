@@ -35,8 +35,14 @@ FocusableControl {
     background.radius: radius
 
     property color normalColor: "transparent"
-    property color hoverHitColor: ui.theme.buttonColor
-    property color selectedColor: ui.theme.accentColor
+    property color hoverHitColor: selectedColor
+    property color selectedColor: ui.theme.extra["list_selected_color"] ?? ui.theme.accentColor
+
+    //! In menus the item under the mouse is printed in reverse, and `contentColor` is the color for its texts
+    property bool isReversing: false
+    readonly property bool isReversed: isReversing && enabled && (mouseArea.containsMouse || mouseArea.pressed || isSelected)
+    readonly property color contentColor: isReversed ? (ui.theme.extra["button_hover_text_color"] ?? ui.theme.fontSecondaryColor)
+                                                     : ui.theme.fontPrimaryColor
 
     signal clicked(var mouse)
     signal doubleClicked(var mouse)
@@ -110,57 +116,35 @@ FocusableControl {
 
     states: [
         State {
-            name: "HOVERED"
-            when: root.mouseArea.containsMouse && !root.mouseArea.pressed && !root.isSelected
+            name: "REVERSED"
+            when: root.isReversed
 
             PropertyChanges {
                 target: root.background
-                opacity: ui.theme.buttonOpacityHover
-                color: root.hoverHitColor
-            }
-        },
-
-        State {
-            name: "PRESSED"
-            when: root.mouseArea.pressed && !root.isSelected
-
-            PropertyChanges {
-                target: root.background
-                opacity: ui.theme.buttonOpacityHit
-                color: root.hoverHitColor
+                opacity: 1
+                color: ui.theme.extra["button_hover_color"] ?? ui.theme.fontPrimaryColor
             }
         },
 
         State {
             name: "SELECTED"
-            when: !root.mouseArea.containsMouse && !root.mouseArea.pressed && root.isSelected
+            when: !root.isReversing && root.isSelected
 
             PropertyChanges {
                 target: root.background
-                opacity: ui.theme.accentOpacityNormal
-                color: ui.theme.accentColor
+                opacity: 1
+                color: root.selectedColor
             }
         },
 
         State {
-            name: "SELECTED_HOVERED"
-            when: root.mouseArea.containsMouse && !root.mouseArea.pressed && root.isSelected
+            name: "HOVERED"
+            when: !root.isReversing && !root.isSelected && (root.mouseArea.containsMouse || root.mouseArea.pressed)
 
             PropertyChanges {
                 target: root.background
-                opacity: ui.theme.accentOpacityHover
-                color: ui.theme.accentColor
-            }
-        },
-
-        State {
-            name: "SELECTED_PRESSED"
-            when: root.mouseArea.pressed && root.isSelected
-
-            PropertyChanges {
-                target: root.background
-                opacity: ui.theme.accentOpacityHit
-                color: ui.theme.accentColor
+                opacity: root.mouseArea.pressed ? 1 : 0.5
+                color: root.hoverHitColor
             }
         }
     ]

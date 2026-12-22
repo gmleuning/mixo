@@ -29,7 +29,7 @@ NumericView {
         Layout.preferredWidth: 16
         Layout.preferredHeight: root.height
 
-        spacing: 1
+        spacing: -1
 
         ArrowButton {
             id: upButton

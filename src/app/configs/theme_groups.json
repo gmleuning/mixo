@@ -9,11 +9,14 @@
       "popup_background_color",
       "text_field_color",
       "accent_color",
+      "accent_text_color",
       "stroke_color",
       "stroke_secondary_color",
+      "panel_frame_color",
       "button_color",
       "button_hover_color",
-      "button_checked_color",
+      "button_hover_text_color",
+      "list_selected_color",
       "font_primary_color",
       "font_secondary_color",
       "link_color",
@@ -26,18 +29,8 @@
     ]
   },
   {
-    "title": "Button bevels",
-    "keys": [
-      "bevel_light_color",
-      "bevel_shadow_color",
-      "bevel_dark_color",
-      "field_shadow_color"
-    ]
-  },
-  {
     "title": "Icons",
     "keys": [
-      "icon_fill_color",
       "icon_accent_color",
       "cursor_fill_color",
       "cursor_outline_color"

@@ -38,18 +38,20 @@ Column {
     width: 18
     height: parent.height
 
+    //! Neighbours share a line
+    spacing: -1
 
-    Bevel {
+    Cell {
         id: increaseButton
         width: parent.width
-        height: parent.height / 2
+        height: (parent.height + 1) / 2
 
-        shape: increaseMouseArea.pressed && increaseMouseArea.enabled ? BevelRectangle.Sunken : BevelRectangle.Raised
-        color: increaseMouseArea.containsMouse ? (ui.theme.extra["button_hover_color"] ?? ui.theme.buttonColor) : ui.theme.buttonColor
+        highlighted: increaseMouseArea.containsMouse && enabled
 
         StyledIconLabel {
             anchors.centerIn: parent
             iconCode: IconCode.SMALL_ARROW_UP
+            color: increaseButton.contentColor
         }
 
         onEnabledChanged: {
@@ -81,20 +83,19 @@ Column {
                 onTriggered: { root.increaseButtonClicked() }
             }
         }
-
     }
 
-    Bevel {
+    Cell {
         id: decreaseButton
         width: parent.width
-        height: parent.height / 2
+        height: (parent.height + 1) / 2
 
-        shape: decreaseMouseArea.pressed && decreaseMouseArea.enabled ? BevelRectangle.Sunken : BevelRectangle.Raised
-        color: decreaseMouseArea.containsMouse ? (ui.theme.extra["button_hover_color"] ?? ui.theme.buttonColor) : ui.theme.buttonColor
+        highlighted: decreaseMouseArea.containsMouse && enabled
 
         StyledIconLabel {
             anchors.centerIn: parent
             iconCode: IconCode.SMALL_ARROW_DOWN
+            color: decreaseButton.contentColor
         }
 
         onEnabledChanged: {
@@ -126,6 +127,5 @@ Column {
                 onTriggered: { root.decreaseButtonClicked() }
             }
         }
-
     }
 }

@@ -61,7 +61,7 @@ ListItemBlank {
 
     implicitHeight: 32
 
-    hoverHitColor: ui.theme.accentColor
+    isReversing: true
     enabled: ui.customization.isPicking
              || ((Boolean(modelData) && modelData.enabled !== undefined) ? Boolean(modelData.enabled) : true) // default true
 
@@ -190,6 +190,8 @@ ListItemBlank {
 
         StyledIconLabel {
             id: primaryIconLabel
+            color: root.contentColor
+            accentColor: root.isReversed ? color : ui.theme.extra["icon_accent_color"]
             Layout.alignment: Qt.AlignLeft
             Layout.preferredWidth: root.iconAndCheckMarkMode !== StyledMenuItem.ShowBoth && itemPrv.hasIcon && root.wideIcon ? 32 : 16
             iconCode: {
@@ -210,13 +212,14 @@ ListItemBlank {
             id: secondaryIconLabel
             Layout.alignment: Qt.AlignLeft
             Layout.preferredWidth: root.wideIcon ? 32 : 16
-            color: root.modelData?.iconColor || ui.theme.fontPrimaryColor
+            color: root.isReversed ? root.contentColor : (root.modelData?.iconColor || ui.theme.fontPrimaryColor)
             iconCode: root.modelData?.icon ?? IconCode.NONE
             visible: root.iconAndCheckMarkMode === StyledMenuItem.ShowBoth
         }
 
         StyledTextLabel {
             id: titleLabel
+            color: root.contentColor
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignLeft
 
@@ -229,13 +232,14 @@ ListItemBlank {
                 anchors.verticalCenter: parent.verticalCenter
                 width: Math.min(parent.implicitWidth, parent.width)
                 height: 1
-                color: ui.theme.fontPrimaryColor
+                color: root.contentColor
                 visible: root.isPicked
             }
         }
 
         StyledTextLabel {
             id: shortcutsLabel
+            color: root.contentColor
             Layout.alignment: Qt.AlignRight
             text: itemPrv.shortcuts
             horizontalAlignment: Text.AlignRight
@@ -244,6 +248,7 @@ ListItemBlank {
 
         StyledIconLabel {
             id: submenuIndicator
+            color: root.contentColor
             Layout.alignment: Qt.AlignRight
             width: 16
             iconCode: root.hasSubMenu ? IconCode.SMALL_ARROW_RIGHT : IconCode.NONE

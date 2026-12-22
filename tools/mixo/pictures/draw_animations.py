@@ -7,11 +7,11 @@ from PIL import Image, ImageDraw, ImageFont
 
 W, H = 384, 216
 TOP, BOTTOM, HEADER = 36, 180, 24          # the track, and the height of a clip's title
-INK, PAPER, BARE = "#1E1A16", "#FBF8F1", "#EFE6D7"
-GRID, LINE, SELECTION = "#E9DFCF", "#9E8664", "#F3DFA6"
-OCHRE = ("#D6B45C", "#E0C277", "#3D3421")   # title, body, wave
-CLAY = ("#CF8F79", "#DBA997", "#3B2A24")
-CLAY_LIGHT = ("#F2CDBF", "#F8E3DA", "#3B2A24")
+INK, PAPER, BARE = "#1E1A16", "#FFFFFF", "#EEE4D8"
+GRID, LINE, SELECTION = "#E8DDCD", "#1E1A16", "#E4C0B5"
+TAN = ("#DCCAB2", "#EFE7DC", "#1E1A16")   # title, body, wave
+CLAY = ("#DAA296", "#EED5D0", "#1E1A16")
+PASTED = ("#DCCAB2", "#EFE7DC", "#1E1A16")
 FONT = ImageFont.truetype("share/fonts/mixo/AVHersheyDuplex-Regular.ttf", 15)
 OUT = "src/trackedit/resources/LightMode_%s.gif"
 
@@ -83,11 +83,11 @@ def deletion(name, ripple):
         x = a + (b - a) * i // steps
         im, d = scene()
         if x > a:
-            d.rectangle([a, 0, x, H], fill="#F6EBC8")
-        clip(d, x0, x1, "Clip", OCHRE, selected=(a, x) if x > a else None)
+            d.rectangle([a, 0, x, H], fill="#F3E4DF")
+        clip(d, x0, x1, "Clip", TAN, selected=(a, x) if x > a else None)
         if x > a:
-            d.rectangle([x0 + 1, TOP + 3, a - 1, TOP + 2 + HEADER], fill=OCHRE[0])
-            d.rectangle([x + 1, TOP + 3, x1 - 1, TOP + 2 + HEADER], fill=OCHRE[0])
+            d.rectangle([x0 + 1, TOP + 3, a - 1, TOP + 2 + HEADER], fill=TAN[0])
+            d.rectangle([x + 1, TOP + 3, x1 - 1, TOP + 2 + HEADER], fill=TAN[0])
             d.text((x0 + 5, TOP + 15), "Clip", font=FONT, fill=INK, anchor="lm")
             for k in range(3):
                 d.rectangle([x1 - 19 + 5 * k, TOP + 14, x1 - 18 + 5 * k, TOP + 15], fill=INK)
@@ -97,9 +97,9 @@ def deletion(name, ripple):
         durations.append(700 if i in (0, steps) else 40)
 
     im, d = scene()
-    clip(d, x0, a, "Clip", OCHRE, 0, part(a))
+    clip(d, x0, a, "Clip", TAN, 0, part(a))
     shift = b - a if ripple else 0
-    clip(d, b - shift, x1 - shift, "Clip", OCHRE, part(b), 1)
+    clip(d, b - shift, x1 - shift, "Clip", TAN, part(b), 1)
     cursor_line(d, a)
     beam(d, b)
     frames.append(im)
@@ -122,7 +122,7 @@ def paste(name, push):
     else:
         clip(d, 174, 227, "Clip 1", CLAY, (174 - 34) / (227 - 34), 1)
         clip(d, 244, 349, "Clip 2", CLAY, 0.2, 0.75)
-    clip(d, 86, 174, "Pasted", CLAY_LIGHT, 0.3, 0.7)
+    clip(d, 86, 174, "Pasted", PASTED, 0.3, 0.7)
     cursor_line(d, 86)
     save(name, [before, after], [1200, 1800])
 

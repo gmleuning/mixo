@@ -15,8 +15,8 @@ StyledToolBarView {
     navigationPanel.name: "ProjectToolBar"
     navigationPanel.accessible.name: qsTrc("projectscene", "Audio setup and sharing")
 
-    spacing: 2
-    rowHeight: 28
+    spacing: -1
+    rowHeight: 30
 
     model: ProjectToolBarModel {
         id: toolBarModel

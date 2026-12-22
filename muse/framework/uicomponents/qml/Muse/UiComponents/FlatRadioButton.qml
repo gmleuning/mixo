@@ -41,12 +41,7 @@ RadioDelegate {
     property string toolTipDescription: ""
     property string toolTipShortcut: ""
 
-    property alias radius: backgroundRect.radius
-
     property bool transparent: false
-    property color normalColor: transparent ? "transparent" : ui.theme.buttonColor
-    property color hoverHitColor: ui.theme.extra["button_hover_color"] ?? ui.theme.buttonColor
-    property color checkedColor: ui.theme.extra["button_checked_color"] ?? ui.theme.buttonColor
 
     property alias navigation: navCtrl
     property alias navigationFocusBorder: navigationFocusBorder
@@ -106,11 +101,8 @@ RadioDelegate {
         onTriggered: root.toggled()
     }
 
-    background: Bevel {
+    background: Cell {
         id: backgroundRect
-
-        //! Not used: buttons are square
-        property real radius: 0
 
         anchors.fill: parent
 
@@ -119,13 +111,9 @@ RadioDelegate {
             navigationCtrl: navCtrl
         }
 
-        shape: {
-            if (root.checked || root.pressed) {
-                return BevelRectangle.Sunken
-            }
-            return root.transparent && !root.hovered ? BevelRectangle.Flat : BevelRectangle.Raised
-        }
-        color: root.checked ? root.checkedColor : (root.hovered ? root.hoverHitColor : root.normalColor)
+        transparent: root.transparent
+        checked: root.checked
+        highlighted: root.hovered || root.pressed
     }
 
     contentItem: Loader {
@@ -149,6 +137,8 @@ RadioDelegate {
             StyledIconLabel {
                 iconCode: root.iconCode
                 font.pixelSize: root.iconFontSize
+                color: backgroundRect.contentColor
+                accentColor: root.checked || root.hovered ? color : ui.theme.extra["icon_accent_color"]
             }
         }
 
@@ -157,6 +147,7 @@ RadioDelegate {
 
             StyledTextLabel {
                 text: root.text
+                color: backgroundRect.contentColor
                 maximumLineCount: 1
             }
         }

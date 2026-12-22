@@ -88,6 +88,11 @@ public:
     virtual void setPinnedPlayHeadEnabled(bool enabled) = 0;
     virtual muse::async::Notification pinnedPlayHeadEnabledChanged() const = 0;
 
+    //! NOTE Large keys with their names on the toolbar, or small ones with only a pictogram
+    virtual bool toolBarCaptionsEnabled() const = 0;
+    virtual void setToolBarCaptionsEnabled(bool enabled) = 0;
+    virtual muse::async::Notification toolBarCaptionsEnabledChanged() const = 0;
+
     virtual int labelEditorColumnFormat(const std::string& columnName) const = 0;
     virtual void setLabelEditorColumnFormat(const std::string& columnName, int format) const = 0;
 

@@ -28,7 +28,7 @@ import Muse.UiComponents
 TabBar {
     id: root
 
-    spacing: 36
+    spacing: -1
 
     background: Item {
         implicitHeight: 32

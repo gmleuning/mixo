@@ -32,26 +32,14 @@ GroupBox {
     id: root
 
     padding: 12
+    topPadding: 12 + frame.contentTop
     spacing: 4
 
-    background: Bevel {
-        y: root.label && root.label.visible
-           ? root.topInset + root.implicitLabelHeight + root.spacing
-           : root.topInset
-
-        height: root.height - y
-
-        shape: BevelRectangle.Etched
+    background: Panel {
+        id: frame
+        title: root.title
         color: ui.theme.backgroundPrimaryColor
     }
 
-    label: StyledTextLabel {
-        visible: !isEmpty
-        x: root.leftInset
-        y: root.topInset
-        width: Math.min(root.availableWidth, implicitWidth)
-        text: root.title
-        horizontalAlignment: Text.AlignLeft
-        elide: Text.ElideRight
-    }
+    label: null
 }

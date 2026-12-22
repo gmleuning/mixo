@@ -29,7 +29,7 @@ FlatButton {
             Layout.preferredWidth: 8
             Layout.preferredHeight: 8
             iconCode: root.icon
-            color: root.iconColor
+            color: root.isContentReversed ? root.contentColor : root.iconColor
             font.pixelSize: 12
         }
 
@@ -38,7 +38,7 @@ FlatButton {
             Layout.rightMargin: 2
             Layout.alignment: Qt.AlignVCenter
             text: root.text
-            color: root.textColor
+            color: root.isContentReversed ? root.contentColor : root.textColor
         }
     }
 }

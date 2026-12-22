@@ -59,7 +59,7 @@ bool LoadingScreenView::event(QEvent* event)
 void LoadingScreenView::draw(QPainter* painter)
 {
     const QColor paper = themeColor("canvas_color", QColor("#FFFFFF"));
-    const QColor ink = themeColor("bevel_dark_color", QColor("#1E1A16"));
+    const QColor ink = themeColor("stroke_color", QColor("#1E1A16"));
     const QColor cursor = themeColor("accent_color", QColor("#B4442C"));
 
     painter->fillRect(rect(), paper);

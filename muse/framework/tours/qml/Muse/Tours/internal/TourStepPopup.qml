@@ -107,7 +107,7 @@ StyledPopupView {
             border.width: 1
             border.color: ui.theme.strokeColor
 
-            radius: 3
+            radius: 0
 
             visible: root.previewImageOrGifUrl !== ""
 

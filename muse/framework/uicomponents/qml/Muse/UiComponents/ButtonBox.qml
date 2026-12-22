@@ -39,7 +39,7 @@ Container {
                              contentHeight + topPadding + bottomPadding)
 
     padding: 0
-    spacing: 12
+    spacing: -1
 
     property bool isAccessibilityDisabledWhenInit: false
     property NavigationPanel navigationPanel: NavigationPanel {
@@ -182,7 +182,7 @@ Container {
             }
 
             if (lastLeftSideButtonType === -1) {
-                if (buttonsWidths + buttonsTypes.length * root.spacing > root.width) {
+                if (buttonsWidths > root.width) {
                     return
                 }
             }

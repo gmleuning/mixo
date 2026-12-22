@@ -69,6 +69,10 @@ public:
     MOCK_METHOD(void, setPinnedPlayHeadEnabled, (bool enabled), (override));
     MOCK_METHOD(muse::async::Notification, pinnedPlayHeadEnabledChanged, (), (const, override));
 
+    MOCK_METHOD(bool, toolBarCaptionsEnabled, (), (const, override));
+    MOCK_METHOD(void, setToolBarCaptionsEnabled, (bool enabled), (override));
+    MOCK_METHOD(muse::async::Notification, toolBarCaptionsEnabledChanged, (), (const, override));
+
     MOCK_METHOD(int, labelEditorColumnFormat, (const std::string& columnName), (const, override));
     MOCK_METHOD(void, setLabelEditorColumnFormat, (const std::string& columnName, int format), (const, override));
 

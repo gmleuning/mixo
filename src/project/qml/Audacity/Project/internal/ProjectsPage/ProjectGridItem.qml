@@ -102,7 +102,7 @@ FocusScope {
 
                 opacity: 0.9
 
-                property int borderWidth: 0
+                property int borderWidth: 1
                 readonly property int radius: 0
                 Loader {
                     id: loader
@@ -150,7 +150,7 @@ FocusScope {
 
                         PropertyChanges {
                             target: thumbnail
-                            borderWidth: ui.theme.borderWidth
+                            borderWidth: 1
                         }
                     },
                     State {

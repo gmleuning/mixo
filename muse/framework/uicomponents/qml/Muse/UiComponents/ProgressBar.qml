@@ -81,7 +81,7 @@ FocusScope {
 
         NavigationFocusBorder { navigationCtrl: navCtrl }
 
-        border.color: ui.theme.extra["field_shadow_color"] ?? ui.theme.strokeColor
+        border.color: ui.theme.strokeColor
         border.width: 1
 
         Item {

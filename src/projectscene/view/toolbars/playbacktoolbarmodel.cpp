@@ -50,6 +50,44 @@ static PlaybackToolBarModel::ItemType itemType(const Command& command)
     return muse::value(types, command, PlaybackToolBarModel::PROJECT_CONTROL);
 }
 
+//! The panels of the toolbar, by the commands that are on them
+static QString groupTitleOf(const Command& command)
+{
+    static const std::map<Command, muse::TranslatableString> titles = {
+        //: Title of a group of toolbar buttons; keep it to one short word
+        { PLAYBACK_TIME_COMMAND, muse::TranslatableString("projectscene", "Time") },
+        { PLAYBACK_BPM_COMMAND, muse::TranslatableString("projectscene", "Time") },
+        { PLAYBACK_SPEED_COMMAND, muse::TranslatableString("projectscene", "Time") },
+        { PLAYBACK_TIME_SIGNATURE_COMMAND, muse::TranslatableString("projectscene", "Time") },
+        { PROJECTSCENE_SNAP_COMMAND, muse::TranslatableString("projectscene", "Grid") },
+        { PLAYBACK_LEVEL_COMMAND, muse::TranslatableString("projectscene", "Level") },
+        { au::record::RECORD_LEVEL_COMMAND, muse::TranslatableString("projectscene", "Level") },
+        { PROJECTSCENE_TOGGLE_CLIP_GAIN_AUTOMATION_COMMAND, muse::TranslatableString("projectscene", "Tools") },
+        { PROJECTSCENE_TOGGLE_SPLIT_TOOL_COMMAND, muse::TranslatableString("projectscene", "Tools") },
+        { au::trackedit::TRACKEDIT_GLOBAL_VIEW_SPECTROGRAM_COMMAND, muse::TranslatableString("projectscene", "View") },
+        { PROJECTSCENE_COLLAPSE_ALL_TRACKS_COMMAND, muse::TranslatableString("projectscene", "Tracks") },
+        { PROJECTSCENE_EXPAND_ALL_TRACKS_COMMAND, muse::TranslatableString("projectscene", "Tracks") },
+        { PROJECTSCENE_FIT_ALL_TRACKS_TO_HEIGHT_COMMAND, muse::TranslatableString("projectscene", "Tracks") },
+    };
+    if (const auto it = titles.find(command); it != titles.end()) {
+        return it->second.qTranslated();
+    }
+
+    static const std::map<QString, muse::TranslatableString> moduleTitles = {
+        { "playback", muse::TranslatableString("projectscene", "Transport") },
+        { "record", muse::TranslatableString("projectscene", "Transport") },
+        { "projectscene", muse::TranslatableString("projectscene", "View") },
+        { "trackedit", muse::TranslatableString("projectscene", "Edit") },
+        { "project", muse::TranslatableString("projectscene", "File") },
+        { "effects", muse::TranslatableString("projectscene", "Effects") },
+    };
+    const QString module = QString::fromStdString(command.toString()).section('/', 2, 2);
+    if (const auto it = moduleTitles.find(module); it != moduleTitles.end()) {
+        return it->second.qTranslated();
+    }
+    return module;
+}
+
 PlaybackToolBarModel::PlaybackToolBarModel(QObject* parent)
     : AbstractToolBarModel(parent)
 {
@@ -60,6 +98,10 @@ void PlaybackToolBarModel::load()
     if (!m_inited) {
         uiState()->toolConfigChanged(TOOLBAR_NAME).onNotify(this, [this]() {
             reload();
+        });
+
+        projectSceneConfiguration()->toolBarCaptionsEnabledChanged().onNotify(this, [this]() {
+            emit captionsEnabledChanged();
         });
 
         uiConfiguration()->currentThemeChanged().onNotify(this, [this]() {
@@ -390,4 +432,78 @@ ToolBarItem* PlaybackToolBarModel::makeLocalItem(const Command& command)
 bool PlaybackToolBarModel::isEnabled() const
 {
     return context()->currentProject() != nullptr;
+}
+
+bool PlaybackToolBarModel::captionsEnabled() const
+{
+    return projectSceneConfiguration()->toolBarCaptionsEnabled();
+}
+
+QString PlaybackToolBarModel::caption(ToolBarItem* item) const
+{
+    if (!item) {
+        return QString();
+    }
+
+    //! NOTE The name that the user gave it goes first
+    const QString title = item->translatedTitle();
+    if (title != item->originalTitle()) {
+        return title;
+    }
+
+    static const std::map<Command, muse::TranslatableString> captions = {
+        //: Caption on a toolbar button; keep it to one or two short words
+        { PLAYBACK_TOGGLE_PLAY_PAUSE_COMMAND, muse::TranslatableString("projectscene", "Play") },
+        { PLAYBACK_STOP_COMMAND, muse::TranslatableString("projectscene", "Stop") },
+        { au::record::RECORD_START_COMMAND, muse::TranslatableString("projectscene", "Record") },
+        { PLAYBACK_REWIND_START_COMMAND, muse::TranslatableString("projectscene", "Start") },
+        { PLAYBACK_REWIND_END_COMMAND, muse::TranslatableString("projectscene", "End") },
+        { PLAYBACK_TOGGLE_LOOP_REGION_COMMAND, muse::TranslatableString("projectscene", "Loop") },
+        { PROJECTSCENE_TOGGLE_CLIP_GAIN_AUTOMATION_COMMAND, muse::TranslatableString("projectscene", "Gain") },
+        { PROJECTSCENE_TOGGLE_SPLIT_TOOL_COMMAND, muse::TranslatableString("projectscene", "Split") },
+        { au::trackedit::TRACKEDIT_GLOBAL_VIEW_SPECTROGRAM_COMMAND, muse::TranslatableString("projectscene", "Spectrum") },
+        { PROJECTSCENE_ZOOM_IN_COMMAND, muse::TranslatableString("projectscene", "Zoom in") },
+        { PROJECTSCENE_ZOOM_OUT_COMMAND, muse::TranslatableString("projectscene", "Zoom out") },
+        { PROJECTSCENE_ZOOM_TO_SELECTION_COMMAND, muse::TranslatableString("projectscene", "Selection") },
+        { PROJECTSCENE_ZOOM_TO_FIT_PROJECT_COMMAND, muse::TranslatableString("projectscene", "Zoom all") },
+        { PROJECTSCENE_ZOOM_TOGGLE_COMMAND, muse::TranslatableString("projectscene", "Toggle") },
+        { PROJECTSCENE_COLLAPSE_ALL_TRACKS_COMMAND, muse::TranslatableString("projectscene", "Collapse") },
+        { PROJECTSCENE_EXPAND_ALL_TRACKS_COMMAND, muse::TranslatableString("projectscene", "Expand") },
+        { PROJECTSCENE_FIT_ALL_TRACKS_TO_HEIGHT_COMMAND, muse::TranslatableString("projectscene", "Fit") },
+        { au::trackedit::TRACKEDIT_CUT_COMMAND, muse::TranslatableString("projectscene", "Cut") },
+        { au::trackedit::TRACKEDIT_COPY_COMMAND, muse::TranslatableString("projectscene", "Copy") },
+        { au::trackedit::TRACKEDIT_PASTE_DEFAULT_COMMAND, muse::TranslatableString("projectscene", "Paste") },
+        { au::trackedit::TRACKEDIT_TRIM_AUDIO_OUTSIDE_SELECTION_COMMAND, muse::TranslatableString("projectscene", "Trim") },
+        { au::trackedit::TRACKEDIT_SILENCE_AUDIO_SELECTION_COMMAND, muse::TranslatableString("projectscene", "Silence") },
+        { PLAYBACK_TIME_COMMAND, muse::TranslatableString("projectscene", "Position") },
+        { PLAYBACK_BPM_COMMAND, muse::TranslatableString("projectscene", "Tempo") },
+        { PLAYBACK_SPEED_COMMAND, muse::TranslatableString("projectscene", "Speed") },
+        { PLAYBACK_TIME_SIGNATURE_COMMAND, muse::TranslatableString("projectscene", "Signature") },
+        { PROJECTSCENE_SNAP_COMMAND, muse::TranslatableString("projectscene", "Snap") },
+        { au::record::RECORD_LEVEL_COMMAND, muse::TranslatableString("projectscene", "Input") },
+        { PLAYBACK_LEVEL_COMMAND, muse::TranslatableString("projectscene", "Output") },
+    };
+    if (const auto it = captions.find(item->command()); it != captions.end()) {
+        return it->second.qTranslated();
+    }
+    return title;
+}
+
+QString PlaybackToolBarModel::groupTitle(const QVariantList& items) const
+{
+    //! NOTE What most of the group is, and of two that are as many the first
+    QStringList titles;
+    for (const QVariant& value : items) {
+        if (const ToolBarItem* item = value.value<ToolBarItem*>()) {
+            titles << groupTitleOf(item->command());
+        }
+    }
+
+    QString result;
+    for (const QString& title : std::as_const(titles)) {
+        if (result.isEmpty() || titles.count(title) > titles.count(result)) {
+            result = title;
+        }
+    }
+    return result;
 }

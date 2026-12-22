@@ -27,7 +27,7 @@ Item {
         let contentWidth = view.width + prv.customizeButtonSpaceWidth
         return maximumWidth > 0 ? Math.max(contentWidth, maximumWidth) : contentWidth
     }
-    height: view.height
+    height: view.height + 2 * view.spacing
 
     signal relayoutRequested
 
@@ -37,7 +37,7 @@ Item {
         property int customizeButtonSpaceWidth: 8 /* spacing */ + customizeButton.width + customizeButton.anchors.rightMargin
     }
 
-    StyledToolBarView {
+    ToolBarPanels {
         id: view
 
         navigationPanel.name: "PlaybackToolBar"
@@ -45,13 +45,7 @@ Item {
 
         anchors.verticalCenter: parent.verticalCenter
 
-        spacing: 2
-
-        rowHeight: isMultiline ? 32 : 48
-        topPadding: isMultiline ? 8 : 0
-        bottomPadding: isMultiline ? 8 : 0
-
-        useSpacersAsSeparators: true
+        captions: view.model.captionsEnabled
         maximumWidth: root.maximumWidth - prv.customizeButtonSpaceWidth
 
         model: PlaybackToolBarModel {
@@ -60,7 +54,13 @@ Item {
             }
         }
 
-        sourceComponentCallback: function (type) {
+        captionCallback: item => {
+            void item.icon // Play and Pause share a key
+            return view.model.caption(item)
+        }
+        titleCallback: items => view.model.groupTitle(items)
+
+        componentCallback: function (type) {
             switch (type) {
             case PlaybackToolBarModel.PLAYBACK_CONTROL:
                 return controlComp
@@ -89,11 +89,6 @@ Item {
             id: controlComp
 
             StyledToolBarItem {
-                //! NOTE A command without an icon shows its name
-                width: text ? Math.max(height, implicitWidth) : height
-                height: 28
-
-                backgroundRadius: 0
                 iconFont: ui.theme.iconsFont
                 iconColor: Boolean(itemData) ? itemData.iconColor : ui.theme.fontPrimaryColor
                 accentColor: Boolean(itemData) ? itemData.backgroundColor : ui.theme.buttonColor
@@ -105,11 +100,6 @@ Item {
             id: projectControlComp
 
             StyledToolBarItem {
-                //! NOTE A command without an icon shows its name
-                width: text ? Math.max(height, implicitWidth) : height
-                height: 28
-
-                backgroundRadius: 0
                 iconFont: ui.theme.iconsFont
             }
         }
@@ -125,7 +115,6 @@ Item {
                 width: Boolean(itemData) ? Math.max(288, Math.min(itemData.meterSize, view.maximumWidth)) : 288
                 height: 28
 
-                backgroundRadius: 0
                 volumeLevel: Boolean(itemData) ? itemData.level : 0
                 leftCurrentVolumePressure: Boolean(itemData) ? itemData.leftChannelPressure : -145
                 leftCurrentRMS: Boolean(itemData) ? itemData.leftChannelRMS : -145
@@ -225,6 +214,8 @@ Item {
             PlaybackSpeed {
                 property var itemData: null
 
+                showTitle: !view.captions
+
                 minValue: Boolean(itemData) ? itemData.minPercent : 0
                 maxValue: Boolean(itemData) ? itemData.maxPercent : 100
                 value: Boolean(itemData) ? itemData.percent : 100
@@ -295,10 +286,6 @@ Item {
             RecordLevel {
                 property var itemData: null
 
-                width: 28
-                height: width
-
-                backgroundRadius: 0
                 meterStyle: Boolean(itemData) ? itemData.meterStyle : PlaybackMeterStyle.Default
 
                 icon: Boolean(itemData) ? itemData.icon : IconCode.NONE
@@ -352,11 +339,11 @@ Item {
             DropdownWithTitle {
                 property var itemData: null
 
-                width: 143
+                width: view.captions ? 112 : 143
                 height: 28
 
                 //: Noun: label of the snapping control in the playback toolbar
-                title: qsTrc("projectscene", "Snap")
+                title: view.captions ? "" : qsTrc("projectscene", "Snap")
                 toggleAccessibleName: qsTrc("projectscene", "Snapping")
                 dropdownAccessibleName: qsTrc("projectscene", "Snap to")
 
@@ -384,7 +371,7 @@ Item {
         anchors.right: parent.right
         anchors.rightMargin: 12
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: 10
+        anchors.bottomMargin: view.spacing
 
         width: 28
         height: width

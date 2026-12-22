@@ -74,16 +74,24 @@ FocusScope {
     property bool transparent: false
     property bool accentButton: false
 
-    //! An accented button that has an icon is one that is switched on, and stays pressed in.
-    //! Without an icon it is the default button of a dialog, and gets the dark frame.
-    property bool checked: accentButton && icon !== IconCode.NONE
-    property bool isDefault: accentButton && icon === IconCode.NONE && !contentItem
-    readonly property bool down: checked || (mouseArea.pressed && mouseArea.containsMouse)
+    //! A key of a toolbar: a large pictogram with a small caption below it, or only the caption
+    property bool isKey: false
+    property string caption: ""
+    readonly property int keyHeight: 2 * ui.theme.toolbarIconsFont.pixelSize + 18
 
-    property color normalColor: transparent ? "transparent" : ui.theme.buttonColor
-    property color hoverHitColor: ui.theme.buttonColor
-    property color checkedColor: ui.theme.extra["button_checked_color"] ?? ui.theme.buttonColor
+    //! An accented button that has an icon is one that is switched on, and gets the accent color.
+    //! Without an icon it is the default button of a dialog, and gets a second outline.
+    property bool checked: accentButton && icon !== IconCode.NONE
+    property bool isDefault: accentButton && icon === IconCode.NONE && !contentItem && !isKey
+    readonly property bool hovered: mouseArea.containsMouse && root.enabled
+
+    property color normalColor: ui.theme.buttonColor
+    property color hoverHitColor: ui.theme.extra["button_hover_color"] ?? ui.theme.fontPrimaryColor
     property color accentColor: ui.theme.accentColor
+
+    //! For content items of their own, which have to change with the background
+    readonly property color contentColor: (backgroundLoader.item as Cell)?.contentColor ?? ui.theme.fontPrimaryColor
+    readonly property bool isContentReversed: root.checked || (root.hovered && !Qt.colorEqual(contentColor, ui.theme.fontPrimaryColor))
 
     property bool isNarrow: buttonType === FlatButton.Horizontal
     property real margins: isNarrow ? 12 : 16
@@ -118,7 +126,7 @@ FocusScope {
     // Can be overridden, for buttons that have a custom content component
     // but should be sized as one of the default types
     property int buttonType: {
-        if (contentItem) {
+        if (contentItem || isKey) {
             return FlatButton.Custom
         }
 
@@ -147,8 +155,6 @@ FocusScope {
     implicitWidth: contentLoader.itemImplicitWidth + 2 * margins
     implicitHeight: Math.max(contentLoader.itemImplicitHeight, ui.theme.defaultButtonSize)
 
-    opacity: root.enabled ? 1.0 : ui.theme.itemOpacityDisabled
-
     function doClicked(mouse) {
         Qt.callLater(root.clicked, mouse)
     }
@@ -173,6 +179,7 @@ FocusScope {
     }
 
     Loader {
+        id: backgroundLoader
         anchors.fill: parent
 
         sourceComponent: root.backgroundItem
@@ -181,31 +188,24 @@ FocusScope {
     Component {
         id: defaultBackgroundComponent
 
-        Bevel {
+        Cell {
             id: background
 
-            readonly property bool hovered: mouseArea.containsMouse && root.enabled
+            normalColor: root.normalColor
+            highlightColor: root.hoverHitColor
+            checkedColor: root.accentColor
 
-            shape: {
-                if (root.down) {
-                    return BevelRectangle.Sunken
-                }
-                return root.transparent && !hovered ? BevelRectangle.Flat : BevelRectangle.Raised
-            }
+            transparent: root.transparent
+            checked: root.checked
+            highlighted: root.hovered
 
-            framed: root.isDefault && !root.down
-
-            color: {
-                if (mouseArea.pressed) {
-                    return root.hoverHitColor
-                }
-                if (root.checked) {
-                    return root.checkedColor
-                }
-                if (hovered && Qt.colorEqual(root.hoverHitColor, ui.theme.buttonColor)) {
-                    return ui.theme.extra["button_hover_color"] ?? root.hoverHitColor
-                }
-                return hovered ? root.hoverHitColor : root.normalColor
+            Rectangle {
+                anchors.fill: parent
+                anchors.margins: 2
+                visible: root.isDefault
+                color: "transparent"
+                border.width: 1
+                border.color: background.contentColor
             }
 
             NavigationFocusBorder {
@@ -220,13 +220,14 @@ FocusScope {
 
         anchors.verticalCenter: parent ? parent.verticalCenter : undefined
         anchors.horizontalCenter: parent ? parent.horizontalCenter : undefined
-        anchors.verticalCenterOffset: root.down ? 1 : 0
-        anchors.horizontalCenterOffset: root.down ? 1 : 0
+
+        //! Texts and icons fade themselves
+        opacity: root.enabled || !root.contentItem ? 1.0 : ui.theme.itemOpacityDisabled
 
         readonly property real itemImplicitWidth: (item as Item)?.implicitWidth ?? 0
         readonly property real itemImplicitHeight: (item as Item)?.implicitHeight ?? 0
 
-        sourceComponent: root.contentItem ? root.contentItem : defaultContentComponent
+        sourceComponent: root.contentItem ? root.contentItem : (root.isKey ? keyContentComponent : defaultContentComponent)
         readonly property Component defaultContentComponent: root.isVertical ? verticalContentComponent : horizontalContentComponent
     }
 
@@ -241,7 +242,8 @@ FocusScope {
                 Layout.alignment: Qt.AlignHCenter
                 iconCode: root.icon
                 font: root.iconFont
-                color: root.iconColor
+                color: root.isContentReversed ? root.contentColor : root.iconColor
+                accentColor: root.isContentReversed ? root.contentColor : ui.theme.extra["icon_accent_color"]
                 visible: !isEmpty && root.buttonType != FlatButton.TextOnly
             }
 
@@ -252,7 +254,12 @@ FocusScope {
                 Layout.alignment: Qt.AlignHCenter
 
                 text: root.text
-                font: root.textFont
+                color: root.contentColor
+                font.family: root.textFont.family
+                font.pixelSize: root.textFont.pixelSize
+                font.weight: root.textFont.weight
+                font.capitalization: Font.AllUppercase
+                font.letterSpacing: 0.5
                 wrapMode: Text.Wrap
                 visible: !isEmpty && root.buttonType != FlatButton.IconOnly
             }
@@ -270,7 +277,8 @@ FocusScope {
                 Layout.alignment: Qt.AlignVCenter
                 iconCode: root.icon
                 font: root.iconFont
-                color: root.iconColor
+                color: root.isContentReversed ? root.contentColor : root.iconColor
+                accentColor: root.isContentReversed ? root.contentColor : ui.theme.extra["icon_accent_color"]
                 visible: !isEmpty
             }
 
@@ -281,9 +289,68 @@ FocusScope {
                 Layout.alignment: Qt.AlignVCenter
 
                 text: root.text
-                font: root.textFont
+                color: root.contentColor
+                font.family: root.textFont.family
+                font.pixelSize: root.textFont.pixelSize
+                font.weight: root.textFont.weight
+                font.capitalization: Font.AllUppercase
+                font.letterSpacing: 0.5
                 wrapMode: Text.Wrap
                 visible: !isEmpty
+            }
+        }
+    }
+
+    Component {
+        id: keyContentComponent
+
+        Item {
+            //! Doesn't depend on the width of the key, which depends on it
+            implicitWidth: Math.max(Math.ceil(captionMetrics.advanceWidth) + 2, 2 * ui.theme.toolbarIconsFont.pixelSize)
+            implicitHeight: keyColumn.implicitHeight
+
+            width: root.icon !== IconCode.NONE ? Math.min(implicitWidth, root.width - 4) : root.width - 4
+            height: implicitHeight
+
+            TextMetrics {
+                id: captionMetrics
+                text: root.icon !== IconCode.NONE ? root.caption : ""
+                font: captionLabel.font
+            }
+
+            ColumnLayout {
+                id: keyColumn
+
+                width: parent.width
+                spacing: 0
+
+                StyledIconLabel {
+                    Layout.alignment: Qt.AlignHCenter
+
+                    iconCode: root.icon
+                    visible: !isEmpty
+                    color: root.isContentReversed ? root.contentColor : root.iconColor
+                    accentColor: root.isContentReversed ? root.contentColor : ui.theme.extra["icon_accent_color"]
+
+                    //! The cut with the thin lines
+                    font.family: root.iconFont.family === "MixoIcon" ? "MixoIcon Key" : root.iconFont.family
+                    font.pixelSize: 2 * ui.theme.toolbarIconsFont.pixelSize
+                }
+
+                StyledTextLabel {
+                    id: captionLabel
+
+                    Layout.fillWidth: true
+
+                    text: root.caption
+                    visible: !isEmpty
+                    color: root.contentColor
+                    font.pixelSize: Math.max(9, ui.theme.bodyFont.pixelSize - 3)
+                    font.capitalization: Font.AllUppercase
+                    font.letterSpacing: 0.5
+                    wrapMode: root.icon === IconCode.NONE ? Text.Wrap : Text.NoWrap
+                    maximumLineCount: root.icon === IconCode.NONE ? 3 : 1
+                }
             }
         }
     }

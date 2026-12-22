@@ -40,6 +40,13 @@ RadioDelegate {
 
     property alias navigation: navCtrl
 
+    property bool capitals: false
+    readonly property string shownTitle: capitals ? title.toLocaleUpperCase() : title
+
+    //! The color for icons and texts on the tab
+    readonly property color contentColor: backgroundRect.contentColor
+    readonly property color contentAccentColor: checked || hovered ? contentColor : ui.theme.extra["icon_accent_color"]
+
     height: isVertical ? 36 : 44
 
     spacing: 30
@@ -68,17 +75,12 @@ RadioDelegate {
         onTriggered: root.toggled()
     }
 
-    background: Bevel {
+    background: Cell {
         id: backgroundRect
         anchors.fill: parent
 
-        shape: root.checked ? BevelRectangle.Sunken : (root.hovered ? BevelRectangle.Raised : BevelRectangle.Flat)
-        color: {
-            if (root.checked) {
-                return ui.theme.extra["button_checked_color"] ?? ui.theme.buttonColor
-            }
-            return root.hovered ? (ui.theme.extra["button_hover_color"] ?? ui.theme.buttonColor) : "transparent"
-        }
+        checked: root.checked
+        highlighted: root.hovered
 
         NavigationFocusBorder { navigationCtrl: navCtrl; drawOutsideParent: false }
     }
@@ -87,7 +89,6 @@ RadioDelegate {
         anchors.fill: parent
         anchors.leftMargin: root.leftPadding
         anchors.rightMargin: root.rightPadding
-        anchors.bottomMargin: root.isVertical ? 2 : 0
 
         implicitWidth: root.leftPadding + contentRow.implicitWidth + root.rightPadding
         implicitHeight: contentRow.implicitHeight
@@ -95,13 +96,13 @@ RadioDelegate {
         TextMetrics {
             id: textMetricsNormal
             font: root.normalStateFont
-            text: root.title
+            text: root.shownTitle
         }
 
         TextMetrics {
             id: textMetricsSelected
             font: root.selectedStateFont
-            text: root.title
+            text: root.shownTitle
         }
 
         Row {
@@ -121,7 +122,8 @@ RadioDelegate {
 
                 horizontalAlignment: root.isVertical ? Text.AlignHCenter : Text.AlignLeft
                 font: root.normalStateFont
-                text: root.title
+                text: root.shownTitle
+                color: root.contentColor
                 width: Math.max(textMetricsNormal.advanceWidth, textMetricsSelected.advanceWidth)
 
                 visible: !root.iconOnly

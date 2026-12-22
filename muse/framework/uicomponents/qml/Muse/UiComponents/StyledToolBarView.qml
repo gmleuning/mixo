@@ -84,11 +84,10 @@ Item {
             var children = content.children
 
             for (var i = 0; i < children.length; ++i) {
-                result += children[i].width + spacing
-            }
-
-            if (result > 0) {
-                result -= spacing
+                // The repeater is one of the children too, but takes no place
+                if (children[i].width > 0) {
+                    result += (result > 0 ? spacing : 0) + children[i].width
+                }
             }
 
             return root.maximumWidth !== -1 ? Math.min(result, root.maximumWidth) : result

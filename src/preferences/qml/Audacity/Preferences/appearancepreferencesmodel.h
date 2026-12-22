@@ -56,6 +56,7 @@ class AppearancePreferencesModel : public QObject, public muse::async::Asyncable
     Q_PROPERTY(int currentFontIndex READ currentFontIndex WRITE setCurrentFontIndex NOTIFY currentFontIndexChanged)
     Q_PROPERTY(int bodyTextSize READ bodyTextSize WRITE setBodyTextSize NOTIFY bodyTextSizeChanged)
 
+    Q_PROPERTY(bool toolBarCaptions READ toolBarCaptions WRITE setToolBarCaptions NOTIFY toolBarCaptionsChanged)
     Q_PROPERTY(ClipStyles::Style clipStyle READ clipStyle NOTIFY clipStyleChanged)
 
 public:
@@ -90,6 +91,9 @@ public:
     Q_INVOKABLE void setNewColor(const QColor& newColor, ColorType colorType);
     Q_INVOKABLE QStringList allFonts() const;
 
+    bool toolBarCaptions() const;
+    void setToolBarCaptions(bool enabled);
+
     Q_INVOKABLE ClipStyles::Style clipStyle() const;
     Q_INVOKABLE void setClipStyle(ClipStyles::Style style);
 
@@ -107,6 +111,7 @@ signals:
     void currentFontIndexChanged();
     void bodyTextSizeChanged();
     void clipStyleChanged();
+    void toolBarCaptionsChanged();
 
 private:
     muse::ui::ThemeInfo currentTheme() const;

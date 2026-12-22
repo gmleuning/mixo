@@ -75,7 +75,7 @@ FocusScope {
         id: contentRow
         spacing: 6
 
-        Bevel {
+        Cell {
             id: box
 
             implicitHeight: 16
@@ -83,10 +83,8 @@ FocusScope {
             height: 16
             width: 16
 
-            shape: BevelRectangle.Field
-            color: clickableArea.containsPress ? ui.theme.buttonColor : ui.theme.textFieldColor
-            //! NOTE Visible on a list too, which has the same color as the box
-            shadowColor: ui.theme.extra["stroke_secondary_color"] ?? ui.theme.strokeColor
+            normalColor: ui.theme.textFieldColor
+            highlighted: clickableArea.containsMouse && root.enabled
 
             NavigationFocusBorder { navigationCtrl: navCtrl }
 
@@ -94,6 +92,7 @@ FocusScope {
                 anchors.fill: parent
                 iconCode: root.isIndeterminate ? IconCode.MINUS : IconCode.TICK_RIGHT_ANGLE
                 visible: root.checked || root.isIndeterminate
+                color: box.contentColor
             }
         }
 

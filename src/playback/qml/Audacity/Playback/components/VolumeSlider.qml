@@ -185,16 +185,14 @@ Slider {
         Rectangle {
             id: handleRect
             anchors.fill: parent
-            radius: width / 2
             color: "transparent"
             border.color: ui.theme.fontPrimaryColor
 
             Rectangle {
                 anchors.fill: parent
                 anchors.margins: 1
-                radius: width / 2
-                color: ui.theme.backgroundPrimaryColor
-                opacity: 0.7
+                color: ui.theme.buttonColor
+                opacity: 0.8
             }
         }
     }

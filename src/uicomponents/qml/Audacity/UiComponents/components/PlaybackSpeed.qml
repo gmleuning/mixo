@@ -19,6 +19,7 @@ Item {
     property alias maxValue: speedModel.maxValue
     property alias navigation: optionsButton.navigation
     property bool preservePitch: false
+    property bool showTitle: true
 
     signal valueChangeRequested(var newValue)
     signal preservePitchChangeRequested(bool preserve)
@@ -55,7 +56,7 @@ Item {
 
         anchors.fill: parent
 
-        spacing: 1
+        spacing: -1
 
         FlatButton {
             id: optionsButton
@@ -64,7 +65,7 @@ Item {
 
             z: navigation.highlight ? 1 : 0
 
-            margins: 6
+            margins: root.showTitle ? 6 : 2
 
             navigation.name: "PlaybackSpeedOptionsButton"
             navigation.accessible.name: qsTrc("au/uicomponents", "Playback speed options")
@@ -76,13 +77,15 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
 
                     text: qsTrc("au/uicomponents", "Speed")
-                    font: ui.theme.tabBoldFont
+                    visible: root.showTitle
+                    color: optionsButton.contentColor
                 }
 
                 StyledIconLabel {
                     anchors.verticalCenter: parent.verticalCenter
 
                     iconCode: IconCode.SMALL_ARROW_DOWN
+                    color: optionsButton.contentColor
                 }
             }
 
@@ -111,7 +114,6 @@ Item {
             Layout.fillHeight: true
 
             showMenu: false
-            backgroundLeftRadius: 0
             accessibleName: qsTrc("au/uicomponents", "Playback speed") + " "
 
             model: speedModel
@@ -130,7 +132,7 @@ Item {
                 Layout.preferredWidth: 16
                 Layout.preferredHeight: numericView.height
 
-                spacing: 1
+                spacing: -1
 
                 ArrowButton {
                     id: upButton
@@ -199,11 +201,10 @@ Item {
 
             background.color: ui.theme.extra["speed_selection_color"] ?? ui.theme.textFieldColor
             background.border.width: 0
-            background.radius: 0
 
             inputField.color: ui.theme.extra["speed_selection_text_color"] ?? ui.theme.fontPrimaryColor
             inputField.selectionColor: ui.theme.accentColor
-            inputField.selectedTextColor: ui.theme.fontSecondaryColor
+            inputField.selectedTextColor: ui.theme.extra["accent_text_color"]
             inputField.font: Qt.font({
                 family: ui.theme.tabBoldFont.family,
                 pixelSize: ui.theme.tabBoldFont.pixelSize

@@ -53,9 +53,12 @@ static const int GROUP_BOX_LABEL_SPACING = 2;
 //! In QML, a border is drawn _inside_ a rectangle.
 //! In C++, a border would normally be drawn half inside the rectangle, half outside.
 //! In this function, we exactly replicate the behaviour from QML.
-static void drawRoundedRect(QPainter* painter, const QRectF& rect, const qreal radius, const QBrush& brush = NO_FILL,
+static void drawRoundedRect(QPainter* painter, const QRectF& rect, qreal radius, const QBrush& brush = NO_FILL,
                             const QPen& pen = NO_BORDER)
 {
+    //! NOTE All outlines are square
+    radius = 0;
+
     IF_ASSERT_FAILED(painter) {
         return;
     }
@@ -78,12 +81,12 @@ static void drawRoundedRect(QPainter* painter, const QRectF& rect, const qreal r
     painter->save();
     painter->setPen(NO_BORDER);
     painter->setBrush(brush);
-    painter->drawRoundedRect(rect.adjusted(bw, bw, -bw, -bw), radius - bw, radius - bw);
+    painter->drawRoundedRect(rect.adjusted(bw, bw, -bw, -bw), radius, radius);
 
     const qreal corr = 0.5 * bw;
     painter->setPen(pen);
     painter->setBrush(NO_FILL);
-    painter->drawRoundedRect(rect.adjusted(corr, corr, -corr, -corr), radius - corr, radius - corr);
+    painter->drawRoundedRect(rect.adjusted(corr, corr, -corr, -corr), radius, radius);
     painter->restore();
 }
 
@@ -537,29 +540,20 @@ int WidgetStyle::styleHint(QStyle::StyleHint hint, const QStyleOption* option, c
 void WidgetStyle::drawButtonBackground(QPainter* painter, const QRect& rect, const StyleState& styleState, bool accentButton, bool flat,
                                        const QColor& defaultBackground) const
 {
-    QColor backgroundColor(accentButton ? m_theme->accentColor() : defaultBackground);
+    UNUSED(accentButton);
 
-    if (styleState.enabled) {
-        backgroundColor.setAlphaF(styleState.pressed ? m_theme->buttonOpacityHit()
-                                  : styleState.hovered ? m_theme->buttonOpacityHover()
-                                  : !flat ? m_theme->buttonOpacityNormal()
-                                  : 0.0);
+    const bool active = styleState.enabled && (styleState.hovered || styleState.pressed);
+    QColor backgroundColor(active ? m_theme->backgroundTertiaryColor() : defaultBackground);
+    QColor borderColor(m_theme->strokeColor());
 
-        if (m_theme->configuration()->isHighContrast()) {
-            QColor penBorderColor(m_theme->strokeColor());
-            penBorderColor.setAlphaF(styleState.pressed ? m_theme->buttonOpacityHit()
-                                     : styleState.hovered ? m_theme->buttonOpacityHover()
-                                     : m_theme->buttonOpacityNormal());
-
-            drawRoundedRect(painter, rect, DEFAULT_RADIUS, backgroundColor, QPen(penBorderColor, m_theme->borderWidth()));
-        } else {
-            drawRoundedRect(painter, rect, DEFAULT_RADIUS, backgroundColor, NO_BORDER);
-        }
-    } else {
-        backgroundColor.setAlphaF(flat ? 0.0 : m_theme->buttonOpacityNormal() * m_theme->itemOpacityDisabled());
-
-        drawRoundedRect(painter, rect, DEFAULT_RADIUS, backgroundColor, NO_BORDER);
+    if (flat && !active) {
+        backgroundColor.setAlphaF(0.0);
+        borderColor.setAlphaF(0.0);
+    } else if (!styleState.enabled) {
+        borderColor.setAlphaF(m_theme->itemOpacityDisabled());
     }
+
+    drawRoundedRect(painter, rect, DEFAULT_RADIUS, backgroundColor, QPen(borderColor, 1));
 
     if (styleState.focused) {
         drawRoundedRect(painter, rect, DEFAULT_RADIUS, NO_FILL, QPen(m_theme->fontPrimaryColor(), m_theme->navCtrlBorderWidth()));
@@ -579,18 +573,9 @@ void WidgetStyle::drawCheckboxIndicator(QPainter* painter, const QRect& rect, co
                                   : styleState.hovered ? m_theme->buttonOpacityHover()
                                   : m_theme->buttonOpacityNormal());
 
-        QColor penBorderColor(Qt::transparent);
-        int penBorderWidth = 0;
-        if (m_theme->configuration()->isHighContrast()) {
-            penBorderColor = m_theme->strokeColor();
-            penBorderWidth = styleState.enabled ? m_theme->borderWidth() : 0;
-        } else {
-            penBorderWidth = styleState.enabled && (styleState.hovered || styleState.pressed) ? m_theme->borderWidth() : 0;
-        }
-
-        penBorderColor.setAlphaF(
-            styleState.pressed ? m_theme->buttonOpacityHit() : styleState.hovered ? m_theme->buttonOpacityHover() : m_theme->buttonOpacityNormal());
-        drawRoundedRect(painter, rect, borderRadius, backgroundColor, QPen(penBorderColor, penBorderWidth));
+        QColor penBorderColor(m_theme->strokeColor());
+        penBorderColor.setAlphaF(styleState.enabled ? 1.0 : m_theme->itemOpacityDisabled());
+        drawRoundedRect(painter, rect, borderRadius, backgroundColor, QPen(penBorderColor, 1));
     }
 
     if (styleState.focused) {

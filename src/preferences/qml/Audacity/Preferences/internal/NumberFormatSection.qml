@@ -30,6 +30,8 @@ import Audacity.UiComponents 1.0
 BaseSection {
     id: root
 
+    title: qsTrc("preferences", "Number format")
+
     navigation.direction: NavigationPanel.Horizontal
 
     property alias numberFormats: dropdown.model
@@ -39,10 +41,6 @@ BaseSection {
 
     Column {
         spacing: 12
-
-        StyledTextLabel {
-            text: qsTrc("preferences", "Number format")
-        }
 
         StyledDropdown {
             id: dropdown

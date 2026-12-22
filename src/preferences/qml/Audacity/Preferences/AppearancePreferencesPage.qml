@@ -25,6 +25,7 @@ import Muse.Ui 1.0
 import Muse.UiComponents
 
 import Audacity.AppShell
+import Audacity.UiComponents
 import Audacity.Preferences
 
 PreferencesPage {
@@ -85,10 +86,6 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {
-            visible: uiColorsSection.visible
-        }
-
         UiColorsSection {
             id: uiColorsSection
 
@@ -110,8 +107,6 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {}
-
         ClipStyleSection {
             currentClipStyle: appearanceModel.clipStyle
 
@@ -129,7 +124,29 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {}
+        BaseSection {
+            id: toolBarSection
+
+            title: qsTrc("appshell/preferences", "Toolbar")
+
+            navigation.section: root.navigationSection
+            navigation.order: root.navigationOrderStart + 3
+
+            CheckBox {
+                width: parent.width
+
+                text: qsTrc("appshell/preferences", "Large buttons with captions, in panels with titles")
+                checked: appearanceModel.toolBarCaptions
+
+                navigation.name: "ToolBarCaptionsBox"
+                navigation.panel: toolBarSection.navigation
+                navigation.row: 0
+
+                onClicked: {
+                    appearanceModel.toolBarCaptions = !checked
+                }
+            }
+        }
 
         UiFontSection {
             allFonts: appearanceModel.allFonts()

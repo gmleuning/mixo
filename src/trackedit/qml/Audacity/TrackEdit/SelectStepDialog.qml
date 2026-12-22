@@ -270,8 +270,6 @@ StyledDialogView {
             }
         }
 
-        SeparatorLine {}
-
         BaseSection {
             id: tracksSection
 

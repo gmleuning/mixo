@@ -16,11 +16,13 @@ RowLayout {
     property var model: null
 
     property bool showMenu: true
-    property int backgroundLeftRadius: 0
-    property Border border: Border {}
-    property int arrowSpacing: 0
-    property color textColor: ui.theme.fontSecondaryColor
-    property color backgroundColor: ui.theme.backgroundQuarternaryColor
+    property Border border: Border {
+        color: ui.theme.strokeColor
+        width: 1
+    }
+    property int arrowSpacing: -1
+    property color textColor: ui.theme.fontPrimaryColor
+    property color backgroundColor: ui.theme.textFieldColor
 
     property NavigationControl navigation: NavigationControl {
         property bool triggerLocked: false
@@ -95,7 +97,7 @@ RowLayout {
         property bool isFieldsNavigationEnabled: false
     }
 
-    RoundedRectangle {
+    Rectangle {
         Layout.preferredWidth: contentItem.width
         Layout.fillHeight: true
 
@@ -103,10 +105,8 @@ RowLayout {
 
         z: root.navigation.highlight ? 1 : 0
 
-        topLeftRadius: root.backgroundLeftRadius
-        bottomLeftRadius: root.backgroundLeftRadius
-
-        border: root.border
+        border.width: root.border.width
+        border.color: root.border.color
         color: root.backgroundColor
 
         Item {
@@ -194,7 +194,6 @@ RowLayout {
         DualFocusBorder {
             navigationCtrl: root.navigation
             outerColor: root.textColor
-            radius: root.backgroundLeftRadius
         }
     }
 

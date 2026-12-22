@@ -59,7 +59,7 @@ Item {
         width: parent.width
         height: 144
 
-        property real radius: 10
+        property real radius: 0
 
         Image {
             id: thumbnailImage
@@ -90,7 +90,7 @@ Item {
 
             border.color: ui.theme.fontPrimaryColor
             border.width: 2
-            radius: thumbnail.radius - anchors.margins
+            radius: 0
         }
 
         NavigationFocusBorder {

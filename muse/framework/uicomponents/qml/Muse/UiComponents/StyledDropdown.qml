@@ -147,17 +147,10 @@ Item {
             id: backgroundItem
             anchors.fill: parent
             border.width: 1
-            border.color: ui.theme.extra["field_shadow_color"] ?? ui.theme.strokeColor
+            border.color: ui.theme.strokeColor
             color: ui.theme.textFieldColor
 
             NavigationFocusBorder { navigationCtrl: navCtrl }
-
-            Bevel {
-                anchors.fill: parent
-                shape: BevelRectangle.Field
-                color: "transparent"
-                shadowColor: backgroundItem.border.color
-            }
         }
 
         Loader {
@@ -198,16 +191,17 @@ Item {
                         text: root.displayText
                     }
 
-                    Bevel {
+                    Cell {
+                        id: arrowCell
+
                         Layout.fillHeight: true
-                        Layout.margins: 1
                         Layout.preferredWidth: Math.min(18, height)
-                        shape: mouseAreaItem.pressed ? BevelRectangle.Sunken : BevelRectangle.Raised
-                        color: mouseAreaItem.containsMouse ? (ui.theme.extra["button_hover_color"] ?? ui.theme.buttonColor) : ui.theme.buttonColor
+                        highlighted: mouseAreaItem.containsMouse
 
                         StyledIconLabel {
                             anchors.centerIn: parent
                             iconCode: IconCode.SMALL_ARROW_DOWN
+                            color: arrowCell.contentColor
                         }
                     }
                 }

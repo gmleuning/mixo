@@ -41,8 +41,6 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {}
-
         SaveBehaviorSection {
             id: saveBehaviorSection
 

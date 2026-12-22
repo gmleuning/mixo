@@ -13,8 +13,8 @@ StyledToolBarView {
     navigationPanel.name: "UndoRedoToolBar"
     navigationPanel.accessible.name: qsTrc("projectscene", "Undo and redo")
 
-    spacing: 0
-    rowHeight: 28
+    spacing: -1
+    rowHeight: 30
 
     model: UndoRedoToolBarModel {}
 
