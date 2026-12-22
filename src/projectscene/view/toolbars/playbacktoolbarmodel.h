@@ -82,6 +82,7 @@ private:
 
     void updateActions();
 
+    muse::uicomponents::ToolBarItem* makeAddedItem(const muse::rcommand::CommandQuery& query) override;
     muse::uicomponents::ToolBarItem* makeLocalItem(const muse::rcommand::Command& command);
 
     bool m_inited = false;

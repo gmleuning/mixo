@@ -32,7 +32,7 @@ Rectangle {
     width: 88
     height: 64
 
-    radius: 2
+    radius: 0
     color: theme.backgroundPrimaryColor
 
     RoundedRectangle {
@@ -60,7 +60,7 @@ Rectangle {
                 height: 32
                 width: parent.width
 
-                radius: 2
+                radius: 0
                 color: root.theme.backgroundPrimaryColor
 
                 border.color: root.theme.strokeColor
@@ -76,7 +76,7 @@ Rectangle {
                         width: parent.width
                         height: 3
 
-                        radius: 4
+                        radius: 0
                         color: root.theme.fontPrimaryColor
                     }
 
@@ -84,7 +84,7 @@ Rectangle {
                         width: parent.width
                         height: 3
 
-                        radius: 4
+                        radius: 0
                         color: root.theme.fontPrimaryColor
                     }
 
@@ -92,7 +92,7 @@ Rectangle {
                         width: (parent.width * 2) / 3
                         height: 3
 
-                        radius: 4
+                        radius: 0
                         color: root.theme.fontPrimaryColor
                     }
                 }
@@ -108,7 +108,7 @@ Rectangle {
                     height: parent.height
                     width: 32
 
-                    radius: 2
+                    radius: 0
                     color: Utils.colorWithAlpha(root.theme.buttonColor, root.theme.buttonOpacityNormal)
                     border.color: root.theme.strokeColor
                     border.width: root.theme.borderWidth
@@ -118,7 +118,7 @@ Rectangle {
                     height: parent.height
                     width: 32
 
-                    radius: 2
+                    radius: 0
                     color: Utils.colorWithAlpha(root.theme.accentColor, root.theme.buttonOpacityNormal)
                     border.color: root.theme.strokeColor
                     border.width: root.theme.borderWidth
@@ -131,7 +131,7 @@ Rectangle {
         id: borderRect
         anchors.fill: parent
         color: "transparent"
-        radius: 2
+        radius: 0
         border.width: 1
         border.color: mouseArea.containsMouse ? root.theme.accentColor : root.theme.strokeColor
     }

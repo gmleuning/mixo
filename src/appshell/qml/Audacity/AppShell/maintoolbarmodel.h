@@ -30,6 +30,7 @@
 
 #include "modularity/ioc.h"
 #include "iglobalconfiguration.h"
+#include "framework/ui/iuicustomization.h"
 #include "context/iglobalcontext.h"
 
 namespace au::appshell {
@@ -39,6 +40,7 @@ class MainToolBarModel : public QAbstractListModel, public muse::async::Asyncabl
     QML_ELEMENT
 
     muse::GlobalInject<muse::IGlobalConfiguration> globalConfiguration;
+    muse::GlobalInject<muse::ui::IUiCustomization> customization;
 
     muse::ContextInject<au::context::IGlobalContext> context { this };
 
@@ -59,6 +61,7 @@ private:
         EnabledRole
     };
 
+    void updateItems();
     void updateNotationPageItem();
 
     QList<QVariantMap> m_items;

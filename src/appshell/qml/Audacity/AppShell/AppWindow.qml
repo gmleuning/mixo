@@ -83,6 +83,10 @@ ApplicationWindow {
 
     ToastProvider {}
 
+    footer: ArchivePickingBar {
+        visible: ui.customization.isPicking
+    }
+
     function showMinimizedWithSavePreviousState() {
         bridge.showMinimizedWithSavePreviousState()
     }

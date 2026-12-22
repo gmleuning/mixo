@@ -1,0 +1,122 @@
+[
+    {
+        "title": "Recording",
+        "description": "The record button, the Record menu, input levels and timed or sound-activated recording",
+        "keys": ["menu-record", "command://record/*", "command://playback/change-recording-device", "command://playback/change-input-channels", "command://playback/rescan-devices"]
+    },
+    {
+        "title": "Real-time effects",
+        "description": "Effects that are applied while playing, and their panel",
+        "keys": ["command://projectscene/toggle-effects-panel", "command://projectscene/realtime-effect-*"]
+    },
+    {
+        "title": "Generators",
+        "description": "The Generate menu: tones, noise, silence, rhythm tracks",
+        "keys": ["menu-generate"]
+    },
+    {
+        "title": "Analyzers",
+        "description": "The Analyze menu",
+        "keys": ["menu-analyze"]
+    },
+    {
+        "title": "Tools and plugin manager",
+        "description": "The Tools menu and everything about managing plugins",
+        "keys": ["menu-tools", "command://effects/plugin-manager", "settings:plugin"]
+    },
+    {
+        "title": "Macros",
+        "description": "Series of commands that run as one, and their panel",
+        "keys": ["panel:macroManagerPanel", "command://app/toggle-macro-manager-panel", "command://macros/*"]
+    },
+    {
+        "title": "Spectrograms",
+        "description": "Spectrogram views of tracks and their settings",
+        "keys": ["command://spectrogram/*", "command://trackedit/track-view-spectrogram", "command://trackedit/track-view-multi", "command://trackedit/track-view-waveform", "command://trackedit/global-view-spectrogram", "settings:spectral-display"]
+    },
+    {
+        "title": "Labels",
+        "description": "Label tracks, labels and the label editor",
+        "keys": ["menu-label", "command://trackedit/*label*", "command://projectscene/open-label-editor", "command://project/export-labels"]
+    },
+    {
+        "title": "Looping",
+        "description": "The loop region and its commands",
+        "keys": ["menu-looping", "command://playback/*loop*", "command://playback/toggle-play-repeats"]
+    },
+    {
+        "title": "Tempo, beats and metronome",
+        "description": "BPM, time signature, bars and beats, matching clips to the tempo",
+        "keys": ["command://playback/bpm", "command://playback/time-signature", "command://playback/metronome", "command://projectscene/beats-measures-ruler", "command://projectscene/minutes-seconds-ruler", "command://trackedit/stretch-clip-to-match-tempo", "settings:music"]
+    },
+    {
+        "title": "Playback speed",
+        "description": "Playing faster or slower than recorded",
+        "keys": ["command://playback/speed", "command://playback/*-speed"]
+    },
+    {
+        "title": "Clip pitch and speed",
+        "description": "Changing the pitch and the speed of single clips",
+        "keys": ["command://trackedit/clip-*pitch-speed*", "command://projectscene/clip-pitch-and-speed"]
+    },
+    {
+        "title": "Volume automation",
+        "description": "The envelope tool that draws the volume of clips",
+        "keys": ["command://projectscene/toggle-clip-gain-automation"]
+    },
+    {
+        "title": "Ripple editing",
+        "description": "The variants of cut, delete and paste that move what comes after",
+        "keys": ["menu-cut-and", "menu-delete-and", "menu-paste-and", "command://trackedit/*ripple", "command://trackedit/*leave-gap", "command://trackedit/paste-insert"]
+    },
+    {
+        "title": "Clip groups",
+        "description": "Grouping clips so that they move together",
+        "keys": ["command://trackedit/group-items", "command://trackedit/ungroup-items"]
+    },
+    {
+        "title": "Stereo tools",
+        "description": "Splitting and joining channels, swapping left and right",
+        "keys": ["command://trackedit/track-make-stereo", "command://trackedit/track-swap-channels", "command://trackedit/track-split-stereo-*", "command://trackedit/track-mix-stereo-down-to-mono"]
+    },
+    {
+        "title": "Sample rates and formats",
+        "description": "Sample rate, sample format and resampling of tracks",
+        "keys": ["command://trackedit/track/change-format*", "command://trackedit/track/change-rate*", "command://trackedit/track/resample*", "command://trackedit/track-change-rate-custom", "command://trackedit/track-resample"]
+    },
+    {
+        "title": "Snapping",
+        "description": "The snap switch and its grid",
+        "keys": ["command://projectscene/snap", "command://trackedit/zero-cross"]
+    },
+    {
+        "title": "Level meters",
+        "description": "The panel with the playback level",
+        "keys": ["panel:playbackMeterPanel", "command://playback/level", "command://record/level"]
+    },
+    {
+        "title": "History",
+        "description": "The panel with all the steps that can be undone",
+        "keys": ["panel:historyPanel", "command://app/toggle-history-panel"]
+    },
+    {
+        "title": "Workspaces",
+        "description": "Named arrangements of the window",
+        "keys": ["menu-workspaces", "panel:workspacesToolBar", "command://workspace/*"]
+    },
+    {
+        "title": "Status bar",
+        "description": "The line at the bottom with the selection",
+        "keys": ["panel:projectStatusBar", "command://app/toggle-statusbar"]
+    },
+    {
+        "title": "Home page",
+        "description": "The page with recent projects, and the page buttons",
+        "keys": ["page:audacity://home"]
+    },
+    {
+        "title": "Developer things",
+        "description": "The Diagnostics menu and the DevTools page",
+        "keys": ["menu-diagnostic", "page:audacity://devtools", "command://diagnostics/*", "command://testflow/*", "command://extensions/open-apidump", "command://app/about-qt"]
+    }
+]

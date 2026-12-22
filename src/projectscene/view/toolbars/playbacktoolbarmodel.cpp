@@ -318,6 +318,15 @@ void PlaybackToolBarModel::updateActions()
     setItems(items);
 }
 
+ToolBarItem* PlaybackToolBarModel::makeAddedItem(const CommandQuery& query)
+{
+    ToolBarItem* item = query.params().empty() ? makeLocalItem(query.uri()) : AbstractToolBarModel::makeAddedItem(query);
+    if (item) {
+        item->setIsTransparent(false);
+    }
+    return item;
+}
+
 ToolBarItem* PlaybackToolBarModel::makeLocalItem(const Command& command)
 {
     PlaybackToolBarModel::ItemType type = itemType(command);

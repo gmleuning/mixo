@@ -32,6 +32,8 @@ class ThemeApi;
 
 namespace muse::ui {
 class UiConfiguration;
+class UiCustomization;
+class QmlOverrides;
 class WidgetStyle;
 
 #ifdef Q_OS_MAC
@@ -61,6 +63,8 @@ public:
 
 private:
     std::shared_ptr<UiConfiguration> m_configuration;
+    std::shared_ptr<UiCustomization> m_customization;
+    std::shared_ptr<QmlOverrides> m_qmlOverrides;
     std::shared_ptr<api::ThemeApi> m_theme;
     WidgetStyle* m_widgetStyle = nullptr; // becomes owned by QApplication
 

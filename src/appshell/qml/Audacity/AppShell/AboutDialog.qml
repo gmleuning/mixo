@@ -12,77 +12,98 @@ import Audacity.AppShell
 StyledDialogView {
     id: root
 
-    title: qsTrc("appshell/about", "About Audacity")
+    title: qsTrc("appshell/about", "About mixo")
 
-    contentHeight: 600
-    contentWidth: 720
+    contentHeight: 520
+    contentWidth: 640
+    margins: 16
 
     AboutModel {
         id: aboutModel
     }
 
-    QtObject {
-        id: prv
-
-        readonly property int tabSpacing: 16
-        readonly property int tabButtonSpacing: 32
-        readonly property int btnMargins: 8
-    }
-
     ColumnLayout {
         anchors.fill: parent
-        spacing: prv.tabSpacing
+        spacing: 16
 
         StyledTabBar {
             id: tabBar
 
-            Layout.alignment: Qt.AlignHCenter
-            spacing: prv.tabButtonSpacing
+            Layout.alignment: Qt.AlignLeft
+            spacing: 24
 
             StyledTabButton {
-                text: qsTrc("appshell/about", "Audacity")
+                text: qsTrc("appshell/about", "mixo")
             }
 
             StyledTabButton {
-                text: qsTrc("appshell/about", "Legal")
+                text: qsTrc("appshell/about", "Licence")
             }
         }
 
         StackLayout {
-            id: stackLayout
-
             Layout.fillWidth: true
             Layout.fillHeight: true
 
             currentIndex: tabBar.currentIndex
 
-            AboutDialogAudacityTab {
-                model: aboutModel
+            Bevel {
+                shape: BevelRectangle.Field
+                color: ui.theme.textFieldColor
+
+                Column {
+                    anchors.centerIn: parent
+                    spacing: 12
+
+                    StyledTextLabel {
+                        anchors.horizontalCenter: parent.horizontalCenter
+
+                        text: "mixo"
+                        font.pixelSize: 96
+
+                        MouseArea {
+                            anchors.fill: parent
+
+                            property int clickCount: 0
+
+                            onClicked: {
+                                clickCount++
+                                if (clickCount % 3 === 0) {
+                                    aboutModel.toggleDevMode()
+                                }
+                            }
+                        }
+                    }
+
+                    StyledTextLabel {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        text: aboutModel.appVersion()
+                    }
+
+                    FlatButton {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        text: qsTrc("appshell/about", "Copy version details")
+                        onClicked: {
+                            aboutModel.copyRevisionToClipboard()
+                        }
+                    }
+                }
             }
 
-            AboutDialogPrivacyTab {
+            AboutLicenceTab {
                 model: aboutModel
             }
         }
 
-        ColumnLayout {
-            Layout.fillWidth: true
-            spacing: 0
+        FlatButton {
+            Layout.alignment: Qt.AlignRight
 
-            SeparatorLine {
-                Layout.fillWidth: true
-            }
+            //: Label of a dialog button
+            text: qsTrc("global", "Close")
+            isDefault: true
 
-            FlatButton {
-                Layout.alignment: Qt.AlignRight
-                Layout.margins: prv.btnMargins
-
-                //: Label of a dialog button
-                text: qsTrc("global", "Close")
-
-                onClicked: {
-                    root.hide()
-                }
+            onClicked: {
+                root.hide()
             }
         }
     }

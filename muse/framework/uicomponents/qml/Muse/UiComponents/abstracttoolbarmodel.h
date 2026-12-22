@@ -24,6 +24,7 @@
 #include <qqmlintegration.h>
 
 #include <QAbstractListModel>
+#include <QHash>
 #include <QObject>
 
 #include "async/asyncable.h"
@@ -33,6 +34,7 @@
 #include "rcommand/icommandsstate.h"
 #include "rcommand/icommandsregister.h"
 #include "shortcuts_v2/icommandshortcutsregister.h"
+#include "ui/iuicustomization.h"
 
 #include "muse_framework_config.h"
 
@@ -73,6 +75,7 @@ class AbstractToolBarModel : public QAbstractListModel, public Contextable, publ
 public:
     GlobalInject<rcommand::ICommandsRegister> commandsRegister;
     GlobalInject<shortcuts::ICommandShortcutsRegister> commandShortcutsRegister;
+    GlobalInject<ui::IUiCustomization> customization;
     ContextInject<rcommand::ICommandsState> commandsState = { this };
 #ifdef MUSE_MODULE_ACTIONS_SUPPORT
     ContextInject<ui::IUiActionsRegister> uiActionsRegister = { this };
@@ -108,6 +111,12 @@ protected:
 
         UserRole
     };
+
+    //! NOTE The name of this toolbar in the settings
+    virtual QString customizationId() const;
+
+    //! NOTE Makes the item for a command that the user put on this toolbar
+    virtual ToolBarItem* makeAddedItem(const rcommand::CommandQuery& query);
 
     void setItem(int index, ToolBarItem* item);
     void setItems(const ToolBarItemList& items);
@@ -168,7 +177,18 @@ private:
     void updateShortcutsAll();
     void updateShortcuts(MenuItem* menuItem);
 
+    ToolBarItemList allItems() const;
+    ToolBarItemList arrangedItems();
+    void rearrange();
+    void registerInCustomization();
+
+    //! NOTE What is shown: the program's items as the user arranged them
     ToolBarItemList m_items;
+    //! NOTE What the program put on this toolbar
+    ToolBarItemList m_sourceItems;
+    //! NOTE What the user added to it
+    QHash<QString, ToolBarItem*> m_addedItems;
+    ToolBarItemList m_addedSeparators;
 
     bool m_isCompactMode = false;
 };

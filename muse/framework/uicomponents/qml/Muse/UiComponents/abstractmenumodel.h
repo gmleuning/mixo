@@ -24,6 +24,8 @@
 #include <qqmlintegration.h>
 
 #include <QAbstractListModel>
+#include <QHash>
+#include <QSet>
 
 #include "async/asyncable.h"
 #include "menuitem.h"
@@ -36,6 +38,7 @@
 #include "rcommand/icommandsregister.h"
 #include "rcommand/icommandsstate.h"
 #include "shortcuts_v2/icommandshortcutsregister.h"
+#include "ui/iuicustomization.h"
 
 #include "muse_framework_config.h"
 
@@ -57,6 +60,7 @@ class AbstractMenuModel : public QAbstractListModel, public muse::Contextable, p
 public:
     muse::GlobalInject<rcommand::ICommandsRegister> commandsRegister;
     muse::GlobalInject<shortcuts::ICommandShortcutsRegister> commandShortcutsRegister;
+    muse::GlobalInject<ui::IUiCustomization> customization;
     muse::ContextInject<rcommand::ICommandsState> commandsState = { this };
     muse::ContextInject<rcommand::ICommandDispatcher> commandDispatcher = { this };
 
@@ -97,6 +101,9 @@ protected:
 #ifdef MUSE_MODULE_ACTIONS_SUPPORT
     virtual void onActionsStateChanges(const muse::actions::ActionCodeList& codes);
 #endif
+
+    //! NOTE The name of this menu in the settings
+    virtual QString customizationId() const;
 
     void setItem(int index, MenuItem* item);
     void setItems(const MenuItemList& items);
@@ -177,7 +184,24 @@ private:
     void updateShortcutsAll();
     void updateShortcuts(MenuItem* item);
 
+    using ItemsById = QHash<QString, MenuItem*>;
+
+    MenuItemList allItems() const;
+    MenuItemList arrangedItems();
+    MenuItemList arrangedItems(const QString& menuKey, const MenuItemList& source, const ItemsById& known, QSet<QString>& path);
+    MenuItem* addedItem(const QString& id);
+    void rearrange();
+    void registerInCustomization();
+
     bool m_subscribedOnChanges = false;
+    bool m_isRearranging = false;
+
+    //! NOTE What is shown: the program's items as the user arranged them
     MenuItemList m_items;
+    //! NOTE What the program put in this menu
+    MenuItemList m_sourceItems;
+    //! NOTE What the user added to it
+    QHash<QString, MenuItem*> m_addedItems;
+    MenuItemList m_addedSeparators;
 };
 }

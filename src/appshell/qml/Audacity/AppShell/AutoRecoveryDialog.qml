@@ -59,7 +59,7 @@ StyledDialogView {
                 horizontalAlignment: Text.AlignLeft
                 wrapMode: Text.WordWrap
 
-                text: qsTrc("appshell/autorecovery", "The following projects were not saved properly the last time Audacity was run and can be automatically recovered.\n\nAfter recovery, save the projects to ensure changes are written to disk.")
+                text: qsTrc("appshell/autorecovery", "The following projects were not saved properly the last time mixo was run and can be automatically recovered.\n\nAfter recovery, save the projects to ensure changes are written to disk.")
             }
 
             StyledTableView {
@@ -154,7 +154,7 @@ StyledDialogView {
                 navigation.panel: footerNavigationPanel
                 navigation.order: 1
 
-                text: qsTrc("appshell/autorecovery", "Quit Audacity")
+                text: qsTrc("appshell/autorecovery", "Quit mixo")
 
                 onClicked: {
                     root.done("quit")

@@ -51,19 +51,6 @@ public:
 
     void init();
 
-    bool hasCompletedFirstLaunchSetup() const override;
-    void setHasCompletedFirstLaunchSetup(bool has) override;
-
-    bool welcomeDialogShowOnStartup() const override;
-    void setWelcomeDialogShowOnStartup(bool show) override;
-    muse::async::Notification welcomeDialogShowOnStartupChanged() const override;
-
-    std::string welcomeDialogLastShownVersion() const override;
-    void setWelcomeDialogLastShownVersion(const std::string& version) override;
-
-    int welcomeDialogLastShownIndex() const override;
-    void setWelcomeDialogLastShownIndex(int index) override;
-
     StartupModeType startupModeType() const override;
     void setStartupModeType(StartupModeType type) override;
 
@@ -116,7 +103,6 @@ private:
     muse::async::Notification m_settingsApplied;
     muse::async::Notification m_aboutToRevertToFactorySettings;
 
-    muse::async::Notification m_welcomeDialogShowOnStartupChanged;
 };
 }
 

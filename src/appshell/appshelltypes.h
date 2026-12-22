@@ -49,8 +49,7 @@ enum class StartupModeType
     ContinueLastSession,
     StartWithNewProject,
     StartWithProject,
-    Recovery,
-    FirstLaunch
+    Recovery
 };
 }
 

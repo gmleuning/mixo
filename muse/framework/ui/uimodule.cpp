@@ -21,10 +21,13 @@
  */
 #include "uimodule.h"
 
+#include <QDirIterator>
+#include <QFont>
 #include <QFontDatabase>
 #include <qqml.h>
 
 #include "modularity/ioc.h"
+#include "global/iglobalconfiguration.h"
 
 #include "rcommand/icommandsregister.h"
 #include "rcommand/icommandsstate.h"
@@ -35,6 +38,8 @@
 #include "internal/mainwindow.h"
 #include "internal/uiconfiguration.h"
 #include "internal/uicontextconfiguration.h"
+#include "internal/uicustomization.h"
+#include "internal/qmloverrides.h"
 #include "internal/uistate.h"
 #include "internal/navigationcontroller.h"
 #include "internal/dragcontroller.h"
@@ -75,6 +80,8 @@ std::string UiModule::moduleName() const
 void UiModule::registerExports()
 {
     m_configuration = std::make_shared<UiConfiguration>();
+    m_customization = std::make_shared<UiCustomization>();
+    m_qmlOverrides = std::make_shared<QmlOverrides>();
 
     m_theme = std::make_shared<api::ThemeApi>(nullptr);
 
@@ -89,6 +96,8 @@ void UiModule::registerExports()
     #endif
 
     globalIoc()->registerExport<IUiConfiguration>(moduleName(), m_configuration);
+    globalIoc()->registerExport<IUiCustomization>(moduleName(), m_customization);
+    globalIoc()->registerExport<IQmlOverrides>(moduleName(), m_qmlOverrides);
     globalIoc()->registerExport<IPlatformTheme>(moduleName(), m_platformTheme);
 }
 
@@ -115,20 +124,44 @@ void UiModule::registerApi()
     }
 }
 
-void UiModule::onPreInit(const IApplication::RunMode&)
+static void loadFonts(const muse::IApplication::RunMode& mode)
 {
-    m_configuration->init();
-}
-
-void UiModule::onInit(const IApplication::RunMode& mode)
-{
-    if (mode != IApplication::RunMode::GuiApp) {
+    if (mode != muse::IApplication::RunMode::GuiApp) {
         return;
     }
 
     if (QFontDatabase::addApplicationFont(":/ui/data/MusescoreIcon.ttf") == -1) {
         LOGE() << "Unable load icon font: `:/ui/data/MusescoreIcon.ttf`";
     }
+
+    //! NOTE The application's own fonts, then whatever the user dropped in the fonts folder
+    static muse::GlobalInject<muse::IGlobalConfiguration> globalConfiguration;
+    for (const QString& dir : { QString(":/fonts"), globalConfiguration()->userAppDataPath().toQString() + "/fonts" }) {
+        QDirIterator it(dir, { "*.ttf", "*.otf" }, QDir::Files);
+        while (it.hasNext()) {
+            const QString path = it.next();
+            if (QFontDatabase::addApplicationFont(path) == -1) {
+                LOGE() << "Unable load font: " << path;
+            }
+        }
+    }
+
+    // Icons that have no glyph in the application's icon font are taken from the original one
+    QFont::insertSubstitution("MixoIcon", "MusescoreIcon");
+}
+
+void UiModule::onPreInit(const IApplication::RunMode& mode)
+{
+    //! NOTE The configuration checks that the chosen font exists, so the fonts come first
+    loadFonts(mode);
+
+    m_configuration->init();
+    m_customization->init();
+    m_qmlOverrides->init();
+}
+
+void UiModule::onInit(const IApplication::RunMode&)
+{
 }
 
 void UiModule::onAllInited(const IApplication::RunMode& mode)

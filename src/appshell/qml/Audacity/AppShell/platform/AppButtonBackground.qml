@@ -19,56 +19,36 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-import QtQuick 2.15
+import QtQuick
 
-import Muse.Ui 1.0
+import Muse.Ui
 import Muse.UiComponents
 
-Rectangle {
+Bevel {
     id: root
 
     property bool highlight: false
     property var mouseArea: null
+    property bool down: false
 
-    color: "transparent"
+    //! Not used: buttons are square. The users of this item still set it
+    property real radius: 0
 
-    border.width: ui.theme.borderWidth
-    border.color: ui.theme.strokeColor
+    shape: {
+        if (down || (mouseArea && mouseArea.pressed)) {
+            return BevelRectangle.Sunken
+        }
+        return mouseArea && mouseArea.containsMouse ? BevelRectangle.Raised : BevelRectangle.Flat
+    }
+
+    color: mouseArea && mouseArea.containsMouse ? (ui.theme.extra["button_hover_color"] ?? ui.theme.buttonColor) : "transparent"
 
     Rectangle {
         id: focusBorder
-
         anchors.fill: parent
-
         visible: root.highlight
-
         color: "transparent"
-
         border.color: ui.theme.fontPrimaryColor
         border.width: ui.theme.navCtrlBorderWidth
-        radius: Number(parent.radius) > 0 ? parent.radius : 0
     }
-
-    states: [
-        State {
-            name: "PRESSED"
-            when: root.mouseArea.pressed
-
-            PropertyChanges {
-                target: root
-                color: ui.theme.buttonColor
-                opacity: 1
-            }
-        },
-        State {
-            name: "HOVERED"
-            when: root.mouseArea.containsMouse && !root.mouseArea.pressed
-
-            PropertyChanges {
-                target: root
-                color: ui.theme.buttonColor
-                opacity: 0.5
-            }
-        }
-    ]
 }

@@ -46,6 +46,10 @@ public:
     MOCK_METHOD(void, setCurrentTheme, (const ThemeCode&), (override));
     MOCK_METHOD(void, setCurrentThemeStyleValue, (ThemeStyleKey, const Val&), (override));
     MOCK_METHOD(void, resetThemes, (), (override));
+    MOCK_METHOD(bool, isThemeValueModified, (const QString&), (const, override));
+    MOCK_METHOD(void, setThemeValue, (const QString&, const QVariant&), (override));
+    MOCK_METHOD(void, setThemeValues, (const QVariantMap&), (override));
+    MOCK_METHOD(void, resetThemeValue, (const QString&), (override));
 
     MOCK_METHOD(bool, isFollowSystemThemeAvailable, (), (const, override));
     MOCK_METHOD(ValNt<bool>, isFollowSystemTheme, (), (const, override));

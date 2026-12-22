@@ -76,6 +76,10 @@ void UiEngine::init()
 
     m_engine->addImportPath(":/qml");
 
+    if (qmlOverrides()) {
+        qmlOverrides()->install(m_engine);
+    }
+
 #ifdef MUSE_LOAD_QML_FROM_SOURCE
     for (const QString& path : m_sourceImportPaths) {
         m_engine->addImportPath(path);
@@ -100,6 +104,11 @@ void UiEngine::quit()
 QmlDataFormatter* UiEngine::df() const
 {
     return m_dataFormatter;
+}
+
+QObject* UiEngine::customizationObject() const
+{
+    return dynamic_cast<QObject*>(customization().get());
 }
 
 QQuickItem* UiEngine::rootItem() const

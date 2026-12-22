@@ -16,8 +16,11 @@
 
 namespace au::app {
 struct AudacityCmdOptions : public muse::CmdOptions {
-    struct {
+    struct App {
         std::optional<bool> revertToFactorySettings;
+        bool safeMode = false;
+        bool resetColors = false;
+        bool resetMenus = false;
         bool memoryLeakReport = false;
         bool version = false;
         bool longVersion = false;

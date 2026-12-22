@@ -21,6 +21,8 @@
  */
 #include "abstractmenumodel.h"
 
+#include <cstring>
+
 #include "rcommand/commandtypes.h"
 #include "types/translatablestring.h"
 
@@ -79,6 +81,11 @@ QHash<int, QByteArray> AbstractMenuModel::roleNames() const
 void AbstractMenuModel::handleMenuItem(const QString& itemId)
 {
     MenuItem& menuItem = findItem(itemId);
+
+    if (customization() && customization()->isPicking()) {
+        customization()->setIsArchived(menuItem.customizationId(), true);
+        return;
+    }
 
     std::string intent = menuItem.intent();
     if (muse::strings::startsWith(intent, "command://")) {
@@ -175,11 +182,223 @@ void AbstractMenuModel::setItems(const MenuItemList& items)
     TRACEFUNC;
 
     beginResetModel();
-    m_items = items;
+    m_sourceItems = items;
+    m_items = arrangedItems();
     updateShortcutsAll();
     endResetModel();
 
+    registerInCustomization();
+
     emit itemsChanged();
+}
+
+QString AbstractMenuModel::customizationId() const
+{
+    //! NOTE A model that is extended in QML has a generated class name, take the C++ one
+    const QMetaObject* meta = metaObject();
+    while (meta && strstr(meta->className(), "_QML")) {
+        meta = meta->superClass();
+    }
+
+    QString name = meta ? QString::fromLatin1(meta->className()).section("::", -1) : QString();
+    if (name.endsWith("Model")) {
+        name.chop(5);
+    }
+    return name;
+}
+
+MenuItemList AbstractMenuModel::allItems() const
+{
+    return m_sourceItems + m_addedItems.values();
+}
+
+static void collectItems(const MenuItemList& items, QHash<QString, MenuItem*>& result)
+{
+    for (MenuItem* item : items) {
+        if (!item) {
+            continue;
+        }
+        const QString id = item->customizationId();
+        if (id != IUiCustomization::SEPARATOR && !result.contains(id)) {
+            result.insert(id, item);
+        }
+        collectItems(item->allSubitems(), result);
+    }
+}
+
+MenuItemList AbstractMenuModel::arrangedItems()
+{
+    if (!customization()) {
+        return m_sourceItems;
+    }
+
+    ItemsById known;
+    collectItems(m_sourceItems, known);
+
+    const MenuItemList oldSeparators = m_addedSeparators;
+    m_addedSeparators.clear();
+
+    const QString menuKey = customizationId();
+    QSet<QString> path { menuKey };
+    const MenuItemList result = arrangedItems(menuKey, m_sourceItems, known, path);
+
+    for (MenuItem* separator : oldSeparators) {
+        separator->deleteLater();
+    }
+
+    return result;
+}
+
+MenuItemList AbstractMenuModel::arrangedItems(const QString& menuKey, const MenuItemList& source, const ItemsById& known,
+                                              QSet<QString>& path)
+{
+    QStringList sourceIds;
+    QHash<QString, MenuItemList> own;
+    for (MenuItem* item : source) {
+        if (item) {
+            const QString id = item->customizationId();
+            sourceIds << id;
+            own[id] << item;
+        }
+    }
+
+    const QString modelId = customizationId();
+
+    MenuItemList result;
+    bool isLastSeparator = true;
+    bool isAnyDropped = false;
+
+    for (const QString& id : customization()->arrange(menuKey, sourceIds)) {
+        const bool isSeparator = id == IUiCustomization::SEPARATOR;
+
+        MenuItem* item = nullptr;
+        if (MenuItemList& items = own[id]; !items.empty()) {
+            item = items.takeFirst();
+        } else if (isSeparator) {
+            item = makeSeparator();
+            m_addedSeparators << item;
+        } else {
+            item = known.value(id);
+            if (!item) {
+                item = addedItem(id);
+            }
+        }
+
+        if (!item) {
+            continue;
+        }
+
+        const bool isCustomMenu = id.startsWith(IUiCustomization::CUSTOM_MENU_PREFIX);
+        //! NOTE Some menus are empty now and are filled later (recent files, effects)
+        const bool isFilled = !item->allSubitems().isEmpty();
+        if (isFilled || isCustomMenu || item->id().startsWith("menu-")) {
+            if (path.contains(id)) {
+                // A menu inside itself
+                continue;
+            }
+
+            connect(item, &MenuItem::allSubitemsChanged, this, &AbstractMenuModel::rearrange, Qt::UniqueConnection);
+
+            path.insert(id);
+            const MenuItemList subitems = arrangedItems(modelId + '/' + id, item->allSubitems(), known, path);
+            path.remove(id);
+
+            item->setShownSubitems(subitems);
+
+            if (subitems.isEmpty() && (isFilled || isCustomMenu)) {
+                // Everything in it is archived or taken out
+                isAnyDropped = true;
+                continue;
+            }
+        }
+
+        if (isSeparator && isLastSeparator && isAnyDropped) {
+            continue;
+        }
+
+        if (!isSeparator) {
+            item->setCustomTitle(isCustomMenu ? customization()->customMenuTitle(id) : customization()->title(modelId, id));
+        }
+
+        result << item;
+        isLastSeparator = isSeparator;
+    }
+
+    while (isAnyDropped && !result.isEmpty() && result.last()->customizationId() == IUiCustomization::SEPARATOR) {
+        result.removeLast();
+    }
+
+    return result;
+}
+
+MenuItem* AbstractMenuModel::addedItem(const QString& id)
+{
+    if (MenuItem* item = m_addedItems.value(id)) {
+        return item;
+    }
+
+    MenuItem* item = nullptr;
+    if (id.startsWith(IUiCustomization::CUSTOM_MENU_PREFIX)) {
+        item = new MenuItem(this);
+    } else if (id.startsWith("command://")) {
+        const rcommand::CommandQuery query(id.toStdString());
+        if (commandsRegister()->commandInfo(query.uri()).isValid()) {
+            item = makeMenuItem(query);
+        }
+    }
+
+    if (item) {
+        //! NOTE Two items can have the same command with different parameters, so the command alone is not enough
+        item->setId(id);
+        updateShortcuts(item);
+        m_addedItems.insert(id, item);
+    }
+
+    return item;
+}
+
+void AbstractMenuModel::rearrange()
+{
+    if (m_isRearranging) {
+        return;
+    }
+    m_isRearranging = true;
+
+    const MenuItemList items = arrangedItems();
+    if (items != m_items) {
+        beginResetModel();
+        m_items = items;
+        endResetModel();
+        emit itemsChanged();
+    }
+    updateShortcutsAll();
+    registerInCustomization();
+
+    m_isRearranging = false;
+}
+
+static QList<MenuNode> toNodes(const MenuItemList& items)
+{
+    QList<MenuNode> nodes;
+    for (const MenuItem* item : items) {
+        if (!item) {
+            continue;
+        }
+        MenuNode node;
+        node.id = item->customizationId();
+        node.title = item->originalTitle();
+        node.isMenu = !item->allSubitems().isEmpty() || item->id().startsWith("menu-");
+        node.items = toNodes(item->allSubitems());
+        nodes << node;
+    }
+    return nodes;
+}
+
+void AbstractMenuModel::registerInCustomization()
+{
+    if (customization()) {
+        customization()->registerModel(customizationId(), toNodes(m_sourceItems), false);
+    }
 }
 
 void AbstractMenuModel::clear()
@@ -211,13 +430,14 @@ MenuItem& AbstractMenuModel::item(int index)
 
 MenuItem& AbstractMenuModel::findItem(const QString& itemId)
 {
-    return item(m_items, itemId);
+    MenuItemList all = allItems();
+    return item(all, itemId);
 }
 
 #ifdef MUSE_MODULE_ACTIONS_SUPPORT
 MenuItem& AbstractMenuModel::findItem(const ActionCode& actionCode)
 {
-    MenuItemList list = items(m_items, actionCode);
+    MenuItemList list = items(allItems(), actionCode);
     if (list.empty()) {
         static MenuItem dummy;
         return dummy;
@@ -232,14 +452,14 @@ MenuItem& AbstractMenuModel::findItem(const ActionCode& actionCode)
 
 MenuItemList AbstractMenuModel::findItems(const ActionCode& actionCode)
 {
-    return items(m_items, actionCode);
+    return items(allItems(), actionCode);
 }
 
 #endif
 
 MenuItem& AbstractMenuModel::findItem(const muse::rcommand::Command& command)
 {
-    MenuItemList list = items(m_items, command);
+    MenuItemList list = items(allItems(), command);
     if (list.empty()) {
         static MenuItem dummy;
         return dummy;
@@ -254,12 +474,13 @@ MenuItem& AbstractMenuModel::findItem(const muse::rcommand::Command& command)
 
 MenuItemList AbstractMenuModel::findItems(const muse::rcommand::Command& command)
 {
-    return items(m_items, command);
+    return items(allItems(), command);
 }
 
 MenuItem& AbstractMenuModel::findMenu(const QString& menuId)
 {
-    return menu(m_items, menuId);
+    MenuItemList all = allItems();
+    return menu(all, menuId);
 }
 
 MenuItem* AbstractMenuModel::makeMenu(const TranslatableString& title, const MenuItemList& items,
@@ -388,12 +609,18 @@ void AbstractMenuModel::subscribeOnChanges()
         updateShortcutsAll();
     });
 
+    if (customization()) {
+        customization()->menusChanged().onNotify(this, [this]() { rearrange(); });
+        customization()->archiveChanged().onNotify(this, [this]() { rearrange(); });
+    }
+
     m_subscribedOnChanges = true;
 }
 
 void AbstractMenuModel::onCommandStateChanged(const rcommand::Command& command, const rcommand::CommandState& state)
 {
-    updateState(m_items, command, state);
+    MenuItemList all = allItems();
+    updateState(all, command, state);
 }
 
 #ifdef MUSE_MODULE_ACTIONS_SUPPORT
@@ -406,7 +633,8 @@ void AbstractMenuModel::onActionsStateChanges(const muse::actions::ActionCodeLis
     }
 
     std::map<actions::ActionCode, ui::UiActionState> states;
-    updateState(m_items, codes, states);
+    MenuItemList all = allItems();
+    updateState(all, codes, states);
 }
 
 #endif
@@ -417,6 +645,9 @@ void AbstractMenuModel::setItem(int index, MenuItem* item)
         return;
     }
 
+    if (const qsizetype sourceIndex = m_sourceItems.indexOf(m_items.at(index)); sourceIndex >= 0) {
+        m_sourceItems[sourceIndex] = item;
+    }
     m_items[index] = item;
 
     QModelIndex modelIndex = this->index(index);
@@ -433,7 +664,7 @@ MenuItem& AbstractMenuModel::item(MenuItemList& items, const QString& itemId)
             return *menuItem;
         }
 
-        auto subitems = menuItem->subitems();
+        auto subitems = menuItem->allSubitems();
         if (!subitems.empty()) {
             MenuItem& subitem = item(subitems, itemId);
             if (subitem.id() == itemId) {
@@ -460,7 +691,7 @@ MenuItemList AbstractMenuModel::items(const MenuItemList& items, const ActionCod
             result.append(menuItem);
         }
 
-        auto subitems = menuItem->subitems();
+        auto subitems = menuItem->allSubitems();
         if (!subitems.empty()) {
             MenuItemList list = this->items(subitems, actionCode);
             if (!list.empty()) {
@@ -487,7 +718,7 @@ MenuItemList AbstractMenuModel::items(const MenuItemList& items, const muse::rco
             result.append(menuItem);
         }
 
-        auto subitems = menuItem->subitems();
+        auto subitems = menuItem->allSubitems();
         if (!subitems.empty()) {
             MenuItemList list = this->items(subitems, command);
             if (!list.empty()) {
@@ -510,7 +741,7 @@ MenuItem& AbstractMenuModel::menu(MenuItemList& items, const QString& menuId)
             return *item;
         }
 
-        auto subitems = item->subitems();
+        auto subitems = item->allSubitems();
         MenuItem& menuItem = menu(subitems, menuId);
         if (menuItem.isValid()) {
             return menuItem;
@@ -532,7 +763,7 @@ void AbstractMenuModel::updateState(MenuItemList& items, const rcommand::Command
             menuItem->setCommandState(state);
         }
 
-        MenuItemList subitems = menuItem->subitems();
+        MenuItemList subitems = menuItem->allSubitems();
         if (!subitems.empty()) {
             updateState(subitems, command, state);
         }
@@ -556,7 +787,7 @@ void AbstractMenuModel::updateState(MenuItemList& items, const actions::ActionCo
             menuItem->setState(states.at(code));
         }
 
-        MenuItemList subitems = menuItem->subitems();
+        MenuItemList subitems = menuItem->allSubitems();
         if (!subitems.empty()) {
             updateState(subitems, codes, states);
         }
@@ -567,7 +798,7 @@ void AbstractMenuModel::updateState(MenuItemList& items, const actions::ActionCo
 
 void AbstractMenuModel::updateShortcutsAll()
 {
-    for (MenuItem* menuItem : m_items) {
+    for (MenuItem* menuItem : allItems()) {
         if (!menuItem) {
             continue;
         }
@@ -581,7 +812,7 @@ void AbstractMenuModel::updateShortcuts(MenuItem* item)
     std::vector<std::string> shortcuts = commandShortcutsRegister()->shortcut(item->command()).sequences;
     item->setShortcuts(shortcuts);
 
-    for (MenuItem* subItem : item->subitems()) {
+    for (MenuItem* subItem : item->allSubitems()) {
         if (!subItem) {
             continue;
         }

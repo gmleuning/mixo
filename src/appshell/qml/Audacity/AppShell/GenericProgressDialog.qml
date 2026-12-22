@@ -88,7 +88,7 @@ StyledDialogView {
 
             color: ui.theme.backgroundSecondaryColor
 
-            radius: 3
+            radius: 0
             border.color: ui.theme.strokeColor
             border.width: Math.max(ui.theme.borderWidth, 1)
 

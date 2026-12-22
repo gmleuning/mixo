@@ -35,10 +35,60 @@ void ProjectPageModel::init()
             updatePlaybackMeterVisibility();
         });
 
+        customization()->archiveChanged().onNotify(this, [this]() {
+            updateArchivedDocks();
+        });
+
         m_inited = true;
     }
 
     updatePlaybackMeterVisibility();
+    updateArchivedDocks();
+}
+
+void ProjectPageModel::updateArchivedDocks()
+{
+    //! NOTE What is open when the program runs for the first time
+    static const std::map<DockName, bool> docks {
+        { TRACKS_PANEL_NAME, true },
+        { HISTORY_PANEL_NAME, false },
+        { PLAYBACK_METER_PANEL_NAME, false },
+        { MACRO_MANAGER_PANEL_NAME, false },
+        { PROJECT_TOOLBAR_NAME, true },
+        { UNDO_REDO_TOOLBAR_NAME, true },
+        { PLAYBACK_TOOLBAR_NAME, true },
+        { WORKSPACES_TOOLBAR_NAME, true },
+        { PROJECT_STATUSBAR_NAME, true },
+    };
+
+    const muse::dock::IDockWindow* window = dockWindowProvider()->window();
+    if (!window) {
+        return;
+    }
+
+    for (const auto& [dockName, isOpenByDefault] : docks) {
+        const bool isHidden = customization()->isHidden(muse::ui::IUiCustomization::ARCHIVE_PANEL_PREFIX + dockName);
+        const bool wasHidden = m_archivedDocks.contains(dockName);
+
+        if (isHidden && !wasHidden) {
+            const bool isOpen = window->isDockOpen(dockName);
+            m_archivedDocks.insert(dockName, isOpen || isOpenByDefault);
+            setDockOpen(dockName, false);
+        } else if (!isHidden && wasHidden) {
+            setDockOpen(dockName, m_archivedDocks.take(dockName));
+        }
+    }
+}
+
+void ProjectPageModel::setDockOpen(const DockName& dockName, bool open)
+{
+    //! NOTE Later, because the docks don't expect to be closed while the page is still being built
+    muse::async::Async::call(this, [this, dockName, open]() {
+        commandDispatcher()->dispatch(dock::DOCK_SET_OPEN_COMMAND, {
+            { "dock_name", Val(dockName.toStdString()) },
+            { "open", Val(open) },
+        });
+    });
 }
 
 void ProjectPageModel::updatePlaybackMeterVisibility()
@@ -53,12 +103,8 @@ void ProjectPageModel::updatePlaybackMeterVisibility()
         const bool meterPanelVisible = it->show
                                        && (playbackUiState()->playbackMeterPosition()
                                            == playback::PlaybackMeterPosition::MeterPosition::SideBar);
-        muse::async::Async::call(this, [this, meterPanelVisible]() {
-            commandDispatcher()->dispatch(dock::DOCK_SET_OPEN_COMMAND, {
-                { "dock_name", Val(playbackMeterPanelName().toStdString()) },
-                { "open", Val(meterPanelVisible) },
-            });
-        });
+        const bool isArchived = customization()->isHidden(muse::ui::IUiCustomization::ARCHIVE_PANEL_PREFIX + PLAYBACK_METER_PANEL_NAME);
+        setDockOpen(PLAYBACK_METER_PANEL_NAME, meterPanelVisible && !isArchived);
     }
 }
 

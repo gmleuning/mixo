@@ -28,6 +28,8 @@ set(MODULE_TEST_SRC
 
     ${CMAKE_CURRENT_LIST_DIR}/navigationcontroller_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/themeconverter_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/uicustomization_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/qmloverrides_tests.cpp
     )
 
 set(MODULE_TEST_LINK

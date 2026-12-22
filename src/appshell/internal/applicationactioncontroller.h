@@ -34,6 +34,7 @@
 #include "framework/interactive/iplatforminteractive.h"
 #include "framework/ui/imainwindow.h"
 #include "framework/ui/inavigationcontroller.h"
+#include "framework/ui/iuicustomization.h"
 #include "framework/update/iappupdateservice.h"
 
 #include "iappshellconfiguration.h"
@@ -58,6 +59,7 @@ class ApplicationActionController : public QObject, public IApplicationActionCon
 {
     muse::GlobalInject<muse::IApplication> application;
     muse::GlobalInject<IAppShellConfiguration> configuration;
+    muse::GlobalInject<muse::ui::IUiCustomization> customization;
     muse::GlobalInject<muse::IPlatformInteractive> platformInteractive;
     muse::GlobalInject<muse::mi::IMultiWindowsProvider> multiwindowsProvider;
     muse::GlobalInject<muse::IApplicationEventController> applicationEventController;
@@ -111,11 +113,7 @@ private:
 
     muse::Ret openOnlineHandbookPage();
     muse::Ret openAskForHelpPage();
-    muse::Ret openPreferencesDialog();
-    muse::Ret openAudioSettingsDialog();
-    muse::Ret openShortcutsPreferencesDialog();
-    muse::Ret openEditingPreferencesDialog();
-    muse::Ret openSpectrogramPreferencesDialog();
+    muse::Ret openPreferencesDialog(const std::string& pageId = {});
 
     muse::Ret revertToFactorySettings();
 

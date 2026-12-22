@@ -28,6 +28,8 @@
 #include "global/modularity/ioc.h"
 #include "languages/ilanguagesservice.h"
 #include "../iuiconfiguration.h"
+#include "../iuicustomization.h"
+#include "../iqmloverrides.h"
 
 #include "../api/themeapi.h"
 #include "../view/qmltooltip.h"
@@ -51,6 +53,9 @@ class UiEngine : public QObject, public IUiEngine, public Contextable
     Q_PROPERTY(QmlToolTip * tooltip READ tooltip CONSTANT)
     Q_PROPERTY(QmlDataFormatter * df READ df CONSTANT)
 
+    //! NOTE The archive for QML: bind to `ui.customization.hiddenKeys`
+    Q_PROPERTY(QObject * customization READ customizationObject CONSTANT)
+
     Q_PROPERTY(QQuickItem * rootItem READ rootItem WRITE setRootItem NOTIFY rootItemChanged)
 
     Q_PROPERTY(bool isEffectsAllowed READ isEffectsAllowed CONSTANT)
@@ -58,6 +63,8 @@ class UiEngine : public QObject, public IUiEngine, public Contextable
 
     GlobalInject<languages::ILanguagesService> languagesService;
     GlobalInject<ui::IUiConfiguration> configuration;
+    GlobalInject<ui::IUiCustomization> customization;
+    GlobalInject<ui::IQmlOverrides> qmlOverrides;
 
 public:
     UiEngine(const modularity::ContextPtr& iocCtx);
@@ -70,6 +77,7 @@ public:
     api::ThemeApi* theme() const;
     QmlToolTip* tooltip() const;
     QmlDataFormatter* df() const;
+    QObject* customizationObject() const;
 
     Q_INVOKABLE Qt::KeyboardModifiers keyboardModifiers() const;
     Q_INVOKABLE Qt::LayoutDirection currentLanguageLayoutDirection() const;

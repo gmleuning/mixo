@@ -11,18 +11,6 @@ namespace au::appshell {
 class AppShellConfigurationMock : public IAppShellConfiguration
 {
 public:
-    MOCK_METHOD(bool, hasCompletedFirstLaunchSetup, (), (const, override));
-    MOCK_METHOD(void, setHasCompletedFirstLaunchSetup, (bool), (override));
-
-    MOCK_METHOD(bool, welcomeDialogShowOnStartup, (), (const, override));
-    MOCK_METHOD(void, setWelcomeDialogShowOnStartup, (bool), (override));
-    MOCK_METHOD(muse::async::Notification, welcomeDialogShowOnStartupChanged, (), (const, override));
-
-    MOCK_METHOD(std::string, welcomeDialogLastShownVersion, (), (const, override));
-    MOCK_METHOD(void, setWelcomeDialogLastShownVersion, (const std::string&), (override));
-
-    MOCK_METHOD(int, welcomeDialogLastShownIndex, (), (const, override));
-    MOCK_METHOD(void, setWelcomeDialogLastShownIndex, (int), (override));
 
     MOCK_METHOD(StartupModeType, startupModeType, (), (const, override));
     MOCK_METHOD(void, setStartupModeType, (StartupModeType), (override));

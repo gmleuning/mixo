@@ -47,6 +47,10 @@ void AppShellCommandsState::init()
     });
     listenOpenedDocksChanged(dockWindowProvider()->window());
 
+    customization()->archiveChanged().onNotify(this, [this]() {
+        updateCommandStates({ APP_TOGGLE_ARCHIVE_COMMAND, APP_PICK_FOR_ARCHIVE_COMMAND });
+    });
+
     updateCommandStates();
 }
 
@@ -56,6 +60,7 @@ void AppShellCommandsState::deinit()
     mainWindow()->isFullScreenChanged().disconnect(this);
     uiContextResolver()->currentUiContextChanged().disconnect(this);
     dockWindowProvider()->windowChanged().disconnect(this);
+    customization()->archiveChanged().disconnect(this);
     if (muse::dock::IDockWindow* window = dockWindowProvider()->window()) {
         window->docksOpenStatusChanged().disconnect(this);
     }
@@ -110,6 +115,14 @@ CommandState AppShellCommandsState::commandState(const Command& command) const
 
     if (command == APP_MINIMIZE_WINDOW_COMMAND || command == APP_ZOOM_WINDOW_COMMAND) {
         return CommandState(!mainWindow()->isFullScreen(), false);
+    }
+
+    if (command == APP_TOGGLE_ARCHIVE_COMMAND) {
+        return CommandState(true, customization()->isArchiveOpen());
+    }
+
+    if (command == APP_PICK_FOR_ARCHIVE_COMMAND) {
+        return CommandState(true, customization()->isPicking());
     }
 
     if (command == APP_CONTEXT_MENU_COMMAND) {

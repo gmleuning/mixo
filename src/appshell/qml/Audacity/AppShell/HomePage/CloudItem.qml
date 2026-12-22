@@ -76,7 +76,7 @@ Item {
 
         color: ui.theme.backgroundPrimaryColor
 
-        radius: 12
+        radius: 0
         border.width: 1
         border.color: ui.theme.strokeColor
 
