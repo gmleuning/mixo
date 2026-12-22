@@ -42,7 +42,8 @@ PreferencesPage {
     }
 
     Component.onCompleted: {
-        tabBar.currentIndex = Math.max(root.tabNames.indexOf(root.tab), 0)
+        const tab = root.tab || (sourceTab.hasStartupError ? "source" : "values")
+        tabBar.currentIndex = Math.max(root.tabNames.indexOf(tab), 0)
         if (visible) {
             prv.loadCurrent()
         }
@@ -111,6 +112,7 @@ PreferencesPage {
             }
 
             AdvancedSourceTab {
+                id: sourceTab
                 navigationSection: root.navigationSection
                 navigationOrderStart: root.navigationOrderStart + 30
                 onRestartRequested: root.restartRequested()

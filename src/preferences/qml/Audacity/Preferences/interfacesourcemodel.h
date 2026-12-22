@@ -22,6 +22,8 @@ class InterfaceSourceModel : public QAbstractListModel
     Q_PROPERTY(bool isCurrentChanged READ isCurrentChanged NOTIFY currentFileChanged)
     Q_PROPERTY(bool isRestartNeeded READ isRestartNeeded NOTIFY currentFileChanged)
     Q_PROPERTY(bool isSuspended READ isSuspended CONSTANT)
+    //! "file:line:column: what", or a sentence
+    Q_PROPERTY(QString startupError READ startupError CONSTANT)
     Q_PROPERTY(QString folder READ folder CONSTANT)
 
     muse::GlobalInject<muse::ui::IQmlOverrides> overrides;
@@ -41,10 +43,13 @@ public:
     bool isCurrentChanged() const;
     bool isRestartNeeded() const;
     bool isSuspended() const;
+    QString startupError() const;
     QString folder() const;
 
     Q_INVOKABLE void load();
     Q_INVOKABLE void open(int row);
+    //! Opens the file named in the startup error, and returns the line of the mistake, or 0
+    Q_INVOKABLE int openStartupError();
     Q_INVOKABLE QString currentText() const;
 
     //! Returns what is wrong, or nothing if the text was saved

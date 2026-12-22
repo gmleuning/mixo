@@ -14,6 +14,7 @@ FocusScope {
     property alias text: area.text
     property alias readOnly: area.readOnly
     property alias textArea: area
+    readonly property Flickable flickable: scrollView.contentItem as Flickable
     readonly property font codeFont: Qt.font({
         family: Qt.platform.os === "windows" ? "Consolas" : Qt.platform.os === "osx" ? "Menlo" : "monospace",
         pixelSize: Math.max(ui.theme.bodyFont.pixelSize - 1, 10)
@@ -34,7 +35,14 @@ FocusScope {
             position += lines[i].length + 1
         }
         area.cursorPosition = position
+        showCursorLine()
         area.forceActiveFocus()
+    }
+
+    //! With some lines above it, not at the very edge
+    function showCursorLine() {
+        const highest = Math.max(0, flickable.contentHeight - flickable.height)
+        flickable.contentY = Math.max(0, Math.min(area.cursorRectangle.y - flickable.height / 3, highest))
     }
 
     //! Selects the next place with this text, from the top again after the last one
@@ -49,6 +57,7 @@ FocusScope {
             return false
         }
         area.select(position, position + what.length)
+        showCursorLine()
         return true
     }
 
@@ -71,6 +80,7 @@ FocusScope {
     }
 
     ScrollView {
+        id: scrollView
         anchors.fill: parent
         anchors.margins: 2
         clip: true

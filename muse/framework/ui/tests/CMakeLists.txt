@@ -50,6 +50,7 @@ qt_add_resources(${MODULE_TEST} "qml_overrides_test_files"
     BASE ${CMAKE_CURRENT_LIST_DIR}/data/overrides
     FILES
         ${CMAKE_CURRENT_LIST_DIR}/data/overrides/qml/Audacity/OldModule/Panel.qml
+        ${CMAKE_CURRENT_LIST_DIR}/data/overrides/qml/Audacity/OldModule/Neighbour.qml
         ${CMAKE_CURRENT_LIST_DIR}/data/overrides/qml/Audacity/OldModule/internal/Part.qml
         ${CMAKE_CURRENT_LIST_DIR}/data/overrides/testeffect/EffectView.qml
 )
