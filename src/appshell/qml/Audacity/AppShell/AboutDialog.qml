@@ -37,7 +37,7 @@ StyledDialogView {
             }
 
             StyledTabButton {
-                text: qsTrc("appshell/about", "Licence")
+                text: qsTrc("appshell/about", "License")
             }
         }
 

@@ -44,7 +44,7 @@ public:
 
     Q_INVOKABLE void load();
 
-    //! NOTE Takes "#RRGGBB", "#RRGGBBAA", a colour name, or a number for the values that are not colours.
+    //! NOTE Takes "#RRGGBB", "#RRGGBBAA", a color name, or a number for the values that are not colors.
     //! Returns false, and changes nothing, if the text means nothing.
     Q_INVOKABLE bool setValue(const QString& key, const QString& text);
     Q_INVOKABLE void resetValue(const QString& key);

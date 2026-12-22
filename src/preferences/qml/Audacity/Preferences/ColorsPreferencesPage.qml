@@ -28,7 +28,7 @@ PreferencesPage {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignLeft
             wrapMode: Text.WordWrap
-            text: qsTrc("preferences", "Every colour of the current theme. Changes show at once; Cancel takes them back.")
+            text: qsTrc("preferences", "Every color of the current theme. Changes show at once; Cancel takes them back.")
         }
 
         RowLayout {
@@ -137,7 +137,7 @@ PreferencesPage {
                             navigation.row: row.index
                             navigation.column: 1
                             onNewColorSelected: function (newColor) {
-                                //! NOTE Qt writes transparent colours as #AARRGGBB, the themes as #RRGGBBAA
+                                //! NOTE Qt writes transparent colors as #AARRGGBB, the themes as #RRGGBBAA
                                 const text = newColor.toString()
                                 colorsModel.setValue(row.keyRole, text.length === 9 ? "#" + text.slice(3) + text.slice(1, 3) : text)
                             }

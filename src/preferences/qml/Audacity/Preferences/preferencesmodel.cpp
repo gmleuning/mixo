@@ -201,7 +201,7 @@ void PreferencesModel::load(const QString& currentPageId)
         makeItem("appearance", QT_TRANSLATE_NOOP("preferences", "Appearance"), IconCode::Code::BRUSH,
                  "Preferences/AppearancePreferencesPage.qml"),
 
-        makeItem("colors", QT_TRANSLATE_NOOP("preferences", "Colours"), IconCode::Code::BRUSH,
+        makeItem("colors", QT_TRANSLATE_NOOP("preferences", "Colors"), IconCode::Code::BRUSH,
                  "Preferences/ColorsPreferencesPage.qml"),
 
         makeItem("audio-settings", QT_TRANSLATE_NOOP("preferences", "Audio settings"), IconCode::Code::AUDIO,

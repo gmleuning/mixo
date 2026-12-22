@@ -19,7 +19,7 @@ public:
         ColorGradientTotal // keep me last
     };
 
-    //! Call before painting: does nothing unless the colours of the theme changed
+    //! Call before painting: does nothing unless the colors of the theme changed
     static void PreComputeGradient();
 
     static const int colorSchemes = static_cast<int>(SpectrogramColorScheme::_count);

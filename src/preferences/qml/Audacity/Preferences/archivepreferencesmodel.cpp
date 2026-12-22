@@ -135,7 +135,7 @@ ArchivePreferencesModel::Section ArchivePreferencesModel::settingsPages() const
         {
             row(muse::qtrc("preferences", "General"), "general"),
             row(muse::qtrc("preferences", "Appearance"), "appearance"),
-            row(muse::qtrc("preferences", "Colours"), "colors"),
+            row(muse::qtrc("preferences", "Colors"), "colors"),
             row(muse::qtrc("preferences", "Audio settings"), "audio-settings"),
             row(muse::qtrc("preferences", "Audio editing"), "editing"),
             row(muse::qtrc("preferences", "Tracks"), "tracks"),

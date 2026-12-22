@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draw the program icon, the project file icon and the Windows installer pictures.
 
-The art is rectangles on a 16 x 16 grid, so every size stays sharp. Change MARK or the colours, then run from the
+The art is rectangles on a 16 x 16 grid, so every size stays sharp. Change MARK or the colors, then run from the
 repository root:
 
     pip install pillow
@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw
 
 INK, PAPER, SAND, SEAL, CREAM = "#1E1A16", "#FFFFFF", "#C9AF8C", "#B4442C", "#EDE6DB"
 
-# x, y, width, height, colour. A waveform on paper, crossed by a red drafting cursor, in an ink frame.
+# x, y, width, height, color. A waveform on paper, crossed by a red drafting cursor, in an ink frame.
 WAVE = [(2, 7, 1, 2, INK), (3, 5, 1, 6, INK), (4, 6, 1, 4, INK), (5, 3, 1, 10, INK), (6, 5, 1, 6, INK),
         (7, 7, 1, 2, INK), (9, 4, 1, 8, INK), (10, 6, 1, 4, INK), (11, 3, 1, 10, INK), (12, 5, 1, 6, INK),
         (13, 7, 1, 2, INK)]
@@ -33,9 +33,9 @@ def draw(rects, size, box=None):
     """Return a size x size picture, or draw into box = (image, x, y)."""
     image, x0, y0 = box or (Image.new("RGBA", (size, size)), 0, 0)
     pen, k = ImageDraw.Draw(image), size / 16
-    for x, y, w, h, colour in rects:
+    for x, y, w, h, color in rects:
         pen.rectangle([x0 + round(x * k), y0 + round(y * k), x0 + round((x + w) * k) - 1, y0 + round((y + h) * k) - 1],
-                      fill=colour)
+                      fill=color)
     return image
 
 

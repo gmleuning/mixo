@@ -42,7 +42,7 @@ ColumnLayout {
         Layout.fillWidth: true
         horizontalAlignment: Text.AlignLeft
         wrapMode: Text.WordWrap
-        text: qsTrc("preferences", "Everything that is not as it was when the program was new: values, colours, menus, archive, shortcuts and interface files. What you take out of the text goes back to its original.")
+        text: qsTrc("preferences", "Everything you changed (values, colors, menus, archive, interface files) and all shortcuts. What you take out of the text goes back to its original.")
     }
 
     CodeEditor {
