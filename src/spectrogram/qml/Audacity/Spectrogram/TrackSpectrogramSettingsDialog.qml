@@ -39,7 +39,7 @@ StyledDialogView {
     Column {
         id: mainColumn
 
-        width: 480
+        width: 512
 
         spacing: 16
         padding: 16
@@ -48,7 +48,7 @@ StyledDialogView {
             navigation.section: root.navigationSection
             navigation.order: 0
 
-            width: parent.width
+            width: mainColumn.width - 2 * mainColumn.padding
             settingsModel: root.settingsModel
         }
 
@@ -56,7 +56,7 @@ StyledDialogView {
             navigation.section: root.navigationSection
             navigation.order: 1
 
-            width: parent.width
+            width: mainColumn.width - 2 * mainColumn.padding
             settingsModel: root.settingsModel
         }
 
@@ -64,7 +64,7 @@ StyledDialogView {
             navigation.section: root.navigationSection
             navigation.order: 2
 
-            width: parent.width
+            width: mainColumn.width - 2 * mainColumn.padding
             settingsModel: root.settingsModel
         }
 
@@ -72,7 +72,7 @@ StyledDialogView {
             navigation.section: root.navigationSection
             navigation.order: 3
 
-            width: parent.width
+            width: mainColumn.width - 2 * mainColumn.padding
             settingsModel: root.settingsModel
         }
     }

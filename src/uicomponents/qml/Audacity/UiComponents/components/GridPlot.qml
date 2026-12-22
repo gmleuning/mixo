@@ -31,7 +31,7 @@ Item {
 
     // When false, the plotting background fills the whole item.
     property bool showTicks: true
-    property bool showBorder: false
+    property bool showBorder: true
 
     property alias radius: background.radius
 
@@ -174,7 +174,7 @@ Item {
             color: "transparent"
             radius: background.radius
             border.width: 1
-            border.color: ui.theme.extra["dynamics_grid_color"]
+            border.color: ui.theme.strokeColor
             visible: root.showBorder
         }
 

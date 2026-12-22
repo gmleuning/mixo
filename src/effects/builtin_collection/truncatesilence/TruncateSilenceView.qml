@@ -80,8 +80,8 @@ BuiltinEffectBase {
                 color: ui.theme.backgroundTertiaryColor
                 radius: prv.borderRadius
 
-                border.color: ui.theme.strokeColor
-                border.width: prv.borderWidth
+                border.color: ui.theme.extra["panel_frame_color"]
+                border.width: 3
 
                 Row {
                     id: detectSilenceRow
@@ -179,8 +179,8 @@ BuiltinEffectBase {
                 color: ui.theme.backgroundTertiaryColor
                 radius: prv.borderRadius
 
-                border.color: ui.theme.strokeColor
-                border.width: prv.borderWidth
+                border.color: ui.theme.extra["panel_frame_color"]
+                border.width: 3
 
                 Column {
                     id: actionColumn

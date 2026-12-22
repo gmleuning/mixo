@@ -5,8 +5,8 @@ Rectangle {
     width: 16
     height: 32
     radius: 0
-    color: ui.theme.backgroundPrimaryColor
-    border.color: ui.theme.extra["graphic_eq_fader_handle_color"]
+    color: ui.theme.extra["graphic_eq_fader_handle_color"]
+    border.color: ui.theme.strokeColor
     border.width: 1
 
     Rectangle {

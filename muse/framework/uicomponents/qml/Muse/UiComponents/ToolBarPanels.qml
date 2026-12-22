@@ -94,6 +94,15 @@ Item {
                 width: cells.width + 2 * contentMargin
                 height: contentTop + cells.height + contentMargin
 
+                //! Small keys and fields stand on one white field
+                Cell {
+                    x: cells.x
+                    y: cells.y
+                    width: cells.width
+                    height: cells.height
+                    visible: !root.captions
+                }
+
                 Flow {
                     id: cells
 
@@ -129,7 +138,7 @@ Item {
 
                             Cell {
                                 anchors.fill: parent
-                                visible: !cell.key
+                                visible: root.captions && !cell.key
                             }
 
                             Loader {

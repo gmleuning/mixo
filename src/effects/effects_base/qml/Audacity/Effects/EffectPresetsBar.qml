@@ -89,9 +89,6 @@ RowLayout {
         navigation.accessible.name: qsTrc("effects", "Select preset")
 
         Layout.fillWidth: true
-        background.color: ui.theme.backgroundPrimaryColor
-        background.border.width: 1
-        itemColor: "transparent"
 
         textRole: "name"
         valueRole: "id"

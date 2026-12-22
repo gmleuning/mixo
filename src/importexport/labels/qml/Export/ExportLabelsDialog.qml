@@ -20,8 +20,8 @@ StyledDialogView {
 
     title: qsTrc("export", "Export labels")
 
-    contentWidth: 608
-    contentHeight: 506
+    contentWidth: 640
+    contentHeight: mainColumn.implicitHeight
 
     margins: 0
 
@@ -193,7 +193,7 @@ StyledDialogView {
 
                 LabelTracksSelectionView {
                     id: labelTracksSectionContent
-                    Layout.preferredWidth: labelTracksSection.width - prv.labelColumnWidth - parent.spacing
+                    Layout.preferredWidth: labelTracksSection.availableWidth - prv.labelColumnWidth - parent.spacing
                     Layout.preferredHeight: 196
 
                     itemsModel: exportModel.labelTracks

@@ -26,7 +26,7 @@ StyledDialogView {
     QtObject {
         id: prv
 
-        readonly property int contentWidth: 480
+        readonly property int contentWidth: 512
         readonly property int margins: 16
         readonly property int labelColumnWidth: 120
         readonly property int dropdownWidth: 200

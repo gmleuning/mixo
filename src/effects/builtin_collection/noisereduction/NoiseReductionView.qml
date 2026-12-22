@@ -51,8 +51,8 @@ BuiltinEffectBase {
 
             RoundedRectangle {
                 color: ui.theme.backgroundTertiaryColor
-                border.color: ui.theme.strokeColor
-                border.width: 1
+                border.color: ui.theme.extra["panel_frame_color"]
+                border.width: 3
                 radius: 0
                 width: 211
                 height: getNoiseProfileBox.height
@@ -103,8 +103,8 @@ BuiltinEffectBase {
 
             RoundedRectangle {
                 color: ui.theme.backgroundTertiaryColor
-                border.color: ui.theme.strokeColor
-                border.width: 1
+                border.color: ui.theme.extra["panel_frame_color"]
+                border.width: 3
                 radius: 0
                 width: 301
                 height: noiseReductionColumn.height
