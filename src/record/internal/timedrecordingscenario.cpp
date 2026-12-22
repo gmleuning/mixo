@@ -195,7 +195,7 @@ void TimedRecordingScenario::onTick()
 void TimedRecordingScenario::startRecording()
 {
     if (recordController()->isRecording()) {
-        failToStart(muse::trc("record", "Audacity was already recording."));
+        failToStart(muse::trc("record", "mixo was already recording."));
         return;
     }
 

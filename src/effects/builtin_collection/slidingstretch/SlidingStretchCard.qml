@@ -15,7 +15,7 @@ RoundedRectangle {
     property NavigationPanel navPanel: NavigationPanel {}
 
     color: ui.theme.backgroundTertiaryColor
-    radius: 4
+    radius: 0
     border.color: ui.theme.strokeColor
     border.width: 1
 

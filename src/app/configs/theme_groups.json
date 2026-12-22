@@ -1,0 +1,220 @@
+[
+  {
+    "title": "Surfaces and text",
+    "keys": [
+      "background_primary_color",
+      "background_secondary_color",
+      "background_tertiary_color",
+      "background_quarternary_color",
+      "popup_background_color",
+      "project_tab_color",
+      "text_field_color",
+      "accent_color",
+      "stroke_color",
+      "stroke_secondary_color",
+      "button_color",
+      "button_hover_color",
+      "button_checked_color",
+      "font_primary_color",
+      "font_secondary_color",
+      "link_color",
+      "focus_color",
+      "white_color",
+      "black_color",
+      "play_color",
+      "record_color",
+      "error_text_color"
+    ]
+  },
+  {
+    "title": "Button bevels",
+    "keys": [
+      "bevel_light_color",
+      "bevel_shadow_color",
+      "bevel_dark_color",
+      "field_shadow_color"
+    ]
+  },
+  {
+    "title": "Icons",
+    "keys": [
+      "icon_fill_color",
+      "icon_accent_color",
+      "cursor_fill_color",
+      "cursor_outline_color"
+    ]
+  },
+  {
+    "title": "Lines and opacities",
+    "keys": [
+      "border_width",
+      "navigation_control_border_width",
+      "accent_opacity_normal",
+      "accent_opacity_hover",
+      "accent_opacity_hit",
+      "button_opacity_normal",
+      "button_opacity_hover",
+      "button_opacity_hit",
+      "item_opacity_disabled"
+    ]
+  },
+  {
+    "title": "Canvas and rulers",
+    "keys": [
+      "canvas_color",
+      "canvas_ruler_color",
+      "timeline_ruler_stroke_color",
+      "timeline_gridline_minor_color",
+      "timeline_gridline_major_color",
+      "play_region_active_color",
+      "play_region_inactive_color",
+      "waveform_ruler_label_color",
+      "waveform_ruler_small_step_color",
+      "waveform_ruler_tick_extension_color",
+      "spectrogram_ruler_guide_color",
+      "guideline_snap_enabled_color",
+      "guideline_snap_disabled_color",
+      "guideline_split_color"
+    ]
+  },
+  {
+    "title": "Tracks",
+    "keys": [
+      "track_header_color",
+      "track_header_hover_color",
+      "track_header_active_color",
+      "track_header_separator_color",
+      "track_separator_color",
+      "background_table_item_idle_color",
+      "background_table_item_hover_color",
+      "focus_state_color",
+      "selection_highlight_color",
+      "marquee_selection_color",
+      "accessibility_clip_select_button_color"
+    ]
+  },
+  {
+    "title": "Clips",
+    "keys": [
+      "clip_color_1",
+      "clip_color_2",
+      "clip_color_3",
+      "clip_color_4",
+      "clip_color_5",
+      "clip_color_6",
+      "clip_color_7",
+      "clip_color_8",
+      "clip_color_9",
+      "clip_selected_color_1",
+      "clip_selected_color_2",
+      "clip_selected_color_3",
+      "clip_selected_color_4",
+      "clip_selected_color_5",
+      "clip_selected_color_6",
+      "clip_selected_color_7",
+      "clip_selected_color_8",
+      "clip_selected_color_9",
+      "classic_clip_header_color",
+      "classic_clip_header_hover_color",
+      "classic_clip_background_color",
+      "clip_fade_line_color",
+      "clip_fade_shading_color",
+      "clip_fade_highlight_color",
+      "clip_handle_outline_color"
+    ]
+  },
+  {
+    "title": "Waveform",
+    "keys": [
+      "waveform_background_color",
+      "waveform_sample_color",
+      "waveform_sample_highlight_color",
+      "waveform_rms_color",
+      "waveform_clipping_color",
+      "waveform_center_line_color",
+      "waveform_sample_head_color",
+      "waveform_sample_stalk_color",
+      "waveform_time_selection_color",
+      "classic_waveform_background_color",
+      "classic_waveform_background_selected_color",
+      "classic_waveform_sample_color",
+      "classic_waveform_sample_selected_color",
+      "classic_waveform_rms_color",
+      "classic_waveform_clipping_color",
+      "audio_envelope_line",
+      "audio_envelope_point",
+      "audio_envelope_point_centre"
+    ]
+  },
+  {
+    "title": "Spectrogram",
+    "keys": [
+      "spectrogram_color_1",
+      "spectrogram_color_2",
+      "spectrogram_color_3",
+      "spectrogram_color_4",
+      "spectrogram_color_5",
+      "spectrogram_selected_color_1",
+      "spectrogram_selected_color_2",
+      "spectrogram_selected_color_3",
+      "spectrogram_selected_color_4",
+      "spectrogram_selected_color_5"
+    ]
+  },
+  {
+    "title": "Meters",
+    "keys": [
+      "meter_background_color",
+      "meter_stroke_color",
+      "meter_rms_overlay_color",
+      "meter_gradient_green_color",
+      "meter_gradient_yellow_color",
+      "meter_clipped_color"
+    ]
+  },
+  {
+    "title": "Playback speed",
+    "keys": [
+      "speed_selection_color",
+      "speed_selection_text_color"
+    ]
+  },
+  {
+    "title": "Effects",
+    "keys": [
+      "effect_controls_disabling_overlay_color",
+      "compression_curve_stroke_color",
+      "compression_curve_fill_color",
+      "auto_duck_curve_color",
+      "dynamics_effect_grid_color",
+      "graphic_eq_gridline_color",
+      "graphic_eq_fader_track_color",
+      "graphic_eq_fader_handle_color",
+      "dynamics_background_color",
+      "dynamics_grid_color",
+      "dynamics_emphasis_grid_color",
+      "dynamics_timeline_data_fill_color",
+      "dynamics_timeline_data_fill_semitransparent_color",
+      "dynamics_timeline_compression_db_color",
+      "dynamics_timeline_compression_db_semitransparent_color"
+    ]
+  },
+  {
+    "title": "Messages",
+    "keys": [
+      "callout_info_background_color",
+      "callout_info_border_color",
+      "callout_info_icon_color",
+      "callout_warning_background_color",
+      "callout_warning_border_color",
+      "callout_warning_icon_color",
+      "callout_error_background_color",
+      "callout_error_border_color",
+      "callout_error_icon_color",
+      "progress_indicator_color",
+      "progress_track_color",
+      "save_option_background_color",
+      "logo_main_color"
+    ]
+  }
+]

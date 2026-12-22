@@ -31,7 +31,7 @@ ColumnLayout {
 
                 Layout.fillWidth: true
                 Layout.preferredHeight: 4
-                radius: 2
+                radius: 0
                 color: index < root.current ? ui.theme.extra["progress_indicator_color"] : ui.theme.extra["progress_track_color"]
             }
         }

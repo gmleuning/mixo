@@ -77,50 +77,13 @@ Item {
 
                     text: qsTrc("au/uicomponents", "Speed")
                     font: ui.theme.tabBoldFont
-                    color: ui.theme.fontSecondaryColor
-                    opacity: 0.75
                 }
 
                 StyledIconLabel {
                     anchors.verticalCenter: parent.verticalCenter
 
                     iconCode: IconCode.SMALL_ARROW_DOWN
-                    color: ui.theme.fontSecondaryColor
                 }
-            }
-
-            backgroundItem: RoundedRectangle {
-                id: optionsButtonBackground
-
-                topLeftRadius: 3
-                bottomLeftRadius: 3
-
-                color: ui.theme.backgroundQuarternaryColor
-
-                DualFocusBorder {
-                    navigationCtrl: optionsButton.navigation
-                }
-
-                states: [
-                    State {
-                        name: "PRESSED"
-                        when: optionsButton.mouseArea.pressed
-
-                        PropertyChanges {
-                            target: optionsButtonBackground
-                            opacity: ui.theme.buttonOpacityHit
-                        }
-                    },
-                    State {
-                        name: "HOVERED"
-                        when: optionsButton.mouseArea.containsMouse && !optionsButton.mouseArea.pressed
-
-                        PropertyChanges {
-                            target: optionsButtonBackground
-                            opacity: ui.theme.buttonOpacityHover
-                        }
-                    }
-                ]
             }
 
             onClicked: function (mouse) {
@@ -234,13 +197,13 @@ Item {
             textSidePadding: 0
             textHorizontalAlignment: Qt.AlignHCenter
 
-            background.color: "#C3DCFD"
+            background.color: ui.theme.extra["speed_selection_color"] ?? ui.theme.textFieldColor
             background.border.width: 0
             background.radius: 0
 
-            inputField.color: "#000000"
+            inputField.color: ui.theme.extra["speed_selection_text_color"] ?? ui.theme.fontPrimaryColor
             inputField.selectionColor: ui.theme.accentColor
-            inputField.selectedTextColor: "#FFFFFF"
+            inputField.selectedTextColor: ui.theme.fontSecondaryColor
             inputField.font: Qt.font({
                 family: ui.theme.tabBoldFont.family,
                 pixelSize: ui.theme.tabBoldFont.pixelSize

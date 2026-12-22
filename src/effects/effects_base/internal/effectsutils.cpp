@@ -55,6 +55,10 @@ muse::String utils::effectFamilyLabel(EffectFamily family)
         return muse::mtrc("effects", "Extension");
     }
 
+    if (family == EffectFamily::Builtin) {
+        return muse::mtrc("effects", "Built-in");
+    }
+
     return effectFamilyToString(family);
 }
 
@@ -618,7 +622,7 @@ MenuItem* makeRealtimeBuiltinEffectSubmenu(const EffectMetaList& effects, IEffec
             ids.insert(CiString { meta.id });
         }
     }
-    return makeEffectSubmenu(muse::String { "Audacity" }, ids, effectMenu);
+    return makeEffectSubmenu(utils::effectFamilyLabel(EffectFamily::Builtin), ids, effectMenu);
 }
 
 MenuItemList audacityDestructiveEffectsGroup(const EffectMetaList& effects, IEffectMenuItemFactory& effectMenu)

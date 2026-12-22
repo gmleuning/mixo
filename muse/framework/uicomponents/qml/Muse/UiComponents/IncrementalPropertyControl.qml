@@ -199,7 +199,6 @@ Item {
             anchors.right: parent.right
             anchors.bottom: parent.bottom
 
-            radius: textInputField.background.radius - anchors.margins
 
             canIncrease: root.canIncrease
             canDecrease: root.canDecrease

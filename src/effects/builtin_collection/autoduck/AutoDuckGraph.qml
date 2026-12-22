@@ -16,8 +16,7 @@ GridPlot {
 
     showTicks: false
     showBorder: true
-    radius: 4
-
+    radius: 0
     QtObject {
         id: prv
 
@@ -212,7 +211,7 @@ GridPlot {
                     visible: handle.highlighted
                     width: 8
                     height: 8
-                    radius: 4
+                    radius: 0
                     color: ui.theme.extra["black_color"]
 
                     Rectangle {
@@ -262,7 +261,7 @@ GridPlot {
             y: point.labelAbove ? pointY - prv.pointRadius - prv.labelSpacing - height : pointY + prv.pointRadius + prv.labelSpacing
             width: labelText.implicitWidth + 8
             height: labelText.implicitHeight + 4
-            radius: 4
+            radius: 0
             color: ui.theme.extra["black_color"]
 
             StyledTextLabel {

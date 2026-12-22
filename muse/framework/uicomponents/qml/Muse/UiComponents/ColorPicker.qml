@@ -39,7 +39,6 @@ Rectangle {
 
     opacity: enabled ? 1 : ui.theme.itemOpacityDisabled
 
-    radius: 3
     color: "#000000"
 
     NavigationFocusBorder { navigationCtrl: navCtrl }

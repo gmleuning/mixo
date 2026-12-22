@@ -24,7 +24,6 @@ import QtQuick
 
 import Muse.Ui
 import Muse.UiComponents
-import Muse.GraphicalEffects
 
 FocusScope {
     id: root
@@ -97,20 +96,11 @@ FocusScope {
         opacity: root.animationEnabled ? 0.5 : 1.0
         transformOrigin: Item.Center
 
-        StyledRectangularShadow {
-            anchors.fill: contentBackground
-            visible: root.useDropShadow
-
-            blur: root.padding
-            radius: contentBackground.radius
-        }
-
         Rectangle {
             id: contentBackground
             anchors.fill: parent
 
             color: ui.theme.popupBackgroundColor
-            radius: 4
 
             Item {
                 id: contentBody
@@ -122,21 +112,21 @@ FocusScope {
                 implicitWidth: root.contentWidth
                 implicitHeight: root.contentHeight
             }
-
-            layer.enabled: ui.isEffectsAllowed
-            layer.effect: RoundedCornersEffect {
-                radius: contentBackground.radius
-            }
         }
 
-        Rectangle {
+        Bevel {
             id: contentBorder
-            anchors.fill: parent
 
+            readonly property alias border: contentBorderLine.border
+
+            anchors.fill: parent
             color: "transparent"
-            radius: contentBackground.radius
-            border.width: 1
-            border.color: ui.theme.strokeColor
+
+            Rectangle {
+                id: contentBorderLine
+                visible: false
+                border.color: contentBorder.darkColor
+            }
         }
 
         Canvas {

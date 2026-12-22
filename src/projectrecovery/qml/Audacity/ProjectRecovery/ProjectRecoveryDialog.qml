@@ -47,8 +47,7 @@ StyledDialogView {
         readonly property int bodyBottomMargin: 24
         readonly property int footerMargins: 12
         readonly property int busyBodyHeight: 272
-        readonly property int containerRadius: 4
-
+        readonly property int containerRadius: 0
         function errorMessage(kind) {
             switch (kind) {
             case ProjectRecoveryWizardModel.OriginalChanged:
@@ -56,9 +55,9 @@ StyledDialogView {
             case ProjectRecoveryWizardModel.WriteFailed:
                 return qsTrc("projectrecovery", "There is not enough free disk space or no write permission")
             case ProjectRecoveryWizardModel.NewerVersion:
-                return qsTrc("projectrecovery", "A newer version of Audacity saved this project")
+                return qsTrc("projectrecovery", "A newer version of mixo saved this project")
             case ProjectRecoveryWizardModel.NotAProject:
-                return qsTrc("projectrecovery", "This file is not a readable Audacity project")
+                return qsTrc("projectrecovery", "This file is not a readable mixo project")
             case ProjectRecoveryWizardModel.UnsupportedDamage:
                 return qsTrc("projectrecovery", "This tool cannot repair this damage yet")
             case ProjectRecoveryWizardModel.ResultFailedCheck:
@@ -136,7 +135,7 @@ StyledDialogView {
 
     component Container: Rectangle {
         Layout.fillWidth: true
-        radius: 4
+        radius: 0
         color: ui.theme.backgroundTertiaryColor
         border.color: ui.theme.strokeColor
         border.width: 1
@@ -392,7 +391,7 @@ StyledDialogView {
 
                 PageHeading {
                     title: qsTrc("projectrecovery", "Select a project to recover")
-                    description: qsTrc("projectrecovery", "Choose an Audacity project file (.aup4) and we’ll analyze it to help you understand what recovery options are available.")
+                    description: qsTrc("projectrecovery", "Choose a mixo project file (.aup4) and we’ll analyze it to help you understand what recovery options are available.")
                 }
 
                 StyledTextLabel {
@@ -411,7 +410,7 @@ StyledDialogView {
                     buttonText: qsTrc("projectrecovery", "Browse")
                     pathFieldTitle: qsTrc("projectrecovery", "Project file path")
                     dialogTitle: qsTrc("projectrecovery", "Select a project to recover")
-                    filter: [qsTrc("projectrecovery", "Audacity projects") + " (*.aup4 *.aup3 *.aup4unsaved)"]
+                    filter: [qsTrc("projectrecovery", "mixo projects") + " (*.aup4 *.aup3 *.aup4unsaved)"]
                     dir: wizard.projectsDir
                     path: wizard.projectPath
 
@@ -424,7 +423,7 @@ StyledDialogView {
                     Layout.fillWidth: true
                     Layout.topMargin: 8
                     visible: wizard.projectOpen
-                    text: qsTrc("projectrecovery", "This project is open in Audacity. Close it, then try again.")
+                    text: qsTrc("projectrecovery", "This project is open in mixo. Close it, then try again.")
                     horizontalAlignment: Text.AlignLeft
                     wrapMode: Text.Wrap
                 }
@@ -728,7 +727,7 @@ StyledDialogView {
                             enabled: wizard.availableMethods.indexOf(modelData.method) !== -1
                             opacity: enabled ? 1 : ui.theme.itemOpacityDisabled
 
-                            background.radius: 4
+                            background.radius: 0
                             background.color: ui.theme.backgroundTertiaryColor
                             background.border.color: ui.theme.strokeColor
                             background.border.width: 1

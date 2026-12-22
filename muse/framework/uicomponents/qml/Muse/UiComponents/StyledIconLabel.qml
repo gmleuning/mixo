@@ -28,9 +28,34 @@ StyledTextLabel {
     property int iconCode: IconCode.NONE
     readonly property bool isEmpty: iconCode === IconCode.NONE
 
+    //! The icons are drawn in three layers: the ink (`color`), what the lines enclose, and the accent
+    readonly property bool layered: font.family === "MixoIcon"
+    property color fillColor: ui.theme.extra["icon_fill_color"] ?? "transparent"
+    property color accentColor: ui.theme.extra["icon_accent_color"] ?? color
+
     font {
         family: ui.theme.iconsFont.family
         pixelSize: ui.theme.iconsFont.pixelSize
+    }
+
+    component Layer: Text {
+        anchors.fill: parent
+        text: root.text
+        visible: root.layered && !root.isEmpty
+        font.pixelSize: root.font.pixelSize
+        horizontalAlignment: root.horizontalAlignment
+        verticalAlignment: root.verticalAlignment
+    }
+
+    Layer {
+        z: -1
+        font.family: "MixoIcon Fill"
+        color: root.fillColor
+    }
+
+    Layer {
+        font.family: "MixoIcon Accent"
+        color: root.accentColor
     }
 
     text: !isEmpty ? String.fromCharCode(iconCode) : ""

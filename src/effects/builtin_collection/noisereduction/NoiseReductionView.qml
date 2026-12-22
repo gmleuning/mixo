@@ -53,7 +53,7 @@ BuiltinEffectBase {
                 color: ui.theme.backgroundTertiaryColor
                 border.color: ui.theme.strokeColor
                 border.width: 1
-                radius: 4
+                radius: 0
                 width: 211
                 height: getNoiseProfileBox.height
 
@@ -75,7 +75,7 @@ BuiltinEffectBase {
                         Layout.leftMargin: 16
                         Layout.rightMargin: 16
 
-                        text: qsTrc("effects/noisereduction", "Select a few seconds of isolated noise so Audacity knows what to filter out, then click Get noise profile.")
+                        text: qsTrc("effects/noisereduction", "Select a few seconds of isolated noise so mixo knows what to filter out, then click Get noise profile.")
                         wrapMode: Text.Wrap
                         horizontalAlignment: Text.AlignLeft
                     }
@@ -105,7 +105,7 @@ BuiltinEffectBase {
                 color: ui.theme.backgroundTertiaryColor
                 border.color: ui.theme.strokeColor
                 border.width: 1
-                radius: 4
+                radius: 0
                 width: 301
                 height: noiseReductionColumn.height
 

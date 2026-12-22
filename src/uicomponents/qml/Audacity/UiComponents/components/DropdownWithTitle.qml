@@ -95,16 +95,22 @@ RowLayout {
             }
 
             color: ui.theme.textFieldColor
-            border.color: ui.theme.strokeColor
-            border.width: Math.max(ui.theme.borderWidth, 1)
-            radius: 3
+            border.color: ui.theme.extra["field_shadow_color"] ?? ui.theme.strokeColor
+            border.width: 1
+
+            Bevel {
+                anchors.fill: parent
+                shape: BevelRectangle.Field
+                color: "transparent"
+                shadowColor: backgroundItem.border.color
+            }
         }
 
         StyledTextLabel {
             id: labelItem
 
             anchors.left: parent.left
-            anchors.leftMargin: 12
+            anchors.leftMargin: 8
             anchors.right: dropIconItem.left
             anchors.verticalCenter: parent.verticalCenter
 
@@ -140,13 +146,22 @@ RowLayout {
             }
         }
 
-        StyledIconLabel {
+        Bevel {
             id: dropIconItem
-            anchors.verticalCenter: parent.verticalCenter
-            anchors.right: parent.right
-            anchors.rightMargin: 8
 
-            iconCode: IconCode.SMALL_ARROW_DOWN
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            anchors.right: parent.right
+            anchors.margins: 1
+            width: Math.min(18, height)
+
+            shape: mouseAreaItem.pressed ? BevelRectangle.Sunken : BevelRectangle.Raised
+            color: mouseAreaItem.containsMouse ? (ui.theme.extra["button_hover_color"] ?? ui.theme.buttonColor) : ui.theme.buttonColor
+
+            StyledIconLabel {
+                anchors.centerIn: parent
+                iconCode: IconCode.SMALL_ARROW_DOWN
+            }
         }
 
         states: [

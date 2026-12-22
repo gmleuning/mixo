@@ -48,8 +48,41 @@ QString ToolBarItem::id() const
     return m_id;
 }
 
+QString ToolBarItem::customizationId() const
+{
+    if (m_type == ToolBarItemType::SEPARATOR) {
+        return ui::IUiCustomization::SEPARATOR;
+    }
+
+    const std::string intent = this->intent();
+    if (strings::startsWith(intent, "command://") && !m_params.empty()) {
+        rcommand::CommandQuery query { rcommand::Command(intent) };
+        query.setParams(m_params);
+        return QString::fromStdString(query.toString());
+    }
+    return m_id;
+}
+
+QString ToolBarItem::originalTitle() const
+{
+    return m_title.qTranslatedPlain();
+}
+
+void ToolBarItem::setCustomTitle(const QString& title)
+{
+    if (m_customTitle == title) {
+        return;
+    }
+
+    m_customTitle = title;
+    emit itemChanged();
+}
+
 QString ToolBarItem::translatedTitle() const
 {
+    if (!m_customTitle.isEmpty()) {
+        return m_customTitle;
+    }
     return m_title.qTranslatedPlain();
 }
 
@@ -70,6 +103,11 @@ void ToolBarItem::setEnabled(bool enabled)
 
 void ToolBarItem::activate()
 {
+    if (customization() && customization()->isPicking()) {
+        customization()->setIsArchived(customizationId(), true);
+        return;
+    }
+
     static constexpr Qt::KeyboardModifiers relevantModifiers = Qt::ShiftModifier | Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier;
     const Qt::KeyboardModifiers modifiers = application()->keyboardModifiers() & relevantModifiers;
     const std::string intent = muse::value(m_intents, modifiers, this->intent());

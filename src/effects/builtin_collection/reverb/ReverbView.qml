@@ -57,8 +57,7 @@ BuiltinEffectBase {
             border.color: ui.theme.strokeColor
             border.width: 1
 
-            radius: 4
-
+            radius: 0
             GridLayout {
                 id: leftColumn
 

@@ -12,6 +12,7 @@
 
 #include "global/types/color.h"
 #include "global/log.h"
+#include "ui/themecolor.h"
 
 #include "au3/wavepainterutils.h"
 #include "au3/samplespainterutils.h"
@@ -20,25 +21,7 @@
 #include "waveviewnotifier.h"
 
 using namespace au::projectscene;
-
-static const QColor BACKGROUND_COLOR = QColor(255, 255, 255);
-static const QColor SAMPLES_BASE_COLOR = QColor(0, 0, 0);
-static const QColor SAMPLES_HIGHLIGHT_COLOR = QColor(255, 255, 255);
-static const QColor RMS_BASE_COLOR = QColor(255, 255, 255);
-static const QColor RMS_SELECTED_COLOR = QColor(255, 255, 255); // TODO: This need update
-static const QColor CLIPPING_SOLID_COLOR = QColor(239, 71, 111);
-static const QColor CENTER_LINE_COLOR = QColor(0, 0, 0);
-static const QColor SAMPLE_HEAD_COLOR = QColor(0, 0, 0);
-static const QColor SAMPLE_STALK_COLOR = QColor(0, 0, 0);
-
-// AU3 colors from au3/libraries/au3-theme-resources/light/Components/Colors.txt
-static const QColor CLASSIC_BACKGROUND_COLOR = QColor(240, 243, 255);               // Unselected: #f0f3ff
-static const QColor CLASSIC_BACKGROUND_SELECTED_COLOR = QColor(170, 195, 242);      // Selected: #aac3f2
-static const QColor CLASSIC_SAMPLES_BASE_COLOR = QColor(100, 100, 211);             // Sample: #6464D3
-static const QColor CLASSIC_SAMPLES_BASE_SELECTED_COLOR = QColor(103, 124, 228);    // SelSample: #677ce4
-static const QColor CLASSIC_RMS_COLOR = QColor(151, 151, 253);                      // Rms: #9797FD
-static const QColor CLASSIC_RMS_SELECTED_COLOR = QColor(151, 151, 253);             // Rms: #9797FD // TODO: This need update
-static const QColor CLASSIC_CLIPPING_COLOR = QColor(239, 71, 111);                  // Clipped: #ef476f
+using muse::ui::themeColor;
 
 static const float SAMPLE_HEAD_DEFAULT_ALPHA= 0.6;
 static const float SAMPLE_HEAD_CLIP_SELECTED_ALPHA = 0.8;
@@ -86,6 +69,10 @@ void WaveView::componentComplete()
     connect(notifier, &WaveViewNotifier::waveformSettingsChanged, this, &WaveView::scheduleRepaint);
     connect(notifier, &WaveViewNotifier::isRecordingChanged, this, &WaveView::scheduleRepaint);
     connect(notifier, &WaveViewNotifier::clipStyleChanged, this, &WaveView::scheduleRepaint);
+    connect(notifier, &WaveViewNotifier::themeChanged, this, [this]() {
+        m_style.reset();
+        scheduleRepaint();
+    });
 }
 
 void WaveView::storePreparedData()
@@ -223,43 +210,43 @@ void WaveView::applyColorfulStyle(IWavePainter::Params& params,
         params.style.normalBackground = clipSelectedColor;
         params.style.selectedBackground = clipSelectedColor;
     } else {
-        blankBrush = muse::blendQColors(BACKGROUND_COLOR, clipColor, 0.9);
-        params.style.normalBackground = muse::blendQColors(BACKGROUND_COLOR, clipColor, normalBgAlpha);
+        blankBrush = muse::blendQColors(themeColor("waveform_background_color"), clipColor, 0.9);
+        params.style.normalBackground = muse::blendQColors(themeColor("waveform_background_color"), clipColor, normalBgAlpha);
         params.style.selectedBackground = clipSelectedColor;
     }
 
-    params.style.samplePen = muse::blendQColors(blankBrush, SAMPLES_BASE_COLOR, 0.8);
+    params.style.samplePen = muse::blendQColors(blankBrush, themeColor("waveform_sample_color"), 0.8);
     params.style.selectedSamplePen = muse::blendQColors(blankBrush,
-                                                        selected ? SAMPLES_HIGHLIGHT_COLOR : SAMPLES_BASE_COLOR,
+                                                        selected ? themeColor("waveform_sample_highlight_color") : themeColor("waveform_sample_color"),
                                                         0.75);
-    params.style.rmsPen = muse::blendQColors(params.style.samplePen, RMS_BASE_COLOR, 0.25);
-    params.style.rmsSelectedPen = muse::blendQColors(params.style.selectedSamplePen, RMS_BASE_COLOR, 0.6); // TODO: use RMS_SELECTED_COLOR
-    params.style.clippedPen = CLIPPING_SOLID_COLOR;
-    params.style.centerLine = muse::blendQColors(params.style.samplePen, CENTER_LINE_COLOR, 0.2);
+    params.style.rmsPen = muse::blendQColors(params.style.samplePen, themeColor("waveform_rms_color"), 0.25);
+    params.style.rmsSelectedPen = muse::blendQColors(params.style.selectedSamplePen, themeColor("waveform_rms_color"), 0.6);
+    params.style.clippedPen = themeColor("waveform_clipping_color");
+    params.style.centerLine = muse::blendQColors(params.style.samplePen, themeColor("waveform_center_line_color"), 0.2);
 
     float headAlpha = selected ? SAMPLE_HEAD_CLIP_SELECTED_ALPHA : SAMPLE_HEAD_DEFAULT_ALPHA;
     float stalkAlpha = selected ? SAMPLE_STALK_CLIP_SELECTED_ALPHA : SAMPLE_STALK_DEFAULT_ALPHA;
 
-    params.style.sampleHead = muse::blendQColors(params.style.samplePen, SAMPLE_HEAD_COLOR, headAlpha);
-    params.style.sampleStalk = muse::blendQColors(params.style.samplePen, SAMPLE_STALK_COLOR, stalkAlpha);
+    params.style.sampleHead = muse::blendQColors(params.style.samplePen, themeColor("waveform_sample_head_color"), headAlpha);
+    params.style.sampleStalk = muse::blendQColors(params.style.samplePen, themeColor("waveform_sample_stalk_color"), stalkAlpha);
 
     if (!selected) {
-        params.style.sampleHeadSelection = muse::blendQColors(params.style.samplePen, SAMPLE_HEAD_COLOR,
+        params.style.sampleHeadSelection = muse::blendQColors(params.style.samplePen, themeColor("waveform_sample_head_color"),
                                                               SAMPLE_HEAD_DATA_SELECTED_ALPHA);
     }
 }
 
 void WaveView::applyClassicStyle(IWavePainter::Params& params, bool selected)
 {
-    params.style.normalBackground = selected ? CLASSIC_BACKGROUND_SELECTED_COLOR : CLASSIC_BACKGROUND_COLOR;
-    params.style.selectedBackground = selected ? timeSelectionColor(CLASSIC_BACKGROUND_SELECTED_COLOR) : CLASSIC_BACKGROUND_SELECTED_COLOR;
+    params.style.normalBackground = selected ? themeColor("classic_waveform_background_selected_color") : themeColor("classic_waveform_background_color");
+    params.style.selectedBackground = selected ? timeSelectionColor(themeColor("classic_waveform_background_selected_color")) : themeColor("classic_waveform_background_selected_color");
 
-    QColor baseSampleColor = selected ? CLASSIC_SAMPLES_BASE_SELECTED_COLOR : CLASSIC_SAMPLES_BASE_COLOR;
+    QColor baseSampleColor = selected ? themeColor("classic_waveform_sample_selected_color") : themeColor("classic_waveform_sample_color");
     params.style.samplePen = baseSampleColor;
-    params.style.selectedSamplePen = CLASSIC_SAMPLES_BASE_SELECTED_COLOR;
-    params.style.rmsPen = CLASSIC_RMS_COLOR;
-    params.style.rmsSelectedPen = muse::blendQColors(params.style.selectedSamplePen, CLASSIC_RMS_COLOR, 0.6); // TODO: use CLASSIC_RMS_SELECTED_COLOR
-    params.style.clippedPen = CLASSIC_CLIPPING_COLOR;
+    params.style.selectedSamplePen = themeColor("classic_waveform_sample_selected_color");
+    params.style.rmsPen = themeColor("classic_waveform_rms_color");
+    params.style.rmsSelectedPen = muse::blendQColors(params.style.selectedSamplePen, themeColor("classic_waveform_rms_color"), 0.6);
+    params.style.clippedPen = themeColor("classic_waveform_clipping_color");
     params.style.centerLine = baseSampleColor;
     params.style.sampleHead = baseSampleColor;
     params.style.sampleStalk = baseSampleColor;

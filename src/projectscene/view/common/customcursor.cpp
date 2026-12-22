@@ -13,6 +13,7 @@
 #include <QWindow>
 #include <QQuickWindow>
 
+#include "ui/themecolor.h"
 #include "log.h"
 
 using namespace au::projectscene;
@@ -92,8 +93,8 @@ QCursor CustomCursorProvider::createIconCursor(const QString& fontFamily, int ic
     {
         QPainter painter(&pixmap);
         painter.setRenderHint(QPainter::Antialiasing);
-        painter.strokePath(path, QPen(Qt::white, 2 * outlineWidth * dpr, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
-        painter.fillPath(path, Qt::black);
+        painter.strokePath(path, QPen(muse::ui::themeColor("cursor_outline_color", Qt::white), 2 * outlineWidth * dpr, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+        painter.fillPath(path, muse::ui::themeColor("cursor_fill_color", Qt::black));
     }
     pixmap.setDevicePixelRatio(dpr);
     return QCursor(pixmap);

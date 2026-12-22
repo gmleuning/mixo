@@ -95,8 +95,7 @@ StyledPopupView {
             color: ui.theme.backgroundSecondaryColor
             border.width: 1
             border.color: ui.theme.strokeColor
-            radius: 2
-
+            radius: 0
             Item {
                 anchors.fill: parent
                 anchors.margins: 12

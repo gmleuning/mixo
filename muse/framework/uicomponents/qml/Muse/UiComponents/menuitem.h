@@ -59,6 +59,9 @@ class MenuItem : public QObject, public async::Asyncable
     Q_PROPERTY(QString id READ id NOTIFY idChanged)
     Q_PROPERTY(QString code READ code_property NOTIFY itemChanged)
 
+    //! NOTE The name of this item in the menu settings and in the archive, see iuicustomization.h
+    Q_PROPERTY(QString customizationId READ customizationId NOTIFY itemChanged)
+
     Q_PROPERTY(QString title READ translatedTitle NOTIFY itemChanged)
     Q_PROPERTY(QString titleWithMnemonicUnderline READ titleWithMnemonicUnderline NOTIFY itemChanged)
     Q_PROPERTY(QString description READ translatedDescription NOTIFY itemChanged)
@@ -85,6 +88,7 @@ public:
     QString id() const;
     std::string intent() const;
     QString code_property() const;
+    QString customizationId() const;
 
     void setTitle(const MnemonicString& title);
     QString translatedTitle() const;
@@ -117,8 +121,17 @@ public:
     void setRole(MenuItemRole role);
     MenuItemRole role() const;
     int role_property() const;
+    //! NOTE The items the program puts in this menu
     void setSubitems(const MenuItemList& subitems);
+    MenuItemList allSubitems() const;
+
+    //! NOTE The items that are shown: the same ones, unless the user changed the menu or archived some
+    void setShownSubitems(const MenuItemList& subitems);
     MenuItemList subitems() const;
+
+    //! NOTE The name the user gave to this item, it wins over every title the program sets
+    void setCustomTitle(const QString& title);
+    QString originalTitle() const;
 
     bool isValid() const;
 
@@ -159,6 +172,7 @@ signals:
     void selectedChanged(bool selected);
     void roleChanged(int role);
     void subitemsChanged(uicomponents::MenuItemList subitems, const QString& menuId);
+    void allSubitemsChanged();
     void itemChanged();
     void shortcutsChanged();
 
@@ -167,6 +181,7 @@ private:
     QString m_id;
     std::string m_intent;
     MnemonicString m_title;
+    QString m_customTitle;
     TranslatableString m_description;
     std::vector<std::string> m_shortcuts;
 
@@ -181,6 +196,7 @@ private:
 
     QString m_section;
     MenuItemRole m_role = MenuItemRole::NoRole;
+    MenuItemList m_allSubitems;
     MenuItemList m_subitems;
 
     rcommand::Params m_params;

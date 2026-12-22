@@ -20,6 +20,7 @@
 #include <QTextLayout>
 
 #include "global/types/color.h"
+#include "ui/themecolor.h"
 #include "ui/view/iconcodes.h"
 
 #include "au3/wavepainterutils.h"
@@ -47,7 +48,7 @@ constexpr int BADGE_ICON_PIXEL_SIZE = 12;
 constexpr double BORDER_WIDTH = 1.0;
 constexpr double MIN_BORDERED_CLIP_WIDTH = 5.0;
 //! As ClipItem
-constexpr double CORNER_RADIUS = 4.0;
+constexpr double CORNER_RADIUS = 0.0;
 constexpr int ARC_STEPS = 4;
 constexpr double MERGED_DASH_LENGTH = 6.0;
 constexpr int MERGED_DASH_DARKER = 135;
@@ -471,7 +472,7 @@ void TrackClipsView::addClip(const TrackClipItem& item, ClipState& state, Layers
 
     QColor headerColor = colorful ? item.color() : m_classicHeaderColor;
     if (colorful && item.selected()) {
-        headerColor = muse::blendQColors(QColor(Qt::white), headerColor, SELECTED_HEADER_COLOR_PART);
+        headerColor = muse::blendQColors(muse::ui::themeColor("waveform_background_color", Qt::white), headerColor, SELECTED_HEADER_COLOR_PART);
     }
     if (bordered) {
         appendSpan(layers.backgrounds, shape, left, right, 0.0, waveTop, toRgba(headerColor));

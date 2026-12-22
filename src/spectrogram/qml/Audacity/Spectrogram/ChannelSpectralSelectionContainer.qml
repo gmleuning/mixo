@@ -185,7 +185,7 @@ Item {
         height: selectionModel.selectionHeight
 
         lineWidth: 1
-        color: "white"
+        color: ui.theme.extra["clip_fade_highlight_color"] ?? "white"
         allowCursorShapeChange: !root.selectionInProgress
 
         Item {
@@ -243,7 +243,7 @@ Item {
                     ctx.lineTo(width - 1, height / 2)
 
                     ctx.setLineDash([4, 4])
-                    ctx.strokeStyle = "black"
+                    ctx.strokeStyle = (ui.theme.extra["clip_handle_outline_color"] ?? "black").toString()
                     ctx.lineDashOffset = 0
                     ctx.stroke()
                     ctx.strokeStyle = marquee.color

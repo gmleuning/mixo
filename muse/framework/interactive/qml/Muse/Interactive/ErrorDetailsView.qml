@@ -47,7 +47,7 @@ Column {
         height: 120
         width: parent.width
 
-        radius: 3
+        radius: 0
 
         border.width: 1
         border.color: ui.theme.strokeColor

@@ -143,7 +143,7 @@ Item {
                 navigation.panel: buttonContainer.navigation
                 navigation.order: 0
 
-                backgroundRadius: 3
+                backgroundRadius: 0
                 normalColor: ui.theme.buttonColor
 
                 text: qsTrc("projectscene", "Add track")

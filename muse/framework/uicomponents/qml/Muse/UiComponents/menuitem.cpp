@@ -21,11 +21,15 @@
  */
 #include "menuitem.h"
 
+#include <QMetaMethod>
+
 #include <QVariantMap>
 
 #include "types/color.h"
 #include "types/translatablestring.h"
 #include "shortcuts_v2/shortcutstypes.h"
+#include "global/stringutils.h"
+#include "ui/iuicustomization.h"
 
 using namespace muse::uicomponents;
 using namespace muse::ui;
@@ -70,18 +74,61 @@ void MenuItem::setTitle(const MnemonicString& title)
     emit itemChanged();
 }
 
+QString MenuItem::customizationId() const
+{
+    if (muse::strings::startsWith(m_intent, "command://")) {
+        if (m_params.empty()) {
+            return QString::fromStdString(m_intent);
+        }
+        rcommand::CommandQuery query { rcommand::Command(m_intent) };
+        query.setParams(m_params);
+        return QString::fromStdString(query.toString());
+    }
+
+    if (!m_id.isEmpty()) {
+        return m_id;
+    }
+
+    const QString title = originalTitle();
+    return title.isEmpty() ? ui::IUiCustomization::SEPARATOR : "title:" + title;
+}
+
 QString MenuItem::translatedTitle() const
+{
+    if (!m_customTitle.isEmpty()) {
+        return m_customTitle;
+    }
+    return m_title.qTranslatedWithoutMnemonic();
+}
+
+QString MenuItem::originalTitle() const
 {
     return m_title.qTranslatedWithoutMnemonic();
 }
 
+void MenuItem::setCustomTitle(const QString& title)
+{
+    if (m_customTitle == title) {
+        return;
+    }
+
+    m_customTitle = title;
+    emit itemChanged();
+}
+
 QString MenuItem::titleWithMnemonicUnderline() const
 {
+    if (!m_customTitle.isEmpty()) {
+        return m_customTitle;
+    }
     return m_title.qTranslatedWithMnemonicUnderline();
 }
 
 QString MenuItem::titleWithMnemonicAmpersand() const
 {
+    if (!m_customTitle.isEmpty()) {
+        return QString(m_customTitle).replace("&", "&&");
+    }
     return m_title.qTranslatedWithMnemonicAmpersand();
 }
 
@@ -261,6 +308,28 @@ int MenuItem::role_property() const
 }
 
 void MenuItem::setSubitems(const QList<MenuItem*>& subitems)
+{
+    if (m_allSubitems == subitems) {
+        return;
+    }
+
+    m_allSubitems = subitems;
+
+    //! NOTE The menu model that shows this item listens to this and calls setShownSubitems
+    static const QMetaMethod allSubitemsChangedSignal = QMetaMethod::fromSignal(&MenuItem::allSubitemsChanged);
+    if (isSignalConnected(allSubitemsChangedSignal)) {
+        emit allSubitemsChanged();
+    } else {
+        setShownSubitems(subitems);
+    }
+}
+
+MenuItemList MenuItem::allSubitems() const
+{
+    return m_allSubitems;
+}
+
+void MenuItem::setShownSubitems(const MenuItemList& subitems)
 {
     if (m_subitems == subitems) {
         return;

@@ -75,50 +75,28 @@ FocusScope {
         width: Math.min(implicitWidth, parent.width)
         spacing: 6
 
-        Rectangle {
+        Bevel {
             id: buttonBackground
 
-            implicitHeight: 20
-            implicitWidth: 36
+            implicitHeight: 18
+            implicitWidth: 34
 
-            color: root.checked ? ui.theme.accentColor : ui.theme.buttonColor
-
-            border.width: ui.theme.borderWidth
-            border.color: ui.theme.strokeColor
-            radius: root.height / 2
+            shape: BevelRectangle.Field
+            color: root.checked ? ui.theme.accentColor : ui.theme.textFieldColor
 
             NavigationFocusBorder {
                 navigationCtrl: navCtrl
             }
 
-            StyledRectangularShadow {
-                anchors.fill: buttonHandle
-                offset.y: 1
-                blur: 4
-                radius: buttonHandle.radius
-            }
-
-            Rectangle {
+            Bevel {
                 id: buttonHandle
 
-                readonly property int margins: 2
+                readonly property int margins: 1
 
                 anchors.verticalCenter: parent.verticalCenter
                 x: root.checked ? parent.width - width - margins : margins
                 width: height
                 height: parent.height - margins * 2
-
-                radius: width / 2
-                color: "#FFFFFF"
-
-                Behavior on x {
-                    enabled: root.animationEnabled
-
-                    NumberAnimation {
-                        duration: 100
-                        easing.type: Easing.OutCubic
-                    }
-                }
             }
         }
 

@@ -63,6 +63,12 @@ public:
     virtual void setCurrentThemeStyleValue(ThemeStyleKey key, const Val& val) = 0;
     virtual void resetThemes() = 0;
 
+    //! NOTE Any key of the current theme's .cfg file (see ThemeInfo::extra)
+    virtual bool isThemeValueModified(const QString& key) const = 0;
+    virtual void setThemeValue(const QString& key, const QVariant& value) = 0;
+    virtual void setThemeValues(const QVariantMap& values) = 0;
+    virtual void resetThemeValue(const QString& key) = 0;
+
     virtual bool isFollowSystemThemeAvailable() const = 0;
     virtual ValNt<bool> isFollowSystemTheme() const = 0;
     virtual void setFollowSystemTheme(bool follow) = 0;

@@ -101,7 +101,7 @@ RadioDelegate {
         x: root.leftPadding
         y: Boolean(parent) ? parent.height / 2 - height / 2 : 0
 
-        implicitWidth: 20
+        implicitWidth: 16
         implicitHeight: implicitWidth
 
         Rectangle {
@@ -109,14 +109,14 @@ RadioDelegate {
             anchors.centerIn: parent
             width: 2 * radius
             height: width
-            radius: 10
+            radius: 7
 
             property real borderColorOpacity: ui.theme.buttonOpacityNormal
 
             NavigationFocusBorder { navigationCtrl: keynavCtrl }
 
             color: ui.theme.textFieldColor
-            border.color: Utils.colorWithAlpha(ui.theme.fontPrimaryColor, borderColorOpacity)
+            border.color: ui.theme.extra["field_shadow_color"] ?? ui.theme.fontPrimaryColor
             border.width: 1
         }
 
@@ -125,9 +125,9 @@ RadioDelegate {
             anchors.centerIn: parent
             width: 2 * radius
             height: width
-            radius: 5
+            radius: 3
 
-            color: ui.theme.accentColor
+            color: ui.theme.fontPrimaryColor
             visible: root.checked
         }
     }

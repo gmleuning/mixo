@@ -29,7 +29,7 @@ Rectangle {
 
     implicitHeight: row.implicitHeight + 2 * prv.padding
 
-    radius: 4
+    radius: 0
     color: ui.theme.extra["callout_" + root.kind + "_background_color"]
     border.color: ui.theme.extra["callout_" + root.kind + "_border_color"]
     border.width: 1

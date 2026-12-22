@@ -54,7 +54,7 @@ Item {
         color: ui.theme.backgroundPrimaryColor
         border.color: ui.theme.strokeColor
         border.width: 1
-        radius: 3
+        radius: 0
     }
 
     Item {

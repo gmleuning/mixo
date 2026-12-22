@@ -74,16 +74,23 @@ FocusScope {
     property bool transparent: false
     property bool accentButton: false
 
-    property color normalColor:
-        transparent ? "transparent" : accentButton ? accentColor : ui.theme.buttonColor
-    property color hoverHitColor: accentButton ? accentColor : ui.theme.buttonColor
+    //! An accented button that has an icon is one that is switched on, and stays pressed in.
+    //! Without an icon it is the default button of a dialog, and gets the dark frame.
+    property bool checked: accentButton && icon !== IconCode.NONE
+    property bool isDefault: accentButton && icon === IconCode.NONE && !contentItem
+    readonly property bool down: checked || (mouseArea.pressed && mouseArea.containsMouse)
+
+    property color normalColor: transparent ? "transparent" : ui.theme.buttonColor
+    property color hoverHitColor: ui.theme.buttonColor
+    property color checkedColor: ui.theme.extra["button_checked_color"] ?? ui.theme.buttonColor
     property color accentColor: ui.theme.accentColor
 
     property bool isNarrow: buttonType === FlatButton.Horizontal
     property real margins: isNarrow ? 12 : 16
     property real minWidth: isNarrow ? 24 : 132
 
-    property real backgroundRadius: 3
+    //! Not used: buttons are square. Kept because many buttons still set it
+    property real backgroundRadius: 0
 
     property bool drawFocusBorderInsideRect: false
 
@@ -174,44 +181,37 @@ FocusScope {
     Component {
         id: defaultBackgroundComponent
 
-        Rectangle {
+        Bevel {
             id: background
 
-            color: root.normalColor
-            opacity: ui.theme.buttonOpacityNormal
+            readonly property bool hovered: mouseArea.containsMouse && root.enabled
 
-            radius: root.backgroundRadius
-            border.width: ui.theme.borderWidth
-            border.color: ui.theme.strokeColor
+            shape: {
+                if (root.down) {
+                    return BevelRectangle.Sunken
+                }
+                return root.transparent && !hovered ? BevelRectangle.Flat : BevelRectangle.Raised
+            }
+
+            framed: root.isDefault && !root.down
+
+            color: {
+                if (mouseArea.pressed) {
+                    return root.hoverHitColor
+                }
+                if (root.checked) {
+                    return root.checkedColor
+                }
+                if (hovered && Qt.colorEqual(root.hoverHitColor, ui.theme.buttonColor)) {
+                    return ui.theme.extra["button_hover_color"] ?? root.hoverHitColor
+                }
+                return hovered ? root.hoverHitColor : root.normalColor
+            }
 
             NavigationFocusBorder {
                 navigationCtrl: navCtrl
                 drawOutsideParent: !root.drawFocusBorderInsideRect
             }
-
-            states: [
-                State {
-                    name: "PRESSED"
-                    when: mouseArea.pressed
-
-                    PropertyChanges {
-                        target: background
-                        color: root.hoverHitColor
-                        opacity: ui.theme.buttonOpacityHit
-                    }
-                },
-
-                State {
-                    name: "HOVERED"
-                    when: mouseArea.containsMouse && !mouseArea.pressed
-
-                    PropertyChanges {
-                        target: background
-                        color: root.hoverHitColor
-                        opacity: ui.theme.buttonOpacityHover
-                    }
-                }
-            ]
         }
     }
 
@@ -220,6 +220,8 @@ FocusScope {
 
         anchors.verticalCenter: parent ? parent.verticalCenter : undefined
         anchors.horizontalCenter: parent ? parent.horizontalCenter : undefined
+        anchors.verticalCenterOffset: root.down ? 1 : 0
+        anchors.horizontalCenterOffset: root.down ? 1 : 0
 
         readonly property real itemImplicitWidth: (item as Item)?.implicitWidth ?? 0
         readonly property real itemImplicitHeight: (item as Item)?.implicitHeight ?? 0

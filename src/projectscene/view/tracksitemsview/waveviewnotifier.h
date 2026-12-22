@@ -8,6 +8,8 @@
 #include "framework/global/modularity/ioc.h"
 #include "framework/global/async/asyncable.h"
 
+#include "framework/ui/iuiconfiguration.h"
+
 #include "context/iglobalcontext.h"
 #include "iprojectsceneconfiguration.h"
 
@@ -19,6 +21,7 @@ class WaveViewNotifier : public QObject, public muse::async::Asyncable, public m
     Q_OBJECT
 
     muse::GlobalInject<IProjectSceneConfiguration> configuration;
+    muse::GlobalInject<muse::ui::IUiConfiguration> uiConfiguration;
 
     muse::ContextInject<context::IGlobalContext> globalContext{ this };
 
@@ -29,6 +32,7 @@ signals:
     void waveformSettingsChanged();
     void clipStyleChanged();
     void isRecordingChanged();
+    void themeChanged();
 
 private:
     explicit WaveViewNotifier(const muse::modularity::ContextPtr& ctx);

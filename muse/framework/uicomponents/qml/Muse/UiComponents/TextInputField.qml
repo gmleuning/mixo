@@ -136,9 +136,15 @@ FocusScope {
         NavigationFocusBorder { navigationCtrl: navCtrl }
 
         color: ui.theme.textFieldColor
-        border.color: ui.theme.strokeColor
-        border.width: Math.max(ui.theme.borderWidth, 1)
-        radius: 3
+        border.color: ui.theme.extra["field_shadow_color"] ?? ui.theme.strokeColor
+        border.width: 1
+
+        Bevel {
+            anchors.fill: parent
+            shape: BevelRectangle.Field
+            color: "transparent"
+            shadowColor: background.border.color
+        }
     }
 
     RowLayout {

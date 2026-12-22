@@ -16,9 +16,9 @@ RowLayout {
     property var model: null
 
     property bool showMenu: true
-    property int backgroundLeftRadius: 3
+    property int backgroundLeftRadius: 0
     property Border border: Border {}
-    property int arrowSpacing: 1
+    property int arrowSpacing: 0
     property color textColor: ui.theme.fontSecondaryColor
     property color backgroundColor: ui.theme.backgroundQuarternaryColor
 
@@ -206,9 +206,6 @@ RowLayout {
 
         menuModel: root.model.availableFormats
 
-        border: root.border
-        backgroundColor: root.backgroundColor
-        iconColor: root.textColor
         visible: root.showMenu
 
         navigation.panel: root.navigation.panel

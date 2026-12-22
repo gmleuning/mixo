@@ -44,8 +44,7 @@ BuiltinEffectBase {
         readonly property int spaceXXL: 24
 
         readonly property int borderWidth: 1
-        readonly property int borderRadius: 4
-
+        readonly property int borderRadius: 0
         readonly property int dialogWidth: 640
         readonly property int dialogHeight: 480
         readonly property int maxDialogHeight: 640

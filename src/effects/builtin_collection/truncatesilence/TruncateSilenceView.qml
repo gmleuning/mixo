@@ -50,7 +50,7 @@ BuiltinEffectBase {
         readonly property int desiredWidth: 360
 
         readonly property int borderWidth: 1
-        readonly property int borderRadius: 4
+        readonly property int borderRadius: 0
     }
 
     Column {

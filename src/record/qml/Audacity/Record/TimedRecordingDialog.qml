@@ -60,8 +60,7 @@ StyledDialogView {
         color: ui.theme.backgroundTertiaryColor
         border.color: ui.theme.strokeColor
         border.width: 1
-        radius: 8
-
+        radius: 0
         ColumnLayout {
             id: panelColumn
 
@@ -521,7 +520,7 @@ StyledDialogView {
                 SeparatorLine {}
 
                 CheckBox {
-                    text: qsTrc("record", "Quit Audacity")
+                    text: qsTrc("record", "Quit mixo")
                     enabled: setupModel.saveProjectEnabled || setupModel.exportAudioEnabled
                     checked: setupModel.quitAudacityEnabled
 

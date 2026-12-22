@@ -22,7 +22,6 @@
 import QtQuick
 
 import Muse.Ui
-import Muse.GraphicalEffects
 
 FocusScope {
     id: root
@@ -78,22 +77,16 @@ FocusScope {
 
         anchors.fill: parent
 
-        color: ui.theme.backgroundSecondaryColor
+        color: ui.theme.extra["progress_track_color"] ?? ui.theme.textFieldColor
 
         NavigationFocusBorder { navigationCtrl: navCtrl }
 
-        radius: 3
-        border.color: ui.theme.strokeColor
-        border.width: Math.max(ui.theme.borderWidth, 1)
+        border.color: ui.theme.extra["field_shadow_color"] ?? ui.theme.strokeColor
+        border.width: 1
 
         Item {
             anchors.fill: parent
             anchors.margins: backgroundRect.border.width
-
-            layer.enabled: ui.isEffectsAllowed
-            layer.effect: RoundedCornersEffect {
-                radius: backgroundRect.radius - anchors.margins
-            }
 
             Rectangle {
                 id: progressRect
@@ -104,7 +97,7 @@ FocusScope {
 
                 width: parent.width * Math.min(root.value / root.to, 1)
 
-                color: ui.theme.accentColor
+                color: ui.theme.extra["progress_indicator_color"] ?? ui.theme.accentColor
             }
         }
 

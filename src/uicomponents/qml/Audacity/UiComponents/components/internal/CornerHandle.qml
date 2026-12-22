@@ -14,8 +14,8 @@ Rectangle {
     required property int cornerId
     required property bool allowCursorShapeChange
 
-    color: "white"
-    border.color: "black"
+    color: ui.theme.extra["clip_fade_highlight_color"] ?? "white"
+    border.color: ui.theme.extra["clip_handle_outline_color"] ?? "black"
     border.width: 1
     width: size
     height: size

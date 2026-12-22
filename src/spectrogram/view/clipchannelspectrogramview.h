@@ -10,6 +10,7 @@
 
 #include "framework/global/async/asyncable.h"
 #include "framework/global/modularity/ioc.h"
+#include "framework/ui/iuiconfiguration.h"
 
 #include <QQuickPaintedItem>
 
@@ -32,6 +33,7 @@ class ClipChannelSpectrogramView : public QQuickPaintedItem, public muse::async:
         double selectionEndFrequency READ selectionEndFrequency WRITE setSelectionEndFrequency NOTIFY selectionFrequencyChanged FINAL)
     Q_PROPERTY(bool clipSelected READ clipSelected WRITE setClipSelected NOTIFY clipSelectedChanged FINAL)
 
+    muse::GlobalInject<muse::ui::IUiConfiguration> uiConfiguration;
     muse::ContextInject<ISpectrogramService> spectrogramService{ this };
     muse::ContextInject<ISpectrogramPainter> spectrogramPainter { this };
     muse::ContextInject<au::context::IGlobalContext> globalContext { this };

@@ -23,6 +23,7 @@ import QtQuick
 import QtQuick.Layouts
 
 import Muse.Ui
+import Muse.UiComponents
 
 FocusScope {
     id: root
@@ -74,19 +75,16 @@ FocusScope {
         id: contentRow
         spacing: 6
 
-        Rectangle {
+        Bevel {
             id: box
 
-            height: 20
-            width: 20
+            implicitHeight: 16
+            implicitWidth: 16
+            height: 16
+            width: 16
 
-            opacity: ui.theme.buttonOpacityNormal
-
-            border.width: ui.theme.borderWidth
-            border.color: ui.theme.strokeColor
-            color: ui.theme.buttonColor
-
-            radius: 2
+            shape: BevelRectangle.Field
+            color: clickableArea.containsPress ? ui.theme.buttonColor : ui.theme.textFieldColor
 
             NavigationFocusBorder { navigationCtrl: navCtrl }
 
@@ -128,26 +126,4 @@ FocusScope {
             root.clicked()
         }
     }
-
-    states: [
-        State {
-            name: "HOVERED"
-            when: clickableArea.containsMouse && !clickableArea.pressed
-
-            PropertyChanges {
-                target: box
-                opacity: ui.theme.buttonOpacityHover
-            }
-        },
-
-        State {
-            name: "PRESSED"
-            when: clickableArea.containsMouse && clickableArea.pressed
-
-            PropertyChanges {
-                target: box
-                opacity: ui.theme.buttonOpacityHit
-            }
-        }
-    ]
 }

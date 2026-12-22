@@ -35,18 +35,17 @@ Column {
     signal increaseButtonClicked
     signal decreaseButtonClicked
 
-    width: 22
+    width: 18
     height: parent.height
 
-    property real radius: 2
 
-    RoundedRectangle {
+    Bevel {
         id: increaseButton
         width: parent.width
         height: parent.height / 2
 
-        color: "transparent"
-        topRightRadius: root.radius
+        shape: increaseMouseArea.pressed && increaseMouseArea.enabled ? BevelRectangle.Sunken : BevelRectangle.Raised
+        color: increaseMouseArea.containsMouse ? (ui.theme.extra["button_hover_color"] ?? ui.theme.buttonColor) : ui.theme.buttonColor
 
         StyledIconLabel {
             anchors.centerIn: parent
@@ -83,36 +82,15 @@ Column {
             }
         }
 
-        states: [
-            State {
-                name: "hovered"
-                when: increaseMouseArea.containsMouse && !increaseMouseArea.pressed
-
-                PropertyChanges {
-                    target: increaseButton
-                    color: Utils.colorWithAlpha(ui.theme.buttonColor, ui.theme.buttonOpacityHover)
-                }
-            },
-
-            State {
-                name: "pressed"
-                when: increaseMouseArea.pressed
-
-                PropertyChanges {
-                    target: increaseButton
-                    color: Utils.colorWithAlpha(ui.theme.buttonColor, ui.theme.buttonOpacityHit)
-                }
-            }
-        ]
     }
 
-    RoundedRectangle {
+    Bevel {
         id: decreaseButton
         width: parent.width
         height: parent.height / 2
 
-        color: "transparent"
-        bottomRightRadius: root.radius
+        shape: decreaseMouseArea.pressed && decreaseMouseArea.enabled ? BevelRectangle.Sunken : BevelRectangle.Raised
+        color: decreaseMouseArea.containsMouse ? (ui.theme.extra["button_hover_color"] ?? ui.theme.buttonColor) : ui.theme.buttonColor
 
         StyledIconLabel {
             anchors.centerIn: parent
@@ -149,26 +127,5 @@ Column {
             }
         }
 
-        states: [
-            State {
-                name: "hovered"
-                when: decreaseMouseArea.containsMouse && !decreaseMouseArea.pressed
-
-                PropertyChanges {
-                    target: decreaseButton
-                    color: Utils.colorWithAlpha(ui.theme.buttonColor, ui.theme.buttonOpacityHover)
-                }
-            },
-
-            State {
-                name: "pressed"
-                when: decreaseMouseArea.pressed
-
-                PropertyChanges {
-                    target: decreaseButton
-                    color: Utils.colorWithAlpha(ui.theme.buttonColor, ui.theme.buttonOpacityHit)
-                }
-            }
-        ]
     }
 }
