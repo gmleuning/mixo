@@ -1,1 +1,1946 @@
-{}
+{
+ "AddEffectMenu": {
+  "items": [
+   {
+    "id": "title:Built-in",
+    "items": [
+     {
+      "id": "Effect_Audacity_Audacity_Bass and Treble_Built-in Effect: Bass and Treble",
+      "title": "Bass and Treble"
+     },
+     {
+      "id": "Effect_Audacity_Audacity_Compressor_Built-in Effect: Compressor",
+      "title": "Compressor"
+     },
+     {
+      "id": "Effect_Audacity_Audacity_Distortion_Built-in Effect: Distortion",
+      "title": "Distortion"
+     },
+     {
+      "id": "Effect_Audacity_Audacity_Limiter_Built-in Effect: Limiter",
+      "title": "Limiter"
+     },
+     {
+      "id": "Effect_Audacity_Audacity_Phaser_Built-in Effect: Phaser",
+      "title": "Phaser"
+     },
+     {
+      "id": "Effect_Audacity_Audacity_Reverb_Built-in Effect: Reverb",
+      "title": "Reverb"
+     },
+     {
+      "id": "Effect_Audacity_Audacity_Wahwah_Built-in Effect: Wahwah",
+      "title": "Wahwah"
+     }
+    ],
+    "title": "Built-in"
+   }
+  ]
+ },
+ "AppMenu": {
+  "items": [
+   {
+    "id": "menu-file",
+    "items": [
+     {
+      "id": "command://project/new",
+      "title": "New…"
+     },
+     {
+      "id": "command://project/open",
+      "title": "Open…"
+     },
+     {
+      "id": "menu-file-open",
+      "items": [
+       {
+        "id": "command://project/clear-recent",
+        "title": "Clear recent files"
+       }
+      ],
+      "title": "Open recent"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://project/import",
+      "title": "Import…"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://project/save",
+      "title": "Save"
+     },
+     {
+      "id": "command://project/save-as",
+      "title": "Save as…"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://project/export-audio",
+      "title": "Export audio…"
+     },
+     {
+      "id": "command://project/export-labels",
+      "title": "Export labels"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://project/close",
+      "title": "Close project"
+     },
+     {
+      "id": "command://app/quit",
+      "title": "Exit"
+     }
+    ],
+    "title": "File"
+   },
+   {
+    "id": "menu-edit",
+    "items": [
+     {
+      "id": "command://trackedit/undo",
+      "title": "Undo ‘Duplicate’"
+     },
+     {
+      "id": "command://trackedit/redo",
+      "title": "Redo"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://trackedit/cut",
+      "title": "Cut"
+     },
+     {
+      "id": "command://trackedit/copy",
+      "title": "Copy"
+     },
+     {
+      "id": "command://trackedit/paste-default",
+      "title": "Paste"
+     },
+     {
+      "id": "command://trackedit/delete",
+      "title": "Delete"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://trackedit/duplicate",
+      "title": "Duplicate"
+     },
+     {
+      "id": "command://trackedit/delete-per-track-ripple",
+      "title": "Delete and close gap (per track)"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "menu-clip",
+      "items": [
+       {
+        "id": "rename-clip-item",
+        "title": "Rename clip"
+       },
+       {
+        "id": "-"
+       },
+       {
+        "id": "command://trackedit/split",
+        "title": "Split"
+       },
+       {
+        "id": "command://trackedit/split-into-new-track",
+        "title": "Split into new track"
+       },
+       {
+        "id": "command://trackedit/disjoin",
+        "title": "Split clips at silences"
+       },
+       {
+        "id": "command://trackedit/join",
+        "title": "Join selected clips"
+       },
+       {
+        "id": "-"
+       },
+       {
+        "id": "command://trackedit/group-items",
+        "title": "Group"
+       },
+       {
+        "id": "command://trackedit/ungroup-items",
+        "title": "Ungroup"
+       }
+      ],
+      "title": "Clip"
+     },
+     {
+      "id": "menu-label",
+      "items": [
+       {
+        "id": "command://trackedit/label-add",
+        "title": "Add label"
+       },
+       {
+        "id": "rename-label-item",
+        "title": "Rename label"
+       },
+       {
+        "id": "-"
+       },
+       {
+        "id": "command://projectscene/open-label-editor",
+        "title": "Manage labels"
+       }
+      ],
+      "title": "Label"
+     },
+     {
+      "id": "command://trackedit/silence-audio-selection",
+      "title": "Silence audio"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://project/open-metadata-dialog",
+      "title": "Metadata editor"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://app/preferences",
+      "title": "Settings"
+     }
+    ],
+    "title": "Edit"
+   },
+   {
+    "id": "menu-select",
+    "items": [
+     {
+      "id": "command://trackedit/select-all",
+      "title": "Select all"
+     },
+     {
+      "id": "command://trackedit/clear-selection",
+      "title": "Clear selection"
+     },
+     {
+      "id": "command://trackedit/select-all-tracks",
+      "title": "Select all tracks"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "menu-selection-region",
+      "items": [
+       {
+        "id": "command://trackedit/select-left-of-playback-position",
+        "title": "Left of playback position"
+       },
+       {
+        "id": "command://trackedit/select-right-of-playback-position",
+        "title": "Right of playback position"
+       },
+       {
+        "id": "command://trackedit/select-track-start-to-cursor",
+        "title": "Track start to cursor"
+       },
+       {
+        "id": "command://trackedit/select-cursor-to-track-end",
+        "title": "Cursor to track end"
+       },
+       {
+        "id": "command://trackedit/select-track-start-to-end",
+        "title": "Track start to end"
+       }
+      ],
+      "title": "Region"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "menu-looping",
+      "items": [
+       {
+        "id": "command://playback/toggle-loop-region",
+        "title": "Loop playback"
+       },
+       {
+        "id": "command://playback/clear-loop-region",
+        "title": "Clear loop region"
+       },
+       {
+        "id": "-"
+       },
+       {
+        "id": "command://playback/set-loop-region-to-selection",
+        "title": "Set loop region to selection"
+       },
+       {
+        "id": "-"
+       },
+       {
+        "id": "command://playback/set-loop-region-in-out",
+        "title": "Set loop region in out"
+       }
+      ],
+      "title": "Looping"
+     },
+     {
+      "id": "command://trackedit/zero-cross",
+      "title": "At zero crossings"
+     }
+    ],
+    "title": "Select"
+   },
+   {
+    "id": "menu-view",
+    "items": [
+     {
+      "id": "menu-zoom",
+      "items": [
+       {
+        "id": "command://projectscene/zoom-in",
+        "title": "Zoom in"
+       },
+       {
+        "id": "command://projectscene/zoom-out",
+        "title": "Zoom out"
+       },
+       {
+        "id": "command://projectscene/zoom-default",
+        "title": "Zoom default"
+       },
+       {
+        "id": "command://projectscene/zoom-to-selection",
+        "title": "Zoom to selection"
+       },
+       {
+        "id": "command://projectscene/zoom-toggle",
+        "title": "Zoom toggle"
+       },
+       {
+        "id": "-"
+       },
+       {
+        "id": "command://projectscene/zoom-to-fit-project",
+        "title": "Zoom to fit project"
+       },
+       {
+        "id": "-"
+       },
+       {
+        "id": "command://projectscene/fit-all-tracks-to-height",
+        "title": "Fit all tracks to height"
+       },
+       {
+        "id": "command://projectscene/collapse-all-tracks",
+        "title": "Collapse all tracks"
+       },
+       {
+        "id": "command://projectscene/expand-all-tracks",
+        "title": "Expand collapsed tracks"
+       },
+       {
+        "id": "command://projectscene/reset-all-track-heights",
+        "title": "Reset all track heights"
+       }
+      ],
+      "title": "Zoom"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://projectscene/toggle-effects-panel",
+      "title": "Show effects panel"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://projectscene/open-label-editor",
+      "title": "Show label editor"
+     },
+     {
+      "id": "command://project/open-metadata-dialog",
+      "title": "Show metadata editor"
+     },
+     {
+      "id": "command://app/toggle-history-panel",
+      "title": "Show history"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "menu-workspaces",
+      "items": [
+       {
+        "id": "command://workspace/select?name=Classic",
+        "title": "Classic"
+       },
+       {
+        "id": "command://workspace/select?name=Music",
+        "title": "Music"
+       },
+       {
+        "id": "command://workspace/select?name=Modern",
+        "title": "Modern"
+       },
+       {
+        "id": "-"
+       },
+       {
+        "id": "command://workspace/configure",
+        "title": "Edit workspaces…"
+       },
+       {
+        "id": "command://workspace/create",
+        "title": "Create new workspace"
+       }
+      ],
+      "title": "Workspaces"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://app/toggle-fullscreen",
+      "title": "Full screen"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://projectscene/toggle-clipping-in-waveform",
+      "title": "Show clipping in waveform"
+     },
+     {
+      "id": "command://projectscene/toggle-rms-in-waveform",
+      "title": "Show RMS in waveform"
+     },
+     {
+      "id": "command://projectscene/toggle-vertical-rulers",
+      "title": "Show vertical rulers"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "menu-archive",
+      "items": [
+       {
+        "id": "command://app/toggle-archive",
+        "title": "Show archived items"
+       },
+       {
+        "id": "command://app/pick-for-archive",
+        "title": "Archive by clicking"
+       },
+       {
+        "id": "-"
+       },
+       {
+        "id": "command://app/archive-preferences",
+        "title": "Archive"
+       },
+       {
+        "id": "command://app/menus-preferences",
+        "title": "Menus and toolbars"
+       }
+      ],
+      "title": "Archive"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://dock/restore-default-layout",
+      "title": "Restore the default layout"
+     }
+    ],
+    "title": "View"
+   },
+   {
+    "id": "menu-record",
+    "items": [
+     {
+      "id": "command://record/start",
+      "title": "Record"
+     },
+     {
+      "id": "command://record/on-new-track",
+      "title": "Record on new track"
+     },
+     {
+      "id": "command://record/lead-in-recording",
+      "title": "Lead-in Recording"
+     },
+     {
+      "id": "command://record/timed-recording",
+      "title": "Timed recording"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://record/toggle-sound-activated-recording",
+      "title": "Turn on sound activated recording"
+     },
+     {
+      "id": "command://record/set-sound-activation-level",
+      "title": "Set sound activation level…"
+     }
+    ],
+    "title": "Record"
+   },
+   {
+    "id": "menu-tracks",
+    "items": [
+     {
+      "id": "command://trackedit/new-mono-track",
+      "title": "New mono track"
+     },
+     {
+      "id": "command://trackedit/new-stereo-track",
+      "title": "New stereo track"
+     },
+     {
+      "id": "command://trackedit/new-label-track",
+      "title": "New label track"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://trackedit/track-duplicate",
+      "title": "Duplicate"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "menu-mix",
+      "items": [
+       {
+        "id": "command://trackedit/track-mix-stereo-down-to-mono",
+        "title": "Mix stereo down to mono"
+       },
+       {
+        "id": "command://trackedit/mix-and-render?toNewTrack=false",
+        "title": "Mix and render"
+       },
+       {
+        "id": "command://trackedit/mix-and-render?toNewTrack=true",
+        "title": "Mix and render to new track"
+       }
+      ],
+      "title": "Mix"
+     }
+    ],
+    "title": "Tracks"
+   },
+   {
+    "id": "menu-generate",
+    "items": [
+     {
+      "id": "command://effects/plugin-manager",
+      "title": "Plugin manager"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://effects/open/Effect_Audacity_Audacity_Chirp_Built-in%20Effect%3A%20Chirp",
+      "title": "Chirp"
+     },
+     {
+      "id": "command://effects/open/Effect_Audacity_Audacity_DTMF%20Tones_Built-in%20Effect%3A%20DTMF%20Tones",
+      "title": "DTMF Tones"
+     },
+     {
+      "id": "command://effects/open/Effect_Audacity_Audacity_Noise_Built-in%20Effect%3A%20Noise",
+      "title": "Noise"
+     },
+     {
+      "id": "command://effects/open/Effect_Audacity_Audacity_Silence_Built-in%20Effect%3A%20Silence",
+      "title": "Silence"
+     },
+     {
+      "id": "command://effects/open/Effect_Audacity_Audacity_Tone_Built-in%20Effect%3A%20Tone",
+      "title": "Tone"
+     },
+     {
+      "id": "command://effects/open/Effect_Nyquist_David%20R.Sky_Pluck_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Fpluck.ny",
+      "title": "Pluck"
+     },
+     {
+      "id": "command://effects/open/Effect_Nyquist_Dominic%20Mazzoni%2C%20David%20R.%20Sky%20and%20Steve%20Daulton_Rhythm%20track_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Frhythmtrack.ny",
+      "title": "Rhythm track"
+     },
+     {
+      "id": "command://effects/open/Effect_Nyquist_Steven%20Jones_Risset%20drum_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Frissetdrum.ny",
+      "title": "Risset drum"
+     }
+    ],
+    "title": "Generate"
+   },
+   {
+    "id": "menu-effect",
+    "items": [
+     {
+      "id": "command://effects/plugin-manager",
+      "title": "Plugin manager"
+     },
+     {
+      "id": "command://projectscene/toggle-effects-panel",
+      "title": "Add track effects"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://effects/repeat-last-effect",
+      "title": "Repeat last effect"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "title:Volume and compression",
+      "items": [
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Amplify_Built-in%20Effect%3A%20Amplify",
+        "title": "Amplify"
+       },
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Auto%20Duck_Built-in%20Effect%3A%20Auto%20Duck",
+        "title": "Auto duck"
+       },
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Compressor_Built-in%20Effect%3A%20Compressor",
+        "title": "Compressor"
+       },
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Limiter_Built-in%20Effect%3A%20Limiter",
+        "title": "Limiter"
+       },
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Loudness%20Normalization_Built-in%20Effect%3A%20Loudness%20Normalization",
+        "title": "Loudness Normalization"
+       },
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Normalize_Built-in%20Effect%3A%20Normalize",
+        "title": "Normalize"
+       },
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Remove%20DC%20offset_Built-in%20Effect%3A%20Remove%20DC%20offset",
+        "title": "Remove DC offset"
+       }
+      ],
+      "title": "Volume and compression"
+     },
+     {
+      "id": "title:Fading",
+      "items": [
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Fade%20In_Built-in%20Effect%3A%20Fade%20In",
+        "title": "Fade In"
+       },
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Fade%20Out_Built-in%20Effect%3A%20Fade%20Out",
+        "title": "Fade Out"
+       },
+       {
+        "id": "command://effects/open/Effect_Nyquist_Steve%20Daulton_Adjustable%20fade_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Fadjustable-fade.ny",
+        "title": "Adjustable fade"
+       },
+       {
+        "id": "command://effects/open/Effect_Nyquist_Steve%20Daulton_Crossfade%20clips_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Fcrossfadeclips.ny",
+        "title": "Crossfade clips"
+       },
+       {
+        "id": "command://effects/open/Effect_Nyquist_Steve%20Daulton_Crossfade%20tracks_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Fcrossfadetracks.ny",
+        "title": "Crossfade tracks"
+       },
+       {
+        "id": "command://effects/open/Effect_Nyquist_Steve%20Daulton_Studio%20fade%20out_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2FStudioFadeOut.ny",
+        "title": "Studio fade out"
+       }
+      ],
+      "title": "Fading"
+     },
+     {
+      "id": "title:Pitch and tempo",
+      "items": [
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Change%20pitch_Built-in%20Effect%3A%20Change%20pitch",
+        "title": "Change pitch"
+       },
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Paulstretch_Built-in%20Effect%3A%20Paulstretch",
+        "title": "Paulstretch"
+       },
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Sliding%20stretch_Built-in%20Effect%3A%20Sliding%20stretch",
+        "title": "Sliding stretch"
+       }
+      ],
+      "title": "Pitch and tempo"
+     },
+     {
+      "id": "title:EQ and filters",
+      "items": [
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Bass%20and%20Treble_Built-in%20Effect%3A%20Bass%20and%20Treble",
+        "title": "Bass and Treble"
+       },
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Filter%20Curve_Built-in%20Effect%3A%20Filter%20Curve",
+        "title": "Filter Curve EQ"
+       },
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Graphic%20EQ_Built-in%20Effect%3A%20Graphic%20EQ",
+        "title": "Graphic EQ"
+       },
+       {
+        "id": "command://effects/open/Effect_Nyquist_Dominic%20Mazzoni_High-pass%20filter_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Fhighpass.ny",
+        "title": "High-pass filter"
+       },
+       {
+        "id": "command://effects/open/Effect_Nyquist_Dominic%20Mazzoni_Low-pass%20filter_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Flowpass.ny",
+        "title": "Low-pass filter"
+       },
+       {
+        "id": "command://effects/open/Effect_Nyquist_Steve%20Daulton%20and%20Bill%20Wharrie_Notch%20filter_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Fnotch.ny",
+        "title": "Notch filter"
+       },
+       {
+        "id": "command://effects/open/Effect_Nyquist_Steve%20Daulton_Shelf%20filter_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2FShelfFilter.ny",
+        "title": "Shelf filter"
+       }
+      ],
+      "title": "EQ and filters"
+     },
+     {
+      "id": "title:Noise removal and repair",
+      "items": [
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Click%20removal_Built-in%20Effect%3A%20Click%20removal",
+        "title": "Click removal"
+       },
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Noise%20reduction_Built-in%20Effect%3A%20Noise%20reduction",
+        "title": "Noise reduction"
+       },
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Repair_Built-in%20Effect%3A%20Repair",
+        "title": "Repair"
+       },
+       {
+        "id": "command://effects/open/Effect_Nyquist_Benjamin%20Schwartz%20and%20Steve%20Daulton_Clip%20fix_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Fclipfix.ny",
+        "title": "Clip fix"
+       },
+       {
+        "id": "command://effects/open/Effect_Nyquist_Steve%20Daulton_Noise%20gate_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Fnoisegate.ny",
+        "title": "Noise gate"
+       }
+      ],
+      "title": "Noise removal and repair"
+     },
+     {
+      "id": "title:Delay and reverb",
+      "items": [
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Echo_Built-in%20Effect%3A%20Echo",
+        "title": "Echo"
+       },
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Reverb_Built-in%20Effect%3A%20Reverb",
+        "title": "Reverb"
+       },
+       {
+        "id": "command://effects/open/Effect_Nyquist_Steve%20Daulton_Delay_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Fdelay.ny",
+        "title": "Delay"
+       }
+      ],
+      "title": "Delay and reverb"
+     },
+     {
+      "id": "title:Distortion and modulation",
+      "items": [
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Distortion_Built-in%20Effect%3A%20Distortion",
+        "title": "Distortion"
+       },
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Phaser_Built-in%20Effect%3A%20Phaser",
+        "title": "Phaser"
+       },
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Wahwah_Built-in%20Effect%3A%20Wahwah",
+        "title": "Wahwah"
+       },
+       {
+        "id": "command://effects/open/Effect_Nyquist_Edgar-RFT%20and%20Steve%20Daulton_Vocoder_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Fvocoder.ny",
+        "title": "Vocoder"
+       },
+       {
+        "id": "command://effects/open/Effect_Nyquist_Steve%20Daulton_Tremolo_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Ftremolo.ny",
+        "title": "Tremolo"
+       }
+      ],
+      "title": "Distortion and modulation"
+     },
+     {
+      "id": "title:Special",
+      "items": [
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Invert_Built-in%20Effect%3A%20Invert",
+        "title": "Invert"
+       },
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Reverse_Built-in%20Effect%3A%20Reverse",
+        "title": "Reverse"
+       },
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Truncate%20silence_Built-in%20Effect%3A%20Truncate%20silence",
+        "title": "Truncate silence"
+       }
+      ],
+      "title": "Special"
+     },
+     {
+      "id": "title:Spectral tools",
+      "items": [
+       {
+        "id": "command://effects/open/Effect_Nyquist_Paul%20Licameli_Amplify%20selection%20center%20frequency_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2FSpectralEditParametricEQ.ny",
+        "title": "Amplify selection center frequency"
+       },
+       {
+        "id": "command://effects/open/Effect_Nyquist_Paul%20Licameli_Amplify%20selection_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2FSpectralEditShelves.ny",
+        "title": "Amplify selection"
+       },
+       {
+        "id": "command://effects/open/Effect_Nyquist_Paul%20Licameli_Delete%20selection%20center%20frequency_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2FSpectralEditMulti.ny",
+        "title": "Delete selection center frequency"
+       },
+       {
+        "id": "command://effects/open/Effect_Nyquist_Steve%20Daulton_Delete%20selection_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Fspectral-delete.ny",
+        "title": "Delete selection"
+       }
+      ],
+      "title": "Spectral tools"
+     },
+     {
+      "id": "title:Legacy",
+      "items": [
+       {
+        "id": "command://effects/open/Effect_Audacity_Audacity_Legacy%20Compressor_Built-in%20Effect%3A%20Legacy%20Compressor",
+        "title": "Legacy Compressor"
+       },
+       {
+        "id": "command://effects/open/Effect_Nyquist_Steve%20Daulton_Legacy%20limiter_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Flegacy-limiter.ny",
+        "title": "Legacy limiter"
+       }
+      ],
+      "title": "Legacy"
+     }
+    ],
+    "title": "Effect"
+   },
+   {
+    "id": "menu-analyze",
+    "items": [
+     {
+      "id": "command://effects/plugin-manager",
+      "title": "Plugin manager"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://effects/open/Effect_Nyquist_Built-in_Beat%20finder_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Fbeat.ny",
+      "title": "Beat finder"
+     },
+     {
+      "id": "command://effects/open/Effect_Nyquist_Steve%20Daulton_Label%20sounds_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Flabel-sounds.ny",
+      "title": "Label sounds"
+     },
+     {
+      "id": "command://effects/open/Effect_Nyquist_Steve%20Daulton_Measure%20RMS_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Frms.ny",
+      "title": "Measure RMS"
+     },
+     {
+      "id": "-"
+     }
+    ],
+    "title": "Analyze"
+   },
+   {
+    "id": "menu-tools",
+    "items": [
+     {
+      "id": "command://effects/plugin-manager",
+      "title": "Plugin manager"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://app/toggle-macro-manager-panel",
+      "title": "Macro manager"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://project/recovery",
+      "title": "Project recovery…"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://effects/open/Effect_Audacity_Audacity_Nyquist%20prompt_Built-in%20Effect%3A%20Nyquist%20prompt",
+      "title": "Nyquist prompt"
+     },
+     {
+      "id": "command://effects/open/Effect_Nyquist_Steve%20Daulton_Nyquist%20plugin%20installer_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Fnyquist-plug-in-installer.ny",
+      "title": "Nyquist plugin installer"
+     },
+     {
+      "id": "command://effects/open/Effect_Nyquist_Steve%20Daulton_Regular%20interval%20labels_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Fequalabel.ny",
+      "title": "Regular interval labels"
+     },
+     {
+      "id": "command://effects/open/Effect_Nyquist_Steve%20Daulton_Sample%20data%20export_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Fsample-data-export.ny",
+      "title": "Sample data export"
+     },
+     {
+      "id": "command://effects/open/Effect_Nyquist_Steve%20Daulton_Sample%20data%20Import_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Fsample-data-import.ny",
+      "title": "Sample data Import"
+     },
+     {
+      "id": "-"
+     }
+    ],
+    "title": "Tools"
+   },
+   {
+    "id": "menu-help",
+    "items": [
+     {
+      "id": "command://app/about",
+      "title": "About mixo…"
+     },
+     {
+      "id": "command://app/about-qt",
+      "title": "About Qt…"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://app/revert-factory",
+      "title": "Revert to factory settings"
+     }
+    ],
+    "title": "Help"
+   }
+  ]
+ },
+ "AudioSetupContextMenu": {
+  "items": [
+   {
+    "id": "hostMenu",
+    "title": "Host"
+   },
+   {
+    "id": "playbackDeviceMenu",
+    "title": "Playback device"
+   },
+   {
+    "id": "recordingDeviceMenu",
+    "title": "Recording device"
+   },
+   {
+    "id": "inputChannelsMenu",
+    "title": "Recording channels"
+   },
+   {
+    "id": "command://playback/rescan-devices",
+    "title": "Rescan audio devices"
+   },
+   {
+    "id": "command://app/audio-settings",
+    "title": "Audio settings"
+   }
+  ]
+ },
+ "CanvasContextMenu": {
+  "items": [
+   {
+    "id": "command://trackedit/paste-default",
+    "title": "Paste"
+   },
+   {
+    "id": "menu-paste-and",
+    "items": [
+     {
+      "id": "command://trackedit/paste-overlap",
+      "title": "Paste and overlap"
+     },
+     {
+      "id": "command://trackedit/paste-insert",
+      "title": "Paste and make room on this track"
+     },
+     {
+      "id": "command://trackedit/paste-insert-all-tracks-ripple",
+      "title": "Paste and make room on all tracks"
+     }
+    ],
+    "title": "Paste and…"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://trackedit/new-mono-track",
+    "title": "New mono track"
+   },
+   {
+    "id": "command://trackedit/new-stereo-track",
+    "title": "New stereo track"
+   },
+   {
+    "id": "command://trackedit/new-label-track",
+    "title": "New label track"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://trackedit/select-all",
+    "title": "Select all"
+   },
+   {
+    "id": "command://trackedit/clear-selection",
+    "title": "Clear selection"
+   }
+  ]
+ },
+ "ClipContextMenu": {
+  "items": [
+   {
+    "id": "command://trackedit/rename-item",
+    "title": "Rename clip"
+   },
+   {
+    "id": "colorMenu",
+    "items": [
+     {
+      "id": "command://trackedit/clip/change-color-auto",
+      "title": "Same as track color"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://trackedit/clip/change-color?colorindex=1",
+      "title": "Blue"
+     },
+     {
+      "id": "command://trackedit/clip/change-color?colorindex=2",
+      "title": "Violet"
+     },
+     {
+      "id": "command://trackedit/clip/change-color?colorindex=3",
+      "title": "Magenta"
+     },
+     {
+      "id": "command://trackedit/clip/change-color?colorindex=4",
+      "title": "Red"
+     },
+     {
+      "id": "command://trackedit/clip/change-color?colorindex=5",
+      "title": "Orange"
+     },
+     {
+      "id": "command://trackedit/clip/change-color?colorindex=6",
+      "title": "Yellow"
+     },
+     {
+      "id": "command://trackedit/clip/change-color?colorindex=7",
+      "title": "Green"
+     },
+     {
+      "id": "command://trackedit/clip/change-color?colorindex=8",
+      "title": "Turquoise"
+     },
+     {
+      "id": "command://trackedit/clip/change-color?colorindex=9",
+      "title": "Cyan"
+     }
+    ],
+    "title": "Clip color"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://trackedit/cut",
+    "title": "Cut"
+   },
+   {
+    "id": "command://trackedit/copy",
+    "title": "Copy"
+   },
+   {
+    "id": "command://trackedit/duplicate",
+    "title": "Duplicate"
+   },
+   {
+    "id": "command://trackedit/delete",
+    "title": "Delete"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "menu-cut-and",
+    "items": [
+     {
+      "id": "command://trackedit/cut-leave-gap",
+      "title": "Cut and leave gap"
+     },
+     {
+      "id": "command://trackedit/cut-per-track-ripple",
+      "title": "Cut and close gap on this track"
+     },
+     {
+      "id": "command://trackedit/cut-all-tracks-ripple",
+      "title": "Cut and close gap on all tracks"
+     }
+    ],
+    "title": "Cut and…"
+   },
+   {
+    "id": "menu-delete-and",
+    "items": [
+     {
+      "id": "command://trackedit/delete-leave-gap",
+      "title": "Delete and leave gap"
+     },
+     {
+      "id": "command://trackedit/delete-per-track-ripple",
+      "title": "Delete and close gap on this track"
+     },
+     {
+      "id": "command://trackedit/delete-all-tracks-ripple",
+      "title": "Delete and close gap on all tracks"
+     }
+    ],
+    "title": "Delete and…"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://projectscene/clip-edit-fades",
+    "title": "Edit fades"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://trackedit/split",
+    "title": "Split"
+   },
+   {
+    "id": "command://trackedit/disjoin",
+    "title": "Split at silences"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://trackedit/stretch-clip-to-match-tempo",
+    "title": "Stretch with tempo changes"
+   },
+   {
+    "id": "command://trackedit/clip-pitch-speed-open",
+    "title": "Open pitch and speed dialog"
+   },
+   {
+    "id": "command://trackedit/clip-reset-pitch-speed",
+    "title": "Reset pitch and speed"
+   },
+   {
+    "id": "command://trackedit/clip-render-pitch-speed",
+    "title": "Render pitch and speed"
+   }
+  ]
+ },
+ "EffectSaveContextMenu": {
+  "items": [
+   {
+    "id": "command://effects/presets/save",
+    "title": "Save"
+   },
+   {
+    "id": "command://effects/presets/save-as",
+    "title": "Save as…"
+   }
+  ]
+ },
+ "LabelContextMenu": {
+  "items": [
+   {
+    "id": "command://trackedit/rename-item",
+    "title": "Rename label"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://trackedit/cut",
+    "title": "Cut"
+   },
+   {
+    "id": "command://trackedit/copy",
+    "title": "Copy"
+   },
+   {
+    "id": "command://trackedit/delete",
+    "title": "Delete"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "menu-cut-and",
+    "items": [
+     {
+      "id": "command://trackedit/cut-leave-gap",
+      "title": "Cut and leave gap"
+     },
+     {
+      "id": "command://trackedit/cut-per-track-ripple",
+      "title": "Cut and close gap on this track"
+     },
+     {
+      "id": "command://trackedit/cut-all-tracks-ripple",
+      "title": "Cut and close gap on all tracks"
+     }
+    ],
+    "title": "Cut and…"
+   },
+   {
+    "id": "menu-paste-and",
+    "items": [
+     {
+      "id": "command://trackedit/paste-overlap",
+      "title": "Paste and overlap"
+     },
+     {
+      "id": "command://trackedit/paste-insert",
+      "title": "Paste and make room on this track"
+     },
+     {
+      "id": "command://trackedit/paste-insert-all-tracks-ripple",
+      "title": "Paste and make room on all tracks"
+     }
+    ],
+    "title": "Paste and…"
+   },
+   {
+    "id": "menu-delete-and",
+    "items": [
+     {
+      "id": "command://trackedit/delete-leave-gap",
+      "title": "Delete and leave gap"
+     },
+     {
+      "id": "command://trackedit/delete-per-track-ripple",
+      "title": "Delete and close gap on this track"
+     },
+     {
+      "id": "command://trackedit/delete-all-tracks-ripple",
+      "title": "Delete and close gap on all tracks"
+     }
+    ],
+    "title": "Delete and…"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://trackedit/group-items",
+    "title": "Group"
+   },
+   {
+    "id": "command://trackedit/ungroup-items",
+    "title": "Ungroup"
+   }
+  ]
+ },
+ "MultiClipContextMenu": {
+  "items": [
+   {
+    "id": "command://trackedit/cut",
+    "title": "Cut"
+   },
+   {
+    "id": "command://trackedit/copy",
+    "title": "Copy"
+   },
+   {
+    "id": "command://trackedit/delete",
+    "title": "Delete"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "menu-cut-and",
+    "items": [
+     {
+      "id": "command://trackedit/cut-leave-gap",
+      "title": "Cut and leave gap"
+     },
+     {
+      "id": "command://trackedit/cut-per-track-ripple",
+      "title": "Cut and close gap on this track"
+     },
+     {
+      "id": "command://trackedit/cut-all-tracks-ripple",
+      "title": "Cut and close gap on all tracks"
+     }
+    ],
+    "title": "Cut and…"
+   },
+   {
+    "id": "menu-delete-and",
+    "items": [
+     {
+      "id": "command://trackedit/delete-leave-gap",
+      "title": "Delete and leave gap"
+     },
+     {
+      "id": "command://trackedit/delete-per-track-ripple",
+      "title": "Delete and close gap on this track"
+     },
+     {
+      "id": "command://trackedit/delete-all-tracks-ripple",
+      "title": "Delete and close gap on all tracks"
+     }
+    ],
+    "title": "Delete and…"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://projectscene/clip-edit-fades",
+    "title": "Edit fades"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://trackedit/join",
+    "title": "Join"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://trackedit/group-items",
+    "title": "Group"
+   },
+   {
+    "id": "command://trackedit/ungroup-items",
+    "title": "Ungroup"
+   }
+  ]
+ },
+ "PlaybackToolBar": {
+  "items": [
+   {
+    "id": "command://playback/toggle-play-pause",
+    "title": "Play/Pause"
+   },
+   {
+    "id": "command://playback/stop",
+    "title": "Stop"
+   },
+   {
+    "id": "command://record/start",
+    "title": "Record"
+   },
+   {
+    "id": "command://playback/rewind-start",
+    "title": "Rewind to start"
+   },
+   {
+    "id": "command://playback/rewind-end",
+    "title": "Rewind to end"
+   },
+   {
+    "id": "command://playback/toggle-loop-region",
+    "title": "Loop playback"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://projectscene/toggle-clip-gain-automation",
+    "title": "Clip gain"
+   },
+   {
+    "id": "command://projectscene/toggle-split-tool",
+    "title": "Split tool"
+   },
+   {
+    "id": "command://trackedit/global-view-spectrogram",
+    "title": "Toggle spectral view"
+   },
+   {
+    "id": "command://projectscene/zoom-in",
+    "title": "Zoom in"
+   },
+   {
+    "id": "command://projectscene/zoom-out",
+    "title": "Zoom out"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://playback/time",
+    "title": "Timecode"
+   },
+   {
+    "id": "command://playback/speed",
+    "title": "Speed"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://projectscene/snap",
+    "title": "Snapping"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://record/level",
+    "title": "Record level"
+   }
+  ],
+  "toolbar": true
+ },
+ "PresetsContextMenu": {
+  "items": [
+   {
+    "id": "command://effects/presets/import",
+    "title": "Import…"
+   },
+   {
+    "id": "command://effects/presets/export",
+    "title": "Export…"
+   }
+  ]
+ },
+ "ProjectToolBar": {
+  "items": [
+   {
+    "id": "command://projectscene/audio-setup",
+    "title": "Audio setup"
+   }
+  ],
+  "toolbar": true
+ },
+ "RealtimeEffectListItemMenu": {
+  "items": [
+   {
+    "id": "realtimeeffect-remove",
+    "title": "Remove effect"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "title:Built-in",
+    "items": [
+     {
+      "id": "Effect_Audacity_Audacity_Bass and Treble_Built-in Effect: Bass and Treble",
+      "title": "Bass and Treble"
+     },
+     {
+      "id": "Effect_Audacity_Audacity_Compressor_Built-in Effect: Compressor",
+      "title": "Compressor"
+     },
+     {
+      "id": "Effect_Audacity_Audacity_Distortion_Built-in Effect: Distortion",
+      "title": "Distortion"
+     },
+     {
+      "id": "Effect_Audacity_Audacity_Limiter_Built-in Effect: Limiter",
+      "title": "Limiter"
+     },
+     {
+      "id": "Effect_Audacity_Audacity_Phaser_Built-in Effect: Phaser",
+      "title": "Phaser"
+     },
+     {
+      "id": "Effect_Audacity_Audacity_Reverb_Built-in Effect: Reverb",
+      "title": "Reverb"
+     },
+     {
+      "id": "Effect_Audacity_Audacity_Wahwah_Built-in Effect: Wahwah",
+      "title": "Wahwah"
+     }
+    ],
+    "title": "Built-in"
+   }
+  ]
+ },
+ "RecentProjectContextMenu": {
+  "items": [
+   {
+    "id": "recent-project-open",
+    "title": "Open"
+   },
+   {
+    "id": "project-show-in-folder",
+    "title": "Show in File Manager"
+   }
+  ]
+ },
+ "SelectionContextMenu": {
+  "items": [
+   {
+    "id": "command://trackedit/cut",
+    "title": "Cut"
+   },
+   {
+    "id": "command://trackedit/copy",
+    "title": "Copy"
+   },
+   {
+    "id": "command://trackedit/paste-default",
+    "title": "Paste"
+   },
+   {
+    "id": "command://trackedit/duplicate",
+    "title": "Duplicate"
+   },
+   {
+    "id": "command://trackedit/delete",
+    "title": "Delete"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "menu-cut-and",
+    "items": [
+     {
+      "id": "command://trackedit/cut-leave-gap",
+      "title": "Cut and leave gap"
+     },
+     {
+      "id": "command://trackedit/cut-per-clip-ripple",
+      "title": "Cut and close gap"
+     },
+     {
+      "id": "command://trackedit/cut-per-track-ripple",
+      "title": "Cut and close gap on this track"
+     },
+     {
+      "id": "command://trackedit/cut-all-tracks-ripple",
+      "title": "Cut and close gap on all tracks"
+     }
+    ],
+    "title": "Cut and…"
+   },
+   {
+    "id": "menu-paste-and",
+    "items": [
+     {
+      "id": "command://trackedit/paste-overlap",
+      "title": "Paste and overlap"
+     },
+     {
+      "id": "command://trackedit/paste-insert",
+      "title": "Paste and make room on this track"
+     },
+     {
+      "id": "command://trackedit/paste-insert-all-tracks-ripple",
+      "title": "Paste and make room on all tracks"
+     }
+    ],
+    "title": "Paste and…"
+   },
+   {
+    "id": "menu-delete-and",
+    "items": [
+     {
+      "id": "command://trackedit/delete-leave-gap",
+      "title": "Delete and leave gap"
+     },
+     {
+      "id": "command://trackedit/delete-per-clip-ripple",
+      "title": "Delete and close gap"
+     },
+     {
+      "id": "command://trackedit/delete-per-track-ripple",
+      "title": "Delete and close gap on this track"
+     },
+     {
+      "id": "command://trackedit/delete-all-tracks-ripple",
+      "title": "Delete and close gap on all tracks"
+     }
+    ],
+    "title": "Delete and…"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://trackedit/split",
+    "title": "Split"
+   },
+   {
+    "id": "command://trackedit/disjoin",
+    "title": "Split at silences"
+   },
+   {
+    "id": "command://trackedit/join",
+    "title": "Join"
+   }
+  ]
+ },
+ "TimelineContextMenu": {
+  "items": [
+   {
+    "id": "command://projectscene/minutes-seconds-ruler",
+    "title": "Minutes & seconds"
+   },
+   {
+    "id": "command://projectscene/beats-measures-ruler",
+    "title": "Beats & measures"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://projectscene/toggle-update-display-while-playing",
+    "title": "Update display while playing"
+   },
+   {
+    "id": "command://projectscene/toggle-pinned-play-head",
+    "title": "Pinned playhead"
+   },
+   {
+    "id": "command://projectscene/toggle-playback-on-ruler-click",
+    "title": "Click ruler to start playback"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://playback/toggle-loop-region",
+    "title": "Loop playback"
+   },
+   {
+    "id": "command://playback/clear-loop-region",
+    "title": "Clear loop region"
+   },
+   {
+    "id": "command://playback/set-loop-region-to-selection",
+    "title": "Set loop region to selection"
+   },
+   {
+    "id": "command://playback/set-selection-to-loop",
+    "title": "Set selection to loop"
+   },
+   {
+    "id": "command://playback/toggle-selection-follows-loop-region",
+    "title": "Creating a loop also selects audio"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://projectscene/toggle-vertical-rulers",
+    "title": "Show vertical rulers"
+   }
+  ]
+ },
+ "TrackContextMenu": {
+  "items": [
+   {
+    "id": "track-rename",
+    "title": "Rename"
+   },
+   {
+    "id": "command://trackedit/track-duplicate",
+    "title": "Duplicate"
+   },
+   {
+    "id": "command://trackedit/track-delete",
+    "title": "Delete"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "title:Move track",
+    "items": [
+     {
+      "id": "command://trackedit/track-move-up",
+      "title": "Move track up"
+     },
+     {
+      "id": "command://trackedit/track-move-down",
+      "title": "Move track down"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://trackedit/track-move-top",
+      "title": "Move track to top"
+     },
+     {
+      "id": "command://trackedit/track-move-bottom",
+      "title": "Move track to bottom"
+     }
+    ],
+    "title": "Move track"
+   },
+   {
+    "id": "trackColorMenu",
+    "items": [
+     {
+      "id": "command://trackedit/track/change-color?colorindex=1",
+      "title": "Blue"
+     },
+     {
+      "id": "command://trackedit/track/change-color?colorindex=2",
+      "title": "Violet"
+     },
+     {
+      "id": "command://trackedit/track/change-color?colorindex=3",
+      "title": "Magenta"
+     },
+     {
+      "id": "command://trackedit/track/change-color?colorindex=4",
+      "title": "Red"
+     },
+     {
+      "id": "command://trackedit/track/change-color?colorindex=5",
+      "title": "Orange"
+     },
+     {
+      "id": "command://trackedit/track/change-color?colorindex=6",
+      "title": "Yellow"
+     },
+     {
+      "id": "command://trackedit/track/change-color?colorindex=7",
+      "title": "Green"
+     },
+     {
+      "id": "command://trackedit/track/change-color?colorindex=8",
+      "title": "Turquoise"
+     },
+     {
+      "id": "command://trackedit/track/change-color?colorindex=9",
+      "title": "Cyan"
+     }
+    ],
+    "title": "Track color"
+   },
+   {
+    "id": "title:Track height",
+    "items": [
+     {
+      "id": "command://projectscene/collapse-tracks",
+      "title": "Collapse"
+     },
+     {
+      "id": "command://projectscene/expand-tracks",
+      "title": "Expand"
+     },
+     {
+      "id": "command://projectscene/fit-tracks-to-height",
+      "title": "Fit to height"
+     },
+     {
+      "id": "-"
+     },
+     {
+      "id": "command://projectscene/reset-track-height",
+      "title": "Reset height"
+     }
+    ],
+    "title": "Track height"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://project/export-labels",
+    "title": "Export labels"
+   }
+  ]
+ },
+ "TrackSpectrogramContextMenu": {
+  "items": [
+   {
+    "id": "command://effects/open/Effect_Nyquist_Steve%20Daulton_Delete%20selection_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2Fspectral-delete.ny",
+    "title": "Delete selection"
+   },
+   {
+    "id": "command://effects/open/Effect_Nyquist_Paul%20Licameli_Delete%20selection%20center%20frequency_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2FSpectralEditMulti.ny",
+    "title": "Delete selection center frequency"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://effects/open/Effect_Nyquist_Paul%20Licameli_Amplify%20selection_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2FSpectralEditShelves.ny",
+    "title": "Amplify selection"
+   },
+   {
+    "id": "command://effects/open/Effect_Nyquist_Paul%20Licameli_Amplify%20selection%20center%20frequency_%24%7BINSTALL%5C_ROOT%7D%2Fshare%2Fmixo%2Fnyquist-plug-ins%2FSpectralEditParametricEQ.ny",
+    "title": "Amplify selection center frequency"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://spectrogram/track-settings",
+    "title": "Spectrogram settings…"
+   }
+  ]
+ },
+ "TracksPanelContextMenu": {
+  "items": [
+   {
+    "id": "title:Add track",
+    "items": [
+     {
+      "id": "command://trackedit/new-mono-track",
+      "title": "Mono"
+     },
+     {
+      "id": "command://trackedit/new-stereo-track",
+      "title": "Stereo"
+     },
+     {
+      "id": "command://trackedit/new-label-track",
+      "title": "Label"
+     }
+    ],
+    "title": "Add track"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://projectscene/collapse-all-tracks",
+    "title": "Collapse all tracks"
+   },
+   {
+    "id": "command://projectscene/expand-all-tracks",
+    "title": "Expand collapsed tracks"
+   },
+   {
+    "id": "command://projectscene/fit-all-tracks-to-height",
+    "title": "Fit tracks to height"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://projectscene/reset-all-track-heights",
+    "title": "Reset all track heights"
+   }
+  ]
+ },
+ "UndoRedoToolBar": {
+  "items": [
+   {
+    "id": "command://trackedit/undo",
+    "title": "Undo"
+   },
+   {
+    "id": "command://trackedit/redo",
+    "title": "Redo"
+   }
+  ],
+  "toolbar": true
+ },
+ "WorkspacesMenu": {
+  "items": [
+   {
+    "id": "command://workspace/select?name=Classic",
+    "title": "Classic"
+   },
+   {
+    "id": "command://workspace/select?name=Music",
+    "title": "Music"
+   },
+   {
+    "id": "command://workspace/select?name=Modern",
+    "title": "Modern"
+   },
+   {
+    "id": "-"
+   },
+   {
+    "id": "command://workspace/configure",
+    "title": "Edit workspaces…"
+   },
+   {
+    "id": "command://workspace/create",
+    "title": "Create new workspace"
+   }
+  ]
+ },
+ "WorkspacesToolBar": {
+  "items": [
+   {
+    "id": "workspaces"
+   }
+  ],
+  "toolbar": true
+ }
+}

@@ -16,6 +16,8 @@ using namespace muse::rcommand;
 
 namespace {
 const QString SHOW_IN_FOLDER_ITEM_ID("project-show-in-folder");
+//! NOTE The same for every project, so that the menu can be customized
+const QString OPEN_ITEM_ID("recent-project-open");
 
 muse::TranslatableString showInFolderTitle()
 {
@@ -54,6 +56,7 @@ void RecentProjectContextMenuModel::load()
             { PROJECT_DISPLAY_NAME_PARAM, muse::Val(m_displayNameOverride) },
         });
     }
+    openItem->setId(OPEN_ITEM_ID);
     openItem->setTitle(muse::TranslatableString("action", "Open"));
 
     muse::uicomponents::MenuItemList items = { openItem };

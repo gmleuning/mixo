@@ -75,7 +75,7 @@ static QColor colorFromText(QString text)
 }
 
 ColorsPreferencesModel::ColorsPreferencesModel(QObject* parent)
-    : QAbstractListModel(parent), muse::Contextable(muse::iocCtxForQmlObject(this))
+    : RowsListModel(parent), muse::Contextable(muse::iocCtxForQmlObject(this))
 {
 }
 
@@ -133,8 +133,7 @@ void ColorsPreferencesModel::loadGroups()
 
 void ColorsPreferencesModel::updateRows()
 {
-    beginResetModel();
-    m_rows.clear();
+    QList<Row> visibleRows;
 
     const QStringList words = m_searchText.toLower().split(' ', Qt::SkipEmptyParts);
     const QVariantMap& extra = uiConfiguration()->currentTheme().extra;
@@ -156,11 +155,11 @@ void ColorsPreferencesModel::updateRows()
             }
         }
         if (!rows.isEmpty()) {
-            m_rows << Row { QString(), group.title, true } << rows;
+            visibleRows << Row { QString(), group.title, true } << rows;
         }
     }
 
-    endResetModel();
+    replaceRows(m_rows, visibleRows, [](const Row& a, const Row& b) { return a.key == b.key && a.title == b.title; });
 }
 
 QVariant ColorsPreferencesModel::value(const QString& key) const

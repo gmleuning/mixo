@@ -89,8 +89,9 @@ Item {
             id: controlComp
 
             StyledToolBarItem {
-                width: 28
-                height: width
+                //! NOTE A command without an icon shows its name
+                width: text ? Math.max(height, implicitWidth) : height
+                height: 28
 
                 backgroundRadius: 0
                 iconFont: ui.theme.iconsFont
@@ -104,8 +105,9 @@ Item {
             id: projectControlComp
 
             StyledToolBarItem {
-                width: 28
-                height: width
+                //! NOTE A command without an icon shows its name
+                width: text ? Math.max(height, implicitWidth) : height
+                height: 28
 
                 backgroundRadius: 0
                 iconFont: ui.theme.iconsFont

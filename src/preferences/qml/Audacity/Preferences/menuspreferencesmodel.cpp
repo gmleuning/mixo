@@ -15,7 +15,7 @@ using namespace muse::ui;
 static const QString APP_MENU("AppMenu");
 
 MenusPreferencesModel::MenusPreferencesModel(QObject* parent)
-    : QAbstractListModel(parent)
+    : RowsListModel(parent)
 {
 }
 
@@ -195,10 +195,10 @@ void MenusPreferencesModel::updateRows()
         currentPosition = row->parentKey.isEmpty() ? -1 : row->position;
     }
 
-    beginResetModel();
-    m_rows = rows;
     m_currentRow = -1;
-    endResetModel();
+    replaceRows(m_rows, rows, [](const Row& a, const Row& b) {
+        return a.modelId == b.modelId && a.parentKey == b.parentKey && a.menuKey == b.menuKey && a.id == b.id;
+    });
 
     if (!currentKey.isEmpty()) {
         select(currentKey, currentPosition);

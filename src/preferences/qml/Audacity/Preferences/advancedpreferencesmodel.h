@@ -3,14 +3,15 @@
  */
 #pragma once
 
-#include <QAbstractListModel>
 #include <QtQml/qqmlregistration.h>
 
 #include "framework/global/settings.h"
 
+#include "rowslistmodel.h"
+
 namespace au::appshell {
 //! NOTE Every value the program keeps, by its real name: also the ones that no settings page shows
-class AdvancedPreferencesModel : public QAbstractListModel
+class AdvancedPreferencesModel : public RowsListModel
 {
     Q_OBJECT
     QML_ELEMENT
