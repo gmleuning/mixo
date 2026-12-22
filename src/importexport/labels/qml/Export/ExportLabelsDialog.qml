@@ -150,7 +150,7 @@ StyledDialogView {
 
                     pickerType: FilePicker.PickerType.Directory
                     pathFieldWidth: prv.dropdownWidth
-                    buttonWidth: fileSection.width - prv.labelColumnWidth - parent.spacing - pathFieldWidth - spacing
+                    buttonWidth: fileSection.availableWidth - prv.labelColumnWidth - parent.spacing - pathFieldWidth - spacing
                     spacing: 8
 
                     buttonType: FlatButton.Horizontal

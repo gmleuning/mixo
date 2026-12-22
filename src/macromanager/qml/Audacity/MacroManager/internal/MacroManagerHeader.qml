@@ -30,7 +30,6 @@ Rectangle {
         readonly property int buttonsSpacing: 4
         readonly property int buttonVerticalMargin: 8
         readonly property int newMacroButtonMargins: 8
-        readonly property int newMacroButtonSpacing: 6
     }
 
     RowLayout {
@@ -63,7 +62,6 @@ Rectangle {
                 icon: IconCode.PLUS
                 text: qsTrc("macromanager", "New macro")
                 orientation: Qt.Horizontal
-                accentButton: true
 
                 buttonType: FlatButton.Horizontal
                 margins: prv.newMacroButtonMargins
@@ -71,23 +69,6 @@ Rectangle {
                 navigation.panel: root.navigationPanel
                 navigation.order: root.navigationOrderStart
                 navigation.name: "NewMacro"
-
-                contentItem: RowLayout {
-                    spacing: prv.newMacroButtonSpacing
-
-                    StyledIconLabel {
-                        Layout.alignment: Qt.AlignVCenter
-                        iconCode: newMacroButton.icon
-                        font: newMacroButton.iconFont
-                        color: newMacroButton.iconColor
-                    }
-
-                    StyledTextLabel {
-                        Layout.alignment: Qt.AlignVCenter
-                        text: newMacroButton.text
-                        font: newMacroButton.textFont
-                    }
-                }
 
                 onClicked: {
                     root.newMacroRequested()
