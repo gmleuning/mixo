@@ -20,7 +20,7 @@ StyledDialogView {
     contentWidth: width
     contentHeight: okButtonRow.y + okButtonRow.height
 
-    title: qsTrc("trackedit/preferences", "Delete preference")
+    title: qsTrc("trackedit/preferences", "Delete behavior")
 
     NavigationPanel {
         id: navigationPanel
@@ -54,7 +54,7 @@ StyledDialogView {
             horizontalAlignment: Text.AlignLeft
 
             text: {
-                const editingPrefsLink = '<a href="command://app/editing-preferences">%1</a>'.arg(qsTrc("trackedit/preferences", "Preferences"))
+                const editingPrefsLink = '<a href="command://app/editing-preferences">%1</a>'.arg(qsTrc("trackedit/preferences", "Settings"))
                 const line1 = qsTrc("trackedit/preferences", "You can change this at any time in %1.").arg(editingPrefsLink)
 
                 const shortcutsPrefsLink = '<a href="command://app/shortcuts-preferences">%1</a>'.arg(qsTrc("trackedit/preferences", "Shortcuts"))

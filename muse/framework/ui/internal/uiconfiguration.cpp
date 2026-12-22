@@ -20,6 +20,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <algorithm>
+
 #include <QFontDatabase>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -544,7 +546,53 @@ void UiConfiguration::setCurrentThemeStyleValue(ThemeStyleKey key, const Val& va
         value = color.isValid() ? QVariant(color) : value;
     }
 
+    if (key == ACCENT_COLOR) {
+        setThemeValues(accentValues(value.value<QColor>()));
+        return;
+    }
+
     setThemeValue(THEME_KEYS.value(key), value);
+}
+
+//! The accent and the colors that go with it: links, focus, marked icons.
+//! They follow as long as the user has not given them a color of their own on the "Colors" page
+QVariantMap UiConfiguration::accentValues(const QColor& accent) const
+{
+    static const QStringList FOLLOWERS {
+        "link_color", "focus_color", "focus_state_color", "icon_accent_color",
+        "marquee_selection_color", "guideline_snap_enabled_color", "progress_indicator_color"
+    };
+
+    const QString accentKey = THEME_KEYS.value(ACCENT_COLOR);
+    const QVariantMap& current = currentTheme().extra;
+    const QVariantMap standard = makeTheme(currentTheme().codeKey, {}).extra;
+    const QColor standardAccent = standard.value(accentKey).value<QColor>();
+    const QColor currentAccent = current.value(accentKey).value<QColor>();
+
+    //! NOTE In the dark theme some of them are a little lighter than the accent, keep that difference
+    auto derive = [&](const QString& key, const QColor& from) {
+        const QColor standardColor = standard.value(key).value<QColor>();
+        if (from == standardAccent) {
+            return standardColor;
+        }
+        const float lightness = from.lightnessF() + standardColor.lightnessF() - standardAccent.lightnessF();
+        return QColor::fromHslF(std::max(0.0F, from.hslHueF()), from.hslSaturationF(),
+                                std::clamp(lightness, 0.0F, 1.0F), standardColor.alphaF()).toRgb();
+    };
+
+    QVariantMap values { { accentKey, accent } };
+    for (const QString& key : FOLLOWERS) {
+        if (!standard.contains(key)) {
+            continue;
+        }
+        const bool follows = !isThemeValueModified(key)
+                             || colorToHex(current.value(key).value<QColor>()) == colorToHex(derive(key, currentAccent));
+        if (follows) {
+            values[key] = derive(key, accent);
+        }
+    }
+
+    return values;
 }
 
 muse::async::Notification UiConfiguration::currentThemeChanged() const

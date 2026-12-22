@@ -3,7 +3,6 @@
  */
 #pragma once
 
-#include <QAbstractListModel>
 #include <QSet>
 #include <QtQml/qqmlregistration.h>
 
@@ -13,9 +12,11 @@
 #include "framework/shortcuts_v2/icommandshortcutsregister.h"
 #include "framework/ui/iuicustomization.h"
 
+#include "rowslistmodel.h"
+
 namespace au::appshell {
 //! NOTE All menus and toolbars of the program as one tree, shown as a list of indented rows
-class MenusPreferencesModel : public QAbstractListModel, public muse::async::Asyncable
+class MenusPreferencesModel : public RowsListModel, public muse::async::Asyncable
 {
     Q_OBJECT
     QML_ELEMENT

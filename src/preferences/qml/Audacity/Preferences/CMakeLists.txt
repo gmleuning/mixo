@@ -47,6 +47,7 @@ qt_add_qml_module(preferences_qml
         rawsettingsmodel.h
         recordingpreferencesmodel.cpp
         recordingpreferencesmodel.h
+        rowslistmodel.h
         trackspreferencesmodel.cpp
         trackspreferencesmodel.h
         updatepreferencesmodel.cpp

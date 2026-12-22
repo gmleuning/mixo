@@ -3,7 +3,6 @@
  */
 #pragma once
 
-#include <QAbstractListModel>
 #include <QtQml/qqmlregistration.h>
 
 #include "framework/global/async/asyncable.h"
@@ -11,10 +10,12 @@
 #include "framework/rcommand/icommandsregister.h"
 #include "framework/ui/iuicustomization.h"
 
+#include "rowslistmodel.h"
+
 namespace au::appshell {
 //! NOTE What can be put into the archive: whole aspects of the program (see configs/archive_aspects.json),
 //! panels, settings pages, and every single menu, command and button.
-class ArchivePreferencesModel : public QAbstractListModel, public muse::async::Asyncable
+class ArchivePreferencesModel : public RowsListModel, public muse::async::Asyncable
 {
     Q_OBJECT
     QML_ELEMENT

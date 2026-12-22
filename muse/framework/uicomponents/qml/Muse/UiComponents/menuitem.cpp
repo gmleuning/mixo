@@ -80,7 +80,7 @@ QString MenuItem::commandCustomizationId(const std::string& intent, const rcomma
 {
     //! NOTE These say where the menu was opened, not which item it is: what is done to the item of one clip is meant for all of them
     static const std::set<std::string> placeParams {
-        "trackId", "trackIds", "clipId", "labelId", "instanceId", "projectId", "audioId", "snapshotId"
+        "trackId", "trackIds", "clipId", "labelId", "instanceId", "presetId", "projectId", "audioId", "snapshotId"
     };
 
     rcommand::Params ownParams;
@@ -102,7 +102,9 @@ QString MenuItem::commandCustomizationId(const std::string& intent, const rcomma
 QString MenuItem::customizationId() const
 {
     if (muse::strings::startsWith(m_intent, "command://")) {
-        return commandCustomizationId(m_intent, m_params);
+        //! NOTE An item that got an id of its own differs from others with the same command by that: "Rename clip" and "Rename label"
+        const bool hasOwnId = !m_id.isEmpty() && m_id != QString::fromStdString(m_intent);
+        return hasOwnId ? m_id : commandCustomizationId(m_intent, m_params);
     }
 
     if (!m_id.isEmpty()) {

@@ -1069,7 +1069,7 @@ RetVal<io::path_t> ProjectActionsController::askFallbackTemporaryDir() const
 
     const std::string title = muse::trc("project", "Could not create a new project");
     const std::string text = muse::mtrc("project", "The temporary files location is not accessible: %1\n\n"
-                                                   "Use the default location instead? It can be changed later in Preferences.")
+                                                   "Use the default location instead? It can be changed later in Settings.")
                              .arg(io::toNativeSeparators(configuration()->temporaryDir()).toString()).toStdString();
     const IInteractive::Result result = interactive()->warningSync(title, text, buttons, useDefaultButton,
                                                                    { IInteractive::Option::WithIcon }, title);

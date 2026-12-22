@@ -3,7 +3,6 @@
  */
 #pragma once
 
-#include <QAbstractListModel>
 #include <QtQml/qqmlregistration.h>
 
 #include "framework/global/async/asyncable.h"
@@ -13,9 +12,11 @@
 #include "framework/interactive/iinteractive.h"
 #include "framework/ui/iuiconfiguration.h"
 
+#include "rowslistmodel.h"
+
 namespace au::appshell {
 //! NOTE Every value of the current theme's .cfg file. A key that is added there shows up here by itself.
-class ColorsPreferencesModel : public QAbstractListModel, public muse::Contextable, public muse::async::Asyncable
+class ColorsPreferencesModel : public RowsListModel, public muse::Contextable, public muse::async::Asyncable
 {
     Q_OBJECT
     QML_ELEMENT

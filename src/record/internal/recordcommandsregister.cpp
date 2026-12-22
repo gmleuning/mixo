@@ -42,7 +42,7 @@ const std::vector<CommandInfo> s_commandInfos = {
         TranslatableString("command", "Record (second choice)"),
         //: Command description: shown as a tooltip; can be a full sentence
         TranslatableString("command_description",
-                           "Record on a new track, or on the current track when “Record on a new track” is turned on in Preferences"),
+                           "Record on a new track, or on the current track when “Record on a new track” is turned on in Settings"),
         InputSchema(),
         Decoration(),
         Availability::UI

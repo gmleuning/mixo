@@ -25,7 +25,7 @@ using namespace muse::ui;
 static const QString ASPECTS_PATH(":/configs/archive_aspects.json");
 
 ArchivePreferencesModel::ArchivePreferencesModel(QObject* parent)
-    : QAbstractListModel(parent)
+    : RowsListModel(parent)
 {
 }
 
@@ -180,8 +180,7 @@ void ArchivePreferencesModel::updateRows()
 {
     const QStringList words = m_searchText.toLower().split(' ', Qt::SkipEmptyParts);
 
-    beginResetModel();
-    m_rows.clear();
+    QList<Row> visibleRows;
     for (const Section& section : m_sections) {
         QList<Row> rows;
         for (const Row& row : section.rows) {
@@ -194,10 +193,11 @@ void ArchivePreferencesModel::updateRows()
             }
         }
         if (!rows.isEmpty()) {
-            m_rows << Row { section.title, QString(), {} } << rows;
+            visibleRows << Row { section.title, QString(), {} } << rows;
         }
     }
-    endResetModel();
+
+    replaceRows(m_rows, visibleRows, [](const Row& a, const Row& b) { return a.title == b.title && a.keys == b.keys; });
 }
 
 int ArchivePreferencesModel::archivedCount(const Row& row) const

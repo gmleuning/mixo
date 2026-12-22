@@ -29,7 +29,7 @@ static QString typeName(Val::Type type)
 }
 
 AdvancedPreferencesModel::AdvancedPreferencesModel(QObject* parent)
-    : QAbstractListModel(parent)
+    : RowsListModel(parent)
 {
 }
 
@@ -120,14 +120,13 @@ void AdvancedPreferencesModel::updateRows()
         return std::all_of(words.begin(), words.end(), [&haystack](const QString& w) { return haystack.contains(w); });
     };
 
-    beginResetModel();
-    m_rows.clear();
+    QList<Row> visibleRows;
 
     const Settings::Items& items = settings()->items();
     for (const auto& [key, item] : items) {
         if ((!m_onlyModified || isModified(item)) && matches(item)) {
             const Val::Type type = item.defaultValue.isNull() ? item.value.type() : item.defaultValue.type();
-            m_rows << Row { item, false, type };
+            visibleRows << Row { item, false, type };
         }
     }
 
@@ -139,13 +138,14 @@ void AdvancedPreferencesModel::updateRows()
             Settings::Item item;
             item.key = key;
             if (matches(item)) {
-                m_rows << Row { item, true, type };
+                visibleRows << Row { item, true, type };
             }
         }
-        std::stable_sort(m_rows.begin(), m_rows.end(), [](const Row& a, const Row& b) { return a.item.key.key < b.item.key.key; });
+        std::stable_sort(visibleRows.begin(), visibleRows.end(),
+                         [](const Row& a, const Row& b) { return a.item.key.key < b.item.key.key; });
     }
 
-    endResetModel();
+    replaceRows(m_rows, visibleRows, [](const Row& a, const Row& b) { return a.item.key == b.item.key; });
 }
 
 QVariant AdvancedPreferencesModel::data(const QModelIndex& index, int role) const

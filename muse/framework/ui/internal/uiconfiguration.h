@@ -132,6 +132,7 @@ private:
 
     ThemeCode currentThemeCodeKey() const;
     ThemeInfo makeTheme(const ThemeCode& codeKey, const QJsonObject& overrides) const;
+    QVariantMap accentValues(const QColor& accent) const;
 
     QJsonObject themeOverrides() const;
     void writeThemeOverrides(const QJsonObject& overrides);
