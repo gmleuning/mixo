@@ -158,6 +158,31 @@ void StartupScenario::runAfterSplashScreen()
         effectsProviderInitializer()->callAfterSplashScreen();
 
         onStartupPageOpened(modeType);
+        warnAboutInterfaceFiles();
+    });
+}
+
+//! The interface files changed in the settings can't be used
+void StartupScenario::warnAboutInterfaceFiles()
+{
+    const QString error = qmlOverrides()->startupError();
+    if (error.isEmpty() || !multiwindowsProvider()->isFirstWindow()) {
+        return;
+    }
+
+    static constexpr int SHOW_BUTTON = static_cast<int>(IInteractive::Button::CustomButton) + 1;
+    const IInteractive::ButtonDatas buttons {
+        interactive()->buttonData(IInteractive::Button::Close),
+        IInteractive::ButtonData(SHOW_BUTTON, muse::trc("appshell", "Show the interface source"), true)
+    };
+    interactive()->warning(muse::trc("appshell", "Your changes to the interface are not in use"),
+                           IInteractive::Text(muse::trc("appshell", "The program could not start with them, so it shows its original interface. "
+                                                                    "They are kept and can be corrected in the settings.")
+                                              + "\n\n" + error.toStdString()), buttons, SHOW_BUTTON)
+    .onResolve(this, [this](const IInteractive::Result& result) {
+        if (result.isButton(SHOW_BUTTON)) {
+            commandDispatcher()->dispatch(APP_ADVANCED_PREFERENCES_COMMAND);
+        }
     });
 }
 

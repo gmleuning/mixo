@@ -36,6 +36,8 @@ public:
     void suspend() override;
 
     void install(QQmlEngine* engine) override;
+    bool giveUp(QQmlEngine* engine, const QString& error) override;
+    QString startupError() const override;
     void confirmStartup() override;
 
 private:
@@ -45,6 +47,7 @@ private:
     public:
         Interceptor(const QString& folder, const QStringList& files);
         QUrl intercept(const QUrl& path, DataType type) override;
+        QString folderUrl() const { return m_folderUrl; }
 
     private:
         QString m_folderUrl;
@@ -54,8 +57,10 @@ private:
     QString filePath(const QString& file) const;
     QString markerPath() const;
     QStringList overriddenFiles() const;
+    QString prepareFilesInUse(const QStringList& overridden) const;
 
     bool m_isSuspended = false;
+    QString m_startupError;
     std::unique_ptr<Interceptor> m_interceptor;
 };
 }

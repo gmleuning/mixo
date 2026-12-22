@@ -8,9 +8,12 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QJSEngine>
+#include <QMap>
 #include <QQmlComponent>
 #include <QQmlEngine>
+#include <QRegularExpression>
 #include <QSaveFile>
+#include <QSet>
 
 #include "global/translation.h"
 
@@ -109,6 +112,10 @@ void QmlOverrides::init()
     if (QFile::exists(markerPath())) {
         LOGW() << "The program didn't start the last time with the files from " << folder() << ", starting without them";
         m_isSuspended = true;
+        m_startupError = readText(markerPath()).trimmed();
+        if (m_startupError.isEmpty()) {
+            m_startupError = muse::qtrc("ui", "The program ended before its window was there.");
+        }
     }
 }
 
@@ -258,6 +265,64 @@ bool QmlOverrides::isSuspended() const
 void QmlOverrides::suspend()
 {
     m_isSuspended = !overriddenFiles().isEmpty();
+    m_startupError.clear();
+}
+
+QString QmlOverrides::startupError() const
+{
+    return m_startupError;
+}
+
+//! Qt looks on the disk for the types that a file on the disk uses, before it asks the interceptor where they are.
+//! So the overrides are used from a folder of their own, where all their neighbours exist too, but empty:
+//! what is in them still comes from inside the program.
+QString QmlOverrides::prepareFilesInUse(const QStringList& overridden) const
+{
+    static const auto moduleOf = [](const QString& file) {
+        const bool hasPrefix = file.startsWith("Audacity/") || file.startsWith("Muse/");
+        return file.section('/', 0, hasPrefix ? 1 : 0);
+    };
+
+    const QString root = QDir::cleanPath(globalConfiguration()->userAppDataPath().toQString() + "/override_in_use");
+
+    QMap<QString, QByteArray> wanted;
+    QSet<QString> modules;
+    for (const QString& file : overridden) {
+        wanted.insert(file, readText(filePath(file)).toUtf8());
+        modules.insert(moduleOf(file));
+    }
+    for (const QString& file : files()) {
+        if (modules.contains(moduleOf(file)) && !wanted.contains(file)) {
+            wanted.insert(file, QByteArray());
+        }
+    }
+
+    //! NOTE Another instance of the program can be using the folder, so what is right is left alone
+    QStringList unwanted;
+    QDirIterator it(root, QDir::Files, QDirIterator::Subdirectories);
+    while (it.hasNext()) {
+        const QString path = it.next();
+        if (!wanted.contains(path.mid(root.size() + 1))) {
+            unwanted << path;
+        }
+    }
+    for (const QString& path : unwanted) {
+        QFile::remove(path);
+    }
+
+    for (auto file = wanted.cbegin(); file != wanted.cend(); ++file) {
+        const QString path = root + '/' + file.key();
+        if (QFileInfo::exists(path) && readText(path).toUtf8() == file.value()) {
+            continue;
+        }
+        QDir().mkpath(QFileInfo(path).absolutePath());
+        QFile out(path);
+        if (!out.open(QIODevice::WriteOnly) || out.write(file.value()) != file.value().size()) {
+            LOGE() << "Couldn't write " << path;
+        }
+    }
+
+    return root;
 }
 
 void QmlOverrides::install(QQmlEngine* engine)
@@ -273,7 +338,7 @@ void QmlOverrides::install(QQmlEngine* engine)
         }
 
         LOGI() << "Using " << files.size() << " files from " << folder();
-        m_interceptor = std::make_unique<Interceptor>(QDir::cleanPath(folder().toQString()), files);
+        m_interceptor = std::make_unique<Interceptor>(prepareFilesInUse(files), files);
 
         QFile marker(markerPath());
         if (!marker.open(QIODevice::WriteOnly)) {
@@ -282,6 +347,31 @@ void QmlOverrides::install(QQmlEngine* engine)
     }
 
     engine->addUrlInterceptor(m_interceptor.get());
+}
+
+bool QmlOverrides::giveUp(QQmlEngine* engine, const QString& error)
+{
+    if (m_isSuspended || !m_interceptor) {
+        return false;
+    }
+
+    LOGE() << "The interface can't be loaded with the files from " << folder() << ", going on without them: " << error;
+
+    engine->removeUrlInterceptor(m_interceptor.get());
+    engine->clearComponentCache();
+    m_isSuspended = true;
+
+    //! NOTE Every file that uses the one with the mistake is reported too, the cause comes last
+    m_startupError = error.trimmed().section('\n', -1);
+    static const QRegularExpression programUrl("^qrc:/(qt/qml/|qml/)?");
+    m_startupError.remove(m_interceptor->folderUrl());
+    m_startupError.remove(programUrl);
+
+    QFile marker(markerPath());
+    if (marker.open(QIODevice::WriteOnly)) {
+        marker.write(m_startupError.toUtf8());
+    }
+    return true;
 }
 
 void QmlOverrides::confirmStartup()

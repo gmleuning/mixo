@@ -5,6 +5,8 @@
 
 #include <algorithm>
 
+#include <QRegularExpression>
+
 using namespace au::appshell;
 
 InterfaceSourceModel::InterfaceSourceModel(QObject* parent)
@@ -100,6 +102,21 @@ void InterfaceSourceModel::open(int row)
     }
 }
 
+int InterfaceSourceModel::openStartupError()
+{
+    setOnlyChanged(true);
+
+    static const QRegularExpression place("^(.+\\.qml):(\\d+)");
+    const QRegularExpressionMatch match = place.match(startupError());
+    const int row = match.hasMatch() ? m_rows.indexOf(match.captured(1)) : -1;
+    if (row < 0) {
+        open(0);
+        return 0;
+    }
+    open(row);
+    return match.captured(2).toInt();
+}
+
 QString InterfaceSourceModel::currentText() const
 {
     return m_currentFile.isEmpty() ? QString() : overrides()->text(m_currentFile);
@@ -192,6 +209,11 @@ bool InterfaceSourceModel::isRestartNeeded() const
 bool InterfaceSourceModel::isSuspended() const
 {
     return overrides()->isSuspended();
+}
+
+QString InterfaceSourceModel::startupError() const
+{
+    return overrides()->startupError();
 }
 
 QString InterfaceSourceModel::folder() const

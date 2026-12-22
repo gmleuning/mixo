@@ -31,6 +31,7 @@
 #include <QQmlComponent>
 
 #include "ui/graphicsapiprovider.h"
+#include "ui/iqmloverrides.h"
 #include "ui/iuiengine.h"
 
 #include "global/globalmodule.h"
@@ -181,9 +182,18 @@ bool GuiApplication::loadMainWindow(const muse::modularity::ContextPtr& ctxId)
     }
 
     QString path = mainWindowQmlPath(platform);
-    QQmlComponent component = QQmlComponent(engine, path);
-    if (!component.isReady()) {
-        LOGE() << "Failed to load main qml file, err: " << component.errorString();
+    auto component = std::make_unique<QQmlComponent>(engine, path);
+
+    auto overrides = muse::modularity::globalIoc()->resolve<muse::ui::IQmlOverrides>("ui");
+    if (component->isError() && overrides) {
+        const QString error = component->errorString();
+        component.reset();
+        overrides->giveUp(engine, error);
+        component = std::make_unique<QQmlComponent>(engine, path);
+    }
+
+    if (!component->isReady()) {
+        LOGE() << "Failed to load main qml file, err: " << component->errorString();
         return false;
     }
 
@@ -193,7 +203,7 @@ bool GuiApplication::loadMainWindow(const muse::modularity::ContextPtr& ctxId)
     iocCtx->ctx = ctxId;
     qmlCtx->setContextProperty("ioc_context", QVariant::fromValue(iocCtx));
 
-    QObject* obj = component.create(qmlCtx);
+    QObject* obj = component->create(qmlCtx);
     if (!obj) {
         LOGE() << "failed Qml load\n";
         QCoreApplication::exit(-1);

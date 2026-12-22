@@ -1,4 +1,5 @@
-import QtQuick
+import QtQml
 
-Item {
+QtObject {
+    property string text: "built-in part"
 }

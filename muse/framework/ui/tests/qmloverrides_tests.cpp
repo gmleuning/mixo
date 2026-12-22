@@ -37,6 +37,12 @@ public:
         return overrides;
     }
 
+    //! Where the overrides are used from
+    QUrl urlInUse(const QString& file) const
+    {
+        return QUrl::fromLocalFile(m_dir.path() + "/override_in_use/" + file);
+    }
+
     QTemporaryDir m_dir;
     std::shared_ptr<NiceMock<GlobalConfigurationMock> > m_globalConfiguration;
 };
@@ -133,8 +139,8 @@ TEST_F(QmlOverridesTests, OnlyChangedFilesAreRedirected)
     ASSERT_EQ(engine.urlInterceptors().size(), 1);
     QQmlAbstractUrlInterceptor* interceptor = engine.urlInterceptors().first();
 
-    const QUrl changed = QUrl::fromLocalFile(overrides->folder().toQString() + '/' + files.at(0));
-    const QUrl changedNeighbour = QUrl::fromLocalFile(overrides->folder().toQString() + '/' + neighbour);
+    const QUrl changed = urlInUse(files.at(0));
+    const QUrl changedNeighbour = urlInUse(neighbour);
     EXPECT_EQ(interceptor->intercept(QUrl("qrc:/qt/qml/" + files.at(0)), QQmlAbstractUrlInterceptor::QmlFile), changed);
     EXPECT_EQ(interceptor->intercept(changed, QQmlAbstractUrlInterceptor::QmlFile), changed);
 
@@ -167,15 +173,75 @@ TEST_F(QmlOverridesTests, KnowsAllThePlacesInTheProgram)
     ASSERT_EQ(engine.urlInterceptors().size(), 1);
     QQmlAbstractUrlInterceptor* interceptor = engine.urlInterceptors().first();
 
-    const QString folder = overrides->folder().toQString() + '/';
     for (const auto& [file, url] : places) {
-        EXPECT_EQ(interceptor->intercept(url, QQmlAbstractUrlInterceptor::QmlFile), QUrl::fromLocalFile(folder + file));
+        EXPECT_EQ(interceptor->intercept(url, QQmlAbstractUrlInterceptor::QmlFile), urlInUse(file));
     }
 
     // What the changed file refers to is still in the same place inside the program, also a folder without a qmldir
     const QString internal = "Audacity/OldModule/internal/";
-    EXPECT_EQ(interceptor->intercept(QUrl::fromLocalFile(folder + internal + "Part.qml"), QQmlAbstractUrlInterceptor::QmlFile),
+    EXPECT_EQ(interceptor->intercept(urlInUse(internal + "Part.qml"), QQmlAbstractUrlInterceptor::QmlFile),
               QUrl("qrc:/qml/" + internal + "Part.qml"));
-    EXPECT_EQ(interceptor->intercept(QUrl::fromLocalFile(folder + internal + "qmldir"), QQmlAbstractUrlInterceptor::QmldirFile),
+    EXPECT_EQ(interceptor->intercept(urlInUse(internal + "qmldir"), QQmlAbstractUrlInterceptor::QmldirFile),
               QUrl("qrc:/qml/" + internal + "qmldir"));
+}
+
+//! A changed file has to find the types next to it and in the folders it imports
+TEST_F(QmlOverridesTests, ChangedFileCanBeLoaded)
+{
+    const QString file = "Audacity/OldModule/Panel.qml";
+    const QUrl url("qrc:/qml/" + file);
+
+    const auto overrides = make();
+    const QString original = overrides->builtInText(file);
+    ASSERT_TRUE(original.contains("width: 1"));
+    EXPECT_TRUE(overrides->save(file, QString(original).replace("width: 1", "width: 2")));
+
+    QQmlEngine engine;
+    overrides->install(&engine);
+    QQmlComponent component(&engine, url);
+    ASSERT_TRUE(component.isReady()) << component.errorString().toStdString();
+    const std::unique_ptr<QObject> panel(component.create());
+    ASSERT_TRUE(panel);
+    EXPECT_EQ(panel->property("width").toInt(), 2);
+    EXPECT_EQ(panel->property("part").value<QObject*>()->property("text").toString(), "built-in part");
+    EXPECT_EQ(panel->property("neighbour").value<QObject*>()->property("text").toString(), "built-in neighbour");
+}
+
+//! With a mistake that only shows when the file is used, the interface is loaded without the changes
+TEST_F(QmlOverridesTests, GivesUpWhenAFileCanNotBeLoaded)
+{
+    const QString file = "Audacity/OldModule/Panel.qml";
+    const QUrl url("qrc:/qml/" + file);
+    {
+        const auto overrides = make();
+        const QString wrong = overrides->builtInText(file).replace("Neighbour {}", "NoSuchType {}");
+        EXPECT_EQ(overrides->check(file, wrong), QString());
+        EXPECT_TRUE(overrides->save(file, wrong));
+
+        QQmlEngine engine;
+        overrides->install(&engine);
+        auto component = std::make_unique<QQmlComponent>(&engine, url);
+        ASSERT_TRUE(component->isError());
+        const QString error = component->errorString();
+        component.reset();
+
+        EXPECT_TRUE(overrides->giveUp(&engine, error));
+        EXPECT_TRUE(overrides->isSuspended());
+        EXPECT_TRUE(overrides->startupError().startsWith(file)) << overrides->startupError().toStdString();
+        EXPECT_TRUE(overrides->startupError().contains("NoSuchType"));
+
+        component = std::make_unique<QQmlComponent>(&engine, url);
+        EXPECT_TRUE(component->isReady()) << component->errorString().toStdString();
+
+        // The second time there is nothing left to give up
+        EXPECT_FALSE(overrides->giveUp(&engine, error));
+        overrides->confirmStartup();
+    }
+
+    // The next start knows it, until the file is corrected
+    EXPECT_TRUE(make()->isSuspended());
+    EXPECT_TRUE(make()->startupError().contains("NoSuchType"));
+    EXPECT_TRUE(make()->reset(file));
+    EXPECT_FALSE(make()->isSuspended());
+    EXPECT_TRUE(make()->startupError().isEmpty());
 }

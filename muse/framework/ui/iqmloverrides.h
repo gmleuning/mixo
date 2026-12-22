@@ -16,8 +16,8 @@ class QQmlEngine;
 //! A file with the same relative path in the overrides folder is used instead of the built-in one,
 //! so the interface can be changed without building the program again.
 //!
-//! The overrides are read once, when the program starts. If the program didn't get to show its main window
-//! with them the last time, it starts without them (see isSuspended), so that a mistake can be corrected.
+//! The overrides are read once, when the program starts. If the main window can't be loaded with them, or if the program
+//! didn't get that far the last time, it goes on without them (see isSuspended), so that a mistake can be corrected.
 //!
 //! File ids are relative paths: "Audacity/AppShell/Main.qml"
 
@@ -50,6 +50,11 @@ public:
     virtual void suspend() = 0;
 
     virtual void install(QQmlEngine* engine) = 0;
+
+    //! The interface couldn't be loaded. If overrides are in use, they are taken out, and it is worth another try
+    virtual bool giveUp(QQmlEngine* engine, const QString& error) = 0;
+    //! Why the overrides were left out. Empty if they are in use or were left out on request
+    virtual QString startupError() const = 0;
 
     //! The main window is there, so the overrides are fit to be used
     virtual void confirmStartup() = 0;

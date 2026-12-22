@@ -20,8 +20,18 @@ ColumnLayout {
 
     spacing: 8
 
+    readonly property bool hasStartupError: Boolean(sourceModel.startupError)
+
     function load() {
         sourceModel.load()
+
+        if (hasStartupError) {
+            const line = sourceModel.openStartupError()
+            if (line > 0) {
+                editor.goToLine(line)
+            }
+            message.text = sourceModel.startupError
+        }
     }
 
     InterfaceSourceModel {
@@ -55,12 +65,14 @@ ColumnLayout {
         function save() {
             const text = editor.text
             const position = editor.textArea.cursorPosition
+            const place = editor.flickable.contentY
             const mistakes = sourceModel.save(text)
             if (Boolean(mistakes)) {
                 message.text = mistakes
                 editor.goToLine(parseInt(mistakes))
             } else {
                 editor.textArea.cursorPosition = position
+                editor.flickable.contentY = place
                 message.text = qsTrc("preferences", "Saved. It is used from the next start of the program.")
             }
         }

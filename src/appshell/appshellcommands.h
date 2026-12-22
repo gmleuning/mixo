@@ -27,6 +27,7 @@ inline static const muse::rcommand::Command APP_SPECTROGRAM_PREFERENCES_COMMAND(
 
 //! NOTE Every settings page has its own command, so every page can have a shortcut and a place in the menus
 inline static const muse::rcommand::Command APP_MENUS_PREFERENCES_COMMAND("command://app/menus-preferences");
+inline static const muse::rcommand::Command APP_ADVANCED_PREFERENCES_COMMAND("command://app/advanced-preferences");
 inline static const muse::rcommand::Command APP_ARCHIVE_PREFERENCES_COMMAND("command://app/archive-preferences");
 
 inline const std::map<muse::rcommand::Command, std::string>& preferencesPageCommands()
@@ -45,7 +46,7 @@ inline const std::map<muse::rcommand::Command, std::string>& preferencesPageComm
         { muse::rcommand::Command("command://app/plugin-preferences"), "plugin" },
         { APP_MENUS_PREFERENCES_COMMAND, "menus" },
         { APP_ARCHIVE_PREFERENCES_COMMAND, "archive" },
-        { muse::rcommand::Command("command://app/advanced-preferences"), "advanced" },
+        { APP_ADVANCED_PREFERENCES_COMMAND, "advanced" },
     };
 
     return commands;

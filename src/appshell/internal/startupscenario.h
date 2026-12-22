@@ -86,6 +86,7 @@ protected:
 
 private:
     void onStartupPageOpened(StartupModeType modeType);
+    void warnAboutInterfaceFiles();
 
     muse::Uri startupPageUri(StartupModeType modeType) const;
 
