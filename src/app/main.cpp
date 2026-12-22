@@ -70,6 +70,11 @@ int main(int argc, char** argv)
     qputenv("QT_STYLE_OVERRIDE", "Fusion");
     qputenv("QML_DISABLE_DISK_CACHE", "true");
 
+    // Texts and icons are thin lines: subpixel smoothing would give them blue and orange edges
+    if (!qEnvironmentVariableIsSet("QSG_DISTANCEFIELD_ANTIALIASING")) {
+        qputenv("QSG_DISTANCEFIELD_ANTIALIASING", "gray");
+    }
+
     // HACK: Workaround for crash MuseScore #28840. This disables the incremental GC
     if (!qEnvironmentVariableIsSet("QV4_GC_TIMELIMIT")) {
         qputenv("QV4_GC_TIMELIMIT", "0");
