@@ -9,6 +9,7 @@
 #include "framework/rcommand/icommanddispatcher.h"
 #include "framework/dockwindow/idockwindowprovider.h"
 #include "framework/ui/iuiconfiguration.h"
+#include "framework/ui/iuicustomization.h"
 #include "framework/ui/iuistate.h"
 
 #include "context/iglobalcontext.h"
@@ -24,6 +25,7 @@ class ProjectPageModel : public QObject, public muse::async::Asyncable, public m
     QML_ELEMENT
 
     muse::GlobalInject<muse::ui::IUiConfiguration> uiConfiguration;
+    muse::GlobalInject<muse::ui::IUiCustomization> customization;
 
     muse::ContextInject<muse::rcommand::ICommandDispatcher> commandDispatcher { this };
     muse::ContextInject<IApplicationActionController> applicationActionController { this };
@@ -53,8 +55,13 @@ private:
     void toggleDock(const QString& name);
 
     void updatePlaybackMeterVisibility();
+    void updateArchivedDocks();
+    void setDockOpen(const DockName& dockName, bool open);
 
     bool m_inited = false;
+
+    //! NOTE Closed because they are in the archive, with what they were before
+    QHash<DockName, bool> m_archivedDocks;
 };
 }
 

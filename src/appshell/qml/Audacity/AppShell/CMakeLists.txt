@@ -14,18 +14,6 @@ qt_add_qml_module(appshell_qml
         DevTools/Settings/settingslistmodel.h
         DevTools/Table/tabletestsmodel.cpp
         DevTools/Table/tabletestsmodel.h
-        FirstLaunchSetup/clipvisualizationpagemodel.cpp
-        FirstLaunchSetup/clipvisualizationpagemodel.h
-        FirstLaunchSetup/firstlaunchsetupmodel.cpp
-        FirstLaunchSetup/firstlaunchsetupmodel.h
-        FirstLaunchSetup/themespagemodel.cpp
-        FirstLaunchSetup/themespagemodel.h
-        FirstLaunchSetup/workspacelayoutpagemodel.cpp
-        FirstLaunchSetup/workspacelayoutpagemodel.h
-        FirstLaunchSetup/signinaudiocompagemodel.cpp
-        FirstLaunchSetup/signinaudiocompagemodel.h
-        FirstLaunchSetup/appupdateusageinfopagemodel.cpp
-        FirstLaunchSetup/appupdateusageinfopagemodel.h
         framelesswindowmodel.cpp
         framelesswindowmodel.h
         maintoolbarmodel.cpp
@@ -38,13 +26,11 @@ qt_add_qml_module(appshell_qml
         PublishPage/publishtoolbarmodel.h
         windowdroparea.cpp
         windowdroparea.h
-        welcomedialogmodel.cpp
-        welcomedialogmodel.h
     QML_FILES
         AboutDialog.qml
-        AboutDialogAudacityTab.qml
-        AboutDialogPrivacyTab.qml
+        AboutLicenceTab.qml
         AppWindow.qml
+        ArchivePickingBar.qml
         AutoRecoveryDialog.qml
         DevTools/CrashHandler/CrashHandlerDevTools.qml
         DevTools/DevToolsMenu.qml
@@ -57,14 +43,6 @@ qt_add_qml_module(appshell_qml
         DevTools/KeyNav/KeyNavSubSection.qml
         DevTools/Preferences/SettingsPage.qml
         DevTools/Table/TableTests.qml
-        FirstLaunchSetup/ClipVisualizationPage.qml
-        FirstLaunchSetup/DoublePage.qml
-        FirstLaunchSetup/FirstLaunchSetupDialog.qml
-        FirstLaunchSetup/Page.qml
-        FirstLaunchSetup/ThemesPage.qml
-        FirstLaunchSetup/WorkspaceLayoutPage.qml
-        FirstLaunchSetup/SigninAudiocomPage.qml
-        FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml
         GenericProgressDialog.qml
         SigninAudiocomDialog.qml
         HomePage/CloudItem.qml
@@ -85,11 +63,8 @@ qt_add_qml_module(appshell_qml
         shared/ThemeSamplesList.qml
         shared/UsageInfoDescription.qml
         shared/internal/ThemeSample.qml
-        WelcomeDialog.qml
         WindowContent.qml
     RESOURCES
-        FirstLaunchSetup/resources/ClipVisuals_ClassicClips.png
-        FirstLaunchSetup/resources/ClipVisuals_ColorfulClips.png
     IMPORTS
         TARGET muse_ui_qml
         TARGET muse_uicomponents_qml
@@ -150,6 +125,5 @@ fixup_qml_module_dependencies(appshell_qml)
 target_include_directories(appshell_qml PRIVATE
     DevTools/Settings
     DevTools/Table
-    FirstLaunchSetup
     PublishPage
 )

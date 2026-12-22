@@ -150,12 +150,14 @@ constexpr CreditEntry sGraphics[] = {
 };
 
 constexpr LibraryEntry sLibraries[] = {
+    { "AVHershey Duplex, by Stewart C. Russell, after the Hershey fonts of Dr. A. V. Hershey", "https://github.com/scruss/avhershey-otf" },
     { "expat", "https://libexpat.github.io/" },
     { "FLAC", "https://xiph.org/flac/" },
     { "LAME", "http://lame.sourceforge.net/" },
     { "libsndfile", "http://www.mega-nerd.com/libsndfile/" },
     { "libsoxr", "https://sourceforge.net/p/soxr/wiki/Home/" },
     { "lv2", "http://lv2plug.in/" },
+    { "MuseScore framework", "https://github.com/musescore/muse_framework" },
     { "Nyquist", "https://www.cs.cmu.edu/~music/nyquist/" },
     { "Ogg Vorbis", "https://xiph.org/vorbis/" },
     { "PortAudio", "http://www.portaudio.com/" },
@@ -237,15 +239,6 @@ QVariantMap makeSection(const char* title, const QVariantList& credits)
     return s;
 }
 
-QVariantMap makeSection(const char* title, const char* subtitle, const QVariantList& credits)
-{
-    QVariantMap s;
-    s["title"]   = muse::qtrc("appshell/about", title);
-    s["subtitle"] = muse::qtrc("appshell/about", subtitle);
-    s["credits"] = credits;
-    return s;
-}
-
 QVariantMap makeSection(const char* title, QString rawCredit)
 {
     QVariantMap rawCreditMap;
@@ -274,39 +267,23 @@ QString AboutModel::appVersion() const
            : version;
 }
 
-QString AboutModel::appRevision() const
+QString AboutModel::licenceNotice() const
 {
-    return QString::fromStdString(configuration()->appRevision());
-}
-
-QVariantMap AboutModel::appUrl() const
-{
-    QUrl url(QString::fromStdString(configuration()->appUrl()));
-    return makeUrl(url, false);
-}
-
-QVariantMap AboutModel::forumUrl() const
-{
-    QUrl url(QString::fromStdString(configuration()->forumUrl()));
-    return makeUrl(url);
-}
-
-QVariantMap AboutModel::contributionUrl() const
-{
-    QUrl url(QString::fromStdString(configuration()->contributionUrl()));
-    return makeUrl(url);
-}
-
-QVariantMap AboutModel::privacyPolicyUrl() const
-{
-    QUrl url(QString::fromStdString(updateConfiguration()->privacyPolicyUrl()));
-    return makeUrl(url);
+    //! NOTE Not translated, and not renamed by tools/mixo/brand/rebrand.py: these are the notices of the licence
+    return QStringLiteral(
+        "<b>mixo is a modified version of Audacity\u00ae 4.1, changed from December 2026 on.</b> "
+        "It is not made, supported or endorsed by the Audacity Team or by Muse Group, who own that name."
+        "<br><br>Copyright \u00a9 1999\u20132026 Audacity Team and contributors."
+        "<br>Changes: copyright \u00a9 2026 the authors of mixo."
+        "<br><br>This is free software: you may change it and pass it on under the terms of the GNU General Public License, "
+        "version 3. It comes with <b>no warranty</b>, to the extent the law permits. The full licence is at the end of this page. "
+        "The source is at <a href=\"%1\">%1</a>.").arg(QString::fromStdString(configuration()->appUrl()));
 }
 
 void AboutModel::copyRevisionToClipboard() const
 {
     QApplication::clipboard()->setText(
-        QString("OS: %1, Arch.: %2, Audacity version (%3-bit): %4-%5, revision: github-audacity-audacity-%6")
+        QString("OS: %1, Arch.: %2, mixo version (%3-bit): %4-%5, revision: %6")
         .arg(QSysInfo::prettyProductName()
              + ((QSysInfo::productType() == "windows" && (QSysInfo::productVersion() == "10" || QSysInfo::productVersion() == "11"))
                 ? " or later" : ""))
@@ -326,9 +303,8 @@ QVariantList AboutModel::creditList() const
 {
     static const QVariantList cached = [] {
         QVariantList creditList = {
-            makeSection(QT_TRANSLATE_NOOP("appshell/about", "Audacity Team Members"), buildCredits(sTeamMembers)),
-            makeSection(QT_TRANSLATE_NOOP("appshell/about", "Emeritus"),
-                        QT_TRANSLATE_NOOP("appshell/about", "Distinguished Audacity Team members, not currently active"),
+            makeSection(QT_TRANSLATE_NOOP("appshell/about", "Audacity Team"), buildCredits(sTeamMembers)),
+            makeSection(QT_TRANSLATE_NOOP("appshell/about", "Audacity Team, emeritus"),
                         buildCredits(sEmeritusTeam)),
             makeSection(QT_TRANSLATE_NOOP("appshell/about", "Contributors"), buildCredits(sContributors)),
             makeSection(QT_TRANSLATE_NOOP("appshell/about", "Website and Graphics"), buildCredits(sGraphics)),
@@ -343,22 +319,12 @@ QVariantList AboutModel::creditList() const
             creditList.append(makeSection(QT_TRANSLATE_NOOP("appshell/about", "Translators"), translationCredits));
         }
 
-        creditList.append(makeSection(QT_TRANSLATE_NOOP("appshell/about", "Libraries"),
-                                      QT_TRANSLATE_NOOP("appshell/about", "Audacity includes code from the following projects:"),
+        creditList.append(makeSection(QT_TRANSLATE_NOOP("appshell/about", "Included code and fonts"),
                                       buildCredits(sLibraries)));
         creditList.append(makeSection(QT_TRANSLATE_NOOP("appshell/about", "Special Thanks"), buildCredits(sThanks)));
         return creditList;
     }();
     return cached;
-}
-
-QVariantMap AboutModel::makeUrl(const QUrl& url, bool showPath) const
-{
-    QVariantMap urlMap;
-    urlMap["url"] = url.toString();
-    urlMap["displayName"] = showPath ? url.host() + url.path() : url.host();
-
-    return urlMap;
 }
 
 QString AboutModel::gplText() const

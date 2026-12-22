@@ -10,6 +10,7 @@
 #include "framework/rcommand/icommandsregister.h"
 #include "framework/rcommand/imodulecommandsstate.h"
 #include "framework/ui/imainwindow.h"
+#include "framework/ui/iuicustomization.h"
 #include "framework/dockwindow/idockwindowprovider.h"
 
 #include "context/iuicontextresolver.h"
@@ -19,6 +20,7 @@ namespace au::appshell {
 class AppShellCommandsState : public muse::rcommand::IModuleCommandsState, public muse::Contextable, public muse::async::Asyncable
 {
     muse::GlobalInject<muse::rcommand::ICommandsRegister> commandsRegister;
+    muse::GlobalInject<muse::ui::IUiCustomization> customization;
     muse::ContextInject<muse::ui::IMainWindow> mainWindow{ this };
     muse::ContextInject<record::IRecordController> recordController{ this };
     muse::ContextInject<context::IUiContextResolver> uiContextResolver{ this };

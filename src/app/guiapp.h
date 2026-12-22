@@ -12,6 +12,9 @@
 #include "framework/multiwindows/imultiwindowsprovider.h"
 #include "framework/multiwindows/singleinstance.h"
 #include "framework/ui/internal/guiapplication.h"
+#include "framework/ui/iqmloverrides.h"
+#include "framework/ui/iuiconfiguration.h"
+#include "framework/ui/iuicustomization.h"
 
 #include "muse_framework_config.h"
 
@@ -28,6 +31,9 @@ class GuiApp : public muse::ui::GuiApplication, public muse::async::Asyncable
 {
     muse::GlobalInject<appshell::IAppShellConfiguration> appshellConfiguration;
     muse::GlobalInject<muse::mi::IMultiWindowsProvider> multiwindowsProvider;
+    muse::GlobalInject<muse::ui::IUiConfiguration> uiConfiguration;
+    muse::GlobalInject<muse::ui::IUiCustomization> customization;
+    muse::GlobalInject<muse::ui::IQmlOverrides> qmlOverrides;
 
 public:
     GuiApp(const std::shared_ptr<AudacityCmdOptions>& options);
@@ -39,6 +45,9 @@ private:
     void doSetup(const std::shared_ptr<muse::CmdOptions>& options) override;
     void doStartupScenario(const muse::modularity::ContextPtr& ctxId) override;
     void applyCommandLineOptions(const std::shared_ptr<muse::CmdOptions>& options) override;
+
+    //! NOTE The ways out of a look or a layout that can't be used
+    void applyRescueOptions(const AudacityCmdOptions::App& options);
 
     void onSecondInstanceArgs(const QStringList& args);
 

@@ -258,15 +258,12 @@ MenuItem* AppMenuModel::makeFileMenu()
         makeSeparator(),
 
         makeMenuItem(PROJECT_SAVE_COMMAND),
-        makeMenuItem(PROJECT_SAVE_TO_CLOUD_COMMAND),
         makeMenuItem(PROJECT_SAVE_AS_COMMAND),
-        makeMenuItem(PROJECT_UPDATE_CLOUD_AUDIO_PREVIEW_COMMAND),
 
         makeSeparator(),
 
         makeMenuItem(PROJECT_EXPORT_AUDIO_COMMAND),
         makeMenuItem(PROJECT_EXPORT_LABELS_COMMAND),
-        makeMenuItem(PROJECT_SHARE_AUDIO_COMMAND),
 
         makeSeparator(),
 
@@ -358,6 +355,14 @@ MenuItem* AppMenuModel::makeViewMenu()
         << makeMenuItem(projectscene::PROJECTSCENE_TOGGLE_CLIPPING_IN_WAVEFORM_COMMAND)
         << makeMenuItem(projectscene::PROJECTSCENE_TOGGLE_RMS_IN_WAVEFORM_COMMAND)
         << makeMenuItem(projectscene::PROJECTSCENE_TOGGLE_VERTICAL_RULERS_COMMAND)
+        << makeSeparator()
+        << makeMenu(TranslatableString("appshell-menu-archive", "&Archive"), {
+        makeMenuItem(APP_TOGGLE_ARCHIVE_COMMAND),
+        makeMenuItem(APP_PICK_FOR_ARCHIVE_COMMAND),
+        makeSeparator(),
+        makeMenuItem(APP_ARCHIVE_PREFERENCES_COMMAND),
+        makeMenuItem(APP_MENUS_PREFERENCES_COMMAND),
+    }, "menu-archive")
         << makeSeparator()
         << makeMenuItem(dock::DOCK_RESTORE_DEFAULT_LAYOUT_COMMAND);
 
@@ -459,10 +464,6 @@ MenuItem* AppMenuModel::makeWindowMenu()
 MenuItem* AppMenuModel::makeHelpMenu()
 {
     MenuItemList helpItems {
-        // makeMenuItem("tutorials"),
-        makeMenuItem(APP_ONLINE_HANDBOOK_COMMAND),
-        makeSeparator(),
-        // makeMenuItem("link-account"),
         makeMenuItem(APP_ABOUT_COMMAND, MenuItemRole::AboutRole),
         makeMenuItem(APP_ABOUT_QT_COMMAND, MenuItemRole::AboutQtRole),
         makeSeparator(),

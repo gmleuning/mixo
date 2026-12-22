@@ -36,20 +36,11 @@ using namespace au::appshell;
 
 static const std::string module_name("appshell");
 
-static const Settings::Key HAS_COMPLETED_FIRST_LAUNCH_SETUP(module_name, "application/hasCompletedFirstLaunchSetup");
-
-static const Settings::Key WELCOME_DIALOG_SHOW_ON_STARTUP_KEY(module_name, "application/welcomeDialogShowOnStartup");
-static const Settings::Key WELCOME_DIALOG_LAST_SHOWN_VERSION_KEY(module_name, "application/welcomeDialogLastShownVersion");
-static const Settings::Key WELCOME_DIALOG_LAST_SHOWN_INDEX(module_name, "application/welcomeDialogLastShownIndex");
-
 static const Settings::Key STARTUP_MODE_TYPE(module_name, "application/startup/modeStart");
 static const Settings::Key STARTUP_SCORE_PATH(module_name, "application/startup/startScore");
 
-static const std::string AUDACITY_URL("https://www.audacityteam.org/");
-static const std::string AUDACITY_MANUAL_URL("https://www.audacityteam.org/help/");
-static const std::string AUDACITY_SUPPORT_URL("https://support.audacityteam.org/");
-static const std::string AUDACITY_FORUM_URL("https://forum.audacityteam.org/");
-static const std::string AUDACITY_CONTRIBUTE_URL("https://support.audacityteam.org/community/contributing");
+static const std::string PROJECT_URL("https://github.com/gmleuning/mixo");
+static const std::string PROJECT_ISSUES_URL("https://github.com/gmleuning/mixo/issues");
 
 static const Settings::Key SPLASH_SCREEN_VISIBLE_KEY(module_name, "ui/application/startup/showSplashScreen");
 
@@ -58,65 +49,10 @@ static const std::string SESSION_RESOURCE_NAME("SESSION");
 
 void AppShellConfiguration::init()
 {
-    settings()->setDefaultValue(HAS_COMPLETED_FIRST_LAUNCH_SETUP, Val(false));
-
-    settings()->setDefaultValue(WELCOME_DIALOG_SHOW_ON_STARTUP_KEY, Val(true));
-    settings()->valueChanged(WELCOME_DIALOG_SHOW_ON_STARTUP_KEY).onReceive(this, [this](const Val&) {
-        m_welcomeDialogShowOnStartupChanged.notify();
-    });
-
-    settings()->setDefaultValue(WELCOME_DIALOG_LAST_SHOWN_VERSION_KEY, Val("0.0.0"));
-    settings()->setDefaultValue(WELCOME_DIALOG_LAST_SHOWN_INDEX, Val(-1));
-
     settings()->setDefaultValue(STARTUP_MODE_TYPE, Val(StartupModeType::StartEmpty));
     // settings()->setDefaultValue(STARTUP_SCORE_PATH, Val(projectConfiguration()->myFirstProjectPath().toStdString()));
 
     fileSystem()->makePath(sessionDataPath());
-}
-
-bool AppShellConfiguration::hasCompletedFirstLaunchSetup() const
-{
-    return settings()->value(HAS_COMPLETED_FIRST_LAUNCH_SETUP).toBool();
-}
-
-bool AppShellConfiguration::welcomeDialogShowOnStartup() const
-{
-    return settings()->value(WELCOME_DIALOG_SHOW_ON_STARTUP_KEY).toBool();
-}
-
-void AppShellConfiguration::setWelcomeDialogShowOnStartup(bool show)
-{
-    settings()->setSharedValue(WELCOME_DIALOG_SHOW_ON_STARTUP_KEY, Val(show));
-}
-
-async::Notification AppShellConfiguration::welcomeDialogShowOnStartupChanged() const
-{
-    return m_welcomeDialogShowOnStartupChanged;
-}
-
-std::string AppShellConfiguration::welcomeDialogLastShownVersion() const
-{
-    return settings()->value(WELCOME_DIALOG_LAST_SHOWN_VERSION_KEY).toString();
-}
-
-void AppShellConfiguration::setWelcomeDialogLastShownVersion(const std::string& version)
-{
-    settings()->setSharedValue(WELCOME_DIALOG_LAST_SHOWN_VERSION_KEY, Val(version));
-}
-
-int AppShellConfiguration::welcomeDialogLastShownIndex() const
-{
-    return settings()->value(WELCOME_DIALOG_LAST_SHOWN_INDEX).toInt();
-}
-
-void AppShellConfiguration::setWelcomeDialogLastShownIndex(int index)
-{
-    settings()->setSharedValue(WELCOME_DIALOG_LAST_SHOWN_INDEX, Val(index));
-}
-
-void AppShellConfiguration::setHasCompletedFirstLaunchSetup(bool has)
-{
-    settings()->setSharedValue(HAS_COMPLETED_FIRST_LAUNCH_SETUP, Val(has));
 }
 
 StartupModeType AppShellConfiguration::startupModeType() const
@@ -146,27 +82,27 @@ muse::io::path_t AppShellConfiguration::userDataPath() const
 
 std::string AppShellConfiguration::handbookUrl() const
 {
-    return AUDACITY_MANUAL_URL;
+    return PROJECT_URL;
 }
 
 std::string AppShellConfiguration::askForHelpUrl() const
 {
-    return AUDACITY_SUPPORT_URL;
+    return PROJECT_ISSUES_URL;
 }
 
 std::string AppShellConfiguration::appUrl() const
 {
-    return AUDACITY_URL;
+    return PROJECT_URL;
 }
 
 std::string AppShellConfiguration::forumUrl() const
 {
-    return AUDACITY_FORUM_URL;
+    return PROJECT_ISSUES_URL;
 }
 
 std::string AppShellConfiguration::contributionUrl() const
 {
-    return AUDACITY_CONTRIBUTE_URL;
+    return PROJECT_URL;
 }
 
 std::string AppShellConfiguration::audacityVersion() const

@@ -88,23 +88,41 @@ QHash<int, QByteArray> MainToolBarModel::roleNames() const
 
 void MainToolBarModel::load()
 {
+    updateItems();
+
+    context()->currentProjectChanged().onNotify(this, [this]() {
+        updateNotationPageItem();
+    });
+
+    customization()->archiveChanged().onNotify(this, [this]() {
+        updateItems();
+    });
+}
+
+void MainToolBarModel::updateItems()
+{
+    auto isShown = [this](const QString& uri) {
+        return !customization()->isHidden(muse::ui::IUiCustomization::ARCHIVE_PAGE_PREFIX + uri);
+    };
+
     beginResetModel();
 
     m_items.clear();
-    m_items << buildItem(muse::qtrc("appshell", "Home"), HOME_PAGE, true);
-    m_items << buildItem(muse::qtrc("appshell", "Project"), PROJECT_PAGE, false);
+    if (isShown(HOME_PAGE)) {
+        m_items << buildItem(muse::qtrc("appshell", "Home"), HOME_PAGE, true);
+    }
+    if (isShown(PROJECT_PAGE)) {
+        m_items << buildItem(muse::qtrc("appshell", "Project"), PROJECT_PAGE, false);
+    }
     // m_items << buildItem(muse::qtrc("appshell", "Publish"), PUBLISH_PAGE, false);
 
-    if (globalConfiguration()->devModeEnabled()) {
+    if (globalConfiguration()->devModeEnabled() && isShown(DEVTOOLS_PAGE)) {
         m_items << buildItem(muse::qtrc("appshell", "DevTools"), DEVTOOLS_PAGE, true);
     }
 
     endResetModel();
 
     updateNotationPageItem();
-    context()->currentProjectChanged().onNotify(this, [this]() {
-        updateNotationPageItem();
-    });
 }
 
 void MainToolBarModel::updateNotationPageItem()

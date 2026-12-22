@@ -88,10 +88,19 @@ void ApplicationActionController::init()
     cd->onRequest(this, APP_ASK_HELP_COMMAND, [this]() { return openAskForHelpPage(); });
     cd->onRequest(this, APP_PREFERENCES_COMMAND, [this]() { return openPreferencesDialog(); });
     cd->onRequest(this, APP_REVERT_FACTORY_COMMAND, [this]() { return revertToFactorySettings(); });
-    cd->onRequest(this, APP_AUDIO_SETTINGS_COMMAND, [this]() { return openAudioSettingsDialog(); });
-    cd->onRequest(this, APP_SHORTCUTS_PREFERENCES_COMMAND, [this]() { return openShortcutsPreferencesDialog(); });
-    cd->onRequest(this, APP_EDITING_PREFERENCES_COMMAND, [this]() { return openEditingPreferencesDialog(); });
-    cd->onRequest(this, APP_SPECTROGRAM_PREFERENCES_COMMAND, [this]() { return openSpectrogramPreferencesDialog(); });
+
+    for (const auto& [command, pageId] : preferencesPageCommands()) {
+        cd->onRequest(this, command, [this, pageId]() { return openPreferencesDialog(pageId); });
+    }
+
+    cd->onRequest(this, APP_TOGGLE_ARCHIVE_COMMAND, [this]() {
+        customization()->setIsArchiveOpen(!customization()->isArchiveOpen());
+        return make_ok();
+    });
+    cd->onRequest(this, APP_PICK_FOR_ARCHIVE_COMMAND, [this]() {
+        customization()->setIsPicking(!customization()->isPicking());
+        return make_ok();
+    });
 
     cd->onRequest(this, APP_CONTEXT_MENU_COMMAND, [this]() { return doGlobalContextMenu(); });
 
@@ -425,7 +434,7 @@ muse::Ret ApplicationActionController::openAskForHelpPage()
     return make_ok();
 }
 
-muse::Ret ApplicationActionController::openPreferencesDialog()
+muse::Ret ApplicationActionController::openPreferencesDialog(const std::string& pageId)
 {
     //! TODO AU4
     // if (multiwindowsProvider()->isPreferencesAlreadyOpened()) {
@@ -433,41 +442,10 @@ muse::Ret ApplicationActionController::openPreferencesDialog()
     //     return;
     // }
 
-    interactive()->open("audacity://preferences");
-    return make_ok();
-}
-
-muse::Ret ApplicationActionController::openAudioSettingsDialog()
-{
     muse::UriQuery preferencesUri("audacity://preferences");
-    preferencesUri.addParam("currentPageId", muse::Val("audio-settings"));
-
-    interactive()->open(preferencesUri);
-    return make_ok();
-}
-
-muse::Ret ApplicationActionController::openShortcutsPreferencesDialog()
-{
-    muse::UriQuery preferencesUri("audacity://preferences");
-    preferencesUri.addParam("currentPageId", muse::Val("shortcuts"));
-
-    interactive()->open(preferencesUri);
-    return make_ok();
-}
-
-muse::Ret ApplicationActionController::openEditingPreferencesDialog()
-{
-    muse::UriQuery preferencesUri("audacity://preferences");
-    preferencesUri.addParam("currentPageId", muse::Val("editing"));
-
-    interactive()->open(preferencesUri);
-    return make_ok();
-}
-
-muse::Ret ApplicationActionController::openSpectrogramPreferencesDialog()
-{
-    muse::UriQuery preferencesUri("audacity://preferences");
-    preferencesUri.addParam("currentPageId", muse::Val("spectrogram"));
+    if (!pageId.empty()) {
+        preferencesUri.addParam("currentPageId", muse::Val(pageId));
+    }
 
     interactive()->open(preferencesUri);
     return make_ok();
@@ -502,8 +480,8 @@ muse::Ret ApplicationActionController::revertToFactorySettings()
         static constexpr bool NOTIFY_OTHER_INSTANCES = false;
         configuration()->revertToFactorySettings(KEEP_DEFAULT_SETTINGS, NOTIFY_ABOUT_CHANGES, NOTIFY_OTHER_INSTANCES);
 
-        std::string title = muse::trc("appshell", "Would you like to restart Audacity now?");
-        std::string question = muse::trc("appshell", "Audacity needs to be restarted for these changes to take effect.");
+        std::string title = muse::trc("appshell", "Would you like to restart mixo now?");
+        std::string question = muse::trc("appshell", "mixo needs to be restarted for these changes to take effect.");
 
         int restartBtn = int(muse::IInteractive::Button::Apply);
         auto promise = interactive()->question(title, question,
@@ -511,7 +489,7 @@ muse::Ret ApplicationActionController::revertToFactorySettings()
                                                  muse::IInteractive::ButtonData(restartBtn,
                                                                                 muse::trc("appshell", "Restart"), true) },
                                                restartBtn, {},
-                                               muse::trc("appshell", "Restart Audacity"));
+                                               muse::trc("appshell", "Restart mixo"));
 
         promise.onResolve(this, [this](const muse::IInteractive::Result& res) {
             if (!res.isButton(muse::IInteractive::Button::Cancel)) {

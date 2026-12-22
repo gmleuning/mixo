@@ -6,7 +6,7 @@
 #include "startupscenario.h"
 
 namespace au::appshell {
-//! NOTE Starts empty, with no startup dialog and no session restore unless `allowRecovery`
+//! NOTE Starts empty, with no session restore unless `allowRecovery`
 class TestflowStartupScenario : public StartupScenario
 {
 public:
@@ -15,9 +15,7 @@ public:
 
 protected:
     StartupModeType resolveStartupModeType() const override;
-    bool allowsFirstLaunchOverride() const override;
     bool allowsRecoveryOverride() const override;
-    void showStartupDialogsIfNeed(StartupModeType modeType) override;
 
 private:
     const bool m_allowRecovery;

@@ -21,6 +21,8 @@
  */
 #include "abstracttoolbarmodel.h"
 
+#include <cstring>
+
 #include "types/translatablestring.h"
 
 #include "toolbaritem.h"
@@ -109,11 +111,21 @@ void AbstractToolBarModel::load()
     commandShortcutsRegister()->shortcutsChanged().onNotify(this, [this]() {
         updateShortcutsAll();
     }, async::Asyncable::Mode::SetReplace);
+
+    if (customization()) {
+        customization()->menusChanged().onNotify(this, [this]() {
+            rearrange();
+        }, async::Asyncable::Mode::SetReplace);
+        customization()->archiveChanged().onNotify(this, [this]() {
+            rearrange();
+        }, async::Asyncable::Mode::SetReplace);
+    }
 }
 
 void AbstractToolBarModel::onCommandStateChanged(const rcommand::Command& command, const rcommand::CommandState& state)
 {
-    updateState(m_items, command, state);
+    ToolBarItemList all = allItems();
+    updateState(all, command, state);
 }
 
 void AbstractToolBarModel::updateState(ToolBarItemList& items, const rcommand::Command& command, const rcommand::CommandState& state)
@@ -191,7 +203,7 @@ ToolBarItem& AbstractToolBarModel::findItem(const rcommand::Command& command) co
 
 ToolBarItem* AbstractToolBarModel::findItemPtr(const rcommand::Command& command) const
 {
-    for (ToolBarItem* toolBarItem : std::as_const(m_items)) {
+    for (ToolBarItem* toolBarItem : allItems()) {
         if (toolBarItem->command() == command) {
             return toolBarItem;
         }
@@ -222,8 +234,11 @@ void AbstractToolBarModel::setItems(const ToolBarItemList& items)
 
     beginResetModel();
 
-    qDeleteAll(m_items);
+    qDeleteAll(allItems());
     m_items.clear();
+    m_sourceItems.clear();
+    m_addedItems.clear();
+    m_addedSeparators.clear();
 
     //! NOTE: make sure that we don't have two separators sequentially
     bool isPreviousSeparator = false;
@@ -240,14 +255,129 @@ void AbstractToolBarModel::setItems(const ToolBarItemList& items)
             isPreviousSeparator = false;
         }
 
-        m_items << item;
+        m_sourceItems << item;
     }
 
+    m_items = arrangedItems();
     updateShortcutsAll();
 
     endResetModel();
 
+    registerInCustomization();
+
     emit itemsChanged();
+}
+
+QString AbstractToolBarModel::customizationId() const
+{
+    //! NOTE A model that is extended in QML has a generated class name, take the C++ one
+    const QMetaObject* meta = metaObject();
+    while (meta && strstr(meta->className(), "_QML")) {
+        meta = meta->superClass();
+    }
+
+    QString name = meta ? QString::fromLatin1(meta->className()).section("::", -1) : QString();
+    if (name.endsWith("Model")) {
+        name.chop(5);
+    }
+    return name;
+}
+
+ToolBarItem* AbstractToolBarModel::makeAddedItem(const rcommand::CommandQuery& query)
+{
+    return makeItem(query.uri(), query.params());
+}
+
+ToolBarItemList AbstractToolBarModel::allItems() const
+{
+    return m_sourceItems + m_addedItems.values() + m_addedSeparators;
+}
+
+ToolBarItemList AbstractToolBarModel::arrangedItems()
+{
+    if (!customization()) {
+        return m_sourceItems;
+    }
+
+    QStringList sourceIds;
+    QHash<QString, ToolBarItemList> own;
+    for (ToolBarItem* item : std::as_const(m_sourceItems)) {
+        const QString id = item->customizationId();
+        sourceIds << id;
+        own[id] << item;
+    }
+
+    const ToolBarItemList oldSeparators = m_addedSeparators;
+    m_addedSeparators.clear();
+
+    const QString modelId = customizationId();
+    ToolBarItemList result;
+
+    for (const QString& id : customization()->arrange(modelId, sourceIds)) {
+        ToolBarItem* item = nullptr;
+        if (ToolBarItemList& items = own[id]; !items.empty()) {
+            item = items.takeFirst();
+        } else if (id == IUiCustomization::SEPARATOR) {
+            item = makeSeparator();
+            m_addedSeparators << item;
+        } else if (m_addedItems.contains(id)) {
+            item = m_addedItems.value(id);
+        } else if (id.startsWith("command://")) {
+            const rcommand::CommandQuery query(id.toStdString());
+            const rcommand::CommandInfo& info = commandsRegister()->commandInfo(query.uri());
+            item = info.isValid() ? makeAddedItem(query) : nullptr;
+            if (item) {
+                if (info.decoration.iconCode == IconCode::Code::NONE) {
+                    item->setShowTitle(true);
+                }
+                m_addedItems.insert(id, item);
+            }
+        }
+
+        if (!item) {
+            continue;
+        }
+
+        if (id != IUiCustomization::SEPARATOR) {
+            item->setCustomTitle(customization()->title(modelId, id));
+        }
+
+        result << item;
+    }
+
+    for (ToolBarItem* separator : oldSeparators) {
+        separator->deleteLater();
+    }
+
+    return result;
+}
+
+void AbstractToolBarModel::rearrange()
+{
+    const ToolBarItemList items = arrangedItems();
+    if (items == m_items) {
+        return;
+    }
+
+    beginResetModel();
+    m_items = items;
+    updateShortcutsAll();
+    endResetModel();
+
+    emit itemsChanged();
+}
+
+void AbstractToolBarModel::registerInCustomization()
+{
+    if (!customization()) {
+        return;
+    }
+
+    QList<MenuNode> nodes;
+    for (const ToolBarItem* item : std::as_const(m_sourceItems)) {
+        nodes << MenuNode { item->customizationId(), item->originalTitle(), false, {} };
+    }
+    customization()->registerModel(customizationId(), nodes, true);
 }
 
 void AbstractToolBarModel::clear()
@@ -279,12 +409,12 @@ ToolBarItem& AbstractToolBarModel::item(int index)
 
 ToolBarItem& AbstractToolBarModel::findItem(const QString& itemId)
 {
-    return item(m_items, itemId);
+    return item(allItems(), itemId);
 }
 
 ToolBarItem* AbstractToolBarModel::findItemPtr(const QString& itemId)
 {
-    for (ToolBarItem* toolBarItem : std::as_const(m_items)) {
+    for (ToolBarItem* toolBarItem : allItems()) {
         if (toolBarItem->id() == itemId) {
             return toolBarItem;
         }
@@ -304,6 +434,9 @@ void AbstractToolBarModel::setItem(int index, ToolBarItem* item)
         return;
     }
 
+    if (const qsizetype sourceIndex = m_sourceItems.indexOf(m_items.at(index)); sourceIndex >= 0) {
+        m_sourceItems[sourceIndex] = item;
+    }
     m_items[index] = item;
 
     QModelIndex modelIndex = this->index(index);
@@ -387,12 +520,12 @@ ToolBarItem& AbstractToolBarModel::item(const ToolBarItemList& items, const Acti
 
 ToolBarItem& AbstractToolBarModel::findItem(const ActionCode& actionCode)
 {
-    return item(m_items, actionCode);
+    return item(allItems(), actionCode);
 }
 
 ToolBarItem* AbstractToolBarModel::findItemPtr(const actions::ActionCode& actionCode)
 {
-    for (ToolBarItem* toolBarItem : std::as_const(m_items)) {
+    for (ToolBarItem* toolBarItem : allItems()) {
         if (toolBarItem->actionCode() == actionCode) {
             return toolBarItem;
         }
@@ -440,7 +573,7 @@ void AbstractToolBarModel::setIsCompactMode(bool isCompactMode)
 
 void AbstractToolBarModel::updateShortcutsAll()
 {
-    for (ToolBarItem* toolBarItem : std::as_const(m_items)) {
+    for (ToolBarItem* toolBarItem : allItems()) {
         if (!toolBarItem) {
             continue;
         }

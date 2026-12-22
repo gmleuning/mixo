@@ -39,8 +39,6 @@ using namespace au::project;
 
 static const muse::Settings::Key LAST_UPDATE_CHECK_DAY_KEY("appshell", "application/lastUpdateCheckRequestDay");
 
-static const muse::UriQuery FIRST_LAUNCH_SETUP_URI("audacity://firstLaunchSetup");
-static const muse::UriQuery WELCOME_DIALOG_URI("audacity://welcomedialog");
 static const muse::Uri HOME_URI("audacity://home");
 static const muse::Uri PROJECT_URI("audacity://project");
 static const muse::Uri AUTO_RECOVERY_URI("audacity://autorecovery");
@@ -125,12 +123,6 @@ void StartupScenario::setStartupUrl(const QString& url)
 
 muse::async::Promise<muse::Ret> StartupScenario::runOnSplashScreen()
 {
-    //! NOTE Before the first window and the dialogs of the startup are shown, which come before the first launch setup
-    if (multiwindowsProvider()->isFirstWindow() && !configuration()->hasCompletedFirstLaunchSetup()
-        && uiConfiguration()->isFollowSystemThemeAvailable()) {
-        uiConfiguration()->setFollowSystemTheme(true);
-    }
-
     return muse::async::make_promise<muse::Ret>([this](auto resolve, auto) {
         if (multiwindowsProvider()->isFirstWindow()) {
             tryCheckForUpdate();
@@ -154,9 +146,7 @@ void StartupScenario::runAfterSplashScreen()
 
     StartupModeType modeType = resolveStartupModeType();
 
-    if (allowsFirstLaunchOverride() && !configuration()->hasCompletedFirstLaunchSetup()) {
-        modeType = StartupModeType::FirstLaunch;
-    } else if (allowsRecoveryOverride() && sessionsManager()->hasProjectsForRestore()) {
+    if (allowsRecoveryOverride() && sessionsManager()->hasProjectsForRestore()) {
         modeType = StartupModeType::Recovery;
     }
 
@@ -164,6 +154,7 @@ void StartupScenario::runAfterSplashScreen()
 
     auto promise = interactive()->open(startupUri);
     promise.onResolve(this, [this, modeType](const muse::Val&) {
+        qmlOverrides()->confirmStartup();
         effectsProviderInitializer()->callAfterSplashScreen();
 
         onStartupPageOpened(modeType);
@@ -173,11 +164,6 @@ void StartupScenario::runAfterSplashScreen()
 bool StartupScenario::startupCompleted() const
 {
     return m_startupCompleted;
-}
-
-bool StartupScenario::allowsFirstLaunchOverride() const
-{
-    return multiwindowsProvider()->isFirstWindow() && !hasExplicitStartupTarget();
 }
 
 bool StartupScenario::allowsRecoveryOverride() const
@@ -210,8 +196,6 @@ StartupModeType StartupScenario::resolveStartupModeType() const
 void StartupScenario::onStartupPageOpened(StartupModeType modeType)
 {
     TRACEFUNC;
-
-    showStartupDialogsIfNeed(modeType);
 
     if (!m_startupMediaFiles.empty()) {
         ValList files;
@@ -247,51 +231,7 @@ void StartupScenario::onStartupPageOpened(StartupModeType modeType)
                            : ProjectFile(configuration()->startupProjectPath());
         openProject(file);
     } break;
-    case StartupModeType::FirstLaunch: {
-        commandDispatcher()->dispatch(PROJECT_NEW_COMMAND);
-    } break;
     }
-}
-
-void StartupScenario::showStartupDialogsIfNeed(StartupModeType)
-{
-    if (!multiwindowsProvider()->isFirstWindow()) {
-        return;
-    }
-
-    const auto showWelcomeDialogIfNeed = [this]() {
-        const auto showWelcomePage = [this]() {
-            const std::string welcomeDialogLastShownVersion(configuration()->welcomeDialogLastShownVersion());
-            const std::string currentAudacityVersion(configuration()->audacityVersion());
-
-            if (welcomeDialogLastShownVersion < currentAudacityVersion) {
-                configuration()->setWelcomeDialogShowOnStartup(true); // override user preference
-                configuration()->setWelcomeDialogLastShownIndex(-1); // reset
-            }
-
-            if (!configuration()->welcomeDialogShowOnStartup()) {
-                return;
-            }
-
-            muse::UriQuery query(WELCOME_DIALOG_URI);
-            query.set("modal", false);
-            query.set("floating", true);
-            interactive()->open(query);
-
-            configuration()->setWelcomeDialogLastShownVersion(configuration()->audacityVersion());
-        };
-
-        if (!configuration()->hasCompletedFirstLaunchSetup()) {
-            interactive()->open(FIRST_LAUNCH_SETUP_URI).then(this, [this](const muse::Val&, auto resolve) {
-                tryCheckForUpdate();
-                return resolve();
-            });
-        } else {
-            showWelcomePage();
-        }
-    };
-
-    showWelcomeDialogIfNeed();
 }
 
 muse::Uri StartupScenario::startupPageUri(StartupModeType modeType) const
@@ -303,7 +243,6 @@ muse::Uri StartupScenario::startupPageUri(StartupModeType modeType) const
         return HOME_URI;
     case StartupModeType::StartWithProject:
     case StartupModeType::ContinueLastSession:
-    case StartupModeType::FirstLaunch:
         return PROJECT_URI;
     }
 
@@ -331,12 +270,6 @@ void StartupScenario::restoreLastSession()
 void StartupScenario::tryCheckForUpdate()
 {
     if (!appUpdateScenario() || !appUpdateScenario()->needCheckForUpdate()) {
-        return;
-    }
-
-    // Before the first launch setup is finished the user not yet allowed update checks
-    // so postpone the check
-    if (!configuration()->hasCompletedFirstLaunchSetup()) {
         return;
     }
 

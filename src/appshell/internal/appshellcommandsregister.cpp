@@ -70,9 +70,9 @@ const std::vector<CommandInfo> s_commandInfos = {
     CommandInfo{
         APP_ABOUT_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
-        TranslatableString("command", "&About Audacity…"),
+        TranslatableString("command", "&About mixo…"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "About Audacity"),
+        TranslatableString("command_description", "About mixo"),
         InputSchema(),
         Decoration(),
         Availability::UI
@@ -110,9 +110,9 @@ const std::vector<CommandInfo> s_commandInfos = {
     CommandInfo{
         APP_PREFERENCES_COMMAND,
         //: Command title: shown as a menu item or a button label; keep it short
-        TranslatableString("command", "&Preferences"),
+        TranslatableString("command", "&Settings"),
         //: Command description: the name of the command outside menus, for example on the shortcuts page and in the macro editor. Also shown as a tooltip. Keep it short.
-        TranslatableString("command_description", "Open preferences"),
+        TranslatableString("command_description", "Open the settings"),
         InputSchema(),
         Decoration(),
         Availability::UI
@@ -142,7 +142,7 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Shortcuts"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Open shortcuts preferences"),
+        TranslatableString("command_description", "Open the settings: shortcuts"),
         InputSchema(),
         Decoration(),
         Availability::UI
@@ -152,7 +152,7 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Editing"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Open editing preferences"),
+        TranslatableString("command_description", "Open the settings: editing"),
         InputSchema(),
         Decoration(),
         Availability::UI
@@ -162,9 +162,129 @@ const std::vector<CommandInfo> s_commandInfos = {
         //: Command title: shown as a menu item or a button label; keep it short
         TranslatableString("command", "Spectrogram"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Open spectrogram preferences"),
+        TranslatableString("command_description", "Open the settings: spectrogram"),
         InputSchema(),
         Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
+        Command("command://app/general-preferences"),
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "General"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Open the settings: general"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
+        Command("command://app/appearance-preferences"),
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Appearance"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Open the settings: appearance"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
+        Command("command://app/colors-preferences"),
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Colours"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Open the settings: colours"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
+        Command("command://app/tracks-preferences"),
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Tracks"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Open the settings: tracks"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
+        Command("command://app/playback-recording-preferences"),
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Playback and recording"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Open the settings: playback and recording"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
+        Command("command://app/music-preferences"),
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Music"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Open the settings: music"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
+        Command("command://app/plugin-preferences"),
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Plugins"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Open the settings: plugins"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
+        Command("command://app/menus-preferences"),
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Menus and toolbars"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Open the settings: menus and toolbars"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
+        Command("command://app/archive-preferences"),
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Archive"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Open the settings: archive"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
+        Command("command://app/advanced-preferences"),
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Advanced"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Open the settings: advanced"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    CommandInfo{
+        APP_TOGGLE_ARCHIVE_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Show archived items"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Show or hide what is in the archive"),
+        InputSchema(),
+        Decoration(rcommand::Checkable::Yes),
+        Availability::UI
+    },
+    CommandInfo{
+        APP_PICK_FOR_ARCHIVE_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Archive by clicking"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Click a menu item or a button to archive it"),
+        InputSchema(),
+        Decoration(rcommand::Checkable::Yes),
         Availability::UI
     },
     CommandInfo{

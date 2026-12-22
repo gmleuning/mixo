@@ -97,7 +97,7 @@ Item {
                 drawFocusBorderInsideRect: true
 
                 transparent: !isMenuOpened
-                accentButton: isMenuOpened
+                checked: isMenuOpened
 
                 navigation.accessible.ignored: true
 
@@ -144,7 +144,7 @@ Item {
 
                     highlight: radioButtonDelegate.highlight
 
-                    color: radioButtonDelegate.normalColor
+                    down: radioButtonDelegate.isMenuOpened
                 }
 
                 mouseArea.onHoveredChanged: {

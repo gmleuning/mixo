@@ -19,16 +19,7 @@ StartupModeType TestflowStartupScenario::resolveStartupModeType() const
     return StartupModeType::StartEmpty;
 }
 
-bool TestflowStartupScenario::allowsFirstLaunchOverride() const
-{
-    return false;
-}
-
 bool TestflowStartupScenario::allowsRecoveryOverride() const
 {
     return m_allowRecovery && multiwindowsProvider()->isFirstWindow();
-}
-
-void TestflowStartupScenario::showStartupDialogsIfNeed(StartupModeType)
-{
 }

@@ -25,6 +25,9 @@ target_sources(muse_ui PRIVATE
     uimodule.h
     iuiengine.h
     iuiconfiguration.h
+    themecolor.h
+    iuicustomization.h
+    iqmloverrides.h
     iuicontextconfiguration.h
     uierrors.h
     uitypes.h
@@ -56,6 +59,10 @@ target_sources(muse_ui PRIVATE
     internal/mainwindow.h
     internal/uiconfiguration.cpp
     internal/uiconfiguration.h
+    internal/uicustomization.cpp
+    internal/uicustomization.h
+    internal/qmloverrides.cpp
+    internal/qmloverrides.h
     internal/uicontextconfiguration.cpp
     internal/uicontextconfiguration.h
     internal/themeconverter.cpp

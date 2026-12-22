@@ -133,9 +133,30 @@ void GuiApp::applyCommandLineOptions(const std::shared_ptr<muse::CmdOptions>& op
     }
 }
 
+void GuiApp::applyRescueOptions(const AudacityCmdOptions::App& options)
+{
+    if (options.safeMode) {
+        qmlOverrides()->suspend();
+        customization()->setIsArchiveOpen(true);
+    }
+
+    if (options.resetColors) {
+        uiConfiguration()->resetThemes();
+    }
+
+    if (options.resetMenus) {
+        customization()->resetMenus();
+    }
+}
+
 void GuiApp::doSetup(const std::shared_ptr<muse::CmdOptions>& options)
 {
     muse::ui::GuiApplication::doSetup(options);
+
+    //! NOTE After the setup, because the modules read their settings in it. The windows are made later
+    if (const auto auOptions = std::dynamic_pointer_cast<AudacityCmdOptions>(options)) {
+        applyRescueOptions(auOptions->app);
+    }
 
     if (qEnvironmentVariableIsSet("AU_ALLOW_MULTIPLE_PROCESSES")) {
         return;
