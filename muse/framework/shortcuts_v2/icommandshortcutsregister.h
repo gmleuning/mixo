@@ -47,6 +47,8 @@ public:
     virtual Ret setAdditionalShortcuts(const std::string& context, const ShortcutList& shortcuts) = 0;
 
     virtual void setCommandScope(const rcommand::Command& command, const std::string& scope) = 0;
+    //! NOTE The scope of all commands of a module that have none of their own
+    virtual void setModuleScope(const std::string& module, const std::string& scope) = 0;
 
     virtual ShortcutList shortcutsForSequence(const std::string& sequence) const = 0;
     virtual const Shortcut& shortcut(const rcommand::Command& command) const = 0;

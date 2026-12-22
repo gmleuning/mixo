@@ -605,6 +605,16 @@ const std::vector<CommandInfo> s_commandInfos = {
         Decoration(IconCode::Code::MAGNET),
         Availability::Internal
     },
+    CommandInfo{
+        PROJECTSCENE_TOGGLE_SNAP_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Snap on or off"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Switch snapping to the grid on or off"),
+        InputSchema(),
+        Decoration(IconCode::Code::MAGNET),
+        Availability::All
+    },
 };
 }
 

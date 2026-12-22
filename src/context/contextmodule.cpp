@@ -22,9 +22,12 @@
 #include "contextmodule.h"
 
 #include "modularity/ioc.h"
+#include "framework/shortcuts_v2/icommandshortcutsregister.h"
+
 #include "internal/globalcontext.h"
 #include "internal/uicontextresolver.h"
 #include "internal/appshortcutsscopes.h"
+#include "shortcutscopes.h"
 
 using namespace au::context;
 using namespace muse::modularity;
@@ -34,6 +37,26 @@ static const std::string mname("context");
 std::string ContextModule::moduleName() const
 {
     return mname;
+}
+
+void ContextModule::resolveImports()
+{
+    auto shortcutsRegister = globalIoc()->resolve<muse::shortcuts::ICommandShortcutsRegister>(mname);
+    if (!shortcutsRegister) {
+        return;
+    }
+
+    //! NOTE Commands that come without a hotkey. Here, so that a hotkey given to them works at the right place.
+    for (const char* module : { "trackedit", "projectscene", "playback", "record", "spectrogram", "effects", "importexport", "edit",
+                                "audio" }) {
+        shortcutsRegister->setModuleScope(module, PROJECT_PAGE_SHORTCUT_SCOPE);
+    }
+    shortcutsRegister->setModuleScope("track-navigation", TRACK_NAVIGATION_SECTION_SHORTCUT_SCOPE);
+    for (const char* module : { "app", "project", "workspace", "dock", "extensions", "cloud", "update", "multiwindows", "diagnostics",
+                                "shortcuts" }) {
+        shortcutsRegister->setModuleScope(module, APP_SHORTCUT_SCOPE);
+    }
+    shortcutsRegister->setModuleScope("navigation", NAVIGATION_SHORTCUT_SCOPE);
 }
 
 IContextSetup* ContextModule::newContext(const muse::modularity::ContextPtr& ctx) const

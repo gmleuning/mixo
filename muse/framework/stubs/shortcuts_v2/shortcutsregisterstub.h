@@ -36,6 +36,7 @@ public:
     Ret setAdditionalShortcuts(const std::string& context, const ShortcutList& shortcuts) override;
 
     void setCommandScope(const rcommand::Command& command, const std::string& scope) override;
+    void setModuleScope(const std::string& module, const std::string& scope) override;
 
     ShortcutList shortcutsForSequence(const std::string& sequence) const override;
     const Shortcut& shortcut(const rcommand::Command& command) const override;

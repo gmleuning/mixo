@@ -541,6 +541,27 @@ TEST_F(Shortcuts_CommandShortcutsRegisterTests, SetCommandScopeAppliesToCommandN
     EXPECT_EQ(x->scope, "TEST");
 }
 
+TEST_F(Shortcuts_CommandShortcutsRegisterTests, ModuleScopeAppliesToCommandsWithoutTheirOwn)
+{
+    //! [GIVEN] Two commands of one module that are not in the shortcuts file
+    setRegisteredCommands({ "test://runtime/x", "test://runtime/y" });
+    initRegister();
+
+    //! [WHEN] The module has a scope, and one of the commands its own
+    m_register->setModuleScope("runtime", "TEST");
+    m_register->setCommandScope(Command("test://runtime/y"), "OTHER");
+    m_register->reload();
+
+    //! [THEN] The scope of the module applies to the other one only
+    const Shortcut* x = findShortcut(m_register->shortcuts(), Command("test://runtime/x"));
+    ASSERT_NE(x, nullptr);
+    EXPECT_EQ(x->scope, "TEST");
+
+    const Shortcut* y = findShortcut(m_register->shortcuts(), Command("test://runtime/y"));
+    ASSERT_NE(y, nullptr);
+    EXPECT_EQ(y->scope, "OTHER");
+}
+
 TEST_F(Shortcuts_CommandShortcutsRegisterTests, FileScopeWinsOverSetCommandScope)
 {
     //! [GIVEN] A registered command that is in the shortcuts file with the scope TEST

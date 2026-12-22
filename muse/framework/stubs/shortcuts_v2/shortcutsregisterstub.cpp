@@ -53,6 +53,10 @@ void ShortcutsRegisterStub::setCommandScope(const rcommand::Command&, const std:
 {
 }
 
+void ShortcutsRegisterStub::setModuleScope(const std::string&, const std::string&)
+{
+}
+
 const Shortcut& ShortcutsRegisterStub::shortcut(const rcommand::Command&) const
 {
     static Shortcut s;

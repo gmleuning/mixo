@@ -176,7 +176,9 @@ std::string CommandShortcutsRegister::makeScope(const rcommand::Command& command
     IF_ASSERT_FAILED(!segments.empty()) {
         return {};
     }
-    return strings::toUpper(segments.at(0));
+
+    const std::string moduleScope = muse::value(m_moduleScopes, segments.at(0));
+    return moduleScope.empty() ? strings::toUpper(segments.at(0)) : moduleScope;
 }
 
 std::string CommandShortcutsRegister::activeShortcutsName() const
@@ -545,6 +547,11 @@ Ret CommandShortcutsRegister::setAdditionalShortcuts(const std::string& context,
 void CommandShortcutsRegister::setCommandScope(const rcommand::Command& command, const std::string& scope)
 {
     m_commandScopes[command] = scope;
+}
+
+void CommandShortcutsRegister::setModuleScope(const std::string& module, const std::string& scope)
+{
+    m_moduleScopes[module] = scope;
 }
 
 ShortcutList CommandShortcutsRegister::shortcutsForSequence(const std::string& sequence) const
