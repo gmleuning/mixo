@@ -61,6 +61,7 @@ private:
     muse::Ret toggleMinutesSecondsRuler();
     muse::Ret toggleBeatsMeasuresRuler();
     muse::Ret toggleVerticalRulers();
+    muse::Ret toggleSnap();
     muse::Ret toggleRMSInWaveform();
     muse::Ret toggleClippingInWaveform();
     muse::Ret toggleUpdateDisplayWhilePlaying();

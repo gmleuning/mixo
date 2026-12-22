@@ -169,6 +169,7 @@
             { "command": "command://projectscene/toggle-playback-on-ruler-click", "sequences": [] },
             { "command": "command://projectscene/toggle-rms-in-waveform", "sequences": [] },
             { "command": "command://projectscene/toggle-update-display-while-playing", "sequences": [] },
+            { "command": "command://projectscene/toggle-snap", "sequences": [] },
             { "command": "command://projectscene/toggle-vertical-rulers", "sequences": [] },
             { "command": "command://effects/repeat-last-effect", "sequences": ["Ctrl+R"] },
             { "command": "command://effects/plugin-manager", "sequences": [] },
