@@ -16,8 +16,8 @@ RoundedRectangle {
 
     color: ui.theme.backgroundTertiaryColor
     radius: 0
-    border.color: ui.theme.strokeColor
-    border.width: 1
+    border.color: ui.theme.extra["panel_frame_color"]
+    border.width: 3
 
     readonly property int valueFieldWidth: 64
     readonly property string navigationPrefix: root.mode === "tempo" ? "Tempo" : "Pitch"

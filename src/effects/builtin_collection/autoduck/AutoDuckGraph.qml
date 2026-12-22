@@ -261,15 +261,15 @@ GridPlot {
             y: point.labelAbove ? pointY - prv.pointRadius - prv.labelSpacing - height : pointY + prv.pointRadius + prv.labelSpacing
             width: labelText.implicitWidth + 8
             height: labelText.implicitHeight + 4
-            radius: 0
-            color: ui.theme.extra["black_color"]
+            color: ui.theme.popupBackgroundColor
+            border.width: 1
+            border.color: ui.theme.strokeColor
 
             StyledTextLabel {
                 id: labelText
 
                 anchors.centerIn: parent
                 text: point.label
-                color: ui.theme.extra["white_color"]
             }
         }
     }

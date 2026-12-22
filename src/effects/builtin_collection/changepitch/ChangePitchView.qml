@@ -94,8 +94,8 @@ BuiltinEffectBase {
                 color: ui.theme.backgroundTertiaryColor
                 radius: prv.borderRadius
 
-                border.color: ui.theme.strokeColor
-                border.width: prv.borderWidth
+                border.color: ui.theme.extra["panel_frame_color"]
+                border.width: 3
 
                 Row {
                     id: pitchRow
@@ -221,8 +221,8 @@ BuiltinEffectBase {
                 color: ui.theme.backgroundTertiaryColor
                 radius: prv.borderRadius
 
-                border.color: ui.theme.strokeColor
-                border.width: prv.borderWidth
+                border.color: ui.theme.extra["panel_frame_color"]
+                border.width: 3
 
                 Row {
                     id: semitonesRow
@@ -306,8 +306,8 @@ BuiltinEffectBase {
                 color: ui.theme.backgroundTertiaryColor
                 radius: prv.borderRadius
 
-                border.color: ui.theme.strokeColor
-                border.width: prv.borderWidth
+                border.color: ui.theme.extra["panel_frame_color"]
+                border.width: 3
 
                 Column {
                     id: frequencyColumn

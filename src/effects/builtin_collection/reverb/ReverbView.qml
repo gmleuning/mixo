@@ -54,8 +54,8 @@ BuiltinEffectBase {
 
             color: ui.theme.backgroundTertiaryColor
 
-            border.color: ui.theme.strokeColor
-            border.width: 1
+            border.color: ui.theme.extra["panel_frame_color"]
+            border.width: 3
 
             radius: 0
             GridLayout {

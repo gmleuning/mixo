@@ -50,14 +50,18 @@ Dial {
         readonly property real handlerWidth: radius / 8
 
         readonly property real outerArcLineWidth: radius / 5
-        readonly property real innerArcLineWidth: radius / 8
+        readonly property real innerArcLineWidth: 1
+
+        //! Between the scale and the face
+        readonly property real faceDistance: radius / 8
 
         readonly property real startAngle: -140 * (Math.PI / 180) - Math.PI / 2
         readonly property real endAngle: 140 * (Math.PI / 180) - Math.PI / 2
 
         readonly property color valueArcColor: accentControl ? ui.theme.accentColor : Utils.colorWithAlpha(ui.theme.fontPrimaryColor, 0.3)
-        readonly property color outerArcColor: Utils.colorWithAlpha(ui.theme.buttonColor, 0.7)
-        readonly property color innerArcColor: Utils.colorWithAlpha(ui.theme.fontPrimaryColor, 0.5)
+        readonly property color outerArcColor: ui.theme.strokeColor
+        readonly property color innerArcColor: ui.theme.strokeColor
+        readonly property color faceColor: ui.theme.buttonColor
 
         readonly property real startValueArcAngle: root.isPanKnob ? 0 : -140
 
@@ -85,6 +89,9 @@ Dial {
             backgroundCanvas.requestPaint()
         }
         onInnerArcColorChanged: {
+            backgroundCanvas.requestPaint()
+        }
+        onFaceColorChanged: {
             backgroundCanvas.requestPaint()
         }
     }
@@ -140,8 +147,9 @@ Dial {
             }
 
             ctx.clearRect(0, 0, canvasSize.width, canvasSize.height)
-            ctx.lineWidth = prv.outerArcLineWidth
 
+            // The scale is a thin line, the value a thick one
+            ctx.lineWidth = 1
             ctx.strokeStyle = prv.outerArcColor
             ctx.beginPath()
             ctx.arc(width / 2, height / 2, root.radius - prv.outerArcLineWidth / 2, prv.startAngle, prv.endAngle, false)
@@ -158,19 +166,20 @@ Dial {
 
             ctx.lineWidth = prv.innerArcLineWidth
             ctx.strokeStyle = prv.innerArcColor
+            ctx.fillStyle = prv.faceColor
             ctx.beginPath()
-            ctx.arc(width / 2, height / 2, root.radius - (prv.outerArcLineWidth + prv.innerArcLineWidth / 2), 0, Math.PI * 2, false)
+            ctx.arc(width / 2, height / 2, root.radius - prv.outerArcLineWidth - prv.faceDistance, 0, Math.PI * 2, false)
+            ctx.fill()
             ctx.stroke()
         }
     }
 
     handle: Rectangle {
         x: root.radius - prv.handlerWidth / 2
-        y: prv.outerArcLineWidth + prv.innerArcLineWidth + 2
+        y: prv.outerArcLineWidth + prv.faceDistance + 2
 
         height: prv.handlerHeight
         width: prv.handlerWidth
-        radius: prv.handlerWidth / 2
 
         color: ui.theme.fontPrimaryColor
         antialiasing: true

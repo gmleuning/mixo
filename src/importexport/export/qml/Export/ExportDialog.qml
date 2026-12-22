@@ -18,7 +18,7 @@ StyledDialogView {
 
     title: qsTrc("export", "Export audio")
 
-    contentWidth: 612
+    contentWidth: 660
     contentHeight: 600
 
     margins: 12
@@ -70,6 +70,9 @@ StyledDialogView {
     ColumnLayout {
         id: mainColumn
 
+        anchors.left: parent.left
+        anchors.right: parent.right
+
         spacing: 12
 
         onImplicitHeightChanged: {
@@ -79,11 +82,14 @@ StyledDialogView {
         }
 
         ColumnLayout {
+            Layout.fillWidth: true
             Layout.margins: 4
             spacing: 16
 
             BaseSection {
                 id: typeSection
+
+                Layout.fillWidth: true
 
                 visible: !root.settingsOnly
 
@@ -137,6 +143,8 @@ StyledDialogView {
 
             BaseSection {
                 id: fileSection
+
+                Layout.fillWidth: true
 
                 title: qsTrc("export", "File")
 
@@ -344,6 +352,8 @@ StyledDialogView {
 
             BaseSection {
                 id: audioSection
+
+                Layout.fillWidth: true
 
                 title: qsTrc("export", "Audio options")
 
@@ -644,6 +654,9 @@ StyledDialogView {
 
             BaseSection {
                 id: renderingSection
+
+                Layout.fillWidth: true
+
                 title: qsTrc("export", "Rendering")
 
                 visible: !root.settingsOnly

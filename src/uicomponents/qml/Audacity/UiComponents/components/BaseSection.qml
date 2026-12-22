@@ -20,6 +20,7 @@ Item {
     implicitHeight: sectionContent.y + sectionContent.height + (isFramed ? frame.contentMargin + padding : 0)
 
     property alias title: frame.title
+    readonly property real availableWidth: sectionContent.width
     property int padding: 12
     property int spacing: 18
     property int columnWidth: 208

@@ -89,7 +89,8 @@ DynamicsEffectBase {
             id: bottomPanel
 
             color: ui.theme.backgroundTertiaryColor
-            border.color: ui.theme.strokeColor
+            border.color: ui.theme.extra["panel_frame_color"]
+            border.width: 3
             width: knobRow.width
             height: knobRow.height
             radius: 0

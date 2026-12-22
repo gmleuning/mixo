@@ -91,8 +91,8 @@ Rectangle {
             height: parent.height
 
             color: ui.theme.backgroundTertiaryColor
-            border.color: ui.theme.strokeColor
-            border.width: prv.borderWidth
+            border.color: ui.theme.extra["panel_frame_color"]
+            border.width: 3
             radius: prv.borderRadius
 
             StyledFlickable {

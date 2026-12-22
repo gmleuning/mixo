@@ -49,9 +49,6 @@ BuiltinEffectBase {
             valueRole: "value"
             currentIndex: noise.types.findIndex(type => type.value === noise.type)
 
-            control.background.color: ui.theme.backgroundPrimaryColor
-            control.background.border.width: 1
-            control.itemColor: "transparent"
 
             navigation.panel: root.controlsNavigationPanel
             navigation.order: 0

@@ -74,9 +74,6 @@ BuiltinEffectBase {
             title: qsTrc("effects/chirp", "Waveform")
             columnWidth: parent.width
 
-            control.background.color: ui.theme.backgroundPrimaryColor
-            control.background.border.width: 1
-            control.itemColor: "transparent"
 
             currentIndex: chirp.waveform
             model: chirp.waveforms
@@ -96,8 +93,8 @@ BuiltinEffectBase {
 
             color: ui.theme.backgroundTertiaryColor
 
-            border.color: ui.theme.strokeColor
-            border.width: 1
+            border.color: ui.theme.extra["panel_frame_color"]
+            border.width: 3
 
             radius: 0
             Column {
@@ -219,8 +216,8 @@ BuiltinEffectBase {
 
             color: ui.theme.backgroundTertiaryColor
 
-            border.color: ui.theme.strokeColor
-            border.width: 1
+            border.color: ui.theme.extra["panel_frame_color"]
+            border.width: 3
 
             radius: 0
             Row {
