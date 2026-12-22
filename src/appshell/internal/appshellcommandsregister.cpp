@@ -190,9 +190,9 @@ const std::vector<CommandInfo> s_commandInfos = {
     CommandInfo{
         Command("command://app/colors-preferences"),
         //: Command title: shown as a menu item or a button label; keep it short
-        TranslatableString("command", "Colours"),
+        TranslatableString("command", "Colors"),
         //: Command description: shown as a tooltip; can be a full sentence
-        TranslatableString("command_description", "Open the settings: colours"),
+        TranslatableString("command_description", "Open the settings: colors"),
         InputSchema(),
         Decoration(),
         Availability::UI

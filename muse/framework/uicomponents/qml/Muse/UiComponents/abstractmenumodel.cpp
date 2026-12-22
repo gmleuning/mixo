@@ -226,9 +226,15 @@ static void collectItems(const MenuItemList& items, QHash<QString, MenuItem*>& r
     }
 }
 
+bool AbstractMenuModel::isCustomizable() const
+{
+    //! NOTE A menu without a class of its own, as that of the title of a panel, is a different one at every place
+    return customization() && metaObject() != &AbstractMenuModel::staticMetaObject;
+}
+
 MenuItemList AbstractMenuModel::arrangedItems()
 {
-    if (!customization()) {
+    if (!isCustomizable()) {
         return m_sourceItems;
     }
 
@@ -396,7 +402,7 @@ static QList<MenuNode> toNodes(const MenuItemList& items)
 
 void AbstractMenuModel::registerInCustomization()
 {
-    if (customization()) {
+    if (isCustomizable()) {
         customization()->registerModel(customizationId(), toNodes(m_sourceItems), false);
     }
 }

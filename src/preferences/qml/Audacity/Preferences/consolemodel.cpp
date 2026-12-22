@@ -196,7 +196,7 @@ QString ConsoleModel::help()
         "    set(\"ui/theme/fontSize\", 15)                  change a setting, until Cancel or OK",
         "    ui.theme.accentColor                          anything that the interface files can use",
         "    menus()                                       all menus and toolbars",
-        "    write(\"/tmp/commands.txt\", commands())       write a text file; read(\"…\") reads one",
+        "    write(\"/tmp/commands.txt\", commands())        write a text file; read(\"…\") reads one",
         "    print(...)",
         "A command by itself runs too: command://playback/toggle-play-pause",
         "The arrow keys bring back earlier lines.",

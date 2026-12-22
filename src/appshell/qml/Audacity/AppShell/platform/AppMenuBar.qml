@@ -129,7 +129,7 @@ Item {
 
                     text: appMenuModel.isNavigationStarted ? radioButtonDelegate.titleWithMnemonicUnderline : radioButtonDelegate.title
                     textFormat: Text.RichText
-                    font: ui.theme.defaultFont
+                    font: ui.theme.bodyFont
 
                     TextMetrics {
                         id: textMetrics

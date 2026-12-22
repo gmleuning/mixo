@@ -3,7 +3,7 @@
 
 Fonts, rather than bitmaps, because every icon in the program is already drawn as text: one file change reaches
 toolbars, menus, dialogs, cursors and painted views alike. Three of them, so the ink, the fill and the accent can
-each be given any colour.
+each be given any color.
 
     pip install fonttools pillow
     python3 build_icons.py <iconcodes.h> <output directory> [contact-sheet.png]
@@ -172,13 +172,13 @@ def build(icons, codes, layer, out):
 
 def sheet(icons, path, scale=3):
     from PIL import Image
-    colours = {"i": (0x1E, 0x1A, 0x16), "f": (0xC9, 0xAF, 0x8C), "a": (0xB4, 0x44, 0x2C)}
+    colors = {"i": (0x1E, 0x1A, 0x16), "f": (0xC9, 0xAF, 0x8C), "a": (0xB4, 0x44, 0x2C)}
     cell, cols = N * scale + 14, 19
     im = Image.new("RGB", (cols * cell, math.ceil(len(icons) / cols) * cell), (0xDC, 0xCA, 0xB2))
     for n, grid in enumerate(icons.values()):
         ox, oy = n % cols * cell + 7, n // cols * cell + 7
         for (x, y), c in grid.items():
-            im.paste(colours[c], (ox + x * scale, oy + y * scale, ox + (x + 1) * scale, oy + (y + 1) * scale))
+            im.paste(colors[c], (ox + x * scale, oy + y * scale, ox + (x + 1) * scale, oy + (y + 1) * scale))
     im.save(path)
 
 

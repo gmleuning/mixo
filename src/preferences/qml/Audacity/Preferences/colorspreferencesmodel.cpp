@@ -26,7 +26,7 @@ static const QSet<QString> SERVICE_KEYS { "codeKey", "title", "code_key", "descr
 
 static std::vector<std::string> fileFilter()
 {
-    return { muse::trc("preferences", "Colours") + " (*.json)" };
+    return { muse::trc("preferences", "Colors") + " (*.json)" };
 }
 
 static QString titleFromKey(const QString& key)
@@ -85,7 +85,7 @@ void ColorsPreferencesModel::load()
     updateRows();
 
     uiConfiguration()->currentThemeChanged().onNotify(this, [this]() {
-        //! NOTE Rebuild only when the rows change, so that the list doesn't jump while a colour is being picked
+        //! NOTE Rebuild only when the rows change, so that the list doesn't jump while a color is being picked
         if (m_onlyModified) {
             updateRows();
         } else {
@@ -296,8 +296,8 @@ void ColorsPreferencesModel::resetAll()
 
 void ColorsPreferencesModel::exportToFile()
 {
-    interactive()->selectSavingFile(muse::trc("preferences", "Export colours"),
-                                    globalConfiguration()->homePath() + "/mixo-colours.json", fileFilter())
+    interactive()->selectSavingFile(muse::trc("preferences", "Export colors"),
+                                    globalConfiguration()->homePath() + "/mixo-colors.json", fileFilter())
     .onResolve(this, [this](const io::path_t& path) {
         if (path.empty()) {
             return;
@@ -316,14 +316,14 @@ void ColorsPreferencesModel::exportToFile()
         }
         const Ret ret = fileSystem()->writeFile(path, ByteArray::fromQByteArray(QJsonDocument(theme).toJson()));
         if (!ret) {
-            interactive()->error(muse::trc("preferences", "The colours could not be exported"), ret.toString());
+            interactive()->error(muse::trc("preferences", "The colors could not be exported"), ret.toString());
         }
     });
 }
 
 void ColorsPreferencesModel::importFromFile()
 {
-    interactive()->selectOpeningFile(muse::trc("preferences", "Import colours"), globalConfiguration()->homePath(), fileFilter())
+    interactive()->selectOpeningFile(muse::trc("preferences", "Import colors"), globalConfiguration()->homePath(), fileFilter())
     .onResolve(this, [this](const io::path_t& path) {
         if (path.empty()) {
             return;
@@ -332,8 +332,8 @@ void ColorsPreferencesModel::importFromFile()
         const Ret ret = fileSystem()->readFile(path, data);
         const QJsonObject theme = QJsonDocument::fromJson(data.toQByteArray()).object();
         if (!ret || theme.isEmpty()) {
-            interactive()->error(muse::trc("preferences", "The colours could not be imported"),
-                                 muse::trc("preferences", "This is not a file with colours."));
+            interactive()->error(muse::trc("preferences", "The colors could not be imported"),
+                                 muse::trc("preferences", "This is not a file with colors."));
             return;
         }
         const QVariantMap extra = uiConfiguration()->currentTheme().extra;

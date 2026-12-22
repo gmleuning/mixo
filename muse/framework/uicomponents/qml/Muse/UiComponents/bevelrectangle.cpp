@@ -68,6 +68,9 @@ QSGNode* BevelRectangle::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
         break;
     case Field:
         edge(m_shadowColor, m_lightColor);
+        add({ r.left(), r.bottom() - line, r.width(), line }, m_innerColor);
+        add({ r.right() - line, r.top(), line, r.height() - line }, m_innerColor);
+        r.adjust(0, 0, -line, -line);
         break;
     case Etched:
         edge(m_shadowColor, m_shadowColor);

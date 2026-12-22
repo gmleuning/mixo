@@ -2,12 +2,12 @@
 
 A multi-track audio editor and recorder for Windows, macOS and Linux, in the style of 1990s CAD programs: drafting lettering, bevelled buttons, square corners, no blue.
 
-mixo is a modified version of [Audacity](https://www.audacityteam.org) 4.1. It is not made, supported or endorsed by the Audacity Team or by Muse Group.
+mixo is a modified version of [Audacity](https://www.audacityteam.org) 4.1, changed from December 2026 on. It is not made, supported or endorsed by the Audacity Team or by Muse Group.
 
 ## What is different
 
-- **Lettering, icons and colours.** AVHershey Duplex, a CAD icon set drawn for this program, bevelled controls, and a light and a dark theme.
-- **Settings.** Everything is in one window: colours, shortcuts, menus and toolbars, archive, and an advanced part.
+- **Lettering, icons and colors.** AVHershey Duplex, a CAD icon set drawn for this program, bevelled controls, and a light and a dark theme.
+- **Settings.** Everything is in one window: colors, shortcuts, menus and toolbars, archive, and an advanced part.
 - **Shortcuts.** Every command can have one.
 - **Menus and toolbars.** Every menu and toolbar can be rearranged, renamed, emptied and filled with any command.
 - **Archive.** What you don't use can be put away. It leaves the menus, toolbars and windows, but is not deleted.
@@ -21,7 +21,7 @@ Start the program with one of these:
 | Option | What it does |
 | --- | --- |
 | `--safe-mode` | starts without your changes to the interface source, and with the archive open |
-| `--reset-colours` | puts the original colours back |
+| `--reset-colors` | puts the original colors back |
 | `--reset-menus` | puts the original menus and toolbars back |
 
 ## Where things are
@@ -32,10 +32,10 @@ Start the program with one of these:
 | `muse` | the framework the interface is built on (a changed copy of [muse_framework](https://github.com/musescore/muse_framework)) |
 | `au3` | the audio engine and effects |
 | `share/fonts`, `share/icons` | the lettering and icons |
-| `src/app/configs` | the themes and the built-in lists of colours, menus and archive items |
+| `src/app/configs` | the themes and the built-in lists of colors, menus and archive items |
 
 [BUILDING.md](BUILDING.md) says how to build it.
 
-## Licence
+## License
 
 GNU General Public License, version 3; see [LICENSE.txt](LICENSE.txt). Most source files are GPLv2 or later, except the third-party libraries in `au3/lib-src` and the code for VST3. The copyright of the original remains with its authors.

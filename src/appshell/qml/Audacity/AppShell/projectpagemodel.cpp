@@ -6,6 +6,7 @@
 #include "framework/global/log.h"
 #include "framework/global/async/async.h"
 #include "framework/dockwindow/dockcommands.h"
+#include "framework/dockwindow/idockwindow.h"
 
 #include "playback/playbackcommands.h"
 #include "projectscene/view/toolbars/playbacktoolbarconfig.h"

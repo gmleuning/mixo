@@ -61,7 +61,7 @@ void CommandLineParser::init()
 
     m_parser.addOption(QCommandLineOption({ "F", "factory-settings" }, "Use factory settings"));
     m_parser.addOption(QCommandLineOption("safe-mode", "Start without the edited interface files, with the archive open"));
-    m_parser.addOption(QCommandLineOption("reset-colours", "Give all colours their original values"));
+    m_parser.addOption(QCommandLineOption("reset-colors", "Give all colors their original values"));
     m_parser.addOption(QCommandLineOption("reset-menus", "Give all menus and toolbars their original contents"));
     m_parser.addOption(QCommandLineOption("user-data-dir",
                                           "Use the given directory for all user data (settings, logs, session, projects, ...)", "dir"));
@@ -174,7 +174,7 @@ void CommandLineParser::parse(int argc, char** argv)
     }
 
     m_options->app.safeMode = m_parser.isSet("safe-mode");
-    m_options->app.resetColors = m_parser.isSet("reset-colours");
+    m_options->app.resetColors = m_parser.isSet("reset-colors");
     m_options->app.resetMenus = m_parser.isSet("reset-menus");
 
     if (m_parser.isSet("memory-leak-report")) {

@@ -107,10 +107,13 @@ QSGNode* GridLines::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
     const Ticks ticks = m_timelineRuler ? m_timelineRuler->ticks() : Ticks {};
 
     const muse::ui::ThemeInfo& theme = uiconfiguration()->currentTheme();
-    const QColor canvasColor = theme.values.value(muse::ui::BACKGROUND_QUARTERNARY_COLOR).toString();
+    const QColor themeCanvasColor = theme.extra.value("canvas_color").value<QColor>();
+    const QColor canvasColor = themeCanvasColor.isValid()
+                               ? themeCanvasColor : QColor(theme.values.value(muse::ui::BACKGROUND_QUARTERNARY_COLOR).toString());
     const QColor minorLineColor = gridlineColor(theme, "timeline_gridline_minor_color", MINOR_GRIDLINE_FALLBACK_OPACITY);
     const QColor majorLineColor = gridlineColor(theme, "timeline_gridline_major_color", MAJOR_GRIDLINE_FALLBACK_OPACITY);
-    QColor highlightColor = theme.values.value(muse::ui::WHITE_COLOR).toString();
+    //! NOTE Lighter bars on a dark canvas, darker ones on a light canvas
+    QColor highlightColor = theme.values.value(canvasColor.lightnessF() > 0.5 ? muse::ui::BLACK_COLOR : muse::ui::WHITE_COLOR).toString();
     highlightColor.setAlpha(ZEBRA_ALPHA);
 
     Rects minorLines;

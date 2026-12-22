@@ -23,6 +23,7 @@
 #include "themeapi.h"
 
 #include <QFontMetrics>
+#include <QGuiApplication>
 
 using namespace muse::ui;
 using namespace muse::api;
@@ -348,6 +349,11 @@ void ThemeApi::setupUiFonts()
         font->setPixelSize(size);
         font->setFamily(QString::fromStdString(family));
         font->setWeight(fontConfig.weight);
+    }
+
+    //! NOTE For everything that doesn't ask for a font: painted rulers, plain texts, windows of the system
+    if (qGuiApp) {
+        QGuiApplication::setFont(m_bodyFont);
     }
 }
 

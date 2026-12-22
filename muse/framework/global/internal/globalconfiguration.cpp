@@ -50,7 +50,7 @@ static QString appInstallRoot()
 
 void GlobalConfiguration::init()
 {
-    settings()->setDefaultValue(DEV_MODE_ENABLED_KEY, Val(application()->unstable()));
+    settings()->setDefaultValue(DEV_MODE_ENABLED_KEY, Val(false));
     settings()->setDefaultValue(HIGH_RESOLUTION_TIMERS, Val(false));
 }
 

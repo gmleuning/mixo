@@ -15,15 +15,18 @@ class BevelRectangle : public QQuickItem
 {
     Q_OBJECT
 
-    Q_PROPERTY(Shape shape MEMBER m_shape WRITE setShape NOTIFY changed FINAL)
-    Q_PROPERTY(QColor color MEMBER m_color WRITE setColor NOTIFY changed FINAL)
-    Q_PROPERTY(QColor lightColor MEMBER m_lightColor WRITE setLightColor NOTIFY changed FINAL)
-    Q_PROPERTY(QColor shadowColor MEMBER m_shadowColor WRITE setShadowColor NOTIFY changed FINAL)
-    Q_PROPERTY(QColor darkColor MEMBER m_darkColor WRITE setDarkColor NOTIFY changed FINAL)
+    Q_PROPERTY(Shape shape MEMBER m_shape WRITE setShape NOTIFY shapeChanged FINAL)
+    Q_PROPERTY(QColor color MEMBER m_color WRITE setColor NOTIFY colorChanged FINAL)
+    Q_PROPERTY(QColor lightColor MEMBER m_lightColor WRITE setLightColor NOTIFY lightColorChanged FINAL)
+    Q_PROPERTY(QColor shadowColor MEMBER m_shadowColor WRITE setShadowColor NOTIFY shadowColorChanged FINAL)
+    Q_PROPERTY(QColor darkColor MEMBER m_darkColor WRITE setDarkColor NOTIFY darkColorChanged FINAL)
+
+    //! The line inside of the light edge of a field, which keeps it visible on a light surface
+    Q_PROPERTY(QColor innerColor MEMBER m_innerColor WRITE setInnerColor NOTIFY innerColorChanged FINAL)
 
     //! An extra line around the whole, as on the default button of a dialog
-    Q_PROPERTY(bool framed MEMBER m_framed WRITE setFramed NOTIFY changed FINAL)
-    Q_PROPERTY(QColor frameColor MEMBER m_frameColor WRITE setFrameColor NOTIFY changed FINAL)
+    Q_PROPERTY(bool framed MEMBER m_framed WRITE setFramed NOTIFY framedChanged FINAL)
+    Q_PROPERTY(QColor frameColor MEMBER m_frameColor WRITE setFrameColor NOTIFY frameColorChanged FINAL)
 
     QML_ELEMENT
 
@@ -40,16 +43,24 @@ public:
 
     explicit BevelRectangle(QQuickItem* parent = nullptr);
 
-    void setShape(Shape v) { set(m_shape, v); }
-    void setColor(const QColor& v) { set(m_color, v); }
-    void setLightColor(const QColor& v) { set(m_lightColor, v); }
-    void setShadowColor(const QColor& v) { set(m_shadowColor, v); }
-    void setDarkColor(const QColor& v) { set(m_darkColor, v); }
-    void setFramed(bool v) { set(m_framed, v); }
-    void setFrameColor(const QColor& v) { set(m_frameColor, v); }
+    void setShape(Shape v) { if (set(m_shape, v)) { emit shapeChanged(); } }
+    void setColor(const QColor& v) { if (set(m_color, v)) { emit colorChanged(); } }
+    void setLightColor(const QColor& v) { if (set(m_lightColor, v)) { emit lightColorChanged(); } }
+    void setShadowColor(const QColor& v) { if (set(m_shadowColor, v)) { emit shadowColorChanged(); } }
+    void setDarkColor(const QColor& v) { if (set(m_darkColor, v)) { emit darkColorChanged(); } }
+    void setInnerColor(const QColor& v) { if (set(m_innerColor, v)) { emit innerColorChanged(); } }
+    void setFramed(bool v) { if (set(m_framed, v)) { emit framedChanged(); } }
+    void setFrameColor(const QColor& v) { if (set(m_frameColor, v)) { emit frameColorChanged(); } }
 
 signals:
-    void changed();
+    void shapeChanged();
+    void colorChanged();
+    void lightColorChanged();
+    void shadowColorChanged();
+    void darkColorChanged();
+    void innerColorChanged();
+    void framedChanged();
+    void frameColorChanged();
 
 protected:
     QSGNode* updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*) override;
@@ -58,13 +69,14 @@ protected:
 
 private:
     template<typename T>
-    void set(T& member, const T& value)
+    bool set(T& member, const T& value)
     {
-        if (member != value) {
-            member = value;
-            emit changed();
-            update();
+        if (member == value) {
+            return false;
         }
+        member = value;
+        update();
+        return true;
     }
 
     Shape m_shape = Raised;
@@ -72,6 +84,7 @@ private:
     QColor m_lightColor = Qt::white;
     QColor m_shadowColor = Qt::gray;
     QColor m_darkColor = Qt::black;
+    QColor m_innerColor = Qt::transparent;
     bool m_framed = false;
     QColor m_frameColor = Qt::black;
 };

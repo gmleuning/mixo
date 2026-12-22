@@ -187,6 +187,7 @@ private:
     using ItemsById = QHash<QString, MenuItem*>;
 
     MenuItemList allItems() const;
+    bool isCustomizable() const;
     MenuItemList arrangedItems();
     MenuItemList arrangedItems(const QString& menuKey, const MenuItemList& source, const ItemsById& known, QSet<QString>& path);
     MenuItem* addedItem(const QString& id);
