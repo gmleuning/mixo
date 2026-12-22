@@ -105,16 +105,18 @@ TrackItem {
                 toolTipDescription: qsTrc("projectscene", "Opens effects panel")
 
                 opacity: topRow.visible && root.height > root.mapFromItem(this, 0, height + bottomSeparatorHeight).y ? 1 : 0
-                visible: opacity !== 0
+                visible: opacity !== 0 && !isArchived
                 Behavior on opacity {
                     OpacityAnimator {
                         duration: 100
                     }
                 }
 
+                readonly property bool isArchived: ui.customization.hiddenKeys.includes("command://projectscene/toggle-effects-panel")
+
                 navigation.panel: root.headerNavigationPanel
                 navigation.order: root.headerTrailingControlsNavigationEnd + 1
-                navigation.enabled: topRow.visible
+                navigation.enabled: topRow.visible && !isArchived
 
                 onClicked: {
                     root.openEffectsRequested()

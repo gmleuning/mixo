@@ -41,18 +41,21 @@ StyledPopupView {
             model: [
                 {
                     type: TrackType.MONO,
+                    command: "command://trackedit/new-mono-track",
                     icon: IconCode.CIRCLE,
                     text: qsTrc("projectscene", "Mono"),
                     enabled: true
                 },
                 {
                     type: TrackType.STEREO,
+                    command: "command://trackedit/new-stereo-track",
                     icon: IconCode.TWO_CIRCLES,
                     text: qsTrc("projectscene", "Stereo"),
                     enabled: true
                 },
                 {
                     type: TrackType.LABEL,
+                    command: "command://trackedit/new-label-track",
                     icon: IconCode.LOOP_IN,
                     text: qsTrc("projectscene", "Label"),
                     enabled: true
@@ -70,6 +73,7 @@ StyledPopupView {
                 navigation.column: index
 
                 accentButton: false
+                visible: !ui.customization.hiddenKeys.includes(modelData.command)
                 enabled: modelData.enabled
                 icon: modelData.icon
                 text: modelData.text

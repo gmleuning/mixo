@@ -8,6 +8,7 @@
 #include "async/asyncable.h"
 #include "modularity/ioc.h"
 #include "ui/inavigationcontroller.h"
+#include "ui/iuicustomization.h"
 #include <QObject>
 #include <map>
 
@@ -21,6 +22,7 @@ class RealtimeEffectSectionModel : public QObject, public muse::async::Asyncable
         bool navigationFocusInsideEffectsPanel READ prop_navigationFocusInsideEffectsPanel WRITE prop_setNavigationFocusInsideEffectsPanel NOTIFY navigationFocusInsideEffectsPanelChanged)
 
     muse::GlobalInject<IProjectSceneConfiguration> configuration;
+    muse::GlobalInject<muse::ui::IUiCustomization> customization;
 
     muse::ContextInject<IProjectSceneActionsController> projectSceneActionsController{ this };
     muse::ContextInject<muse::ui::INavigationController> navigationController{ this };
@@ -44,8 +46,11 @@ signals:
 private:
     void savePreviouslyFocusedControl();
     void restorePreviouslyFocusedControl();
+    void applyArchive();
 
     muse::ui::INavigationControl* m_previouslyFocusedControl = nullptr;
     bool m_navigationFocusInsideEffectsPanel = false;
+    bool m_isArchived = false;
+    bool m_wasVisibleBeforeArchiving = false;
 };
 }

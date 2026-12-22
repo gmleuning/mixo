@@ -3,6 +3,7 @@
 */
 #include "projectcommandsregister.h"
 
+#include "framework/global/containers.h"
 #include "framework/ui/view/iconcodes.h"
 #include "framework/global/types/translatablestring.h"
 
@@ -237,6 +238,24 @@ const std::vector<CommandInfo> commandInfos = {
         Availability::Internal
     },
 };
+
+//! NOTE Without the cloud module its commands must not be offered for menus, hotkeys and macros
+std::vector<CommandInfo> availableCommandInfos()
+{
+    std::vector<CommandInfo> infos = commandInfos;
+#ifndef AU_BUILD_CLOUD_AUDIOCOM
+    static const std::vector<Command> cloudCommands {
+        PROJECT_OPEN_CLOUD_COMMAND,
+        PROJECT_SAVE_TO_CLOUD_COMMAND,
+        PROJECT_SHARE_AUDIO_COMMAND,
+        PROJECT_OPEN_CLOUD_AUDIO_FILE_COMMAND,
+        PROJECT_UPDATE_CLOUD_AUDIO_PREVIEW_COMMAND,
+        PROJECT_UPDATE_CLOUD_AUDIO_PREVIEW_FOR_PROJECT_COMMAND,
+    };
+    muse::remove_if(infos, [](const CommandInfo& info) { return muse::contains(cloudCommands, info.command); });
+#endif
+    return infos;
+}
 }
 
 std::string ProjectCommandsRegister::moduleName() const
@@ -248,8 +267,9 @@ const std::vector<Command>& ProjectCommandsRegister::commandList() const
 {
     static std::vector<Command> commands;
     if (commands.empty()) {
-        commands.reserve(commandInfos.size());
-        for (const auto& info : commandInfos) {
+        const std::vector<CommandInfo>& infos = commandInfoList();
+        commands.reserve(infos.size());
+        for (const auto& info : infos) {
             commands.push_back(info.command);
         }
     }
@@ -258,5 +278,6 @@ const std::vector<Command>& ProjectCommandsRegister::commandList() const
 
 const std::vector<CommandInfo>& ProjectCommandsRegister::commandInfoList() const
 {
-    return commandInfos;
+    static const std::vector<CommandInfo> infos = availableCommandInfos();
+    return infos;
 }
