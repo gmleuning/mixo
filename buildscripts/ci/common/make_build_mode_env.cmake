@@ -10,7 +10,7 @@ if (NOT BUILD_MODE)
         message(FATAL_ERROR "not set BUILD_MODE or EVENT")
     endif()
 
-    if (EVENT STREQUAL "pull_request")
+    if (EVENT STREQUAL "pull_request" OR EVENT STREQUAL "push")
         set(BUILD_MODE "devel")
     elseif(EVENT STREQUAL "schedule")
         set(BUILD_MODE "nightly")

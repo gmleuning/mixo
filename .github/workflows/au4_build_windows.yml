@@ -5,6 +5,14 @@ on:
     branches:
     - master
 
+  # A workflow can only be started by hand after it has run once in a repository.
+  # Pushing a change of this file does that, other pushes do not start a build.
+  push:
+    branches:
+    - claude/sleepy-euler-t0oekl
+    paths:
+    - .github/workflows/au4_build_windows.yml
+
   schedule:
     - cron: '0 3 */1 */1 *' # At 03:00 on every day-of-month for master
   #   - cron: '0 5 */1 */1 *' # At 05:00 on every day-of-month for current release branch
