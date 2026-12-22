@@ -114,19 +114,12 @@ FocusScope {
             }
         }
 
-        Bevel {
+        Rectangle {
             id: contentBorder
-
-            readonly property alias border: contentBorderLine.border
-
             anchors.fill: parent
             color: "transparent"
-
-            Rectangle {
-                id: contentBorderLine
-                visible: false
-                border.color: contentBorder.darkColor
-            }
+            border.width: 1
+            border.color: ui.theme.strokeColor
         }
 
         Canvas {

@@ -237,8 +237,6 @@ FocusScope {
                     checked: projectsPageModel.viewType === modelData.value
 
                     iconCode: modelData.icon
-                    transparent: true
-                    checkedColor: ui.theme.buttonColor
 
                     navigation.name: "ViewType_" + modelData.title
                     navigation.panel: viewButtonsNavPanel

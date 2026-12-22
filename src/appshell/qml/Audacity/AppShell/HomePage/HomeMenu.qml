@@ -122,6 +122,8 @@ Item {
 
                 iconComponent: StyledIconLabel {
                     iconCode: modelData["icon"]
+                    color: radioButtonDelegate.contentColor
+                    accentColor: radioButtonDelegate.contentAccentColor
                 }
 
                 onToggled: {

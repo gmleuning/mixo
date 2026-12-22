@@ -65,7 +65,7 @@ ListItemBlank {
 
     height: 34
 
-    normalColor: drawZebra ? ( (zebraIndex % 2 == 0) ? ui.theme.backgroundSecondaryColor : ui.theme.backgroundPrimaryColor ) : ui.theme.backgroundPrimaryColor
+    normalColor: drawZebra && zebraIndex % 2 === 0 ? ui.theme.textFieldColor : ui.theme.backgroundTertiaryColor
 
     navigation.accessible.name: root.item[keyRoleName] + ": " + (Boolean(valueLoader.item) ? valueLoader.item.accessibleName : "")
 

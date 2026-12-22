@@ -55,8 +55,8 @@ TrackItemsContainer {
         anchors.leftMargin: (root.canvas && root.canvas.anchors && root.canvas.anchors.leftMargin) ? -root.canvas.anchors.leftMargin : 0
         height: root.headerHeight
 
-        color: ui.theme.strokeColor
-        opacity: 0.2
+        color: ui.theme.extra["selection_highlight_color"]
+        opacity: 0.6
     }
 
     PlaybackStateModel {

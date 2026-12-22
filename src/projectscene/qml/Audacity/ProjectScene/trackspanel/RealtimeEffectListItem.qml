@@ -244,10 +244,7 @@ ListItemBlank {
             backgroundRadius: 0
             visible: true
             transparent: !root.innerGripReorderActive
-            hoverHitColor: normalColor
-            accentButton: root.innerGripReorderActive
-            accentColor: ui.theme.accentColor
-            iconColor: root.innerGripReorderActive ? ui.theme.extra["white_color"] : ui.theme.fontPrimaryColor
+            checked: root.innerGripReorderActive
             //: Tooltip of the drag handle used to reorder effects
             toolTipTitle: qsTrc("projectscene", "Reorder effect")
 
@@ -280,6 +277,7 @@ ListItemBlank {
             }
 
             contentItem: StyledIconLabel {
+                color: gripButton.contentColor
                 iconCode: IconCode.TOOLBAR_GRIP
             }
         }
@@ -337,6 +335,7 @@ ListItemBlank {
                 anchors.rightMargin: 6
                 horizontalAlignment: Text.AlignLeft
                 verticalAlignment: Text.AlignVCenter
+                color: effectNameButton.contentColor
                 text: root.item ? root.item.effectName() : ""
             }
 

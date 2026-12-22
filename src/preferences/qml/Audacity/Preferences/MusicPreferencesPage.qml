@@ -113,8 +113,6 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {}
-
         BaseSection {
             id: detectionBehaviorSection
 

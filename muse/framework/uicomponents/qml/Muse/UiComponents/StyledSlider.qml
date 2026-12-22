@@ -43,7 +43,7 @@ Slider {
     QtObject {
         id: prv
 
-        readonly property int lineSize: 4
+        readonly property int lineSize: 2
         readonly property int radius: 0
         readonly property int handleSize: 18
         readonly property int handleThickness: 10
@@ -112,12 +112,12 @@ Slider {
 
             x: filledBackground.width
 
-            color: ui.theme.extra["field_shadow_color"] ?? ui.theme.fontPrimaryColor
+            color: ui.theme.strokeColor
             radius: prv.radius
         }
     }
 
-    handle: Bevel {
+    handle: Cell {
         id: handleBackground
 
         x: root.leftPadding + root.visualPosition * (root.availableWidth - width)
@@ -126,7 +126,7 @@ Slider {
         width: root.vertical ? prv.handleSize : prv.handleThickness
         height: root.vertical ? prv.handleThickness : prv.handleSize
 
-        color: root.hovered || root.pressed ? (ui.theme.extra["button_hover_color"] ?? ui.theme.buttonColor) : ui.theme.buttonColor
+        highlighted: root.hovered || root.pressed
     }
 
     states: [

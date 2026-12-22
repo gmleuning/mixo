@@ -33,6 +33,7 @@ static const muse::Settings::Key PLAYBACK_ON_RULER_CLICK_ENABLED(moduleName, "pr
 static const muse::Settings::Key LABEL_EDITOR_COLUMN_FORMAT(moduleName, "projectscene/labelEditorColumnFormat");
 static const muse::Settings::Key UPDATE_DISPLAY_WHILE_PLAYING_ENABLED(moduleName, "projectscene/updateDisplayWhilePlayingEnabled");
 static const muse::Settings::Key PINNED_PLAY_HEAD_ENABLED(moduleName, "projectscene/pinnedPlayHeadEnabled");
+static const muse::Settings::Key TOOLBAR_CAPTIONS_ENABLED(moduleName, "projectscene/toolBarCaptionsEnabled");
 static const muse::Settings::Key ZOOM_PRESET_1(moduleName, "projectscene/zoomPreset1");
 static const muse::Settings::Key ZOOM_PRESET_2(moduleName, "projectscene/zoomPreset2");
 static const muse::Settings::Key DEFAULT_TRACK_VIEW_TYPE(moduleName, "projectscene/defaultTrackViewType");
@@ -111,6 +112,11 @@ void ProjectSceneConfiguration::init()
     muse::settings()->setDefaultValue(PINNED_PLAY_HEAD_ENABLED, muse::Val(DEFAULT_PINNED_PLAY_HEAD_ENABLED));
     muse::settings()->valueChanged(PINNED_PLAY_HEAD_ENABLED).onReceive(nullptr, [this](const muse::Val&) {
         m_pinnedPlayHeadEnabledChanged.notify();
+    });
+
+    muse::settings()->setDefaultValue(TOOLBAR_CAPTIONS_ENABLED, muse::Val(true));
+    muse::settings()->valueChanged(TOOLBAR_CAPTIONS_ENABLED).onReceive(nullptr, [this](const muse::Val&) {
+        m_toolBarCaptionsEnabledChanged.notify();
     });
 
     muse::settings()->setDefaultValue(ZOOM_PRESET_1, muse::Val(static_cast<int>(ZoomPresets::ZoomDefault)));
@@ -426,6 +432,21 @@ void ProjectSceneConfiguration::setPinnedPlayHeadEnabled(bool enabled)
 muse::async::Notification ProjectSceneConfiguration::pinnedPlayHeadEnabledChanged() const
 {
     return m_pinnedPlayHeadEnabledChanged;
+}
+
+bool ProjectSceneConfiguration::toolBarCaptionsEnabled() const
+{
+    return muse::settings()->value(TOOLBAR_CAPTIONS_ENABLED).toBool();
+}
+
+void ProjectSceneConfiguration::setToolBarCaptionsEnabled(bool enabled)
+{
+    muse::settings()->setSharedValue(TOOLBAR_CAPTIONS_ENABLED, muse::Val(enabled));
+}
+
+muse::async::Notification ProjectSceneConfiguration::toolBarCaptionsEnabledChanged() const
+{
+    return m_toolBarCaptionsEnabledChanged;
 }
 
 ZoomPresets::Preset ProjectSceneConfiguration::zoomPreset1() const

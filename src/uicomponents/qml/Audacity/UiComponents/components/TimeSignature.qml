@@ -31,13 +31,15 @@ RowLayout {
 
     height: 28
 
-    spacing: 1
+    spacing: -1
 
-    RoundedRectangle {
+    Rectangle {
         Layout.preferredWidth: childrenRect.width
         Layout.fillHeight: true
 
-        color: ui.theme.backgroundQuarternaryColor
+        color: ui.theme.textFieldColor
+        border.width: 1
+        border.color: ui.theme.strokeColor
 
         Item {
             property int margin: 10
@@ -62,7 +64,7 @@ RowLayout {
                     anchors.verticalCenter: parent.verticalCenter
 
                     font: ui.theme.tabBoldFont
-                    color: ui.theme.fontSecondaryColor
+                    color: ui.theme.fontPrimaryColor
                 }
 
                 StyledTextLabel {
@@ -71,7 +73,7 @@ RowLayout {
                     text: "/"
                     opacity: 0.75
                     font: ui.theme.tabBoldFont
-                    color: ui.theme.fontSecondaryColor
+                    color: ui.theme.fontPrimaryColor
                 }
 
                 StyledTextLabel {
@@ -80,7 +82,7 @@ RowLayout {
                     anchors.verticalCenter: parent.verticalCenter
 
                     font: ui.theme.tabBoldFont
-                    color: ui.theme.fontSecondaryColor
+                    color: ui.theme.fontPrimaryColor
                 }
             }
 

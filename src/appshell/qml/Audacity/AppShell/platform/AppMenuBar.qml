@@ -91,6 +91,9 @@ Item {
 
                 property int viewIndex: index
 
+                readonly property color backgroundContentColor: isMenuOpened || mouseArea.containsMouse ? ui.theme.extra["button_hover_text_color"]
+                                                                                                        : ui.theme.fontPrimaryColor
+
                 buttonType: FlatButton.TextOnly
                 isNarrow: true
                 margins: 8
@@ -122,14 +125,23 @@ Item {
                     }
                 }
 
-                contentItem: StyledTextLabel {
-                    id: textLabel
+                contentItem: Item {
+                    implicitWidth: textMetrics.width
+                    implicitHeight: textLabel.implicitHeight
 
-                    width: textMetrics.width
+                    width: implicitWidth
+                    height: implicitHeight
 
-                    text: appMenuModel.isNavigationStarted ? radioButtonDelegate.titleWithMnemonicUnderline : radioButtonDelegate.title
-                    textFormat: Text.RichText
-                    font: ui.theme.bodyFont
+                    StyledTextLabel {
+                        id: textLabel
+
+                        anchors.fill: parent
+
+                        text: appMenuModel.isNavigationStarted ? radioButtonDelegate.titleWithMnemonicUnderline : radioButtonDelegate.title
+                        textFormat: Text.RichText
+                        font: ui.theme.bodyFont
+                        color: radioButtonDelegate.backgroundContentColor
+                    }
 
                     TextMetrics {
                         id: textMetrics

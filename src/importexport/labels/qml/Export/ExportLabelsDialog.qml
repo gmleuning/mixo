@@ -169,8 +169,6 @@ StyledDialogView {
             }
         }
 
-        SeparatorLine {}
-
         BaseSection {
             id: labelTracksSection
 

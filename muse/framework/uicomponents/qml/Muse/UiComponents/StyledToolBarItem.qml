@@ -116,7 +116,7 @@ FlatButton {
     Canvas {
         visible: root.isMenuSecondary
 
-        property color fillColor: ui.theme.fontPrimaryColor
+        property color fillColor: root.contentColor
         onFillColorChanged: {
             requestPaint()
         }

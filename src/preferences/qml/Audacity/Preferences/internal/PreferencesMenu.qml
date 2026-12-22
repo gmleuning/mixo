@@ -63,7 +63,6 @@ Item {
         id: treeView
 
         anchors.fill: parent
-        anchors.topMargin: 12
 
         alternatingRowColors: false
         headerVisible: false
@@ -87,11 +86,24 @@ Item {
         }
 
         itemDelegate: PageTabButton {
+            id: pageButton
+
             property bool expanded: Boolean(model) ? model.itemRole.expanded : false
             property int navigationRow: styleData.index.row
             property int navigationColumn: styleData.depth
 
             orientation: Qt.Horizontal
+
+            background: Cell {
+                //! Neighbours share a line
+                anchors.fill: parent
+                anchors.bottomMargin: -1
+
+                checked: pageButton.checked
+                highlighted: pageButton.hovered
+
+                NavigationFocusBorder { navigationCtrl: pageButton.navigation; drawOutsideParent: false }
+            }
 
             spacing: 16
             leftPadding: spacing * (styleData.depth + 1)
@@ -135,6 +147,8 @@ Item {
                 width: 24
                 height: width
                 iconCode: Boolean(model) ? model.itemRole.icon : IconCode.NONE
+                color: pageButton.contentColor
+                accentColor: pageButton.contentAccentColor
             }
 
             onCheckedChanged: {

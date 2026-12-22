@@ -242,7 +242,7 @@ DockPage {
             dropDestinations: [root.toolBarTopDropDestination, root.toolBarBottomDropDestination]
 
             minimumWidth: 300
-            thickness: 48 /* see PlaybackToolBar rowHeight */
+            thickness: 76 /* one row of panels; follows the height of the toolbar */
             resizable: true
 
             PlaybackToolBar {

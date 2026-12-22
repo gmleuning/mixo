@@ -23,7 +23,8 @@
         <file alias="AVHersheyDuplex-Regular.ttf">../../share/fonts/mixo/AVHersheyDuplex-Regular.ttf</file>
         <file alias="AVHersheyDuplex-Bold.ttf">../../share/fonts/mixo/AVHersheyDuplex-Bold.ttf</file>
         <file alias="MixoIcon.ttf">../../share/fonts/mixo/MixoIcon.ttf</file>
-        <file alias="MixoIconFill.ttf">../../share/fonts/mixo/MixoIconFill.ttf</file>
         <file alias="MixoIconAccent.ttf">../../share/fonts/mixo/MixoIconAccent.ttf</file>
+        <file alias="MixoIconKey.ttf">../../share/fonts/mixo/MixoIconKey.ttf</file>
+        <file alias="MixoIconKeyAccent.ttf">../../share/fonts/mixo/MixoIconKeyAccent.ttf</file>
     </qresource>
 </RCC>

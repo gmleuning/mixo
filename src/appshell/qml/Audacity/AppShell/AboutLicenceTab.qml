@@ -10,13 +10,12 @@ import Audacity.AppShell
 
 // The licence asks for these notices: who wrote the program, that this is a changed version of it, and the licence
 // text. This page is the one place in the program that shows them, so it has to stay.
-Bevel {
+Cell {
     id: root
 
     required property AboutModel model
 
-    shape: BevelRectangle.Field
-    color: ui.theme.textFieldColor
+    normalColor: ui.theme.textFieldColor
 
     StyledFlickable {
         anchors.fill: parent

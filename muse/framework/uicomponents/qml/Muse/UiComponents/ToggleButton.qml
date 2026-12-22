@@ -75,23 +75,25 @@ FocusScope {
         width: Math.min(implicitWidth, parent.width)
         spacing: 6
 
-        Bevel {
+        Cell {
             id: buttonBackground
 
             implicitHeight: 18
             implicitWidth: 34
 
-            shape: BevelRectangle.Field
-            color: root.checked ? ui.theme.accentColor : ui.theme.textFieldColor
+            normalColor: ui.theme.textFieldColor
+            checked: root.checked
 
             NavigationFocusBorder {
                 navigationCtrl: navCtrl
             }
 
-            Bevel {
+            Cell {
                 id: buttonHandle
 
-                readonly property int margins: 1
+                readonly property int margins: 0
+
+                highlighted: mouseArea.containsMouse
 
                 anchors.verticalCenter: parent.verticalCenter
                 x: root.checked ? parent.width - width - margins : margins

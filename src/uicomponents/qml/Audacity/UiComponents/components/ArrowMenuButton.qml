@@ -11,7 +11,7 @@ import "internal"
 MenuButton {
     id: root
 
-
+    transparent: false
     icon: IconCode.SMALL_ARROW_DOWN
 
     menuAnchorItem: ui.rootItem

@@ -34,8 +34,6 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {}
-
         SpectrogramScaleSection {
             settingsModel: root.settingsModel
 
@@ -47,8 +45,6 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {}
-
         SpectrogramColorsSection {
             settingsModel: root.settingsModel
 
@@ -59,8 +55,6 @@ PreferencesPage {
                 root.ensureContentVisibleRequested(rect)
             }
         }
-
-        SeparatorLine {}
 
         SpectrogramAlgorithmSection {
             settingsModel: root.settingsModel

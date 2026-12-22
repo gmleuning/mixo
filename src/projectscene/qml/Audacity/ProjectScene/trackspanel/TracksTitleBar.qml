@@ -90,8 +90,6 @@ Item {
                     //: Tooltip of the button that closes the panel
                     toolTipTitle: qsTrc("projectscene", "Close real-time effects panel")
 
-                    normalColor: ui.theme.backgroundPrimaryColor
-                    hoverHitColor: ui.theme.buttonColor
                     icon: IconCode.CLOSE_X_ROUNDED
                     transparent: true
 
@@ -144,7 +142,6 @@ Item {
                 navigation.order: 0
 
                 backgroundRadius: 0
-                normalColor: ui.theme.buttonColor
 
                 text: qsTrc("projectscene", "Add track")
 

@@ -135,10 +135,6 @@ StyledDialogView {
                 }
             }
 
-            SeparatorLine {
-                visible: typeSection.visible
-            }
-
             BaseSection {
                 id: fileSection
 
@@ -345,8 +341,6 @@ StyledDialogView {
                     }
                 }
             }
-
-            SeparatorLine {}
 
             BaseSection {
                 id: audioSection
@@ -646,10 +640,6 @@ StyledDialogView {
                         }
                     }
                 }
-            }
-
-            SeparatorLine {
-                visible: renderingSection.visible
             }
 
             BaseSection {

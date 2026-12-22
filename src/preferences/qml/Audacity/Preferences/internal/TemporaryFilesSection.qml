@@ -29,6 +29,8 @@ import Audacity.UiComponents 1.0
 BaseSection {
     id: root
 
+    title: qsTrc("preferences", "Temporary files location")
+
     navigation.direction: NavigationPanel.Horizontal
 
     property string temporaryPath: ""
@@ -41,10 +43,6 @@ BaseSection {
 
     Column {
         spacing: 12
-
-        StyledTextLabel {
-            text: qsTrc("preferences", "Temporary files location")
-        }
 
         Row {
             FilePicker {

@@ -34,7 +34,6 @@ Controls.PageIndicator {
         implicitWidth: root.indicatorSize
         implicitHeight: implicitWidth
 
-        radius: width / 2
 
         color: ui.theme.fontPrimaryColor
         opacity: index === root.currentIndex ? 0.7 : 0.2

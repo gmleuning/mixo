@@ -70,10 +70,6 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {
-            visible: asioSection.visible
-        }
-
         AsioSection {
             id: asioSection
 
@@ -90,8 +86,6 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {}
-
         SampleRateSection {
             id: sampleRateSection
 
@@ -107,8 +101,6 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {}
-
         BufferAndLatencySection {
             id: bufferAndLatencySection
 
@@ -123,8 +115,6 @@ PreferencesPage {
                 }
             }
         }
-
-        SeparatorLine {}
 
         MeterDbRangeSection {
             id: meterDbRangeSection

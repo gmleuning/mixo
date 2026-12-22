@@ -40,8 +40,6 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {}
-
         DeleteBehaviorSection {
             id: deleteBehaviorSection
 
@@ -57,8 +55,6 @@ PreferencesPage {
                 }
             }
         }
-
-        SeparatorLine {}
 
         PasteBehaviorSection {
             id: pasteBehaviorSection
@@ -76,8 +72,6 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {}
-
         AsymmetricStereoHeightsSection {
             id: asymmetricStereoHeightsSection
 
@@ -92,8 +86,6 @@ PreferencesPage {
                 }
             }
         }
-
-        SeparatorLine {}
 
         MonoStereoConversionSection {
             id: monoStereoConversionSection
@@ -113,8 +105,6 @@ PreferencesPage {
                 editPreferencesModel.askBeforeConvertingToMonoOrStereo = askBeforeConverting
             }
         }
-
-        SeparatorLine {}
 
         ZoomToggleSection {
             id: zoomToggleSection

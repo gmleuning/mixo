@@ -32,22 +32,11 @@ NumericView {
     property alias currentFormat: timecodeModel.currentFormat
     property alias currentFormatStr: timecodeModel.currentFormatStr
 
-    backgroundColor: {
-        switch (appearance) {
-        case Timecode.Appearance.Clock:
-            return ui.theme.backgroundQuarternaryColor
-        case Timecode.Appearance.Embedded:
-            return "transparent"
-        default:
-            return ui.theme.backgroundSecondaryColor
-        }
-    }
-    textColor: appearance === Timecode.Appearance.Themed ? ui.theme.fontPrimaryColor : ui.theme.fontSecondaryColor
+    backgroundColor: appearance === Timecode.Appearance.Embedded ? "transparent" : ui.theme.textFieldColor
     border: Border {
         color: ui.theme.strokeColor
-        width: root.appearance === Timecode.Appearance.Embedded ? 0 : ui.theme.borderWidth
+        width: root.appearance === Timecode.Appearance.Embedded ? 0 : 1
     }
-    arrowSpacing: -2
 
     model: timecodeModel
 

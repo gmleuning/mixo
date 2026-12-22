@@ -73,6 +73,10 @@ public:
     void setPinnedPlayHeadEnabled(bool enabled);
     muse::async::Notification pinnedPlayHeadEnabledChanged() const;
 
+    bool toolBarCaptionsEnabled() const override;
+    void setToolBarCaptionsEnabled(bool enabled) override;
+    muse::async::Notification toolBarCaptionsEnabledChanged() const override;
+
     int labelEditorColumnFormat(const std::string& columnName) const override;
     void setLabelEditorColumnFormat(const std::string& columnName, int format) const override;
 
@@ -104,6 +108,7 @@ private:
     muse::async::Notification m_playbackOnRulerClickEnabledChanged;
     muse::async::Notification m_updateDisplayWhilePlayingEnabledChanged;
     muse::async::Notification m_pinnedPlayHeadEnabledChanged;
+    muse::async::Notification m_toolBarCaptionsEnabledChanged;
     muse::async::Notification m_defaultTrackViewTypeChanged;
     muse::async::Notification m_defaultRulerTypeChanged;
 };

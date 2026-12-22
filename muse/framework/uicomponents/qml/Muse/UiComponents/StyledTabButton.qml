@@ -50,7 +50,10 @@ TabButton {
     leftPadding: 14
     rightPadding: 14
 
-    font: isCurrent ? ui.theme.largeBodyBoldFont : ui.theme.largeBodyFont
+    font.family: ui.theme.bodyFont.family
+    font.pixelSize: ui.theme.bodyFont.pixelSize
+    font.capitalization: Font.AllUppercase
+    font.letterSpacing: 0.5
 
     onPressed: {
         navigation.requestActiveByInteraction()
@@ -85,42 +88,20 @@ TabButton {
         id: textLabel
         text: root.text
         font: root.font
-        opacity: 0.75
+        color: cell.contentColor
         displayTruncatedTextOnHover: true
     }
 
     background: Item {
         implicitHeight: 32
 
-        NavigationFocusBorder { navigationCtrl: navCtrl }
-
-        Bevel {
+        Cell {
+            id: cell
             anchors.fill: parent
-            anchors.topMargin: root.isCurrent ? 0 : 3
-            shape: BevelRectangle.Raised
-            color: root.isCurrent ? ui.theme.backgroundPrimaryColor : ui.theme.backgroundSecondaryColor
+            checked: root.isCurrent
+            highlighted: root.hovered
+
+            NavigationFocusBorder { navigationCtrl: navCtrl; drawOutsideParent: false }
         }
     }
-
-    states: [
-        State {
-            name: "HOVERED"
-            when: root.hovered && !root.isCurrent
-
-            PropertyChanges {
-                target: contentItem
-                opacity: 1
-            }
-        },
-
-        State {
-            name: "SELECTED"
-            when: root.isCurrent
-
-            PropertyChanges {
-                target: textLabel
-                opacity: 1
-            }
-        }
-    ]
 }

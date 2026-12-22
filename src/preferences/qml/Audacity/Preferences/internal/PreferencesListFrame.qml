@@ -6,8 +6,7 @@ import QtQuick
 import Muse.Ui
 import Muse.UiComponents
 
-//! The sunken white field that the long lists of the settings are in
-Bevel {
-    shape: BevelRectangle.Field
-    color: ui.theme.textFieldColor
+//! The white field that the long lists of the settings are in
+Cell {
+    normalColor: ui.theme.textFieldColor
 }

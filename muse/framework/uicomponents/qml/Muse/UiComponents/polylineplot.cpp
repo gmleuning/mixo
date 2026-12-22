@@ -1267,6 +1267,12 @@ void PolylinePlot::drawLinesAndFillUnder(QPainter* painter) const
     }
 }
 
+//! The points of a curve are square, like the grips of a CAD program
+static QRectF squareAround(const QPointF& centre, qreal halfSide)
+{
+    return QRectF(centre.x() - halfSide, centre.y() - halfSide, 2 * halfSide, 2 * halfSide);
+}
+
 void PolylinePlot::paintPoint(QPainter* painter, const PolylinePointStyle* style, const QPointF& centre, bool useHoveredStyle) const
 {
     IF_ASSERT_FAILED(painter && style) {
@@ -1289,26 +1295,26 @@ void PolylinePlot::paintPoint(QPainter* painter, const PolylinePointStyle* style
         painter->setPen(Qt::NoPen);
 
         painter->setBrush(outlineColor);
-        painter->drawEllipse(centre, outerRadius, outerRadius);
+        painter->drawRect(squareAround(centre, outerRadius));
 
         painter->setBrush(middleRingColor);
-        painter->drawEllipse(centre, middleRadius, middleRadius);
+        painter->drawRect(squareAround(centre, middleRadius));
 
         painter->setBrush(centerColor);
-        painter->drawEllipse(centre, centerRadius, centerRadius);
+        painter->drawRect(squareAround(centre, centerRadius));
         return;
     }
 
     painter->setPen(Qt::NoPen);
     painter->setBrush(centerColor);
-    painter->drawEllipse(centre, centerRadius, centerRadius);
+    painter->drawRect(squareAround(centre, centerRadius));
 
     if (outlineWidth > 0.0) {
         QPen pen(outlineColor);
         pen.setWidthF(outlineWidth);
         painter->setPen(pen);
         painter->setBrush(Qt::NoBrush);
-        painter->drawEllipse(centre, centerRadius, centerRadius);
+        painter->drawRect(squareAround(centre, centerRadius));
     }
 }
 

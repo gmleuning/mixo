@@ -40,10 +40,6 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {
-            visible: lv2Section.visible
-        }
-
         PluginLocationsSection {
             id: lv2Section
 
@@ -73,10 +69,6 @@ PreferencesPage {
                     root.ensureContentVisibleRequested(Qt.rect(x, y, width, height))
                 }
             }
-        }
-
-        SeparatorLine {
-            visible: vst3Section.visible
         }
 
         PluginLocationsSection {

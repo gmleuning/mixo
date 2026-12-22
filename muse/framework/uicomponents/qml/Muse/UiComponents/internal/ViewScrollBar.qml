@@ -57,8 +57,10 @@ Item {
 
     visible: isScrollbarNeeded
 
-    Bevel {
+    Cell {
         id: handle
+
+        highlighted: mouseArea.containsMouse || mouseArea.pressed
 
         property bool active: false
 

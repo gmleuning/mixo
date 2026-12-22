@@ -37,9 +37,6 @@ FocusScope {
     property string toolTipShortcut: ""
 
     property bool transparent: false
-    property color normalColor: transparent ? "transparent" : ui.theme.buttonColor
-    property color hoverHitColor: ui.theme.extra["button_hover_color"] ?? ui.theme.buttonColor
-    property color checkedColor: ui.theme.extra["button_checked_color"] ?? ui.theme.buttonColor
 
     signal toggled()
 
@@ -59,28 +56,22 @@ FocusScope {
         onTriggered: root.toggled()
     }
 
-    readonly property bool down: checked || (mouseArea.pressed && mouseArea.containsMouse)
-
-    Bevel {
+    Cell {
         id: backgroundRect
         anchors.fill: parent
 
         NavigationFocusBorder { navigationCtrl: navCtrl }
 
-        shape: {
-            if (root.down) {
-                return BevelRectangle.Sunken
-            }
-            return root.transparent && !mouseArea.containsMouse ? BevelRectangle.Flat : BevelRectangle.Raised
-        }
-        color: root.checked ? root.checkedColor : (mouseArea.containsMouse ? root.hoverHitColor : root.normalColor)
+        transparent: root.transparent
+        checked: root.checked
+        highlighted: mouseArea.containsMouse
     }
 
     StyledIconLabel {
         id: buttonIcon
         anchors.fill: parent
-        anchors.topMargin: root.down ? 1 : 0
-        anchors.leftMargin: root.down ? 1 : 0
+        color: backgroundRect.contentColor
+        accentColor: root.checked || mouseArea.containsMouse ? color : ui.theme.extra["icon_accent_color"]
     }
 
     MouseArea {

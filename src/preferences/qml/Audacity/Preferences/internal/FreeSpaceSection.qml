@@ -30,15 +30,13 @@ import Audacity.UiComponents 1.0
 BaseSection {
     id: root
 
+    title: qsTrc("preferences", "Free space")
+
     property string availableSpace: ""
     navigation.direction: NavigationPanel.Horizontal
 
     Column {
         spacing: 12
-
-        StyledTextLabel {
-            text: qsTrc("preferences", "Free space")
-        }
 
         StyledTextLabel {
             text: root.availableSpace

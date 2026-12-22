@@ -8,11 +8,10 @@ import Muse.Ui
 import Muse.UiComponents
 
 //! Shown while a click on a menu item or on a button puts it into the archive instead of running it
-Bevel {
+Cell {
     id: root
 
-    shape: BevelRectangle.Raised
-    color: ui.theme.extra["callout_warning_background_color"] ?? ui.theme.buttonColor
+    normalColor: ui.theme.extra["callout_warning_background_color"] ?? ui.theme.buttonColor
 
     implicitHeight: 44
 

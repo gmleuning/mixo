@@ -52,6 +52,10 @@ void AppearancePreferencesModel::init()
         emit bodyTextSizeChanged();
     });
 
+    projectSceneConfiguration()->toolBarCaptionsEnabledChanged().onNotify(this, [this]() {
+        emit toolBarCaptionsChanged();
+    });
+
     projectSceneConfiguration()->clipStyleChanged().onReceive(this, [this](const ClipStyles::Style& style){
         Q_UNUSED(style);
         emit clipStyleChanged();
@@ -143,6 +147,16 @@ void AppearancePreferencesModel::setNewColor(const QColor& newColor, ColorType c
 QStringList AppearancePreferencesModel::allFonts() const
 {
     return uiConfiguration()->possibleFontFamilies();
+}
+
+bool AppearancePreferencesModel::toolBarCaptions() const
+{
+    return projectSceneConfiguration()->toolBarCaptionsEnabled();
+}
+
+void AppearancePreferencesModel::setToolBarCaptions(bool enabled)
+{
+    projectSceneConfiguration()->setToolBarCaptionsEnabled(enabled);
 }
 
 ClipStyles::Style AppearancePreferencesModel::clipStyle() const

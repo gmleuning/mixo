@@ -37,8 +37,8 @@ Rectangle {
     // If true, the contentHeight of the Flickable is determined by the available height for the page.
     property bool contentFillsAvailableHeight: false
 
-    readonly property int sectionsSpacing: 24
-    readonly property int sideMargin: 30
+    readonly property int sectionsSpacing: 16
+    readonly property int sideMargin: 24
 
     property NavigationSection navigationSection: null
     property int navigationOrderStart: 0
@@ -109,35 +109,5 @@ Rectangle {
             id: content
             anchors.fill: parent
         }
-    }
-
-    GradientRectangle {
-        id: topGradient
-        visible: flickable.isScrollable
-
-        anchors.top: flickable.top
-        anchors.left: flickable.left
-        anchors.right: flickable.right
-        anchors.rightMargin: scrollBar.width
-
-        height: root.sideMargin
-
-        startColor: root.color
-        endColor: "transparent"
-    }
-
-    GradientRectangle {
-        id: bottomGradient
-        visible: flickable.isScrollable
-
-        anchors.left: flickable.left
-        anchors.right: flickable.right
-        anchors.rightMargin: scrollBar.width
-        anchors.bottom: flickable.bottom
-
-        height: root.sideMargin
-
-        startColor: "transparent"
-        endColor: root.color
     }
 }

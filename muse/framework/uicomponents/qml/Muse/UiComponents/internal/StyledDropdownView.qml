@@ -237,6 +237,7 @@ DropdownView {
                 normalColor: root.itemColor
 
                 isSelected: index === root.currentIndex
+                isReversing: !root.contentListItem
 
                 navigation.name: loader.text
                 navigation.panel: view.navigationPanel
@@ -275,6 +276,7 @@ DropdownView {
                             anchors.leftMargin: 12
                             horizontalAlignment: Text.AlignLeft
 
+                            color: item.contentColor
                             text: loader.text
                         }
                     }

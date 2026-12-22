@@ -96,10 +96,12 @@ DialogView {
             anchors.fill: parent
             color: ui.theme.backgroundPrimaryColor
 
-            Bevel {
+            Rectangle {
                 anchors.fill: parent
                 visible: root.frameless
                 color: "transparent"
+                border.width: 1
+                border.color: ui.theme.strokeColor
             }
         }
 

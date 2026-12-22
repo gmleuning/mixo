@@ -1,12 +1,12 @@
 # mixo
 
-A multi-track audio editor and recorder for Windows, macOS and Linux, in the style of 1990s CAD programs: drafting lettering, bevelled buttons, square corners, no blue.
+A multi-track audio editor and recorder for Windows, macOS and Linux, in the style of the AutoCAD tablet templates: drafting lettering, flat square keys with line pictograms and captions, panels with title tabs, no blue.
 
 mixo is a modified version of [Audacity](https://www.audacityteam.org) 4.1, changed from December 2026 on. It is not made, supported or endorsed by the Audacity Team or by Muse Group.
 
 ## What is different
 
-- **Lettering, icons and colors.** AVHershey Duplex, a CAD icon set drawn for this program, bevelled controls, and a light and a dark theme.
+- **Lettering, icons and colors.** AVHershey Duplex, line pictograms drawn for this program, flat square controls, and a light and a dark theme in ink, tan, white and vermilion.
 - **Settings.** Everything is in one window: colors, shortcuts, menus and toolbars, archive, and an advanced part.
 - **Shortcuts.** Every command can have one.
 - **Menus and toolbars.** Every menu and toolbar can be rearranged, renamed, emptied and filled with any command.

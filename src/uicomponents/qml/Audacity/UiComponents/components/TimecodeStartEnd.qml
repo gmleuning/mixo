@@ -37,10 +37,9 @@ Rectangle {
     implicitWidth: layout.implicitWidth
     implicitHeight: layout.implicitHeight
 
-    color: ui.theme.backgroundQuarternaryColor
-    radius: 0
+    color: ui.theme.textFieldColor
     border.color: ui.theme.strokeColor
-    border.width: ui.theme.borderWidth
+    border.width: 1
 
     RowLayout {
         id: layout

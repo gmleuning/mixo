@@ -52,8 +52,6 @@ StyledDialogView {
             settingsModel: root.settingsModel
         }
 
-        SeparatorLine {}
-
         TrackSpectrogramScaleSection {
             navigation.section: root.navigationSection
             navigation.order: 1
@@ -62,8 +60,6 @@ StyledDialogView {
             settingsModel: root.settingsModel
         }
 
-        SeparatorLine {}
-
         TrackSpectrogramColorsSection {
             navigation.section: root.navigationSection
             navigation.order: 2
@@ -71,8 +67,6 @@ StyledDialogView {
             width: parent.width
             settingsModel: root.settingsModel
         }
-
-        SeparatorLine {}
 
         TrackSpectrogramAlgorithmSection {
             navigation.section: root.navigationSection

@@ -10,7 +10,6 @@ Rectangle {
     implicitWidth: 240
     implicitHeight: 4
 
-    radius: height / 2
     color: ui.theme.extra["progress_track_color"]
     clip: true
 
@@ -19,7 +18,6 @@ Rectangle {
 
         width: root.width * 0.4
         height: root.height
-        radius: root.radius
         color: ui.theme.extra["progress_indicator_color"]
 
         NumberAnimation on x {

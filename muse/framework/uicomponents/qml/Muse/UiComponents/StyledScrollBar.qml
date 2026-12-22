@@ -52,8 +52,9 @@ ScrollBar {
 
         property bool forcedActive: false
 
-        Bevel {
+        Cell {
             anchors.fill: parent
+            highlighted: root.hovered || root.pressed
         }
 
         states: [

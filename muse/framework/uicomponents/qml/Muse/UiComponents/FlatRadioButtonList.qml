@@ -50,6 +50,8 @@ RadioButtonGroup {
         (root.itemAtIndex(0) as FlatRadioButton).navigation.requestActive()
     }
 
+    spacing: -1
+
     implicitHeight: ui.theme.defaultButtonSize
 
     delegate: FlatRadioButton {

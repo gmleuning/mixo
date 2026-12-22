@@ -30,6 +30,8 @@ import Audacity.UiComponents 1.0
 BaseSection {
     id: root
 
+    title: qsTrc("preferences", "Language")
+
     navigation.direction: NavigationPanel.Horizontal
 
     property alias languages: dropdown.model
@@ -47,10 +49,6 @@ BaseSection {
 
     Column {
         spacing: 12
-
-        StyledTextLabel {
-            text: qsTrc("preferences", "Language")
-        }
 
         StyledDropdown {
             id: dropdown

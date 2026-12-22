@@ -98,10 +98,6 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {
-            visible: automaticUpdateSection.visible
-        }
-
         AutomaticUpdateSection {
             id: automaticUpdateSection
 
@@ -123,10 +119,6 @@ PreferencesPage {
                     root.ensureContentVisibleRequested(Qt.rect(x, y, width, height))
                 }
             }
-        }
-
-        SeparatorLine {
-            visible: crashReportsSection.visible
         }
 
         CrashReportsSection {
@@ -151,10 +143,6 @@ PreferencesPage {
             }
         }
 
-        SeparatorLine {
-            visible: usageInfoSection.visible
-        }
-
         UsageInfoSection {
             id: usageInfoSection
 
@@ -176,8 +164,6 @@ PreferencesPage {
                 }
             }
         }
-
-        SeparatorLine {}
 
         TemporaryFilesSection {
             id: temporaryFilesSection
@@ -203,8 +189,6 @@ PreferencesPage {
 
             availableSpace: preferencesModel.availableSpace
         }
-
-        SeparatorLine {}
 
         FFmpegLibrarySection {
             id: ffmpegLibrarySection

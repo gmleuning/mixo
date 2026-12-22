@@ -12,19 +12,19 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-INK, PAPER, SAND, SEAL, CREAM = "#1E1A16", "#FFFFFF", "#C9AF8C", "#B4442C", "#EDE6DB"
+INK, PAPER, TAN, SEAL = "#1E1A16", "#FFFFFF", "#DCCAB2", "#B4442C"
 
 # x, y, width, height, color. A waveform on paper, crossed by a red drafting cursor, in an ink frame.
 WAVE = [(2, 7, 1, 2, INK), (3, 5, 1, 6, INK), (4, 6, 1, 4, INK), (5, 3, 1, 10, INK), (6, 5, 1, 6, INK),
         (7, 7, 1, 2, INK), (9, 4, 1, 8, INK), (10, 6, 1, 4, INK), (11, 3, 1, 10, INK), (12, 5, 1, 6, INK),
         (13, 7, 1, 2, INK)]
 CURSOR = [(8, 1, 1, 14, SEAL)]
-MARK = [(0, 0, 16, 16, INK), (1, 1, 14, 14, PAPER), (1, 14, 14, 1, SAND), (14, 1, 1, 14, SAND)] + WAVE + CURSOR
+MARK = [(0, 0, 16, 16, INK), (1, 1, 14, 14, PAPER)] + WAVE + CURSOR
 
 # A sheet with a turned corner, and the same waveform.
 PAGE = [(2, 0, 9, 1, INK), (2, 0, 1, 16, INK), (2, 15, 12, 1, INK), (13, 3, 1, 13, INK), (3, 1, 8, 14, PAPER),
         (11, 4, 2, 11, PAPER), (10, 0, 1, 4, INK), (10, 3, 4, 1, INK), (11, 1, 1, 1, INK), (12, 2, 1, 1, INK),
-        (11, 2, 1, 1, SAND)] + [
+        (11, 2, 1, 1, TAN)] + [
         (4, 9, 1, 2, INK), (5, 7, 1, 6, INK), (6, 8, 1, 4, INK), (7, 6, 1, 8, INK), (9, 7, 1, 6, INK),
         (10, 8, 1, 4, INK), (11, 9, 1, 2, INK), (8, 5, 1, 10, SEAL)]
 

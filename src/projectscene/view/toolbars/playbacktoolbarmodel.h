@@ -11,6 +11,7 @@
 
 #include "context/iglobalcontext.h"
 #include "context/iuicontextresolver.h"
+#include "iprojectsceneconfiguration.h"
 #include "playback/iplaybackconfiguration.h"
 #include "playback/iplaybackuistate.h"
 #include "playback/iplaybackcontroller.h"
@@ -26,9 +27,11 @@ class PlaybackToolBarModel : public muse::uicomponents::AbstractToolBarModel
     Q_OBJECT
 
     Q_PROPERTY(bool isEnabled READ isEnabled NOTIFY isEnabledChanged)
+    Q_PROPERTY(bool captionsEnabled READ captionsEnabled NOTIFY captionsEnabledChanged)
 
     muse::GlobalInject<muse::ui::IUiConfiguration> uiConfiguration;
     muse::GlobalInject<playback::IPlaybackConfiguration> configuration;
+    muse::GlobalInject<IProjectSceneConfiguration> projectSceneConfiguration;
 
     muse::ContextInject<muse::ui::IUiState> uiState { this };
     muse::ContextInject<context::IGlobalContext> context{ this };
@@ -57,9 +60,15 @@ public:
     Q_INVOKABLE void load() override;
 
     bool isEnabled() const;
+    bool captionsEnabled() const;
+
+    //! NOTE The words on the toolbar have to be short: on the key of a command, and on the tab of a group
+    Q_INVOKABLE QString caption(muse::uicomponents::ToolBarItem* item) const;
+    Q_INVOKABLE QString groupTitle(const QVariantList& items) const;
 
 signals:
     void isEnabledChanged();
+    void captionsEnabledChanged();
 
 private:
     void reload();

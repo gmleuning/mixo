@@ -42,9 +42,6 @@ Rectangle {
     border.width: 1
     border.color: ui.theme.strokeColor
 
-    topLeftRadius: 20
-    topRightRadius: 20
-
     clip: true
 
     anchors.left: parent.left
@@ -138,9 +135,6 @@ Rectangle {
         color: Utils.colorWithAlpha(ui.theme.popupBackgroundColor, 0.75)
         border.width: 1
         border.color: ui.theme.strokeColor
-
-        topLeftRadius: root.topLeftRadius
-        topRightRadius: root.topRightRadius
     }
 
     FlatButton {

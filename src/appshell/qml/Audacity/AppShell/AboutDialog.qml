@@ -47,9 +47,8 @@ StyledDialogView {
 
             currentIndex: tabBar.currentIndex
 
-            Bevel {
-                shape: BevelRectangle.Field
-                color: ui.theme.textFieldColor
+            Cell {
+                normalColor: ui.theme.textFieldColor
 
                 Column {
                     anchors.centerIn: parent
