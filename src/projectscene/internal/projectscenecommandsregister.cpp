@@ -105,7 +105,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PROJECTSCENE_TOGGLE_TRACK_HALF_WAVE_TRACK_ID_PARAM, Arg(DataType::Int, u"Track identifier") },
             }),
         Decoration(IconCode::Code::WAVEFORM_HALFWAVE, rcommand::Checkable::Yes),
-        Availability::Internal | Availability::MCP
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         PROJECTSCENE_TOGGLE_CLIP_GAIN_AUTOMATION_COMMAND,
@@ -128,7 +128,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                 { PROJECTSCENE_CLIP_PITCH_AND_SPEED_CLIP_ID_PARAM, Arg(DataType::Int, u"Clip identifier") },
             }),
         Decoration(),
-        Availability::Internal
+        Availability::UI
     },
     CommandInfo{
         PROJECTSCENE_CLIP_EDIT_FADES_COMMAND,
@@ -350,7 +350,7 @@ const std::vector<CommandInfo> s_commandInfos = {
         TranslatableString("command_description", "Increase the height of the selected tracks"),
         InputSchema(),
         Decoration(),
-        Availability::Internal | Availability::Extension
+        Availability::UI | Availability::Extension
     },
     CommandInfo{
         PROJECTSCENE_DECREASE_SELECTED_TRACK_HEIGHTS_COMMAND,
@@ -360,7 +360,7 @@ const std::vector<CommandInfo> s_commandInfos = {
         TranslatableString("command_description", "Decrease the height of the selected tracks"),
         InputSchema(),
         Decoration(),
-        Availability::Internal | Availability::Extension
+        Availability::UI | Availability::Extension
     },
     CommandInfo{
         PROJECTSCENE_COLLAPSE_SELECTED_TRACKS_COMMAND,
@@ -370,7 +370,7 @@ const std::vector<CommandInfo> s_commandInfos = {
         TranslatableString("command_description", "Collapse the selected tracks"),
         InputSchema(),
         Decoration(),
-        Availability::Internal | Availability::Extension
+        Availability::UI | Availability::Extension
     },
     CommandInfo{
         PROJECTSCENE_EXPAND_SELECTED_TRACKS_COMMAND,
@@ -380,7 +380,7 @@ const std::vector<CommandInfo> s_commandInfos = {
         TranslatableString("command_description", "Expand the selected tracks back to their height before collapsing"),
         InputSchema(),
         Decoration(),
-        Availability::Internal | Availability::Extension
+        Availability::UI | Availability::Extension
     },
     CommandInfo{
         PROJECTSCENE_FIT_SELECTED_TRACKS_TO_HEIGHT_COMMAND,
@@ -390,7 +390,7 @@ const std::vector<CommandInfo> s_commandInfos = {
         TranslatableString("command_description", "Fit the selected tracks to the height of the view and collapse the others"),
         InputSchema(),
         Decoration(),
-        Availability::Internal | Availability::Extension
+        Availability::UI | Availability::Extension
     },
     CommandInfo{
         PROJECTSCENE_RESET_SELECTED_TRACK_HEIGHTS_COMMAND,
@@ -400,7 +400,7 @@ const std::vector<CommandInfo> s_commandInfos = {
         TranslatableString("command_description", "Reset the selected tracks to their default height"),
         InputSchema(),
         Decoration(),
-        Availability::Internal | Availability::Extension
+        Availability::UI | Availability::Extension
     },
     CommandInfo{
         PROJECTSCENE_TIMELINE_PAGE_LEFT_COMMAND,
@@ -433,7 +433,7 @@ const std::vector<CommandInfo> s_commandInfos = {
                   Arg(DataType::Bool, u"Skip when the playhead is already visible") },
             }),
         Decoration(),
-        Availability::Internal | Availability::API
+        Availability::UI | Availability::API
     },
     CommandInfo{
         PROJECTSCENE_TIMELINE_CONTEXT_MENU_COMMAND,
@@ -443,7 +443,7 @@ const std::vector<CommandInfo> s_commandInfos = {
         TranslatableString("command_description", "Open the timeline context menu"),
         InputSchema(),
         Decoration(),
-        Availability::Internal
+        Availability::UI
     },
     CommandInfo{
         PROJECTSCENE_PLAY_POSITION_DECREASE_COMMAND,

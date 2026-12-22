@@ -2,22 +2,39 @@
  * Audacity: A Digital Audio Editor
  */
 #include "internal/spectrogramcolors.h"
+
+#include <array>
+#include <optional>
+
 #include "internal/roseuscolormaps.h"
-#include "internal/spectrogramcolordefinitions.h"
-#include "internal/spectrogramcolorregister.h"
+
+#include "ui/themecolor.h"
 
 namespace au::spectrogram {
 unsigned char SpectrogramColors::gradient_pre[ColorGradientTotal][colorSchemes][gradientSteps][3];
 
-bool SpectrogramColors::gradient_inited = 0;
+// The stops of the theme's gradient, unselected and selected
+static constexpr int THEME_GRADIENT_STEPS = 4;
+using ThemeStops = std::array<std::array<QColor, THEME_GRADIENT_STEPS + 1>, 2>;
+
+static ThemeStops themeStops()
+{
+    ThemeStops stops;
+    for (int i = 0; i <= THEME_GRADIENT_STEPS; ++i) {
+        stops[0][i] = muse::ui::themeColor(QString("spectrogram_color_%1").arg(i + 1), Qt::black);
+        stops[1][i] = muse::ui::themeColor(QString("spectrogram_selected_color_%1").arg(i + 1), Qt::black);
+    }
+    return stops;
+}
 
 void SpectrogramColors::PreComputeGradient()
 {
-    if (gradient_inited) {
+    static std::optional<ThemeStops> computedFor;
+    const ThemeStops stops = themeStops();
+    if (computedFor == stops) {
         return;
     }
-    gradient_inited = 1;
-    spectrogramColorRegister.EnsureInitialised();
+    computedFor = stops;
 
     // Keep in correspondence with enum Au3SpectrogramSettings::ColorScheme
 
@@ -28,14 +45,11 @@ void SpectrogramColors::PreComputeGradient()
     std::fill_n(&gradient_pre[ColorGradientEdge][0][0][0], gradientSteps * 3, 0);
 
     for (int selected = 0; selected < ColorGradientTotal; selected++) {
-        // Get color scheme from SpectrogramColorRegister
-        const int gsteps = 4;
+        // The gradient of the current theme
+        const int gsteps = THEME_GRADIENT_STEPS;
         float gradient[gsteps + 1][3];
-        spectrogramColorRegister.Colour(clrSpectro1) = spectrogramColorRegister.Colour(clrUnselected);
-        spectrogramColorRegister.Colour(clrSpectro1Sel) = spectrogramColorRegister.Colour(clrSelected);
-        int clrFirst = (selected == ColorGradientUnselected) ? clrSpectro1 : clrSpectro1Sel;
-        for (int j=0; j < (gsteps + 1); j++) {
-            QColor c = spectrogramColorRegister.Colour(clrFirst + j);
+        for (int j = 0; j < (gsteps + 1); j++) {
+            const QColor& c = stops[selected == ColorGradientUnselected ? 0 : 1][j];
             gradient[ j] [0] = c.red() / 255.0;
             gradient[ j] [1] = c.green() / 255.0;
             gradient[ j] [2] = c.blue() / 255.0;
@@ -62,11 +76,7 @@ void SpectrogramColors::PreComputeGradient()
                 break;
 
             case ColorGradientTimeAndFrequencySelected:
-                float temp;
-                temp = r;
-                r = g;
-                g = b;
-                b = temp;
+                // the selected gradient as it is
                 break;
 
             case ColorGradientTimeSelected:

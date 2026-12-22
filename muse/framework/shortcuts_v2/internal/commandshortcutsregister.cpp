@@ -67,6 +67,11 @@ void CommandShortcutsRegister::init()
         reload();
     });
 
+    //! NOTE Effects and macros are commands too, and they come and go
+    commandsRegister()->commandInfoListChanged().onNotify(this, [this]() {
+        reload();
+    });
+
     reload();
 }
 

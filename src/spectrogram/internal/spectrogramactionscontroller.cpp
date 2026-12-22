@@ -18,7 +18,13 @@ void SpectrogramActionsController::init()
 
 muse::Ret SpectrogramActionsController::openTrackSpectrogramSettings(const muse::rcommand::Params& params)
 {
-    if (!params.contains(TRACK_SPECTROGRAM_SETTINGS_TRACK_ID_PARAM)) {
+    //! NOTE Without a track in the parameters: the selected track, so that the command works from a shortcut
+    int trackId = trackedit::INVALID_TRACK;
+    if (params.contains(TRACK_SPECTROGRAM_SETTINGS_TRACK_ID_PARAM)) {
+        trackId = params.at(TRACK_SPECTROGRAM_SETTINGS_TRACK_ID_PARAM).toInt();
+    } else if (const trackedit::TrackIdList tracks = selectionController()->selectedTracks(); !tracks.empty()) {
+        trackId = static_cast<int>(tracks.front());
+    } else {
         return muse::make_ret(muse::Ret::Code::BadArgs);
     }
 
@@ -27,7 +33,6 @@ muse::Ret SpectrogramActionsController::openTrackSpectrogramSettings(const muse:
         return muse::make_ret(muse::Ret::Code::InternalError);
     }
 
-    const int trackId = params.at(TRACK_SPECTROGRAM_SETTINGS_TRACK_ID_PARAM).toInt();
     const auto track = project->trackeditProject()->track(trackId);
     if (!track) {
         return muse::make_ret(muse::Ret::Code::BadArgs);
