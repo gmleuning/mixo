@@ -53,6 +53,10 @@ public:
 
     void init();
 
+    //! NOTE The parameters with the selected clip or track in them, unless they already name one
+    muse::rcommand::Params withSelectedClip(const muse::rcommand::Params& params) const;
+    muse::rcommand::Params withSelectedTrack(const muse::rcommand::Params& params) const;
+
 private:
     friend class TrackeditActionsControllerTests;
 

@@ -37,7 +37,7 @@ using namespace muse::rcommand;
 
 static std::vector<std::string> shortcutsFileFilter()
 {
-    return { muse::trc("shortcuts", "MuseScore Studio shortcuts file") + " (*.xml)" };
+    return { muse::trc("shortcuts", "mixo shortcuts file") + " (*.json *.xml)" };
 }
 
 ShortcutsModel::ShortcutsModel(QObject* parent)

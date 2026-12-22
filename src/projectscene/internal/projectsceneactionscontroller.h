@@ -13,6 +13,7 @@
 #include "framework/ui/inavigationcontroller.h"
 
 #include "context/iglobalcontext.h"
+#include "trackedit/iselectioncontroller.h"
 #include "../iprojectsceneactionscontroller.h"
 #include "../iplaypositionviewcontroller.h"
 #include "../itimelineviewcontroller.h"
@@ -30,6 +31,7 @@ class ProjectSceneActionsController : public IProjectSceneActionsController, pub
     muse::ContextInject<au::context::IGlobalContext> globalContext { this };
     muse::ContextInject<muse::IInteractive> interactive { this };
     muse::ContextInject<muse::ui::INavigationController> navigationController { this };
+    muse::ContextInject<trackedit::ISelectionController> selectionController { this };
 
 public:
     ProjectSceneActionsController(const muse::modularity::ContextPtr& ctx)

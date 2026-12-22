@@ -9,6 +9,7 @@
 #include "framework/rcommand/commandable.h"
 #include "framework/rcommand/icommanddispatcher.h"
 #include "context/iglobalcontext.h"
+#include "trackedit/iselectioncontroller.h"
 
 namespace au::spectrogram {
 class SpectrogramActionsController : public muse::rcommand::Commandable, public muse::Contextable
@@ -16,6 +17,7 @@ class SpectrogramActionsController : public muse::rcommand::Commandable, public 
     muse::ContextInject<muse::rcommand::ICommandDispatcher> commandDispatcher { this };
     muse::ContextInject<muse::IInteractive> interactive { this };
     muse::ContextInject<au::context::IGlobalContext> globalContext { this };
+    muse::ContextInject<trackedit::ISelectionController> selectionController { this };
 
 public:
     SpectrogramActionsController(const muse::modularity::ContextPtr& ctx)

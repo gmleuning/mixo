@@ -55,10 +55,13 @@ ICommandDispatcher::CallBackRet apply(Op op)
     };
 }
 
+//! NOTE Without a clip or a track in the parameters the command goes to the selected one,
+//! so it also works from a shortcut and from any menu
 template<typename Op>
-ICommandDispatcher::CallBackParamsRet applyToClip(Op op)
+ICommandDispatcher::CallBackParamsRet applyToClip(const TrackeditActionsController* controller, Op op)
 {
-    return [op](const Params& params) -> Ret {
+    return [controller, op](const Params& requestParams) -> Ret {
+        const Params params = controller->withSelectedClip(requestParams);
         if (!params.contains(TRACKEDIT_TRACK_ID_PARAM) || !params.contains(TRACKEDIT_CLIP_ID_PARAM)) {
             return make_ret(Ret::Code::BadArgs);
         }
@@ -73,9 +76,10 @@ ICommandDispatcher::CallBackParamsRet applyToClip(Op op)
 }
 
 template<typename Op>
-ICommandDispatcher::CallBackParamsRet applyToTrack(Op op)
+ICommandDispatcher::CallBackParamsRet applyToTrack(const TrackeditActionsController* controller, Op op)
 {
-    return [op](const Params& params) -> Ret {
+    return [controller, op](const Params& requestParams) -> Ret {
+        const Params params = controller->withSelectedTrack(requestParams);
         if (!params.contains(TRACKEDIT_TRACK_ID_PARAM)) {
             return make_ret(Ret::Code::BadArgs);
         }
@@ -110,6 +114,39 @@ ICommandDispatcher::CallBackParamsRet applyToTrackRange(Op op)
 
 constexpr double MIN_CLIP_WIDTH = 3.0;
 
+Params TrackeditActionsController::withSelectedClip(const Params& params) const
+{
+    if (params.contains(TRACKEDIT_TRACK_ID_PARAM) || params.contains(TRACKEDIT_CLIP_ID_PARAM)) {
+        return params;
+    }
+
+    const ClipKeyList clips = clipsForInteraction();
+    if (clips.empty()) {
+        return params;
+    }
+
+    Params result = params;
+    result[TRACKEDIT_TRACK_ID_PARAM] = Val(static_cast<int64_t>(clips.front().trackId));
+    result[TRACKEDIT_CLIP_ID_PARAM] = Val(static_cast<int64_t>(clips.front().itemId));
+    return result;
+}
+
+Params TrackeditActionsController::withSelectedTrack(const Params& params) const
+{
+    if (params.contains(TRACKEDIT_TRACK_ID_PARAM)) {
+        return params;
+    }
+
+    const TrackIdList tracks = selectionController()->selectedTracks();
+    if (tracks.empty()) {
+        return params;
+    }
+
+    Params result = params;
+    result[TRACKEDIT_TRACK_ID_PARAM] = Val(static_cast<int64_t>(tracks.front()));
+    return result;
+}
+
 void TrackeditActionsController::init()
 {
     auto cd = commandDispatcher();
@@ -123,7 +160,7 @@ void TrackeditActionsController::init()
     cd->onRequest(this, TRACKEDIT_JOIN_COMMAND, [this]() { return doGlobalJoin(); });
     cd->onRequest(this, TRACKEDIT_DISJOIN_COMMAND, [this]() { return doGlobalDisjoin(); });
     cd->onRequest(this, TRACKEDIT_DUPLICATE_COMMAND, [this]() { return doGlobalDuplicate(); });
-    cd->onRequest(this, TRACKEDIT_TRACK_SPLIT_COMMAND, applyToTrack([this](const TrackId& trackId) { return trackSplit(trackId); }));
+    cd->onRequest(this, TRACKEDIT_TRACK_SPLIT_COMMAND, applyToTrack(this, [this](const TrackId& trackId) { return trackSplit(trackId); }));
 
     cd->onRequest(this, TRACKEDIT_CUT_LEAVE_GAP_COMMAND, [this]() { return doGlobalCutLeaveGap(); });
     cd->onRequest(this, TRACKEDIT_CUT_PER_CLIP_RIPPLE_COMMAND, [this]() { return doGlobalCutPerClipRipple(); });
@@ -142,33 +179,33 @@ void TrackeditActionsController::init()
     cd->onRequest(this, TRACKEDIT_PASTE_INSERT_COMMAND, [this]() { return pasteInsert(); });
     cd->onRequest(this, TRACKEDIT_PASTE_INSERT_ALL_TRACKS_RIPPLE_COMMAND, [this]() { return pasteInsertRipple(); });
 
-    cd->onRequest(this, TRACKEDIT_CLIP_CUT_COMMAND, applyToClip([this](const ClipKey& clipKey) {
+    cd->onRequest(this, TRACKEDIT_CLIP_CUT_COMMAND, applyToClip(this, [this](const ClipKey& clipKey) {
         trackeditInteraction()->clearClipboard();
         return trackeditInteraction()->cutClipIntoClipboard(clipKey);
     }));
-    cd->onRequest(this, TRACKEDIT_CLIP_COPY_COMMAND, applyToClip([this](const ClipKey& clipKey) {
+    cd->onRequest(this, TRACKEDIT_CLIP_COPY_COMMAND, applyToClip(this, [this](const ClipKey& clipKey) {
         trackeditInteraction()->clearClipboard();
         return trackeditInteraction()->copyClipIntoClipboard(clipKey);
     }));
-    cd->onRequest(this, TRACKEDIT_CLIP_DELETE_COMMAND, applyToClip([this](const ClipKey& clipKey) {
+    cd->onRequest(this, TRACKEDIT_CLIP_DELETE_COMMAND, applyToClip(this, [this](const ClipKey& clipKey) {
         selectionController()->resetSelectedClips();
         return trackeditInteraction()->removeClip(clipKey);
     }));
-    cd->onRequest(this, TRACKEDIT_CLIP_SPLIT_CUT_COMMAND, applyToClip([this](const ClipKey& clipKey) {
+    cd->onRequest(this, TRACKEDIT_CLIP_SPLIT_CUT_COMMAND, applyToClip(this, [this](const ClipKey& clipKey) {
         trackeditInteraction()->clearClipboard();
         return trackeditInteraction()->clipSplitCut(clipKey);
     }));
-    cd->onRequest(this, TRACKEDIT_CLIP_SPLIT_DELETE_COMMAND, applyToClip([this](const ClipKey& clipKey) {
+    cd->onRequest(this, TRACKEDIT_CLIP_SPLIT_DELETE_COMMAND, applyToClip(this, [this](const ClipKey& clipKey) {
         return trackeditInteraction()->clipSplitDelete(clipKey);
     }));
     cd->onRequest(this, TRACKEDIT_CLIP_PITCH_SPEED_OPEN_COMMAND, [this]() { return openClipPitchAndSpeed(); });
-    cd->onRequest(this, TRACKEDIT_CLIP_RENDER_PITCH_SPEED_COMMAND, applyToClip([this](const ClipKey& clipKey) {
+    cd->onRequest(this, TRACKEDIT_CLIP_RENDER_PITCH_SPEED_COMMAND, applyToClip(this, [this](const ClipKey& clipKey) {
         return trackeditInteraction()->renderClipPitchAndSpeed(clipKey);
     }));
-    cd->onRequest(this, TRACKEDIT_CLIP_RESET_PITCH_SPEED_COMMAND, applyToClip([this](const ClipKey& clipKey) {
+    cd->onRequest(this, TRACKEDIT_CLIP_RESET_PITCH_SPEED_COMMAND, applyToClip(this, [this](const ClipKey& clipKey) {
         return trackeditInteraction()->resetClipPitchAndSpeed(clipKey);
     }));
-    cd->onRequest(this, TRACKEDIT_STRETCH_CLIP_TO_MATCH_TEMPO_COMMAND, applyToClip([this](const ClipKey& clipKey) {
+    cd->onRequest(this, TRACKEDIT_STRETCH_CLIP_TO_MATCH_TEMPO_COMMAND, applyToClip(this, [this](const ClipKey& clipKey) {
         return trackeditInteraction()->toggleStretchToMatchProjectTempo(clipKey);
     }));
 
@@ -249,24 +286,24 @@ void TrackeditActionsController::init()
     cd->onRequest(this, TRACKEDIT_ZERO_CROSS_COMMAND, [this]() { return moveCursorToClosestZeroCrossing(); });
 
     cd->onRequest(this, TRACKEDIT_CLIP_CHANGE_COLOR_AUTO_COMMAND, [this](const Params& params) {
-        return setClipColor(params);
+        return setClipColor(withSelectedClip(params));
     });
     cd->onRequest(this, TRACKEDIT_CLIP_CHANGE_COLOR_COMMAND, [this](const Params& params) {
-        return setClipColor(params);
+        return setClipColor(withSelectedClip(params));
     });
-    cd->onRequest(this, TRACKEDIT_TRACK_CHANGE_COLOR_COMMAND, [this](const Params& params) { return setTrackColor(params); });
+    cd->onRequest(this, TRACKEDIT_TRACK_CHANGE_COLOR_COMMAND, [this](const Params& params) { return setTrackColor(withSelectedTrack(params)); });
     cd->onRequest(this, TRACKEDIT_TRACK_CHANGE_FORMAT_COMMAND, [this](const Params& params) { return setTrackFormat(params); });
     cd->onRequest(this, TRACKEDIT_TRACK_CHANGE_RATE_COMMAND, [this](const Params& params) { return setTrackRate(params); });
     cd->onRequest(this, TRACKEDIT_TRACK_RESAMPLE_RATE_COMMAND, [this](const Params& params) { return resampleTracksToRate(params); });
 
     cd->onRequest(this, TRACKEDIT_GLOBAL_VIEW_SPECTROGRAM_COMMAND, [this]() { return toggleGlobalSpectrogramView(); });
-    cd->onRequest(this, TRACKEDIT_TRACK_VIEW_WAVEFORM_COMMAND, applyToTrack([this](const TrackId& trackId) {
+    cd->onRequest(this, TRACKEDIT_TRACK_VIEW_WAVEFORM_COMMAND, applyToTrack(this, [this](const TrackId& trackId) {
         return changeTrackView(trackId, TrackViewType::Waveform);
     }));
-    cd->onRequest(this, TRACKEDIT_TRACK_VIEW_SPECTROGRAM_COMMAND, applyToTrack([this](const TrackId& trackId) {
+    cd->onRequest(this, TRACKEDIT_TRACK_VIEW_SPECTROGRAM_COMMAND, applyToTrack(this, [this](const TrackId& trackId) {
         return changeTrackView(trackId, TrackViewType::Spectrogram);
     }));
-    cd->onRequest(this, TRACKEDIT_TRACK_VIEW_MULTI_COMMAND, applyToTrack([this](const TrackId& trackId) {
+    cd->onRequest(this, TRACKEDIT_TRACK_VIEW_MULTI_COMMAND, applyToTrack(this, [this](const TrackId& trackId) {
         return changeTrackView(trackId, TrackViewType::WaveformAndSpectrogram);
     }));
 

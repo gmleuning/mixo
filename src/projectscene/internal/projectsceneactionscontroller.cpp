@@ -183,15 +183,13 @@ void ProjectSceneActionsController::registerViewCommand(const Command& command, 
 
 muse::Ret ProjectSceneActionsController::centerViewOnPlayhead(const Params& params)
 {
-    if (!params.contains(PROJECTSCENE_CENTER_VIEW_ON_PLAYHEAD_ONLY_IF_NOT_VISIBLE_PARAM)) {
-        return make_ret(Ret::Code::BadArgs);
-    }
-
     if (!m_timelineViewController) {
         return make_ret(Ret::Code::NotSupported);
     }
 
-    m_timelineViewController->centerViewOnPlayhead(params.at(PROJECTSCENE_CENTER_VIEW_ON_PLAYHEAD_ONLY_IF_NOT_VISIBLE_PARAM).toBool());
+    const bool onlyIfNotVisible = params.contains(PROJECTSCENE_CENTER_VIEW_ON_PLAYHEAD_ONLY_IF_NOT_VISIBLE_PARAM)
+                                  && params.at(PROJECTSCENE_CENTER_VIEW_ON_PLAYHEAD_ONLY_IF_NOT_VISIBLE_PARAM).toBool();
+    m_timelineViewController->centerViewOnPlayhead(onlyIfNotVisible);
     return make_ok();
 }
 
@@ -248,13 +246,15 @@ muse::Ret ProjectSceneActionsController::openClipPitchAndSpeedEdit(const Params&
         return make_ret(Ret::Code::Busy);
     }
 
-    IF_ASSERT_FAILED(params.contains(PROJECTSCENE_CLIP_PITCH_AND_SPEED_TRACK_ID_PARAM)
-                     && params.contains(PROJECTSCENE_CLIP_PITCH_AND_SPEED_CLIP_ID_PARAM)) {
-        return make_ret(Ret::Code::BadArgs);
-    }
-
-    const trackedit::ClipKey clipKey(params.at(PROJECTSCENE_CLIP_PITCH_AND_SPEED_TRACK_ID_PARAM).toInt64(),
+    //! NOTE Without a clip in the parameters: the selected clip, so that the command works from a shortcut
+    trackedit::ClipKey clipKey;
+    if (params.contains(PROJECTSCENE_CLIP_PITCH_AND_SPEED_TRACK_ID_PARAM)
+        && params.contains(PROJECTSCENE_CLIP_PITCH_AND_SPEED_CLIP_ID_PARAM)) {
+        clipKey = trackedit::ClipKey(params.at(PROJECTSCENE_CLIP_PITCH_AND_SPEED_TRACK_ID_PARAM).toInt64(),
                                      params.at(PROJECTSCENE_CLIP_PITCH_AND_SPEED_CLIP_ID_PARAM).toInt64());
+    } else if (const trackedit::ClipKeyList clips = selectionController()->selectedClips(); !clips.empty()) {
+        clipKey = clips.front();
+    }
     if (!clipKey.isValid()) {
         return make_ret(Ret::Code::BadArgs);
     }
@@ -315,10 +315,15 @@ muse::Ret ProjectSceneActionsController::toggleAutomation()
 
 muse::Ret ProjectSceneActionsController::toggleTrackHalfWave(const Params& params)
 {
-    IF_ASSERT_FAILED(params.contains(PROJECTSCENE_TOGGLE_TRACK_HALF_WAVE_TRACK_ID_PARAM)) {
+    //! NOTE Without a track in the parameters: the selected track, so that the command works from a shortcut
+    trackedit::TrackId trackId = trackedit::INVALID_TRACK;
+    if (params.contains(PROJECTSCENE_TOGGLE_TRACK_HALF_WAVE_TRACK_ID_PARAM)) {
+        trackId = params.at(PROJECTSCENE_TOGGLE_TRACK_HALF_WAVE_TRACK_ID_PARAM).toInt64();
+    } else if (const trackedit::TrackIdList tracks = selectionController()->selectedTracks(); !tracks.empty()) {
+        trackId = tracks.front();
+    } else {
         return make_ret(Ret::Code::BadArgs);
     }
-    const int trackId = params.at(PROJECTSCENE_TOGGLE_TRACK_HALF_WAVE_TRACK_ID_PARAM).toInt();
 
     project::IAudacityProjectPtr prj = globalContext()->currentProject();
     if (!prj) {

@@ -19,9 +19,9 @@ public:
         ColorGradientTotal // keep me last
     };
 
+    //! Call before painting: does nothing unless the colours of the theme changed
     static void PreComputeGradient();
 
-    static bool gradient_inited;
     static const int colorSchemes = static_cast<int>(SpectrogramColorScheme::_count);
     static const int gradientSteps = 256;
     static unsigned char gradient_pre[ColorGradientTotal][colorSchemes][gradientSteps][3];

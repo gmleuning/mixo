@@ -86,7 +86,7 @@ const std::vector<CommandInfo> commandInfos = {
                 { TRACKEDIT_CLIP_ID_PARAM, Arg(DataType::Int, u"Clip id") },
             }),
         Decoration(IconCode::Code::CUT),
-        Availability::Internal | Availability::MCP
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         TRACKEDIT_CLIP_COPY_COMMAND,
@@ -99,7 +99,7 @@ const std::vector<CommandInfo> commandInfos = {
                 { TRACKEDIT_CLIP_ID_PARAM, Arg(DataType::Int, u"Clip id") },
             }),
         Decoration(IconCode::Code::COPY),
-        Availability::Internal | Availability::MCP
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         TRACKEDIT_CLIP_DELETE_COMMAND,
@@ -112,7 +112,7 @@ const std::vector<CommandInfo> commandInfos = {
                 { TRACKEDIT_CLIP_ID_PARAM, Arg(DataType::Int, u"Clip id") },
             }),
         Decoration(IconCode::Code::DELETE_TANK),
-        Availability::Internal | Availability::MCP
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         TRACKEDIT_CLIP_SPLIT_CUT_COMMAND,
@@ -125,7 +125,7 @@ const std::vector<CommandInfo> commandInfos = {
                 { TRACKEDIT_CLIP_ID_PARAM, Arg(DataType::Int, u"Clip id") },
             }),
         Decoration(IconCode::Code::CUT),
-        Availability::Internal | Availability::MCP
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         TRACKEDIT_CLIP_SPLIT_DELETE_COMMAND,
@@ -138,7 +138,7 @@ const std::vector<CommandInfo> commandInfos = {
                 { TRACKEDIT_CLIP_ID_PARAM, Arg(DataType::Int, u"Clip id") },
             }),
         Decoration(IconCode::Code::DELETE_TANK),
-        Availability::Internal | Availability::MCP
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         TRACKEDIT_CLIP_PITCH_SPEED_OPEN_COMMAND,
@@ -161,7 +161,7 @@ const std::vector<CommandInfo> commandInfos = {
                 { TRACKEDIT_CLIP_ID_PARAM, Arg(DataType::Int, u"Clip id") },
             }),
         Decoration(),
-        Availability::Internal | Availability::MCP
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         TRACKEDIT_CLIP_RESET_PITCH_SPEED_COMMAND,
@@ -174,7 +174,7 @@ const std::vector<CommandInfo> commandInfos = {
                 { TRACKEDIT_CLIP_ID_PARAM, Arg(DataType::Int, u"Clip id") },
             }),
         Decoration(),
-        Availability::Internal | Availability::MCP
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         TRACKEDIT_STRETCH_CLIP_TO_MATCH_TEMPO_COMMAND,
@@ -187,7 +187,7 @@ const std::vector<CommandInfo> commandInfos = {
                 { TRACKEDIT_CLIP_ID_PARAM, Arg(DataType::Int, u"Clip id") },
             }),
         Decoration(Checkable::Yes),
-        Availability::Internal | Availability::MCP
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         TRACKEDIT_TRACK_SPLIT_AT_COMMAND,
@@ -544,7 +544,7 @@ const std::vector<CommandInfo> commandInfos = {
         TranslatableString("command_description", "Set clip color same as track"),
         InputSchema(),
         Decoration(Checkable::Yes),
-        Availability::Internal | Availability::API
+        Availability::UI | Availability::API
     },
     CommandInfo{
         TRACKEDIT_CLIP_CHANGE_COLOR_COMMAND,
@@ -630,7 +630,7 @@ const std::vector<CommandInfo> commandInfos = {
                 { TRACKEDIT_TRACK_ID_PARAM, Arg(DataType::Int, u"Track id") },
             }),
         Decoration(IconCode::Code::WAVEFORM, Checkable::Yes),
-        Availability::Internal | Availability::MCP
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         TRACKEDIT_TRACK_VIEW_SPECTROGRAM_COMMAND,
@@ -642,7 +642,7 @@ const std::vector<CommandInfo> commandInfos = {
                 { TRACKEDIT_TRACK_ID_PARAM, Arg(DataType::Int, u"Track id") },
             }),
         Decoration(IconCode::Code::SPECTROGRAM, Checkable::Yes),
-        Availability::Internal | Availability::MCP
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         TRACKEDIT_TRACK_VIEW_MULTI_COMMAND,
@@ -654,7 +654,7 @@ const std::vector<CommandInfo> commandInfos = {
                 { TRACKEDIT_TRACK_ID_PARAM, Arg(DataType::Int, u"Track id") },
             }),
         Decoration(IconCode::Code::WAVEFORM_MULTIVIEW, Checkable::Yes),
-        Availability::Internal | Availability::MCP
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         TRACKEDIT_LABEL_ADD_COMMAND,
@@ -894,7 +894,7 @@ const std::vector<CommandInfo> commandInfos = {
                 { TRACKEDIT_TRACK_ID_PARAM, Arg(DataType::Int, u"Track id") },
             }),
         Decoration(IconCode::Code::SPLIT_TOOL),
-        Availability::Internal | Availability::MCP
+        Availability::UI | Availability::MCP
     },
     CommandInfo{
         TRACKEDIT_CUT_LEAVE_GAP_COMMAND,
@@ -1095,7 +1095,7 @@ const std::vector<CommandInfo> commandInfos = {
         TranslatableString("command_description", "Open the context menu of the focused track item"),
         InputSchema(),
         Decoration(),
-        Availability::Internal
+        Availability::UI
     },
     CommandInfo{
         TRACK_NAVIGATION_RULER_CONTEXT_MENU_COMMAND,
@@ -1105,7 +1105,7 @@ const std::vector<CommandInfo> commandInfos = {
         TranslatableString("command_description", "Open the context menu of the focused ruler"),
         InputSchema(),
         Decoration(),
-        Availability::Internal
+        Availability::UI
     },
 };
 }

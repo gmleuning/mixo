@@ -6,6 +6,7 @@
 #include "./SpectrumCache.h"
 
 #include "internal/spectrogramcolors.h"
+#include "ui/themecolor.h"
 #include "internal/spectrogramutils.h"
 #include "internal/clipparameters.h"
 #include "shared/axis/numberscale.h"
@@ -81,7 +82,7 @@ void Au3SpectrogramClipChannelPainter::fillImage(QImage& image,
 
     if (clipChannel.GetChannelIndex() != 0 && !spectrumCache.IsStereo()) {
         // This happens while dragging a mono clip over a stereo track: the clip won't be converted to stereo until released. In the meantime, just keep it blank.
-        image.fill(Qt::white);
+        image.fill(muse::ui::themeColor("spectrogram_color_1", Qt::white));
         return;
     }
 
@@ -179,9 +180,7 @@ void Au3SpectrogramClipChannelPainter::fillImage(QImage& image,
     specCache.Grow(0, settings, -1, visibleStartTime);
 
     // build color gradient tables (not thread safe)
-    if (!SpectrogramColors::gradient_inited) {
-        SpectrogramColors::PreComputeGradient();
-    }
+    SpectrogramColors::PreComputeGradient();
 
     // Bug 2389 - always draw at least one pixel of selection.
     int selectedX = static_cast<int>(timeToPosition(viewInfo, selectionInfo.startTime) - leftOffset);
