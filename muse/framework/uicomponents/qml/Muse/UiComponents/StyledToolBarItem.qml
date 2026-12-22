@@ -50,7 +50,8 @@ FlatButton {
     toolTipShortcut: Boolean(itemData) ? itemData.shortcuts : ""
 
     orientation: Qt.Horizontal
-    transparent: !accentButton && Boolean(itemData) ? itemData.isTransparent : false
+    checked: accentButton
+    isDefault: false
 
     enabled: Boolean(itemData) ? itemData.enabled : false
 

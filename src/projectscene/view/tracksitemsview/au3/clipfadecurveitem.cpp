@@ -12,14 +12,13 @@
 
 #include "au3-clip-processing/ClipFades.h"
 
+#include "ui/themecolor.h"
+
 using namespace au::projectscene;
+using muse::ui::themeColor;
 
 namespace {
 constexpr qreal dashLength = 4;
-
-const QColor lineColor = QColor::fromRgbF(0, 0, 0, 0.5);
-const QColor shadingColor = QColor::fromRgbF(0, 0, 0, 0.2);
-const QColor highlightColor = Qt::white;
 
 ::FadeType au3FadeType(FadeTypes::Type type)
 {
@@ -87,13 +86,13 @@ void ClipFadeCurveItem::drawBoundaryLine(QPainter& painter) const
 
     const QLineF line(m_lineX, m_drawingTop, m_lineX, height());
 
-    QPen pen(lineColor, 1, Qt::CustomDashLine, Qt::FlatCap);
+    QPen pen(themeColor("clip_fade_line_color"), 1, Qt::CustomDashLine, Qt::FlatCap);
     pen.setDashPattern({ dashLength, dashLength });
 
     // Fills the gaps between the dashes
     if (m_highlighted) {
         QPen highlightPen = pen;
-        highlightPen.setColor(highlightColor);
+        highlightPen.setColor(themeColor("clip_fade_highlight_color"));
         highlightPen.setDashOffset(dashLength);
         painter.setPen(highlightPen);
         painter.drawLine(line);
@@ -132,10 +131,10 @@ void ClipFadeCurveItem::drawCurve(QPainter& painter) const
     shading << QPointF(visibleLeft, 0) << line << QPointF(visibleRight, 0);
 
     painter.setPen(Qt::NoPen);
-    painter.setBrush(shadingColor);
+    painter.setBrush(themeColor("clip_fade_shading_color"));
     painter.drawPolygon(shading);
 
     painter.setBrush(Qt::NoBrush);
-    painter.setPen(QPen(lineColor, 1, Qt::SolidLine, Qt::FlatCap));
+    painter.setPen(QPen(themeColor("clip_fade_line_color"), 1, Qt::SolidLine, Qt::FlatCap));
     painter.drawPolyline(line);
 }

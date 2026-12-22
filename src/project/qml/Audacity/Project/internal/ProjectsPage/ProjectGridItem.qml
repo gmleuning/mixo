@@ -103,8 +103,7 @@ FocusScope {
                 opacity: 0.9
 
                 property int borderWidth: 0
-                readonly property int radius: 3
-
+                readonly property int radius: 0
                 Loader {
                     id: loader
 
@@ -174,15 +173,6 @@ FocusScope {
                         }
                     }
                 ]
-
-                EffectRectangularGlow {
-                    anchors.fill: thumbnail
-                    z: -1
-
-                    glowRadius: 20
-                    color: ui.colorWithAlphaF(ui.theme.extra["black_color"], 8 / 255)
-                    cornerRadius: thumbnail.radius + glowRadius
-                }
             }
 
             Loader {

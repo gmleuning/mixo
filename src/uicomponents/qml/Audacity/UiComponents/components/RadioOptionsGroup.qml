@@ -47,8 +47,7 @@ Column {
         color: root.backgroundColor
         border.width: root.borderWidth
         border.color: ui.theme.strokeColor
-        radius: 2
-
+        radius: 0
         Item {
             anchors.fill: parent
             anchors.margins: root.margin

@@ -4,7 +4,7 @@ import Muse.Ui
 Rectangle {
     width: 16
     height: 32
-    radius: 2
+    radius: 0
     color: ui.theme.backgroundPrimaryColor
     border.color: ui.theme.extra["graphic_eq_fader_handle_color"]
     border.width: 1

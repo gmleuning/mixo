@@ -28,7 +28,6 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/internal/clipparameters.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/frequencyselectioncontroller.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/frequencyselectioncontroller.h
-    ${CMAKE_CURRENT_LIST_DIR}/internal/macromagic.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/roseuscolormaps.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/spectrogramactionscontroller.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/spectrogramactionscontroller.h
@@ -36,10 +35,6 @@ set(MODULE_SRC
     ${CMAKE_CURRENT_LIST_DIR}/internal/spectrogramcommandsregister.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/spectrogramcommandsstate.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/spectrogramcommandsstate.h
-    ${CMAKE_CURRENT_LIST_DIR}/internal/spectrogramcolordefinitions.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/internal/spectrogramcolordefinitions.h
-    ${CMAKE_CURRENT_LIST_DIR}/internal/spectrogramcolorregister.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/internal/spectrogramcolorregister.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/spectrogramcolors.cpp
     ${CMAKE_CURRENT_LIST_DIR}/internal/spectrogramcolors.h
     ${CMAKE_CURRENT_LIST_DIR}/internal/globalspectrogramconfiguration.cpp

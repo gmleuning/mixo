@@ -306,7 +306,7 @@ ProjectsView {
                             }
 
                             anchors.margins: -radius
-                            radius: 2 + border.width
+                            radius: 0
                         }
                     }
                 },
@@ -343,7 +343,7 @@ ProjectsView {
                             }
 
                             anchors.margins: -radius
-                            radius: 2 + border.width
+                            radius: 0
                         }
                     }
                 },
@@ -380,7 +380,7 @@ ProjectsView {
                             }
 
                             anchors.margins: -radius
-                            radius: 2 + border.width
+                            radius: 0
                         }
                     }
                 },
@@ -426,7 +426,7 @@ ProjectsView {
                             Rectangle {
                                 anchors.fill: parent
                                 color: "transparent"
-                                radius: 3
+                                radius: 0
                                 border.width: 1
                                 border.color: ui.theme.strokeColor
                             }

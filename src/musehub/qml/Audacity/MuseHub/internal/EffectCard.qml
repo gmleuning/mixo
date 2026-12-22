@@ -29,8 +29,7 @@ Rectangle {
         readonly property int spaceXXL: 24
 
         readonly property int borderWidth: 1
-        readonly property int borderRadius: 4
-
+        readonly property int borderRadius: 0
         readonly property int cardWidth: 304
         readonly property int cardHeight: 120
         readonly property int iconSize: 96

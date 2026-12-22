@@ -44,8 +44,9 @@ Slider {
         id: prv
 
         readonly property int lineSize: 4
-        readonly property int radius: 4
-        readonly property int handleSize: 14
+        readonly property int radius: 0
+        readonly property int handleSize: 18
+        readonly property int handleThickness: 10
         readonly property int defaultLength: 220
     }
 
@@ -111,56 +112,21 @@ Slider {
 
             x: filledBackground.width
 
-            opacity: 0.5
-            color: ui.theme.fontPrimaryColor
+            color: ui.theme.extra["field_shadow_color"] ?? ui.theme.fontPrimaryColor
             radius: prv.radius
         }
     }
 
-    handle: Rectangle {
+    handle: Bevel {
         id: handleBackground
 
         x: root.leftPadding + root.visualPosition * (root.availableWidth - width)
         y: root.topPadding + root.availableHeight / 2 - height / 2
 
-        width: prv.handleSize
-        height: width
-        radius: width / 2
+        width: root.vertical ? prv.handleSize : prv.handleThickness
+        height: root.vertical ? prv.handleThickness : prv.handleSize
 
-        color: ui.theme.textFieldColor
-
-        Rectangle {
-            id: handleBorder
-
-            anchors.fill: parent
-
-            radius: width / 2
-            opacity: 0.7
-            color: "transparent"
-            border.width: 1
-            border.color: ui.theme.fontPrimaryColor
-
-            states: [
-                State {
-                    name: "HOVERED"
-                    when: root.hovered && !root.pressed
-
-                    PropertyChanges {
-                        target: handleBorder
-                        opacity: 0.5
-                    }
-                },
-                State {
-                    name: "PRESSED"
-                    when: root.pressed
-
-                    PropertyChanges {
-                        target: handleBorder
-                        opacity: 1
-                    }
-                }
-            ]
-        }
+        color: root.hovered || root.pressed ? (ui.theme.extra["button_hover_color"] ?? ui.theme.buttonColor) : ui.theme.buttonColor
     }
 
     states: [

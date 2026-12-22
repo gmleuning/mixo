@@ -68,7 +68,7 @@ Canvas {
         ctx.lineWidth = root.lineWidth
 
         // Draw black dashes
-        ctx.strokeStyle = "black"
+        ctx.strokeStyle = (ui.theme.extra["clip_handle_outline_color"] ?? "black").toString()
         ctx.setLineDash([4, 4])
         ctx.lineDashOffset = 0
         ctx.strokeRect(0.5, 0.5, width - 1, height - 1)

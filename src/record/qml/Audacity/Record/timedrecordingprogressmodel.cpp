@@ -92,7 +92,7 @@ void TimedRecordingProgressModel::update()
     if (isQuitting) {
         const qint64 secondsToQuit = secondsUntil(now, TimedRecordingViewFormatter::toDateTime(scenario()->quitTime()));
         //: %1 is the time left until Audacity quits, e.g. "59s"
-        statusText = muse::qtrc("record", "Audacity will quit in %1").arg(TimedRecordingViewFormatter::duration(secondsToQuit));
+        statusText = muse::qtrc("record", "mixo will quit in %1").arg(TimedRecordingViewFormatter::duration(secondsToQuit));
         clockText = TimedRecordingViewFormatter::clock(secondsToQuit);
     } else if (isRecording) {
         //: %1 is the time left until the timed recording ends, e.g. "59m 50s"

@@ -68,58 +68,19 @@ RadioDelegate {
         onTriggered: root.toggled()
     }
 
-    background: Rectangle {
+    background: Bevel {
         id: backgroundRect
         anchors.fill: parent
 
-        color: ui.theme.backgroundPrimaryColor
-        opacity: ui.theme.buttonOpacityNormal
-
-        border.color: navCtrl.highlight ? ui.theme.fontPrimaryColor : ui.theme.strokeColor
-        border.width: navCtrl.highlight ? ui.theme.navCtrlBorderWidth : ui.theme.borderWidth
-
-        Rectangle {
-            id: line
-            color: ui.theme.accentColor
-            visible: false
-            anchors.margins: backgroundRect.border.width
-
-            states: [
-                State {
-                    name: "vertical"
-                    when: root.isVertical
-
-                    AnchorChanges {
-                        target: line
-                        anchors.left: parent.left
-                        anchors.right: parent.right
-                        anchors.bottom: parent.bottom
-                    }
-
-                    PropertyChanges {
-                        target: line
-                        height: 2
-                    }
-                },
-
-                State {
-                    name: "horizontal"
-                    when: !root.isVertical
-
-                    AnchorChanges {
-                        target: line
-                        anchors.top: parent.top
-                        anchors.left: parent.left
-                        anchors.bottom: parent.bottom
-                    }
-
-                    PropertyChanges {
-                        target: line
-                        width: 2
-                    }
-                }
-            ]
+        shape: root.checked ? BevelRectangle.Sunken : (root.hovered ? BevelRectangle.Raised : BevelRectangle.Flat)
+        color: {
+            if (root.checked) {
+                return ui.theme.extra["button_checked_color"] ?? ui.theme.buttonColor
+            }
+            return root.hovered ? (ui.theme.extra["button_hover_color"] ?? ui.theme.buttonColor) : "transparent"
         }
+
+        NavigationFocusBorder { navigationCtrl: navCtrl; drawOutsideParent: false }
     }
 
     contentItem: Item {
@@ -172,41 +133,8 @@ RadioDelegate {
 
     states: [
         State {
-            name: "HOVERED"
-            when: root.hovered && !root.checked && !root.pressed
-
-            PropertyChanges {
-                target: backgroundRect
-                color: ui.theme.buttonColor
-                opacity: ui.theme.buttonOpacityHover
-            }
-        },
-
-        State {
-            name: "PRESSED"
-            when: root.pressed && !root.checked
-
-            PropertyChanges {
-                target: backgroundRect
-                color: ui.theme.buttonColor
-                opacity: ui.theme.buttonOpacityHit
-            }
-        },
-
-        State {
             name: "SELECTED"
             when: root.checked
-
-            PropertyChanges {
-                target: backgroundRect
-                color: Utils.colorWithAlpha(ui.theme.accentColor, 0.1)
-                opacity: 1.0
-            }
-
-            PropertyChanges {
-                target: line
-                visible: true
-            }
 
             PropertyChanges {
                 target: textLabel

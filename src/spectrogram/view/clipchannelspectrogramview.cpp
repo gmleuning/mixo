@@ -27,6 +27,7 @@ void ClipChannelSpectrogramView::componentComplete()
             update();
         }
     });
+    uiConfiguration()->currentThemeChanged().onNotify(this, [this]() { update(); });
 }
 
 void ClipChannelSpectrogramView::setClipId(int id)

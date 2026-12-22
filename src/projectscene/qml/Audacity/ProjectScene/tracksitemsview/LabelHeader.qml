@@ -46,7 +46,7 @@ Rectangle {
     y: 0
 
     color: root.backgroundColor
-    radius: root.isPoint ? 2 : 0
+    radius: 0
 
     function edit() {
         titleLoader.edit()
@@ -258,7 +258,7 @@ Rectangle {
 
                 anchors.topMargin: 1
                 anchors.bottomMargin: 0
-                radius: 5
+                radius: 0
             }
         }
     }

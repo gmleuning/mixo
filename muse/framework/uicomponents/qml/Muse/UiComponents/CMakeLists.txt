@@ -32,6 +32,8 @@ qt_add_qml_module(muse_uicomponents_qml
         abstracttableviewmodel.h
         abstracttoolbarmodel.cpp
         abstracttoolbarmodel.h
+        bevelrectangle.cpp
+        bevelrectangle.h
         buttonboxmodel.cpp
         buttonboxmodel.h
         colorpickermodel.cpp
@@ -114,6 +116,7 @@ qt_add_qml_module(muse_uicomponents_qml
         testtableviewmodel.h
 
     QML_FILES
+        Bevel.qml
         Border.qml
         ButtonBox.qml
         CheckBox.qml

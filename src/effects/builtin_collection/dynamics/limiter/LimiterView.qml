@@ -92,8 +92,7 @@ DynamicsEffectBase {
             border.color: ui.theme.strokeColor
             width: knobRow.width
             height: knobRow.height
-            radius: 4
-
+            radius: 0
             Row {
                 id: knobRow
 

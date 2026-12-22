@@ -118,7 +118,7 @@ Item {
         anchors.fill: parent
 
         color: ui.theme.popupBackgroundColor
-        radius: 8
+        radius: 0
 
         NavigationFocusBorder {
             navigationCtrl: bodyNavCtrl

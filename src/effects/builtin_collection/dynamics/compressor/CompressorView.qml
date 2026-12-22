@@ -86,8 +86,7 @@ DynamicsEffectBase {
             width: row.width
             height: row.height
 
-            radius: 4
-
+            radius: 0
             color: ui.theme.backgroundTertiaryColor
             border.color: ui.theme.strokeColor
 

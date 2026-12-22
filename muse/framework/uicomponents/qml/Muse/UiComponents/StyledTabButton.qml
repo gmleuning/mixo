@@ -47,8 +47,8 @@ TabButton {
            ? (tabBar.width - (tabBar.count - 1) * tabBar.spacing) / tabBar.count
            : implicitWidth
 
-    leftPadding: 0
-    rightPadding: 0
+    leftPadding: 14
+    rightPadding: 14
 
     font: isCurrent ? ui.theme.largeBodyBoldFont : ui.theme.largeBodyFont
 
@@ -94,17 +94,11 @@ TabButton {
 
         NavigationFocusBorder { navigationCtrl: navCtrl }
 
-        Rectangle {
-            id: selectedUnderline
-
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.bottom: parent.bottom
-
-            height: 2
-
-            visible: isCurrent
-            color: ui.theme.accentColor
+        Bevel {
+            anchors.fill: parent
+            anchors.topMargin: root.isCurrent ? 0 : 3
+            shape: BevelRectangle.Raised
+            color: root.isCurrent ? ui.theme.backgroundPrimaryColor : ui.theme.backgroundSecondaryColor
         }
     }
 

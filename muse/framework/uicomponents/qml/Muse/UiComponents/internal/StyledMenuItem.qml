@@ -246,6 +246,11 @@ ListItemBlank {
             return
         }
 
+        if (ui.customization.isPicking) {
+            ui.customization.setIsArchived(root.modelData.customizationId, true)
+            return
+        }
+
         root.handleMenuItem(modelData.id)
     }
 }

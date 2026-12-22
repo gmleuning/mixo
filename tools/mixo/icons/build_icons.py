@@ -141,9 +141,14 @@ def glyph(cells):
 
 
 def build(icons, codes, layer, out):
+    drawn = icons
+    if layer != "i":  # a blank for every undrawn code too, or the layer would borrow the glyph from another font
+        icons = {**{key: {} for key in codes if key not in icons}, **icons}
     order, cmap, glyf, metrics = [".notdef"], {}, {".notdef": TTGlyphPen(None).glyph()}, {".notdef": (N * PX, 0)}
     for name, grid in icons.items():
         cells = [p for p, c in grid.items() if c == layer]
+        if codes[name] in cmap and name not in drawn:  # several names can share one code
+            continue
         order.append(name)
         cmap[codes[name]] = name  # an empty glyph rather than none, or the system would substitute one
         glyf[name] = glyph(cells)

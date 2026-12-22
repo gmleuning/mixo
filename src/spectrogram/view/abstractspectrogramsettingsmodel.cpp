@@ -35,7 +35,7 @@ QString AbstractSpectrogramSettingsModel::colorSchemeName(int scheme) const
     case SpectrogramColorScheme::Roseus:
         return muse::qtrc("spectrogram/preferences", "Roseus");
     case SpectrogramColorScheme::Classic:
-        return muse::qtrc("spectrogram/preferences", "Classic");
+        return muse::qtrc("spectrogram/preferences", "From the theme");
     case SpectrogramColorScheme::Grayscale:
         return muse::qtrc("spectrogram/preferences", "Grayscale");
     case SpectrogramColorScheme::InverseGrayscale:

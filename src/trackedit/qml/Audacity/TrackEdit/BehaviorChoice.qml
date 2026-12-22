@@ -25,7 +25,7 @@ Column {
         width: 200
         height: 113
 
-        radius: 5
+        radius: 0
         unaccentedBorderColor: addBorderToClipImageButton ? ui.theme.strokeColor : "transparent"
 
         onClicked: {

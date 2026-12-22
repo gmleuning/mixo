@@ -25,6 +25,7 @@ import QtQuick
 import QtQuick.Controls
 
 import Muse.Ui
+import Muse.UiComponents
 
 RadioDelegate {
     id: root
@@ -44,8 +45,8 @@ RadioDelegate {
 
     property bool transparent: false
     property color normalColor: transparent ? "transparent" : ui.theme.buttonColor
-    property color hoverHitColor: ui.theme.buttonColor
-    property color checkedColor: ui.theme.accentColor
+    property color hoverHitColor: ui.theme.extra["button_hover_color"] ?? ui.theme.buttonColor
+    property color checkedColor: ui.theme.extra["button_checked_color"] ?? ui.theme.buttonColor
 
     property alias navigation: navCtrl
     property alias navigationFocusBorder: navigationFocusBorder
@@ -105,8 +106,12 @@ RadioDelegate {
         onTriggered: root.toggled()
     }
 
-    background: Rectangle {
+    background: Bevel {
         id: backgroundRect
+
+        //! Not used: buttons are square
+        property real radius: 0
+
         anchors.fill: parent
 
         NavigationFocusBorder {
@@ -114,36 +119,13 @@ RadioDelegate {
             navigationCtrl: navCtrl
         }
 
-        color: root.checked ? root.checkedColor : root.normalColor
-        opacity: ui.theme.buttonOpacityNormal
-
-        border.width: ui.theme.borderWidth
-        border.color: ui.theme.strokeColor
-        radius: 2
-
-        states: [
-            State {
-                name: "HOVERED"
-                when: root.hovered && !root.pressed
-
-                PropertyChanges {
-                    target: backgroundRect
-                    color: root.checked ? root.checkedColor : root.hoverHitColor
-                    opacity: ui.theme.buttonOpacityHover
-                }
-            },
-
-            State {
-                name: "PRESSED"
-                when: root.pressed
-
-                PropertyChanges {
-                    target: backgroundRect
-                    color: root.checked ? root.checkedColor : root.hoverHitColor
-                    opacity: ui.theme.buttonOpacityHit
-                }
+        shape: {
+            if (root.checked || root.pressed) {
+                return BevelRectangle.Sunken
             }
-        ]
+            return root.transparent && !root.hovered ? BevelRectangle.Flat : BevelRectangle.Raised
+        }
+        color: root.checked ? root.checkedColor : (root.hovered ? root.hoverHitColor : root.normalColor)
     }
 
     contentItem: Loader {

@@ -39,8 +39,7 @@ ColumnLayout {
 
     signal buttonClicked
 
-    readonly property int radius: 6
-
+    readonly property int radius: 0
     spacing: 0
 
     RoundedRectangle {

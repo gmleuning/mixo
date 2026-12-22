@@ -165,8 +165,7 @@ BuiltinEffectBase {
                 color: ui.theme.backgroundTertiaryColor
                 border.color: ui.theme.strokeColor
                 border.width: 1
-                radius: 4
-
+                radius: 0
                 GridLayout {
                     anchors.fill: parent
                     anchors.margins: prv.panelPadding
@@ -360,8 +359,7 @@ BuiltinEffectBase {
             color: ui.theme.backgroundTertiaryColor
             border.color: ui.theme.strokeColor
             border.width: 1
-            radius: 4
-
+            radius: 0
             StyledTextLabel {
                 anchors.centerIn: parent
                 width: 340

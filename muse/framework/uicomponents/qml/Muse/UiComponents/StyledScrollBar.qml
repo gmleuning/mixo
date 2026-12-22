@@ -22,13 +22,15 @@
 import QtQuick
 import QtQuick.Controls
 
+import Muse.UiComponents
+
 ScrollBar {
     id: root
 
     property alias color: handle.color
     property alias border: handle.border
 
-    property real thickness: 8
+    property real thickness: 10
     property real minimumSizeInPixels: 30
 
     readonly property bool isVertical: orientation === Qt.Vertical
@@ -44,12 +46,15 @@ ScrollBar {
         implicitWidth: root.thickness
         implicitHeight: root.thickness
 
-        radius: root.thickness / 2
-        color: ui.theme.fontPrimaryColor
+        color: "transparent"
         opacity: 0.0
         visible: false
 
         property bool forcedActive: false
+
+        Bevel {
+            anchors.fill: parent
+        }
 
         states: [
             State {
@@ -59,7 +64,7 @@ ScrollBar {
                 PropertyChanges {
                     target: handle
                     visible: true
-                    opacity: root.pressed ? 0.7 : 0.3
+                    opacity: 1.0
                 }
             }
         ]

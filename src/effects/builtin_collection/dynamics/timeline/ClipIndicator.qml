@@ -20,7 +20,7 @@ Shape {
     QtObject {
         id: prv
 
-        readonly property int radius: 2
+        readonly property int radius: 0
         property color color: root.isClipping ? ui.theme.extra["record_color"] : ui.theme.backgroundSecondaryColor
     }
 

@@ -57,7 +57,7 @@ BuiltinEffectBase {
         id: prv
 
         readonly property int cardPadding: 16
-        readonly property int cardRadius: 4
+        readonly property int cardRadius: 0
         readonly property int columnSpacing: 16
         readonly property int spacing: 24
         readonly property int curveWidth: 352

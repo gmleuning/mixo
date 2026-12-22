@@ -22,6 +22,8 @@
 
 #pragma once
 
+#include <QJsonObject>
+
 #include "iuiconfiguration.h"
 
 #include "iglobalconfiguration.h"
@@ -63,6 +65,11 @@ public:
     void setCurrentTheme(const ThemeCode& codeKey) override;
     void setCurrentThemeStyleValue(ThemeStyleKey key, const Val& val) override;
     void resetThemes() override;
+
+    bool isThemeValueModified(const QString& key) const override;
+    void setThemeValue(const QString& key, const QVariant& value) override;
+    void setThemeValues(const QVariantMap& values) override;
+    void resetThemeValue(const QString& key) override;
 
     bool isFollowSystemThemeAvailable() const override;
     ValNt<bool> isFollowSystemTheme() const override;
@@ -124,10 +131,10 @@ private:
     void doSetCurrentTheme(const ThemeCode& themeCode);
 
     ThemeCode currentThemeCodeKey() const;
-    ThemeInfo makeStandardTheme(const ThemeCode& codeKey) const;
+    ThemeInfo makeTheme(const ThemeCode& codeKey, const QJsonObject& overrides) const;
 
-    ThemeList readThemes() const;
-    void writeThemes(const ThemeList& themes);
+    QJsonObject themeOverrides() const;
+    void writeThemeOverrides(const QJsonObject& overrides);
 
     async::Notification m_currentThemeChanged;
     async::Notification m_fontChanged;

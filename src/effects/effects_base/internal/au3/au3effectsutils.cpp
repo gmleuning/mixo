@@ -26,6 +26,10 @@ effects::EffectMeta effects::toEffectMeta(const ::PluginDescriptor& desc)
     }
     meta.description = au3::wxToString(desc.GetDescription());
     meta.vendor = au3::wxToString(desc.GetVendor());
+    if (meta.vendor == u"Audacity") {
+        //! NOTE the internal name of the built-in vendor, which is not meant to be read
+        meta.vendor = utils::effectFamilyLabel(EffectFamily::Builtin);
+    }
     meta.version = au3::wxToString(desc.GetUntranslatedVersion());
     meta.module = au3::wxToString(desc.GetProviderID());
     meta.path = au3::wxToString(desc.GetPath());

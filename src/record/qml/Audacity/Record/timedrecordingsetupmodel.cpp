@@ -178,7 +178,7 @@ void TimedRecordingSetupModel::browseSaveProjectPath()
         defaultPath = projectConfiguration()->defaultSavingFilePath(globalContext()->currentProject());
     }
 
-    const std::vector<std::string> filter { muse::trc("project", "Audacity 4 files") + " (*." + project::AUP4 + ")" };
+    const std::vector<std::string> filter { muse::trc("project", "AUP4 files") + " (*." + project::AUP4 + ")" };
     const muse::io::path_t path = interactive()->selectSavingFileSync(muse::trc("record", "Save project as"), defaultPath, filter);
     if (path.empty()) {
         return;

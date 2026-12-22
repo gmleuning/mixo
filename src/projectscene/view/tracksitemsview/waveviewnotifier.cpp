@@ -38,4 +38,8 @@ WaveViewNotifier::WaveViewNotifier(const muse::modularity::ContextPtr& ctx)
     globalContext()->isRecordingChanged().onNotify(this, [this]() {
         emit isRecordingChanged();
     });
+
+    uiConfiguration()->currentThemeChanged().onNotify(this, [this]() {
+        emit themeChanged();
+    });
 }

@@ -92,8 +92,7 @@ Item {
                 width: 28
                 height: width
 
-                backgroundRadius: 2
-
+                backgroundRadius: 0
                 iconFont: ui.theme.iconsFont
                 iconColor: Boolean(itemData) ? itemData.iconColor : ui.theme.fontPrimaryColor
                 accentColor: Boolean(itemData) ? itemData.backgroundColor : ui.theme.buttonColor
@@ -108,8 +107,7 @@ Item {
                 width: 28
                 height: width
 
-                backgroundRadius: 2
-
+                backgroundRadius: 0
                 iconFont: ui.theme.iconsFont
             }
         }
@@ -125,8 +123,7 @@ Item {
                 width: Boolean(itemData) ? Math.max(288, Math.min(itemData.meterSize, view.maximumWidth)) : 288
                 height: 28
 
-                backgroundRadius: 2
-
+                backgroundRadius: 0
                 volumeLevel: Boolean(itemData) ? itemData.level : 0
                 leftCurrentVolumePressure: Boolean(itemData) ? itemData.leftChannelPressure : -145
                 leftCurrentRMS: Boolean(itemData) ? itemData.leftChannelRMS : -145
@@ -299,8 +296,7 @@ Item {
                 width: 28
                 height: width
 
-                backgroundRadius: 2
-
+                backgroundRadius: 0
                 meterStyle: Boolean(itemData) ? itemData.meterStyle : PlaybackMeterStyle.Default
 
                 icon: Boolean(itemData) ? itemData.icon : IconCode.NONE

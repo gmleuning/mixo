@@ -34,16 +34,15 @@ GroupBox {
     padding: 12
     spacing: 4
 
-    background: Rectangle {
+    background: Bevel {
         y: root.label && root.label.visible
            ? root.topInset + root.implicitLabelHeight + root.spacing
            : root.topInset
 
         height: root.height - y
 
+        shape: BevelRectangle.Etched
         color: ui.theme.backgroundPrimaryColor
-        border.color: ui.theme.strokeColor
-        radius: 3
     }
 
     label: StyledTextLabel {

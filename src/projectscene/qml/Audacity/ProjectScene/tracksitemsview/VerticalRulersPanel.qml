@@ -16,7 +16,7 @@ Rectangle {
     property var navPanels: null
 
     width: 32
-    color: ui.theme.backgroundQuarternaryColor
+    color: ui.theme.extra["canvas_ruler_color"] ?? ui.theme.backgroundPrimaryColor
 
     visible: model.isVerticalRulersVisible
 
@@ -79,7 +79,7 @@ Rectangle {
                 Rectangle {
                     id: rulerItem
 
-                    color: ui.theme.backgroundQuarternaryColor
+                    color: ui.theme.extra["canvas_ruler_color"] ?? ui.theme.backgroundPrimaryColor
 
                     NavigationControl {
                         id: navCtrl

@@ -91,19 +91,16 @@ DialogView {
             }
         }
 
-        StyledRectangularShadow {
-            anchors.fill: contentBackground
-            visible: root.frameless
-            radius: contentBackground.radius
-        }
-
         Rectangle {
             id: contentBackground
             anchors.fill: parent
             color: ui.theme.backgroundPrimaryColor
-            radius: root.frameless ? 4 : 0
-            border.width: root.frameless ? 1 : 0
-            border.color: ui.theme.strokeColor
+
+            Bevel {
+                anchors.fill: parent
+                visible: root.frameless
+                color: "transparent"
+            }
         }
 
         Item {

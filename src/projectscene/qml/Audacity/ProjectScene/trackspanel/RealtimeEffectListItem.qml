@@ -241,8 +241,7 @@ ListItemBlank {
             Layout.preferredWidth: 14
             Layout.preferredHeight: 16
             Layout.alignment: Qt.AlignVCenter
-            backgroundRadius: 2
-
+            backgroundRadius: 0
             visible: true
             transparent: !root.innerGripReorderActive
             hoverHitColor: normalColor

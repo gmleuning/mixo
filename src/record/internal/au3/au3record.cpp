@@ -786,7 +786,7 @@ void Au3Record::showDropoutsWarning()
     };
 
     const std::string text = trc("record", "Recorded audio was lost at the labeled locations. Possible causes:\n\n"
-                                           "• Other applications are competing with Audacity for processor time\n"
+                                           "• Other applications are competing with mixo for processor time\n"
                                            "• You are saving directly to a slow external storage device");
 
     interactive()->warning(trc("record", "Recorded audio was lost"), text, buttons, int(IInteractive::Button::Ok))

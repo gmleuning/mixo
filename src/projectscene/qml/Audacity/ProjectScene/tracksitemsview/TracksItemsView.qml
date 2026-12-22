@@ -252,7 +252,7 @@ Rectangle {
         anchors.bottom: parent.bottom
         height: timelineHeader.height
         width: content.anchors.leftMargin
-        color: ui.theme.backgroundQuarternaryColor
+        color: ui.theme.extra["canvas_color"] ?? ui.theme.backgroundPrimaryColor
     }
 
     Item {

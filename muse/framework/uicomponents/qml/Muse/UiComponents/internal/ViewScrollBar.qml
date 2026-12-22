@@ -21,6 +21,8 @@
  */
 import QtQuick
 
+import Muse.UiComponents
+
 Item {
     id: root
 
@@ -48,22 +50,18 @@ Item {
     //! When true, the handle stays visible whenever there's content to be scrolled
     property bool alwaysVisibleWhenNeeded: false
 
-    property real opacityNormal: 0.3
-    property real opacityPressed: 0.7
+    property real opacityNormal: 1.0
+    property real opacityPressed: 1.0
 
     signal moved(real newPosition)
 
     visible: isScrollbarNeeded
 
-    Rectangle {
+    Bevel {
         id: handle
 
         property bool active: false
 
-        color: "black"
-        border.color: "white"
-        border.width: 1
-        radius: root.thickness / 2
         opacity: 0.0
         visible: false
 

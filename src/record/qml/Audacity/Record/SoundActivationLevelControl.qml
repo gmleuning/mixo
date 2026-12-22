@@ -34,8 +34,7 @@ Rectangle {
     color: ui.theme.backgroundSecondaryColor
     border.width: 1
     border.color: ui.theme.strokeColor
-    radius: 4
-
+    radius: 0
     opacity: enabled ? 1.0 : ui.theme.itemOpacityDisabled
 
     QtObject {

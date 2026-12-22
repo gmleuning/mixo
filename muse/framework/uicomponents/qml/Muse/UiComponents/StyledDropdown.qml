@@ -146,13 +146,18 @@ Item {
         Rectangle {
             id: backgroundItem
             anchors.fill: parent
-            border.width: ui.theme.borderWidth
-            border.color: ui.theme.strokeColor
-            color: ui.theme.buttonColor
-            radius: 3
-            opacity: 0.7
+            border.width: 1
+            border.color: ui.theme.extra["field_shadow_color"] ?? ui.theme.strokeColor
+            color: ui.theme.textFieldColor
 
             NavigationFocusBorder { navigationCtrl: navCtrl }
+
+            Bevel {
+                anchors.fill: parent
+                shape: BevelRectangle.Field
+                color: "transparent"
+                shadowColor: backgroundItem.border.color
+            }
         }
 
         Loader {
@@ -180,9 +185,9 @@ Item {
                     property alias labelItem: labelItem
 
                     anchors.fill: parent
-                    anchors.leftMargin: 12
-                    anchors.rightMargin: 8
-                    spacing: 6
+                    anchors.leftMargin: 8
+                    anchors.rightMargin: 0
+                    spacing: 4
 
                     StyledTextLabel {
                         id: labelItem
@@ -193,9 +198,17 @@ Item {
                         text: root.displayText
                     }
 
-                    StyledIconLabel {
-                        Layout.alignment: Qt.AlignVCenter
-                        iconCode: IconCode.SMALL_ARROW_DOWN
+                    Bevel {
+                        Layout.fillHeight: true
+                        Layout.margins: 1
+                        Layout.preferredWidth: Math.min(18, height)
+                        shape: mouseAreaItem.pressed ? BevelRectangle.Sunken : BevelRectangle.Raised
+                        color: mouseAreaItem.containsMouse ? (ui.theme.extra["button_hover_color"] ?? ui.theme.buttonColor) : ui.theme.buttonColor
+
+                        StyledIconLabel {
+                            anchors.centerIn: parent
+                            iconCode: IconCode.SMALL_ARROW_DOWN
+                        }
                     }
                 }
             }
@@ -254,27 +267,6 @@ Item {
                 PropertyChanges {
                     target: backgroundItem
                     anchors.margins: ui.theme.navCtrlBorderWidth //this effectively cancels its child's margins and draws everything inside
-                }
-            },
-
-            State {
-                name: "HOVERED"
-                when: mouseAreaItem.containsMouse && !mouseAreaItem.pressed
-
-                PropertyChanges {
-                    target: backgroundItem
-                    opacity: ui.theme.buttonOpacityHover
-                    color: mainItem.hoveredColor
-                }
-            },
-
-            State {
-                name: "PRESSED"
-                when: mouseAreaItem.pressed
-
-                PropertyChanges {
-                    target: backgroundItem
-                    opacity: ui.theme.buttonOpacityHit
                 }
             },
 

@@ -17,7 +17,7 @@ using au::playback::PlaybackMeterStyle;
 
 namespace au::projectscene {
 namespace {
-constexpr qreal CORNER_RADIUS = 2.0;
+constexpr qreal CORNER_RADIUS = 0.0;
 constexpr int CLIP_INDICATOR_GAP = 2;
 
 void buildRoundedRectPath(QPainterPath& path, qreal x, qreal y, qreal w, qreal h, qreal radius, bool roundTop, bool roundBottom)

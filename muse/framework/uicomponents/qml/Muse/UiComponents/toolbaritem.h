@@ -40,6 +40,7 @@
 
 #include "rcommand/commandtypes.h"
 #include "rcommand/icommanddispatcher.h"
+#include "ui/iuicustomization.h"
 
 #include "muse_framework_config.h"
 
@@ -82,6 +83,7 @@ class ToolBarItem : public QObject, public Contextable, public async::Asyncable
     Q_PROPERTY(bool isMenuSecondary READ isMenuSecondary NOTIFY isMenuSecondaryChanged)
 
     GlobalInject<IApplication> application;
+    GlobalInject<ui::IUiCustomization> customization;
 
     ContextInject<muse::rcommand::ICommandDispatcher> commandDispatcher = { this };
 #ifdef MUSE_MODULE_ACTIONS_SUPPORT
@@ -96,7 +98,10 @@ public:
     bool isValid() const;
 
     QString id() const;
+    QString customizationId() const;
     QString translatedTitle() const;
+    QString originalTitle() const;
+    void setCustomTitle(const QString& title);
     bool showTitle() const;
     void setShowTitle(bool show);
     bool isTitleBold() const;
@@ -183,6 +188,7 @@ private:
     QString m_id;
     std::map<Qt::KeyboardModifiers, std::string> m_intents;
     MnemonicString m_title;
+    QString m_customTitle;
     TranslatableString m_description;
     bool m_showTitle = false;
     bool m_isTitleBold = false;

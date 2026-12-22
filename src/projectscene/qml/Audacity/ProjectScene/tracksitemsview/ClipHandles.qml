@@ -172,8 +172,7 @@ Item {
             NavigationFocusBorder {
                 navigationCtrl: leftTrimNavCtrl
 
-                radius: 5
-
+                radius: 0
                 border.color: root.leftTrimActive ? "orange" : ui.theme.fontPrimaryColor
             }
         }
@@ -320,8 +319,7 @@ Item {
             NavigationFocusBorder {
                 navigationCtrl: rightTrimNavCtrl
 
-                radius: 5
-
+                radius: 0
                 border.color: root.rightTrimActive ? "orange" : ui.theme.fontPrimaryColor
             }
         }
@@ -494,8 +492,7 @@ Item {
                 NavigationFocusBorder {
                     navigationCtrl: leftStretchNavCtrl
 
-                    radius: 5
-
+                    radius: 0
                     border.color: root.leftStretchActive ? "orange" : ui.theme.fontPrimaryColor
                 }
             }
@@ -646,8 +643,7 @@ Item {
                     NavigationFocusBorder {
                         navigationCtrl: rightStretchNavCtrl
 
-                        radius: 5
-
+                        radius: 0
                         border.color: root.rightStretchActive ? "orange" : ui.theme.fontPrimaryColor
                     }
                 }

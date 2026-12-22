@@ -76,8 +76,7 @@ ListItemBlank {
     background.anchors.leftMargin: spacer.width
     background.anchors.rightMargin: -background.radius
     background.anchors.bottomMargin: bottomSeparator.thickness
-    background.radius: 4
-
+    background.radius: 0
     signal renameTrackRequested
     signal duplicateRequested
     signal deleteRequested
@@ -316,6 +315,6 @@ ListItemBlank {
         border.color: ui.theme.extra["focus_state_color"]
         border.width: 2
 
-        radius: 6
+        radius: 0
     }
 }

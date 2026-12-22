@@ -184,7 +184,7 @@ Rectangle {
     //! NOTE A translucent clip fades part by part, as the view of the track draws it: a fill below the parts would show through
     readonly property bool translucent: opacity < 1
 
-    radius: narrow ? 0 : 4
+    radius: 0
     color: translucent ? "transparent" : clipSelected ? clipSelectedColor : clipColor
     border.color: ui.theme.extra["black_color"]
     border.width: narrow || translucent ? 0 : 1
@@ -253,7 +253,7 @@ Rectangle {
         color: "transparent"
         border.width: root.enableContrastBorder ? 2 : 1
         border.color: ui.theme.extra["black_color"]
-        radius: root.enableContrastBorder ? 0 : 4
+        radius: 0
         z: root.raised ? 2 : 1
         visible: !root.narrow
     }
@@ -265,8 +265,7 @@ Rectangle {
 
         border.color: ui.theme.fontPrimaryColor
         border.width: 2
-        radius: 4
-
+        radius: 0
         visible: root.enableDefaultBorder
     }
 
@@ -277,8 +276,7 @@ Rectangle {
 
         border.color: ui.theme.extra["white_color"]
         border.width: 2
-        radius: 4
-
+        radius: 0
         visible: root.enableContrastBorder
     }
 
@@ -912,7 +910,7 @@ Rectangle {
 
                             anchors.topMargin: 1
                             anchors.bottomMargin: 0
-                            radius: 5
+                            radius: 0
                         }
                     }
                 }

@@ -21,7 +21,7 @@ const muse::Settings::Key SOUND_ACTIVATION_LEVEL_KEY("record", "record/soundActi
 const muse::Settings::Key TIMED_RECORDING_DURATION_KEY("record", "record/timedRecording/durationSeconds");
 const muse::Settings::Key TIMED_RECORDING_SAVE_PROJECT_KEY("record", "record/timedRecording/saveProject");
 const muse::Settings::Key TIMED_RECORDING_EXPORT_AUDIO_KEY("record", "record/timedRecording/exportAudio");
-const muse::Settings::Key TIMED_RECORDING_QUIT_AUDACITY_KEY("record", "record/timedRecording/quitAudacity");
+const muse::Settings::Key TIMED_RECORDING_QUIT_AUDACITY_KEY("record", "record/timedRecording/quitApp");
 
 //! NOTE: these keys deliberately match the au3 preference paths (bridged to the
 //! same settings storage), so values recorded by au3 code stay readable;

@@ -64,7 +64,7 @@ Column {
         width: parent.width
         height: gapBehaviorColumn.implicitHeight
 
-        radius: 4
+        radius: 0
         color: parentBackgroundColor === ui.theme.backgroundPrimaryColor ? ui.theme.backgroundSecondaryColor : ui.theme.backgroundPrimaryColor
         border.color: ui.theme.strokeColor
         border.width: 1

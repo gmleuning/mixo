@@ -38,8 +38,8 @@ FocusScope {
 
     property bool transparent: false
     property color normalColor: transparent ? "transparent" : ui.theme.buttonColor
-    property color hoverHitColor: ui.theme.buttonColor
-    property color checkedColor: ui.theme.accentColor
+    property color hoverHitColor: ui.theme.extra["button_hover_color"] ?? ui.theme.buttonColor
+    property color checkedColor: ui.theme.extra["button_checked_color"] ?? ui.theme.buttonColor
 
     signal toggled()
 
@@ -59,23 +59,28 @@ FocusScope {
         onTriggered: root.toggled()
     }
 
-    Rectangle {
+    readonly property bool down: checked || (mouseArea.pressed && mouseArea.containsMouse)
+
+    Bevel {
         id: backgroundRect
         anchors.fill: parent
 
         NavigationFocusBorder { navigationCtrl: navCtrl }
 
-        color: root.checked ? root.checkedColor : root.normalColor
-        opacity: ui.theme.buttonOpacityNormal
-
-        border.width: ui.theme.borderWidth
-        border.color: ui.theme.strokeColor
-        radius: 2
+        shape: {
+            if (root.down) {
+                return BevelRectangle.Sunken
+            }
+            return root.transparent && !mouseArea.containsMouse ? BevelRectangle.Flat : BevelRectangle.Raised
+        }
+        color: root.checked ? root.checkedColor : (mouseArea.containsMouse ? root.hoverHitColor : root.normalColor)
     }
 
     StyledIconLabel {
         id: buttonIcon
         anchors.fill: parent
+        anchors.topMargin: root.down ? 1 : 0
+        anchors.leftMargin: root.down ? 1 : 0
     }
 
     MouseArea {
@@ -106,28 +111,4 @@ FocusScope {
             }
         }
     }
-
-    states: [
-        State {
-            name: "HOVERED"
-            when: mouseArea.containsMouse && !mouseArea.pressed
-
-            PropertyChanges {
-                target: backgroundRect
-                color: root.checked ? root.checkedColor : root.hoverHitColor
-                opacity: ui.theme.buttonOpacityHover
-            }
-        },
-
-        State {
-            name: "PRESSED"
-            when: mouseArea.pressed
-
-            PropertyChanges {
-                target: backgroundRect
-                color: root.checked ? root.checkedColor : root.hoverHitColor
-                opacity: ui.theme.buttonOpacityHit
-            }
-        }
-    ]
 }

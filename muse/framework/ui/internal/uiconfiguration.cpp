@@ -35,7 +35,6 @@
 #include "io/path.h"
 #include "io/fileinfo.h"
 #include "settings.h"
-#include "themeconverter.h"
 
 #include "imainwindow.h"
 
@@ -52,17 +51,59 @@ using namespace muse;
 using namespace muse::ui;
 using namespace muse::async;
 
-static const Settings::Key UI_THEMES_KEY("ui", "ui/application/themes");
+// { "<theme code>": { "<key in the theme .cfg>": "#RRGGBB[AA]" | number } }, only what the user changed
+static const Settings::Key UI_THEME_OVERRIDES_KEY("ui", "ui/theme/overrides");
 static const Settings::Key UI_CURRENT_THEME_CODE_KEY("ui", "ui/application/currentThemeCode");
 static const Settings::Key UI_CUSTOM_COLORS_KEY("ui", "ui/application/customColors");
 static const Settings::Key UI_FOLLOW_SYSTEM_THEME_KEY("ui", "ui/application/followSystemTheme");
 static const Settings::Key UI_FONT_FAMILY_KEY("ui", "ui/theme/fontFamily");
 static const Settings::Key UI_FONT_SIZE_KEY("ui", "ui/theme/fontSize");
 static const Settings::Key UI_ICONS_FONT_FAMILY_KEY("ui", "ui/theme/iconsFontFamily");
+static const Settings::Key UI_ICONS_SIZE_KEY("ui", "ui/theme/iconsSize");
+static const Settings::Key UI_TOOLBAR_ICONS_SIZE_KEY("ui", "ui/theme/toolbarIconsSize");
 static const Settings::Key UI_MUSICAL_FONT_FAMILY_KEY("ui", "ui/theme/musicalFontFamily");
 static const Settings::Key UI_MUSICAL_FONT_SIZE_KEY("ui", "ui/theme/musicalFontSize");
 static const Settings::Key UI_MUSICAL_TEXT_FONT_FAMILY_KEY("ui", "ui/theme/musicalTextFontFamily");
 static const Settings::Key UI_MUSICAL_TEXT_FONT_SIZE_KEY("ui", "ui/theme/musicalTextFontSize");
+
+static const QString DEFAULT_FONT_FAMILY("AVHershey Duplex");
+static const QString DEFAULT_ICONS_FONT_FAMILY("MixoIcon");
+
+// The names the framework knows for some of the theme keys. Everything else is reached through ThemeInfo::extra
+static const QMap<ThemeStyleKey, QString> THEME_KEYS = {
+    { BACKGROUND_PRIMARY_COLOR, "background_primary_color" },
+    { BACKGROUND_SECONDARY_COLOR, "background_secondary_color" },
+    { BACKGROUND_TERTIARY_COLOR, "background_tertiary_color" },
+    { BACKGROUND_QUARTERNARY_COLOR, "background_quarternary_color" },
+    { POPUP_BACKGROUND_COLOR, "popup_background_color" },
+    { PROJECT_TAB_COLOR, "project_tab_color" },
+    { TEXT_FIELD_COLOR, "text_field_color" },
+    { ACCENT_COLOR, "accent_color" },
+    { STROKE_COLOR, "stroke_color" },
+    { STROKE_SECONDARY_COLOR, "stroke_secondary_color" },
+    { BUTTON_COLOR, "button_color" },
+    { FONT_PRIMARY_COLOR, "font_primary_color" },
+    { FONT_SECONDARY_COLOR, "font_secondary_color" },
+    { LINK_COLOR, "link_color" },
+    { FOCUS_COLOR, "focus_color" },
+    { WHITE_COLOR, "white_color" },
+    { BLACK_COLOR, "black_color" },
+    { PLAY_COLOR, "play_color" },
+    { RECORD_COLOR, "record_color" },
+
+    { BORDER_WIDTH, "border_width" },
+    { NAVIGATION_CONTROL_BORDER_WIDTH, "navigation_control_border_width" },
+
+    { ACCENT_OPACITY_NORMAL, "accent_opacity_normal" },
+    { ACCENT_OPACITY_HOVER, "accent_opacity_hover" },
+    { ACCENT_OPACITY_HIT, "accent_opacity_hit" },
+
+    { BUTTON_OPACITY_NORMAL, "button_opacity_normal" },
+    { BUTTON_OPACITY_HOVER, "button_opacity_hover" },
+    { BUTTON_OPACITY_HIT, "button_opacity_hit" },
+
+    { ITEM_OPACITY_DISABLED, "item_opacity_disabled" },
+};
 
 static const int FLICKABLE_MAX_VELOCITY = 4000;
 
@@ -95,14 +136,16 @@ void UiConfiguration::init()
     settings()->setDefaultValue(UI_FOLLOW_SYSTEM_THEME_KEY, Val(false));
     settings()->setDefaultValue(UI_FONT_FAMILY_KEY, Val(defaultFontFamily()));
     settings()->setDefaultValue(UI_FONT_SIZE_KEY, Val(defaultFontSize()));
-    settings()->setDefaultValue(UI_ICONS_FONT_FAMILY_KEY, Val("MusescoreIcon"));
+    settings()->setDefaultValue(UI_ICONS_FONT_FAMILY_KEY, Val(DEFAULT_ICONS_FONT_FAMILY.toStdString()));
+    settings()->setDefaultValue(UI_ICONS_SIZE_KEY, Val(16));
+    settings()->setDefaultValue(UI_TOOLBAR_ICONS_SIZE_KEY, Val(16));
     settings()->setDefaultValue(UI_MUSICAL_FONT_FAMILY_KEY, Val("Leland"));
     settings()->setDefaultValue(UI_MUSICAL_FONT_SIZE_KEY, Val(24));
     settings()->setDefaultValue(UI_MUSICAL_TEXT_FONT_FAMILY_KEY, Val("Leland Text"));
     settings()->setDefaultValue(UI_MUSICAL_TEXT_FONT_SIZE_KEY, Val(defaultFontSize()));
-    settings()->setDefaultValue(UI_THEMES_KEY, Val(""));
+    settings()->setDefaultValue(UI_THEME_OVERRIDES_KEY, Val(""));
 
-    settings()->valueChanged(UI_THEMES_KEY).onReceive(this, [this](const Val&) {
+    settings()->valueChanged(UI_THEME_OVERRIDES_KEY).onReceive(this, [this](const Val&) {
         updateThemes();
         notifyAboutCurrentThemeChanged();
     });
@@ -129,6 +172,12 @@ void UiConfiguration::init()
         m_iconsFontChanged.notify();
     });
 
+    for (const Settings::Key& key : { UI_ICONS_SIZE_KEY, UI_TOOLBAR_ICONS_SIZE_KEY }) {
+        settings()->valueChanged(key).onReceive(this, [this](const Val&) {
+            m_iconsFontChanged.notify();
+        });
+    }
+
     settings()->valueChanged(UI_MUSICAL_FONT_FAMILY_KEY).onReceive(this, [this](const Val&) {
         m_musicalFontChanged.notify();
     });
@@ -142,7 +191,7 @@ void UiConfiguration::init()
     });
 
     m_themeWatcher.fileChanged().onReceive(this, [this](const std::string&){
-        initThemes();
+        updateThemes();
         notifyAboutCurrentThemeChanged();
     });
 
@@ -162,10 +211,6 @@ void UiConfiguration::initThemes()
     m_isFollowSystemTheme.val = settings()->value(UI_FOLLOW_SYSTEM_THEME_KEY).toBool();
 
     updateSystemThemeListeningStatus();
-
-    for (const ThemeCode& codeKey : allStandardThemeCodes()) {
-        m_themes.push_back(makeStandardTheme(codeKey));
-    }
 
     updateThemes();
     updateCurrentTheme();
@@ -198,30 +243,11 @@ void UiConfiguration::updateCurrentTheme()
 
 void UiConfiguration::updateThemes()
 {
-    ThemeList modifiedThemes = readThemes();
+    const QJsonObject overrides = themeOverrides();
 
-    if (modifiedThemes.empty()) {
-        m_themes.clear();
-        for (const ThemeCode& codeKey : allStandardThemeCodes()) {
-            m_themes.push_back(makeStandardTheme(codeKey));
-        }
-
-        return;
-    }
-
-    for (ThemeInfo& theme: m_themes) {
-        auto it = std::find_if(modifiedThemes.begin(), modifiedThemes.end(), [theme](const ThemeInfo& modifiedTheme) {
-            return modifiedTheme.codeKey == theme.codeKey;
-        });
-
-        bool isModified = it != modifiedThemes.end();
-        if (isModified) {
-            for (auto key : it->values.keys()) {
-                if (key != UNKNOWN) {
-                    theme.values[key] = it->values[key];
-                }
-            }
-        }
+    m_themes.clear();
+    for (const ThemeCode& codeKey : allStandardThemeCodes()) {
+        m_themes.push_back(makeTheme(codeKey, overrides.value(QString::fromStdString(codeKey)).toObject()));
     }
 }
 
@@ -282,56 +308,37 @@ static QColor colorFromHex(const QString& hex)
     return QColor::fromString(str);
 }
 
-ThemeInfo UiConfiguration::makeStandardTheme(const ThemeCode& codeKey) const
+static QString colorToHex(const QColor& color)
+{
+    const QString rgb = color.name(QColor::HexRgb).toUpper();
+    return color.alpha() == 255 ? rgb : rgb + QString("%1").arg(color.alpha(), 2, 16, QChar('0')).toUpper();
+}
+
+static QVariant themeValueFromJson(const QJsonValue& val)
+{
+    if (val.isString()) {
+        const QColor color = colorFromHex(val.toString());
+        return color.isValid() ? QVariant(color) : QVariant(val.toString());
+    }
+
+    return val.toVariant();
+}
+
+ThemeInfo UiConfiguration::makeTheme(const ThemeCode& codeKey, const QJsonObject& overrides) const
 {
     ThemeInfo theme;
     theme.codeKey = codeKey;
 
-    io::path_t themeFilePath = globalConfiguration()->appDataPath() + codeKey + ".cfg";
+    io::path_t themeFilePath = globalConfiguration()->userAppDataPath() + "/" + codeKey + ".cfg";
 
-    // Hot reload is disabled in stable builds
-    if (muse::BaseApplication::appUnstable() && io::FileInfo::exists(themeFilePath)) {
+    // A theme file in the user data folder replaces the built-in one, and is reloaded each time it is saved
+    if (io::FileInfo::exists(themeFilePath)) {
         m_themeWatcher.startWatching(themeFilePath.toStdString());
     } else {
         themeFilePath = ":/configs/" + codeKey + ".cfg";
     }
 
     Config config = ConfigReader::read(themeFilePath);
-
-    theme.values = {
-        { BACKGROUND_PRIMARY_COLOR, colorFromHex(config.value("background_primary_color").toQString()) },
-        { BACKGROUND_SECONDARY_COLOR, colorFromHex(config.value("background_secondary_color").toQString()) },
-        { BACKGROUND_TERTIARY_COLOR, colorFromHex(config.value("background_tertiary_color").toQString()) },
-        { BACKGROUND_QUARTERNARY_COLOR, colorFromHex(config.value("background_quarternary_color").toQString()) },
-        { POPUP_BACKGROUND_COLOR, colorFromHex(config.value("popup_background_color").toQString()) },
-        { PROJECT_TAB_COLOR, colorFromHex(config.value("project_tab_color").toQString()) },
-        { TEXT_FIELD_COLOR, colorFromHex(config.value("text_field_color").toQString()) },
-        { ACCENT_COLOR, colorFromHex(config.value("accent_color").toQString()) },
-        { STROKE_COLOR, colorFromHex(config.value("stroke_color").toQString()) },
-        { STROKE_SECONDARY_COLOR, colorFromHex(config.value("stroke_secondary_color").toQString()) },
-        { BUTTON_COLOR, colorFromHex(config.value("button_color").toQString()) },
-        { FONT_PRIMARY_COLOR, colorFromHex(config.value("font_primary_color").toQString()) },
-        { FONT_SECONDARY_COLOR, colorFromHex(config.value("font_secondary_color").toQString()) },
-        { LINK_COLOR, colorFromHex(config.value("link_color").toQString()) },
-        { FOCUS_COLOR, colorFromHex(config.value("focus_color").toQString()) },
-        { WHITE_COLOR, colorFromHex(config.value("white_color").toQString()) },
-        { BLACK_COLOR, colorFromHex(config.value("black_color").toQString()) },
-        { PLAY_COLOR, colorFromHex(config.value("play_color").toQString()) },
-        { RECORD_COLOR, colorFromHex(config.value("record_color").toQString()) },
-
-        { BORDER_WIDTH, config.value("border_width").toDouble() },
-        { NAVIGATION_CONTROL_BORDER_WIDTH, config.value("navigation_control_border_width").toDouble() },
-
-        { ACCENT_OPACITY_NORMAL, config.value("accent_opacity_normal").toDouble() },
-        { ACCENT_OPACITY_HOVER, config.value("accent_opacity_hover").toDouble() },
-        { ACCENT_OPACITY_HIT, config.value("accent_opacity_hit").toDouble() },
-
-        { BUTTON_OPACITY_NORMAL, config.value("button_opacity_normal").toDouble() },
-        { BUTTON_OPACITY_HOVER, config.value("button_opacity_hover").toDouble() },
-        { BUTTON_OPACITY_HIT, config.value("button_opacity_hit").toDouble() },
-
-        { ITEM_OPACITY_DISABLED, config.value("item_opacity_disabled").toDouble() }
-    };
 
     for (const auto& [key, val] : config) {
         if (val.type() == Val::Type::String) {
@@ -346,54 +353,81 @@ ThemeInfo UiConfiguration::makeStandardTheme(const ThemeCode& codeKey) const
         }
     }
 
+    for (auto it = overrides.begin(); it != overrides.end(); ++it) {
+        theme.extra.insert(it.key(), themeValueFromJson(it.value()));
+    }
+
+    for (auto it = THEME_KEYS.begin(); it != THEME_KEYS.end(); ++it) {
+        theme.values.insert(it.key(), theme.extra.value(it.value()));
+    }
+
     return theme;
 }
 
-ThemeList UiConfiguration::readThemes() const
+QJsonObject UiConfiguration::themeOverrides() const
 {
-    TRACEFUNC;
-
-    ThemeList result;
-
-    QByteArray json = QByteArray::fromStdString(settings()->value(UI_THEMES_KEY).toString());
+    const QByteArray json = QByteArray::fromStdString(settings()->value(UI_THEME_OVERRIDES_KEY).toString());
     if (json.isEmpty()) {
-        return result;
+        return {};
     }
 
     QJsonParseError err;
-    QJsonDocument jsodDoc = QJsonDocument::fromJson(json, &err);
-    if (err.error != QJsonParseError::NoError) {
-        LOGE() << "Couldn't read themes: " << err.errorString();
-        return result;
+    const QJsonDocument doc = QJsonDocument::fromJson(json, &err);
+    if (err.error != QJsonParseError::NoError || !doc.isObject()) {
+        LOGE() << "Couldn't read the theme overrides: " << err.errorString();
+        return {};
     }
 
-    if (!jsodDoc.isArray()) {
-        return result;
-    }
-
-    QVariantList objList = jsodDoc.array().toVariantList();
-
-    for (const QVariant& themeObj: objList) {
-        result.push_back(ThemeConverter::fromMap(themeObj.toMap()));
-    }
-
-    return result;
+    return doc.object();
 }
 
-void UiConfiguration::writeThemes(const ThemeList& themes)
+void UiConfiguration::writeThemeOverrides(const QJsonObject& overrides)
 {
-    TRACEFUNC;
+    const QByteArray json = overrides.isEmpty() ? QByteArray() : QJsonDocument(overrides).toJson(QJsonDocument::Compact);
+    settings()->setSharedValue(UI_THEME_OVERRIDES_KEY, Val(json.toStdString()));
+}
 
-    QJsonArray jsonArray;
-    for (const ThemeInfo& theme : themes) {
-        QVariantMap map = ThemeConverter::toMap(theme);
-        jsonArray << QJsonObject::fromVariantMap(map);
+bool UiConfiguration::isThemeValueModified(const QString& key) const
+{
+    return themeOverrides().value(QString::fromStdString(currentTheme().codeKey)).toObject().contains(key);
+}
+
+void UiConfiguration::setThemeValue(const QString& key, const QVariant& value)
+{
+    setThemeValues({ { key, value } });
+}
+
+void UiConfiguration::setThemeValues(const QVariantMap& values)
+{
+    const QString code = QString::fromStdString(currentTheme().codeKey);
+    const QVariantMap standard = makeTheme(currentTheme().codeKey, {}).extra;
+
+    QJsonObject overrides = themeOverrides();
+    QJsonObject theme = overrides.value(code).toObject();
+
+    for (auto it = values.begin(); it != values.end(); ++it) {
+        const QVariant& value = it.value();
+        if (value == standard.value(it.key())) {
+            theme.remove(it.key());
+        } else if (value.typeId() == QMetaType::QColor) {
+            theme[it.key()] = colorToHex(value.value<QColor>());
+        } else {
+            theme[it.key()] = QJsonValue::fromVariant(value);
+        }
     }
 
-    QJsonDocument jsonDoc(jsonArray);
+    if (theme.isEmpty()) {
+        overrides.remove(code);
+    } else {
+        overrides[code] = theme;
+    }
 
-    Val value(jsonDoc.toJson(QJsonDocument::Compact).constData());
-    settings()->setSharedValue(UI_THEMES_KEY, value);
+    writeThemeOverrides(overrides);
+}
+
+void UiConfiguration::resetThemeValue(const QString& key)
+{
+    setThemeValue(key, makeTheme(currentTheme().codeKey, {}).extra.value(key));
 }
 
 ThemeList UiConfiguration::themes() const
@@ -404,52 +438,16 @@ ThemeList UiConfiguration::themes() const
 QStringList UiConfiguration::possibleAccentColors() const
 {
     static const QStringList lightAccentColors {
-        "#F28585",
-        "#F9906F",
-        "#F0A663",
-        "#EDBE6E",
-        "#DAD153",
-        "#C0D84A",
-        "#9DDA60",
-        "#79D88E",
-        "#67D2A4",
-        "#51CAC2",
-        "#46BCD3",
-        "#70B8FA",
-        "#8999FF",
-        "#B69BFF",
-        "#D093FB",
-        "#E39CEB",
-        "#F298D3",
-        "#FF92B6"
+        "#B4442C", "#C2162C", "#A2372F", "#C8742E", "#C99A2E", "#8C8A3C",
+        "#5F7A4A", "#4E7268", "#665B4E", "#9E8664", "#8A5A6B", "#1E1A16",
     };
 
     static const QStringList darkAccentColors {
-        "#D73838",
-        "#DA5931",
-        "#CA6100",
-        "#AD720C",
-        "#898006",
-        "#728707",
-        "#4B8C09",
-        "#1D9337",
-        "#0E935B",
-        "#019086",
-        "#018DA9",
-        "#2082DD",
-        "#5B6FF3",
-        "#8D64FF",
-        "#B252F7",
-        "#D830EA",
-        "#E03DAA",
-        "#E9447B"
+        "#D0593D", "#D9374B", "#C4574E", "#D98B46", "#D9AE4A", "#A8A654",
+        "#7F9C67", "#6D978B", "#9E8E7A", "#C9AF8C", "#AD7A8C", "#FBF8F1",
     };
 
-    if (isDarkMode()) {
-        return darkAccentColors;
-    }
-
-    return lightAccentColors;
+    return isDarkMode() ? darkAccentColors : lightAccentColors;
 }
 
 QStringList UiConfiguration::possibleFontFamilies() const
@@ -473,14 +471,7 @@ void UiConfiguration::setNonTextFonts(const QStringList& fontFamilies)
 
 void UiConfiguration::resetThemes()
 {
-    m_themes.clear();
-    for (const ThemeCode& codeKey : allStandardThemeCodes()) {
-        m_themes.push_back(makeStandardTheme(codeKey));
-    }
-
-    writeThemes(m_themes);
-
-    notifyAboutCurrentThemeChanged();
+    writeThemeOverrides({});
 }
 
 const ThemeInfo& UiConfiguration::currentTheme() const
@@ -543,21 +534,17 @@ void UiConfiguration::doSetCurrentTheme(const ThemeCode& themeCode)
 
 void UiConfiguration::setCurrentThemeStyleValue(ThemeStyleKey key, const Val& val)
 {
-    ThemeInfo& currentTheme = m_themes[m_currentThemeIndex];
-    currentTheme.values[key] = val.toQVariant();
-
-    ThemeList modifiedThemes = readThemes();
-
-    auto it = std::find_if(modifiedThemes.begin(), modifiedThemes.end(), [currentTheme](const ThemeInfo& theme) {
-        return theme.codeKey == currentTheme.codeKey;
-    });
-
-    if (it != modifiedThemes.end()) {
-        modifiedThemes.erase(it);
+    IF_ASSERT_FAILED(THEME_KEYS.contains(key)) {
+        return;
     }
 
-    modifiedThemes.push_back(currentTheme);
-    writeThemes(modifiedThemes);
+    QVariant value = val.toQVariant();
+    if (value.typeId() == QMetaType::QString) {
+        const QColor color = colorFromHex(value.toString());
+        value = color.isValid() ? QVariant(color) : value;
+    }
+
+    setThemeValue(THEME_KEYS.value(key), value);
 }
 
 muse::async::Notification UiConfiguration::currentThemeChanged() const
@@ -615,14 +602,9 @@ std::string UiConfiguration::iconsFontFamily() const
 
 int UiConfiguration::iconsFontSize(IconSizeType type) const
 {
-    int bodyFontSize = fontSize(FontSizeType::BODY) + 4;
-
-    switch (type) {
-    case IconSizeType::Regular: return bodyFontSize;
-    case IconSizeType::Toolbar: return bodyFontSize + 2;
-    }
-
-    return bodyFontSize;
+    //! NOTE The icons are drawn on a 16x16 grid, so multiples of 16 are the sharp sizes
+    const Settings::Key& key = type == IconSizeType::Toolbar ? UI_TOOLBAR_ICONS_SIZE_KEY : UI_ICONS_SIZE_KEY;
+    return std::max(8, settings()->value(key).toInt());
 }
 
 muse::async::Notification UiConfiguration::iconsFontChanged() const
@@ -667,12 +649,16 @@ Notification UiConfiguration::musicalTextFontChanged() const
 
 std::string UiConfiguration::defaultFontFamily() const
 {
+    if (QFontDatabase::hasFamily(DEFAULT_FONT_FAMILY)) {
+        return DEFAULT_FONT_FAMILY.toStdString();
+    }
+
     return QFontDatabase::systemFont(QFontDatabase::GeneralFont).family().toStdString();
 }
 
 int UiConfiguration::defaultFontSize() const
 {
-    return 12;
+    return 13;
 }
 
 void UiConfiguration::resetFonts()
@@ -680,6 +666,8 @@ void UiConfiguration::resetFonts()
     settings()->setSharedValue(UI_FONT_FAMILY_KEY, settings()->defaultValue(UI_FONT_FAMILY_KEY));
     settings()->setSharedValue(UI_FONT_SIZE_KEY, settings()->defaultValue(UI_FONT_SIZE_KEY));
     settings()->setSharedValue(UI_ICONS_FONT_FAMILY_KEY, settings()->defaultValue(UI_ICONS_FONT_FAMILY_KEY));
+    settings()->setSharedValue(UI_ICONS_SIZE_KEY, settings()->defaultValue(UI_ICONS_SIZE_KEY));
+    settings()->setSharedValue(UI_TOOLBAR_ICONS_SIZE_KEY, settings()->defaultValue(UI_TOOLBAR_ICONS_SIZE_KEY));
     settings()->setSharedValue(UI_MUSICAL_FONT_FAMILY_KEY, settings()->defaultValue(UI_MUSICAL_FONT_FAMILY_KEY));
     settings()->setSharedValue(UI_MUSICAL_FONT_SIZE_KEY, settings()->defaultValue(UI_MUSICAL_FONT_SIZE_KEY));
 }

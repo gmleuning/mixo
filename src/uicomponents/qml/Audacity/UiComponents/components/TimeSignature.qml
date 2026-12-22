@@ -37,9 +37,6 @@ RowLayout {
         Layout.preferredWidth: childrenRect.width
         Layout.fillHeight: true
 
-        topLeftRadius: 3
-        bottomLeftRadius: 3
-
         color: ui.theme.backgroundQuarternaryColor
 
         Item {

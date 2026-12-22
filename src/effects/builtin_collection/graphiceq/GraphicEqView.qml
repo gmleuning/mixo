@@ -40,7 +40,7 @@ BuiltinEffectBase {
         height: boardAndButtons.height
         anchors.centerIn: parent
 
-        radius: 8
+        radius: 0
         color: ui.theme.backgroundTertiaryColor
         border.color: ui.theme.strokeColor
 

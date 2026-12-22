@@ -45,7 +45,7 @@ BuiltinEffectBase {
         readonly property int narrowRowSpacing: 16
         readonly property int rowSpacing: 24
         readonly property int columnSpacing: 32
-        readonly property int cardRadius: 4
+        readonly property int cardRadius: 0
         readonly property int knobRadius: 24
     }
 
