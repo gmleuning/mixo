@@ -118,7 +118,7 @@ PreferencesPage {
         BaseSection {
             id: detectionBehaviorSection
 
-            title: qsTrc("preferences", "When Audacity detects music in imported file")
+            title: qsTrc("preferences", "When mixo detects music in imported file")
 
             navigation.section: root.navigationSection
             navigation.order: musicImportsSection.navigationOrderEnd + 1

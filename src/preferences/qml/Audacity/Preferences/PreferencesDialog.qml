@@ -28,10 +28,10 @@ import Muse.UiComponents
 StyledDialogView {
     id: root
 
-    title: qsTrc("preferences", "Preferences")
+    title: qsTrc("preferences", "Settings")
 
-    contentWidth: 880
-    contentHeight: 640
+    contentWidth: 1040
+    contentHeight: 720
     resizable: true
 
     property string currentPageId: ""
@@ -97,8 +97,39 @@ StyledDialogView {
                 root.hide()
             })
 
+            obj.applyRequested.connect(root.applyAndHide)
+
+            obj.restartRequested.connect(function () {
+                if (root.applyAndHide(true)) {
+                    preferencesModel.restart()
+                }
+            })
+
             root.prv.pagesObjects[pageInfo.id] = obj
         }
+    }
+
+    function applyAndHide(withPages) {
+        var ok = true
+
+        if (withPages) {
+            var pages = preferencesModel.availablePages()
+
+            for (var i in pages) {
+                var page = pages[i]
+                var obj = root.prv.pagesObjects[page.id]
+                if (Boolean(obj)) {
+                    ok &= obj.apply()
+                }
+            }
+        }
+
+        if (ok) {
+            preferencesModel.apply()
+            root.hide()
+        }
+
+        return ok
     }
 
     PreferencesModel {
@@ -171,23 +202,7 @@ StyledDialogView {
                 root.reject()
             }
 
-            onApplyRequested: {
-                var ok = true
-                var pages = preferencesModel.availablePages()
-
-                for (var i in pages) {
-                    var page = pages[i]
-                    var obj = root.prv.pagesObjects[page.id]
-                    if (Boolean(obj)) {
-                        ok &= obj.apply()
-                    }
-                }
-
-                if (ok) {
-                    preferencesModel.apply()
-                    root.hide()
-                }
-            }
+            onApplyRequested: root.applyAndHide(true)
         }
     }
 }

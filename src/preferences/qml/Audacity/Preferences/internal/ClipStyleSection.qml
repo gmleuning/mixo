@@ -39,7 +39,7 @@ BaseSection {
 
     property int imgWidth: 196
     property int imgHeight: 88
-    property int imgRadius: 5
+    property int imgRadius: 0
     property int currentClipStyle: ClipStyle.COLORFUL
 
     navigation.direction: NavigationPanel.Horizontal

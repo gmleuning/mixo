@@ -24,6 +24,8 @@
 
 #include <string>
 
+#include <mutex>
+
 #include "types/val.h"
 #include "async/channel.h"
 #include "io/path.h"
@@ -111,6 +113,12 @@ public:
 
     async::Channel<Val> valueChanged(const Key& key) const;
 
+    //! NOTE Keys that the program asked for but that have no value and no declared default, with the type it wanted.
+    //! The code that asks uses a default of its own then. This is how such keys can be found at all.
+    void noteMissing(const Key& key, Val::Type type) const;
+    //! Can be called from any thread
+    std::map<Key, Val::Type> missing() const;
+
     io::path_t filePath() const;
 
 private:
@@ -134,6 +142,8 @@ private:
     mutable Items m_localSettings;
     mutable bool m_isTransactionStarted = false;
     mutable std::map<Key, async::Channel<Val> > m_channels;
+    mutable std::mutex m_missingMutex;
+    mutable std::map<Key, Val::Type> m_missing;
 };
 
 inline Settings* settings()

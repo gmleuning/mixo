@@ -1,94 +1,124 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-only
- * MuseScore-CLA-applies
- *
- * MuseScore
- * Music Composition & Notation
- *
- * Copyright (C) 2021 MuseScore BVBA and others
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 3 as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-import QtQuick 2.15
-import QtQuick.Layouts 1.15
+import QtQuick
+import QtQuick.Layouts
 
-import Muse.Ui 1.0
+import Muse.Ui
 import Muse.UiComponents
 
 import Audacity.Preferences
 
+//! For tinkering: the values, the settings as text, the source of the interface, and a console
 PreferencesPage {
     id: root
 
     contentFillsAvailableHeight: true
 
-    Component.onCompleted: {
-        preferencesModel.load()
+    //! Opens a tab by its name: "values", "text", "source", "console"
+    property string tab: ""
+
+    readonly property var tabNames: ["values", "text", "source", "console"]
+
+    QtObject {
+        id: prv
+
+        property var loaded: ({})
+
+        //! NOTE The text is made anew each time, because the other pages change what is in it
+        function loadCurrent() {
+            const index = tabBar.currentIndex
+            if (!loaded[index] || root.tabNames[index] === "text") {
+                loaded[index] = true
+                stack.children[index].load()
+            }
+        }
     }
 
-    AdvancedPreferencesModel {
-        id: preferencesModel
+    onVisibleChanged: {
+        if (visible) {
+            prv.loadCurrent()
+        }
+    }
+
+    Component.onCompleted: {
+        tabBar.currentIndex = Math.max(root.tabNames.indexOf(root.tab), 0)
+        if (visible) {
+            prv.loadCurrent()
+        }
     }
 
     ColumnLayout {
         anchors.fill: parent
-        spacing: root.sectionsSpacing
+        spacing: 12
 
-        AdvancedTopSection {
-            id: topSection
+        StyledTabBar {
+            id: tabBar
             Layout.fillWidth: true
-            Layout.alignment: Qt.AlignTop
-            Layout.preferredHeight: 30
+            spacing: 4
 
-            navigation.section: root.navigationSection
-            navigation.order: root.navigationOrderStart + 1
-
-            onResetToDefaultRequested: {
-                preferencesModel.resetToDefault()
+            onCurrentIndexChanged: {
+                if (root.visible) {
+                    prv.loadCurrent()
+                }
             }
 
-            onFocusChanged: {
-                if (activeFocus) {
-                    root.ensureContentVisibleRequested(Qt.rect(x, y, width, height))
-                }
+            StyledTabButton {
+                text: qsTrc("preferences", "All values")
+                navigation.panel: tabsPanel
+                navigation.order: 1
+            }
+            StyledTabButton {
+                text: qsTrc("preferences", "As text")
+                navigation.panel: tabsPanel
+                navigation.order: 2
+            }
+            StyledTabButton {
+                text: qsTrc("preferences", "Interface source")
+                navigation.panel: tabsPanel
+                navigation.order: 3
+            }
+            StyledTabButton {
+                text: qsTrc("preferences", "Console")
+                navigation.panel: tabsPanel
+                navigation.order: 4
+            }
+
+            NavigationPanel {
+                id: tabsPanel
+                name: "AdvancedTabs"
+                section: root.navigationSection
+                order: root.navigationOrderStart + 1
+                direction: NavigationPanel.Horizontal
             }
         }
 
-        ValueList {
+        StackLayout {
+            id: stack
             Layout.fillWidth: true
             Layout.fillHeight: true
+            currentIndex: tabBar.currentIndex
 
-            keyRoleName: "descriptionRole"
-            keyTitle: qsTrc("preferences", "Preference")
-            valueRoleName: "valueRole"
-            valueTitle: qsTrc("preferences", "Value")
-            valueTypeRole: "typeRole"
-            minValueRoleName: "minValueRole"
-            maxValueRoleName: "maxValueRole"
+            AdvancedValuesTab {
+                navigationSection: root.navigationSection
+                navigationOrderStart: root.navigationOrderStart + 10
+            }
 
-            navigationSection: root.navigationSection
-            navigationOrderStart: root.navigationOrderStart + 2
+            AdvancedTextTab {
+                navigationSection: root.navigationSection
+                navigationOrderStart: root.navigationOrderStart + 20
+                onApplied: root.applyRequested(false)
+            }
 
-            model: SortFilterProxyModel {
-                sourceModel: preferencesModel
+            AdvancedSourceTab {
+                navigationSection: root.navigationSection
+                navigationOrderStart: root.navigationOrderStart + 30
+                onRestartRequested: root.restartRequested()
+            }
 
-                filters: [
-                    FilterValue {
-                        roleName: "descriptionRole"
-                        roleValue: topSection.searchText
-                        compareType: CompareType.Contains
-                    }
-                ]
+            AdvancedConsoleTab {
+                navigationSection: root.navigationSection
+                navigationOrderStart: root.navigationOrderStart + 40
             }
         }
     }

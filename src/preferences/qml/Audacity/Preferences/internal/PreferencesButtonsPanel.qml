@@ -47,7 +47,7 @@ Rectangle {
         buttons: [ButtonBoxModel.Cancel, ButtonBoxModel.Ok]
 
         FlatButton {
-            text: qsTrc("appshell/preferences", "Reset preferences")
+            text: qsTrc("appshell/preferences", "Reset all settings")
             buttonRole: ButtonBoxModel.CustomRole
             buttonId: ButtonBoxModel.CustomButton + 1
             isLeftSide: true

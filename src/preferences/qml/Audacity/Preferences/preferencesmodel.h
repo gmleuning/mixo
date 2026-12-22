@@ -30,6 +30,8 @@
 #include "modularity/ioc.h"
 #include "ui/view/iconcodes.h"
 #include "framework/interactive/iinteractive.h"
+#include "framework/rcommand/icommanddispatcher.h"
+#include "framework/ui/iuicustomization.h"
 #include "preferencepageitem.h"
 
 namespace au::appshell {
@@ -41,7 +43,10 @@ class PreferencesModel : public QAbstractItemModel, public muse::Contextable
     muse::GlobalInject<IAppShellConfiguration> configuration;
     muse::GlobalInject<audio::IAudioDriverController> audioDriverController;
 
+    muse::GlobalInject<muse::ui::IUiCustomization> customization;
+
     muse::ContextInject<muse::IInteractive> interactive { this };
+    muse::ContextInject<muse::rcommand::ICommandDispatcher> commandDispatcher { this };
 
     Q_PROPERTY(QString currentPageId READ currentPageId WRITE setCurrentPageId NOTIFY currentPageIdChanged)
 
@@ -61,6 +66,7 @@ public:
     Q_INVOKABLE void load(const QString& currentPageId);
     Q_INVOKABLE void resetFactorySettings();
     Q_INVOKABLE void apply();
+    Q_INVOKABLE void restart();
     Q_INVOKABLE void cancel();
     Q_INVOKABLE void selectRow(const QModelIndex& rowIndex);
 
