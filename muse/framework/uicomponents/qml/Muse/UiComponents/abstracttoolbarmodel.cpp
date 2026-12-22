@@ -118,6 +118,9 @@ void AbstractToolBarModel::load()
         }, async::Asyncable::Mode::SetReplace);
         customization()->archiveChanged().onNotify(this, [this]() {
             rearrange();
+            for (ToolBarItem* item : allItems()) {
+                emit item->stateChanged();
+            }
         }, async::Asyncable::Mode::SetReplace);
     }
 }

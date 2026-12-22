@@ -62,7 +62,15 @@ ListItemBlank {
     implicitHeight: 32
 
     hoverHitColor: ui.theme.accentColor
-    enabled: (Boolean(modelData) && modelData.enabled !== undefined) ? Boolean(modelData.enabled) : true // default true
+    enabled: ui.customization.isPicking
+             || ((Boolean(modelData) && modelData.enabled !== undefined) ? Boolean(modelData.enabled) : true) // default true
+
+    //! Clicked away while picking for the archive: crossed out until the menu is opened again
+    readonly property bool isPicked: {
+        void ui.customization.hiddenKeys // changes with the archive
+        return ui.customization.isPicking && Boolean(modelData?.customizationId)
+               && ui.customization.isArchived(modelData.customizationId)
+    }
 
     isSelected: subMenuShowed || (itemPrv.isSelectable && itemPrv.isSelected) || navigation.highlight
 
@@ -215,6 +223,15 @@ ListItemBlank {
             text: itemPrv.titleWithMnemonicUnderline
 
             textFormat: Text.RichText
+
+            Rectangle {
+                anchors.left: parent.left
+                anchors.verticalCenter: parent.verticalCenter
+                width: Math.min(parent.implicitWidth, parent.width)
+                height: 1
+                color: ui.theme.fontPrimaryColor
+                visible: root.isPicked
+            }
         }
 
         StyledTextLabel {
@@ -247,7 +264,7 @@ ListItemBlank {
         }
 
         if (ui.customization.isPicking) {
-            ui.customization.setIsArchived(root.modelData.customizationId, true)
+            ui.customization.setIsArchived(root.modelData.customizationId, !root.isPicked)
             return
         }
 

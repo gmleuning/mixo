@@ -65,6 +65,11 @@ QVariant CommandListModel::data(const QModelIndex& index, int role) const
     return QVariant();
 }
 
+QString CommandListModel::firstCommand() const
+{
+    return m_rows.isEmpty() ? QString() : m_rows.first().command;
+}
+
 int CommandListModel::rowCount(const QModelIndex&) const
 {
     return static_cast<int>(m_rows.size());
