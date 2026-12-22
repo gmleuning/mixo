@@ -108,7 +108,7 @@ ComponentInterfaceSymbol NyquistEffectsModule::GetSymbol() const
 
 VendorSymbol NyquistEffectsModule::GetVendor() const
 {
-    return TranslatableString("effects-nyquist", "The Audacity Team");
+    return TranslatableString("effects-nyquist", "The mixo Team");
 }
 
 wxString NyquistEffectsModule::GetVersion() const
@@ -119,7 +119,7 @@ wxString NyquistEffectsModule::GetVersion() const
 
 TranslatableString NyquistEffectsModule::GetDescription() const
 {
-    return TranslatableString("effects-nyquist", "Provides Nyquist Effects support to Audacity");
+    return TranslatableString("effects-nyquist", "Provides Nyquist Effects support to mixo");
 }
 
 // ============================================================================
@@ -131,7 +131,7 @@ bool NyquistEffectsModule::Initialize()
     wxLogDebug("Starting initialization");
     const auto& audacityPathList = FileNames::AudacityPathList();
 
-    wxLogDebug("Audacity path list has %zu entries", audacityPathList.size());
+    wxLogDebug("mixo path list has %zu entries", audacityPathList.size());
     for (size_t i = 0, cnt = audacityPathList.size(); i < cnt; i++) {
         wxFileName name(audacityPathList[i], wxT(""));
         name.AppendDir(wxT("nyquist-runtime"));

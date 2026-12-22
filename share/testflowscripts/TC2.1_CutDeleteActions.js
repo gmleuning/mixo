@@ -19,7 +19,7 @@ var u = require("steps/TestUtils.js")
 function chirp(track, dur, freqLo, freqHi) {
     u.selectTrack(track)
     u.select(0, dur)
-    u.effect("Effect_Audacity_Audacity_Chirp_Built-in Effect: Chirp", { StartFreq: freqLo, EndFreq: freqHi, StartAmp: 0.8, EndAmp: 0.1 })
+    u.effect("Effect_mixo_mixo_Chirp_Built-in Effect: Chirp", { StartFreq: freqLo, EndFreq: freqHi, StartAmp: 0.8, EndAmp: 0.1 })
 }
 
 // setup state

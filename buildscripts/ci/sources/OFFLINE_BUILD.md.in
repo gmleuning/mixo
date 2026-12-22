@@ -1,6 +1,6 @@
 # Audacity @VERSION@ source snapshot
 
-This source tree was created from audacity/audacity commit `@COMMIT@`.
+This source tree was created from gmleuning/mixo commit `@COMMIT@`.
 
 Dependency source archives and source-delivery repositories are in `offline-deps/downloads`.
 

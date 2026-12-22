@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import au3/locale/*.po into share/locale/audacity_*.ts.
+"""Import au3/locale/*.po into share/locale/mixo_*.ts.
 
 Primary match: (source, msgctxt). Secondary: (positionalize(source), msgctxt)
 to catch sources whose %s/%d the rewriter normalised to %1/%2.
@@ -472,7 +472,7 @@ def main():
         if args.lang and lang != args.lang:
             continue
         po = PO_DIR / f"{lang}.po"
-        ts = TS_DIR / f"audacity_{lang}.ts"
+        ts = TS_DIR / f"mixo_{lang}.ts"
         if not po.exists():
             print(f"[import] {lang}: no PO file at {po}", file=sys.stderr)
             continue

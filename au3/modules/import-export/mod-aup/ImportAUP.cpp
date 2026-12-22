@@ -380,7 +380,7 @@ void AUPImportFileHandle::Import(
 //%s will be replaced with an explanation of the actual reason of
 //project modification.
                        "%s\n"
-                       "This feature is not supported in Audacity versions past 3.3.3.\n"
+                       "This feature is not supported in mixo versions past 3.3.3.\n"
                        "These stereo tracks have been split into mono tracks.\n"
                        "Please verify that everything works as intended before saving.")
                    .Format(unlinkReason));
@@ -489,10 +489,10 @@ bool AUPImportFileHandle::Open()
 
         if (!wxStrncmp(buf, wxT("AudacityProject"), 15)) {
             ImportUtils::ShowMessageBox(
-                XO("This project was saved by Audacity version 1.0 or earlier. The format has\n"
-                   "changed and this version of Audacity is unable to import the project.\n\n"
-                   "Use a version of Audacity prior to v3.0.0 to upgrade the project and then\n"
-                   "you may import it with this version of Audacity."));
+                XO("This project was saved by mixo version 1.0 or earlier. The format has\n"
+                   "changed and this version of mixo is unable to import the project.\n\n"
+                   "Use a version of mixo prior to v3.0.0 to upgrade the project and then\n"
+                   "you may import it with this version of mixo."));
             return false;
         }
 
@@ -753,7 +753,7 @@ bool AUPImportFileHandle::HandleNoteTrack(XMLTagHandler*& handler)
     return true;
 #else
     ImportUtils::ShowMessageBox(
-        XO("MIDI tracks found in project file, but this build of Audacity does not include MIDI support, bypassing track."));
+        XO("MIDI tracks found in project file, but this build of mixo does not include MIDI support, bypassing track."));
     return false;
 #endif
 }

@@ -102,7 +102,7 @@ bool registerCustomScheme(const QString& scheme)
     const QByteArray content = QStringLiteral(
         "[Desktop Entry]\n"
         "Type=Application\n"
-        "Name=Audacity 4\n"
+        "Name=mixo\n"
         "Exec=%1 -u %u\n"
         "MimeType=x-scheme-handler/%2;\n"
         "NoDisplay=true\n"

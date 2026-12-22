@@ -25,7 +25,7 @@
 namespace audacity::cloud::audiocom {
 namespace {
 #define MTM_CAMPAIGN \
-    "mtm_campaign=Audacity&mtm_source=Audacity-{version_number}&mtm_content={button_name}"
+    "mtm_campaign=mixo&mtm_source=mixo-{version_number}&mtm_content={button_name}"
 
 StringSetting audioComApiEndpoint { L"/CloudServices/AudioCom/ApiEndpoint",
                                     L"https://api.audio.com" };

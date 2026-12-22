@@ -23,7 +23,7 @@ if (NOT BUILD_VERSION)
     #file (STRINGS "${ARTIFACTS_DIR}/env/build_version.env" BUILD_VERSION)
 endif()
 
-file(MAKE_DIRECTORY ${INSTALL_DIR}/audacity.app/Contents/Resources/Frameworks)
+file(MAKE_DIRECTORY ${INSTALL_DIR}/mixo.app/Contents/Resources/Frameworks)
 
 # Setup keychain for code sign
 set(_secret "$ENV{SIGN_CERTIFICATE_ENCRYPT_SECRET}")
@@ -66,14 +66,14 @@ else()
 endif()
 
 if (BUILD_MODE STREQUAL "nightly")
-    set(LONG_NAME "AudacityNightly")
+    set(LONG_NAME "mixoNightly")
 else()
-    set(LONG_NAME "Audacity")
+    set(LONG_NAME "mixo")
 endif()
 set(DMG_NAME ${LONG_NAME}-${BUILD_VERSION}.dmg)
 
-include(${CMAKE_CURRENT_LIST_DIR}/../common/audacity_package_name.cmake)
-audacity_package_name(ARTIFACT_NAME macOS ${PACKARCH} dmg)
+include(${CMAKE_CURRENT_LIST_DIR}/../common/mixo_package_name.cmake)
+mixo_package_name(ARTIFACT_NAME macOS ${PACKARCH} dmg)
 
 execute_process(
     COMMAND bash ${PACKAGING_DIR}/make_dmg.sh --long_name "${LONG_NAME}" --version ${BUILD_VERSION}

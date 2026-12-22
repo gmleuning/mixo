@@ -266,8 +266,8 @@ $control MESSAGES (_ "Show messages") choice ((_ "Yes")
 <head>
 <meta name=\"generator\" content=
 \"Sample Data Export by Steve Daulton, (https://www.audionyq.com). Released under GPL v2.0+\">
-<meta name=\"description\" content=\"Sample Printer, Free Audacity plug-in\" />
-<meta name=\"keywords\" content=\"sample printer,Audacity,plug-ins,plugins,effects,audio,audio processing,music,analyze\" />
+<meta name=\"description\" content=\"Sample data of a selection\" />
+<meta name=\"keywords\" content=\"sample printer,plug-ins,plugins,effects,audio,audio processing,music,analyze\" />
 <meta name=\"author\" content=\"Steve Daulton\" />
 <meta charset=\"UTF-8\">
 
@@ -408,12 +408,11 @@ ul {
 (defun html-foot ()
   (format nil (strcat
 "</table>
-<p id=\"footer\">" (_ "Produced with <span>Sample Data Export</span> for
-<a href=\"~a\">Audacity</a> by Steve
+<p id=\"footer\">" (_ "Produced with <span>Sample Data Export</span> by Steve
 Daulton") " (<a href=
 \"https://audionyq.com\">audionyq.com</a>)</p>
 </body>
-</html>") "https://www.audacityteam.org/"))
+</html>")))
 
 
 ;;; html generator

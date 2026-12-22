@@ -92,11 +92,11 @@ int main(int argc, char** argv)
     }
 #endif
 
-    const char* appName;
+    //! NOTE The settings and the data of the user are kept in folders with this name
 #ifdef MUSE_APP_UNSTABLE
-    appName  = "Audacity4Development";
+    const char* appName = MUSE_APP_NAME_MACHINE_READABLE "Development";
 #else
-    appName  = "Audacity4";
+    const char* appName = MUSE_APP_NAME_MACHINE_READABLE;
 #endif
 
 #ifdef Q_OS_WIN
@@ -111,8 +111,8 @@ int main(int argc, char** argv)
     QGuiApplication::styleHints()->setMousePressAndHoldInterval(250);
 
     QCoreApplication::setApplicationName(appName);
-    QCoreApplication::setOrganizationName("Audacity");
-    QCoreApplication::setOrganizationDomain("audacityteam.org");
+    QCoreApplication::setOrganizationName(MUSE_APP_NAME_MACHINE_READABLE);
+    QCoreApplication::setOrganizationDomain("mixo.gmleuning.github.io");
     QCoreApplication::setApplicationVersion(MUSE_APP_VERSION);
 
 #if !defined(Q_OS_WIN) && !defined(Q_OS_DARWIN) && !defined(Q_OS_WASM)
@@ -120,7 +120,7 @@ int main(int argc, char** argv)
 #define MUSE_APP_INSTALL_SUFFIX ""
 #endif
     // Any OS that uses Freedesktop.org Desktop Entry Specification (e.g. Linux, BSD)
-    QGuiApplication::setDesktopFileName("org.audacityteam.Audacity" MUSE_APP_INSTALL_SUFFIX ".desktop");
+    QGuiApplication::setDesktopFileName("io.github.gmleuning.mixo" MUSE_APP_INSTALL_SUFFIX ".desktop");
 #endif
 
     // Force the 8-bit text encoding to UTF-8. This is the default encoding on all supported platforms except for MSVC under Windows, which
@@ -196,7 +196,7 @@ int main(int argc, char** argv)
                 forwardedArgs.append(QString::fromUtf8(argvFinal[i]));
             }
             if (muse::mi::activateExistingInstance(QString::fromLatin1(appName), forwardedArgs)) {
-                LOGI() << "existing Audacity instance activated";
+                LOGI() << "existing mixo instance activated";
                 LOGI() << "exiting";
                 return 0;
             }

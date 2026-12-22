@@ -90,7 +90,7 @@ ComponentInterfaceSymbol BuiltinEffectsModule::GetSymbol() const
 
 VendorSymbol BuiltinEffectsModule::GetVendor() const
 {
-    return TranslatableString("effects", "The Audacity Team");
+    return TranslatableString("effects", "The mixo Team");
 }
 
 wxString BuiltinEffectsModule::GetVersion() const
@@ -101,7 +101,7 @@ wxString BuiltinEffectsModule::GetVersion() const
 
 TranslatableString BuiltinEffectsModule::GetDescription() const
 {
-    return TranslatableString("effects", "Provides builtin effects to Audacity");
+    return TranslatableString("effects", "Provides builtin effects to mixo");
 }
 
 // ============================================================================

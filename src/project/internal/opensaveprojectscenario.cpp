@@ -91,7 +91,7 @@ const char* CLOUD_SAVE_UNAVAILABLE_TEXT
 const char* SAVE_NOT_SAVED_TITLE = "Project not saved";
 const char* SAVE_NOT_SAVED_MESSAGE
     =
-        "Audacity could not save the project to your computer, so your changes were not sent to audio.com. Check that the disk has free space and that you can write to the project folder, or save the project to a different location.";
+        "mixo could not save the project to your computer, so your changes were not sent to audio.com. Check that the disk has free space and that you can write to the project folder, or save the project to a different location.";
 
 const char* DEFAULT_SYNC_ERROR_TITLE = "We encountered an issue syncing your file";
 const char* DEFAULT_SYNC_ERROR_TEXT
@@ -188,7 +188,7 @@ RetVal<muse::io::path_t> OpenSaveProjectScenario::askLocalPath(IAudacityProjectP
     muse::io::path_t defaultPath = configuration()->defaultSavingFilePath(project, filenameAddition);
 
     std::vector<std::string> filter {
-        muse::trc("project", "Audacity 4 files") + " (*.aup4)"
+        muse::trc("project", "AUP4 files") + " (*.aup4)"
     };
 
     muse::io::path_t selectedPath = interactive()->selectSavingFileSync(dialogTitle, defaultPath, filter);
@@ -455,10 +455,10 @@ bool OpenSaveProjectScenario::warnBeforePublishing(bool isPublishShare, cloud::V
 
 muse::RetVal<muse::io::path_t> OpenSaveProjectScenario::resolveLegacyProjectFormat(const muse::io::path_t& path) const
 {
-    auto ret = interactive()->warningSync(muse::trc("project/open", "Audacity 3 project"),
+    auto ret = interactive()->warningSync(muse::trc("project/open", "AUP3 project"),
                                           muse::trc(
                                               "project/open",
-                                              "You have opened an Audacity 3 project. It must be converted before you can use it in Audacity 4."),
+                                              "You have opened an AUP3 project. It must be converted before you can use it in mixo."),
     {
         muse::IInteractive::ButtonData(
             muse::IInteractive::Button::Cancel, muse::trc("project/open", "Cancel"),

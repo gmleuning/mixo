@@ -144,7 +144,7 @@ ErrorReportDialog::ErrorReportDialog(
                         /* i18n-hint: Title of hyperlink to audacityteam.org/errors. */
                         wxT("%s"),
                         XO("here"),
-                        "https://audacityteam.org/errors");
+                        "https://github.com/gmleuning/mixo/issues");
                     errorpage.Populate(S);
 
                     S.AddSpace(0, 12);

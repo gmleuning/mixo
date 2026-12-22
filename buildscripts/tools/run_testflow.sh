@@ -18,12 +18,12 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 
-BUILD_DIR=${BUILD_DIR:-build/audacity-release}
+BUILD_DIR=${BUILD_DIR:-build/mixo-release}
 SCRIPTS_DIR="$PWD/share/testflowscripts"
 
 case "$(uname)" in
-    Darwin) APP="$BUILD_DIR/src/app/audacity.app/Contents/MacOS/audacity" ;;
-    *)      APP="$BUILD_DIR/src/app/audacity" ;;
+    Darwin) APP="$BUILD_DIR/src/app/mixo.app/Contents/MacOS/mixo" ;;
+    *)      APP="$BUILD_DIR/src/app/mixo" ;;
 esac
 test -x "$APP" || { echo "no build at $APP, set BUILD_DIR"; exit 1; }
 

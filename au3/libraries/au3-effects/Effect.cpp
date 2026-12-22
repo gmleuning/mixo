@@ -52,7 +52,8 @@ ComponentInterfaceSymbol Effect::GetSymbol() const
 
 VendorSymbol Effect::GetVendor() const
 {
-    return TranslatableString("effects", "Audacity");
+    // The internal string is part of the ids in saved projects and presets
+    return { wxT("Audacity"), TranslatableString("effects", "Built-in") };
 }
 
 wxString Effect::GetVersion() const

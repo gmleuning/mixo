@@ -23,7 +23,7 @@ if (MUSE_APP_VERSION_LABEL)
 endif()
 
 muse_package_name(ARCHIVE_NAME
-    APP audacity
+    APP mixo
     VERSION "${VERSION}"
     EXT tar.xz
     PATTERN "{app}-sources-{version}.{ext}"
@@ -31,7 +31,7 @@ muse_package_name(ARCHIVE_NAME
     ARTIFACTS_DIR "${ARTIFACTS_DIR}"
 )
 string(REGEX REPLACE "\\.tar\\.xz$" "" TOP_DIR "${ARCHIVE_NAME}")
-string(REPLACE "-sources-" "-" TOP_DIR "${TOP_DIR}") # audacity-<version>, audacity-nightly-<version>.<build>
+string(REPLACE "-sources-" "-" TOP_DIR "${TOP_DIR}") # mixo-<version>, mixo-nightly-<version>.<build>
 message(STATUS "Packaging the sources as ${ARCHIVE_NAME}, top directory ${TOP_DIR}")
 
 set(SOURCES_DIR "${STAGING_DIR}/${TOP_DIR}")

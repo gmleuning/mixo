@@ -19,7 +19,7 @@ include(GNUInstallDirs)
 # These are shared by all AU3 libraries and au3wrap module
 if(NOT DEFINED _PKGLIBDIR)
     # _PKGLIBDIR is not defined in AU4, so we use a reasonable default
-    set(_PKGLIBDIR "${CMAKE_INSTALL_PREFIX}/lib/audacity")
+    set(_PKGLIBDIR "${CMAKE_INSTALL_PREFIX}/lib/mixo")
 endif()
 set(PKGLIBDIR "${_PKGLIBDIR}")
 set(LIBDIR "${CMAKE_INSTALL_FULL_LIBDIR}")

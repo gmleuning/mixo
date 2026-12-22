@@ -82,7 +82,7 @@ ComponentInterfaceSymbol VSTEffectsModule::GetSymbol() const
 
 VendorSymbol VSTEffectsModule::GetVendor() const
 {
-    return XO("The Audacity Team");
+    return XO("The mixo Team");
 }
 
 wxString VSTEffectsModule::GetVersion() const
@@ -93,7 +93,7 @@ wxString VSTEffectsModule::GetVersion() const
 
 ::TranslatableString VSTEffectsModule::GetDescription() const
 {
-    return XO("Adds the ability to use VST effects in Audacity.");
+    return XO("Adds the ability to use VST effects in mixo.");
 }
 
 // ============================================================================

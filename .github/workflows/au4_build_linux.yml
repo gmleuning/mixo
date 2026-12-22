@@ -27,12 +27,12 @@ on:
         required: false
         default: 'devel'
       app_repo:
-        description: 'owner/repo to source Audacity from (default: this repo)'
+        description: 'owner/repo to source mixo from (default: this repo)'
         type: string
         required: false
         default: ''
       app_ref:
-        description: 'Audacity ref to check out (default: ref of triggering event)'
+        description: 'mixo ref to check out (default: ref of triggering event)'
         type: string
         required: false
         default: ''
@@ -207,7 +207,7 @@ jobs:
     - name: Check bundled deps are self-contained
       if: env.DO_BUILD == 'true'
       run: |
-        APP=$(find build.install -type f -name 'audacity4*' -path '*bin*' -print -quit)
+        APP=$(find build.install -type f -name 'mixo*' -path '*bin*' -print -quit)
         bash ${CI_DIR}/linux/check_self_contained.sh "$APP"
 
     - name: Upload build for self-test
@@ -225,7 +225,7 @@ jobs:
         SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
         SENTRY_ORG: sentry
       run: |
-        APP_BIN=$(find build.release/src/app/ -type f -name 'audacity4portable*' -print -quit)
+        APP_BIN=$(find build.release/src/app/ -type f -name 'mixoportable*' -print -quit)
         if [ -z "$APP_BIN" ]; then echo "error: app binary not found"; exit 1; fi
 
         cmake -DFILES="$APP_BIN" -P muse/buildscripts/ci/tools/sentry/upload_debug_files.cmake
@@ -302,7 +302,7 @@ jobs:
         source $HOME/build_tools/environment.sh
         export LD_LIBRARY_PATH="./build.install/lib:${LD_LIBRARY_PATH}"
         find ./build.install/bin/ -type f -exec chmod +x {} +
-        APP_BIN=$(find "./build.install/bin/" -type f -name "audacity4portable*" -print -quit)
+        APP_BIN=$(find "./build.install/bin/" -type f -name "mixoportable*" -print -quit)
         QT_QPA_PLATFORM=minimal:enable_fonts "$APP_BIN" --plugin-registration-self-test
 
   testflow:

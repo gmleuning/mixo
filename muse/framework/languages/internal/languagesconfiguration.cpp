@@ -62,7 +62,8 @@ void LanguagesConfiguration::setCurrentLanguageCode(const QString& languageCode)
 
 QUrl LanguagesConfiguration::languagesUpdateUrl() const
 {
-    return QUrl(m_config.value("server_url").toQString() + "details.json");
+    const QString server = m_config.value("server_url").toQString();
+    return server.isEmpty() ? QUrl() : QUrl(server + "details.json");
 }
 
 QUrl LanguagesConfiguration::languageFileServerUrl(const QString& languageCode) const

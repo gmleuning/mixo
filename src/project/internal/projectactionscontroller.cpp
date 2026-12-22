@@ -793,9 +793,9 @@ muse::io::paths_t ProjectActionsController::selectOpeningFiles()
 
     std::vector<std::string> filter {
         trc("project", "All supported files") + " (*.aup4,*.mp3, ...) (" + allExt + ")",
-        trc("project", "Audacity project files") + " (*.aup3,*.aup4, ...) (" + projectExt + ")",
-        trc("project", "Audacity 3 files") + " (*.aup3, ...) (*.aup3)",
-        trc("project", "Audacity 4 files") + " (*.aup4, ...) (*.aup4)",
+        trc("project", "mixo project files") + " (*.aup3,*.aup4, ...) (" + projectExt + ")",
+        trc("project", "AUP3 files") + " (*.aup3, ...) (*.aup3)",
+        trc("project", "AUP4 files") + " (*.aup4, ...) (*.aup4)",
         trc("project", "Importable audio and media files") + " (*.mp3,*.aac, ...) (" + mediaExt + ")",
     };
 
@@ -1224,7 +1224,7 @@ Ret ProjectActionsController::doOpenProject(const io::path_t& filePath)
     if (trackeditProject && trackeditProject->timeTrackFound()) {
         interactive()->infoSync(muse::trc("project/open", "Time Track not supported"),
                                 muse::trc("project/open",
-                                          "The project contains a time track, which is not yet supported in Audacity 4, and will need to be removed. This does not affect your original Audacity 3 project."),
+                                          "The project contains a time track, which is not yet supported in mixo, and will need to be removed. This does not affect your original AUP3 project."),
         {
             muse::IInteractive::ButtonData(
                 muse::IInteractive::Button::Ok, muse::trc("project/open", "OK"), false)

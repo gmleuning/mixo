@@ -103,7 +103,7 @@ void OnFFmpegFindButton(State& state)
     if (!locate) {
         int response = AudacityMessageBox(
             XO(
-                "Audacity has automatically detected valid FFmpeg libraries.\nDo you still want to locate them manually?"),
+                "mixo has automatically detected valid FFmpeg libraries.\nDo you still want to locate them manually?"),
             XO("Success"),
             wxCENTRE | wxYES_NO | wxNO_DEFAULT | wxICON_QUESTION);
         if (response == wxYES) {

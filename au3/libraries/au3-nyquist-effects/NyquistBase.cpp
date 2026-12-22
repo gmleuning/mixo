@@ -136,7 +136,7 @@ ComponentInterfaceSymbol NyquistBase::GetSymbol() const
 VendorSymbol NyquistBase::GetVendor() const
 {
     if (mIsPrompt) {
-        return TranslatableString("effects-nyquist", "Audacity");
+        return { wxT("Audacity"), TranslatableString("effects-nyquist", "Built-in") };
     }
 
     return mAuthor;
@@ -2060,7 +2060,7 @@ bool NyquistBase::Parse(
             // This is an unsupported plug-in version
             mOK = false;
             mInitError
-                =TranslatableString("effects-nyquist", "This version of Audacity does not support Nyquist plug-in version %1")
+                =TranslatableString("effects-nyquist", "This version of mixo does not support Nyquist plug-in version %1")
                   .Format(v);
             return true;
         }

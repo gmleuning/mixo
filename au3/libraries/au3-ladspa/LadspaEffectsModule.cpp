@@ -89,7 +89,7 @@ ComponentInterfaceSymbol LadspaEffectsModule::GetSymbol() const
 
 VendorSymbol LadspaEffectsModule::GetVendor() const
 {
-    return XO("The Audacity Team");
+    return XO("The mixo Team");
 }
 
 wxString LadspaEffectsModule::GetVersion() const
@@ -211,7 +211,7 @@ unsigned LadspaEffectsModule::DiscoverPluginsAtPath(
     // causes duplicate menu entries to appear.
     wxFileName ff(path);
     if (ff.GetName().CmpNoCase(wxT("vst-bridge")) == 0) {
-        errMsg = XO("Audacity no longer uses vst-bridge");
+        errMsg = XO("mixo no longer uses vst-bridge");
         return 0;
     }
 

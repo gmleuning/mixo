@@ -271,7 +271,7 @@ CurlHandleManager::CurlHandleManager ()
 {
     std::ostringstream ss;
 
-    ss << "Audacity/" <<
+    ss << "mixo/" <<
         AUDACITY_VERSION << "." <<
         AUDACITY_RELEASE << "." <<
         AUDACITY_REVISION <<

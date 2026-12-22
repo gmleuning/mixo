@@ -77,7 +77,7 @@ static bool IsVersionCompatible(const wxString& moduleVersion)
     wxArrayString parts2 = wxStringTokenize(moduleVersion, ".");
 
     if (parts1.size() < 2 || parts2.size() < 2) {
-        wxLogError("Invalid version format. Audacity version: %s, module version: %s", AUDACITY_VERSION_STRING, moduleVersion);
+        wxLogError("Invalid version format. mixo version: %s, module version: %s", AUDACITY_VERSION_STRING, moduleVersion);
         assert(false);
         return false;
     }
@@ -134,9 +134,9 @@ bool Module::Load(wxString& deferredErrorMessage)
     if (!IsVersionCompatible(moduleVersion)) {
         DoMessageBox(
             //: %1 is the module name, %2 is the Audacity version string the module targets
-            TranslatableString("module-manager", "The module “%1” is matched with Audacity version “%2”.\n\nIt will not be loaded.")
+            TranslatableString("module-manager", "The module “%1” is matched with mixo version “%2”.\n\nIt will not be loaded.")
             .Format(ShortName, moduleVersion));
-        wxLogMessage(wxT("The module \"%s\" is matched with Audacity version \"%s\". It will not be loaded."), mName, moduleVersion);
+        wxLogMessage(wxT("The module \"%s\" is matched with mixo version \"%s\". It will not be loaded."), mName, moduleVersion);
         mLib->Unload();
         return false;
     }
@@ -323,7 +323,7 @@ void ModuleManager::TryLoadModules(
                 TranslatableString("module-manager", "Yes"), TranslatableString("module-manager", "No"),
             }; // could add a button here for 'yes and remember that', and put it into the cfg file.  Needs more thought.
             int action = BasicUI::ShowMultiDialog(msg,
-                                                  TranslatableString("module-manager", "Audacity Module Loader"),
+                                                  TranslatableString("module-manager", "mixo Module Loader"),
                                                   buttons,
                                                   "",
                                                   TranslatableString("module-manager", "Try and load this module?"),

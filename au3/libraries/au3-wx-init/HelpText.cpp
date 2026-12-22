@@ -149,7 +149,7 @@ TranslatableString TitleText(const wxString& Key)
     }
     if (Key == wxT("save")) {
         /* i18n-hint: Title for a topic.*/
-        return XO("Saving an Audacity Project");
+        return XO("Saving a mixo Project");
     }
     if (Key == wxT("wma-proprietary")) {
         /* i18n-hint: Title for a topic.*/

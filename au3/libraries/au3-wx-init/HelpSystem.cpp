@@ -42,7 +42,7 @@
 
 #include "au3-basic-ui/BasicUI.h"
 
-const wxString HelpSystem::HelpHostname = wxT("manual.audacityteam.org");
+const wxString HelpSystem::HelpHostname = wxT("github.com/gmleuning/mixo");
 const wxString HelpSystem::HelpServerHomeDir = wxT("/");
 const wxString HelpSystem::HelpServerManDir = wxT("/man/");
 

@@ -1,15 +1,41 @@
-# Audacity
+# mixo
 
-[![Coverage](https://s3.us-east-1.amazonaws.com/extensions.musescore.org/test/code_coverage/au_coverage_badge.svg)](https://github.com/audacity/audacity/actions/workflows/au4_check_unit_tests.yml)
+A multi-track audio editor and recorder for Windows, macOS and Linux, in the style of 1990s CAD programs: drafting lettering, bevelled buttons, square corners, no blue.
 
-[**Audacity**](https://www.audacityteam.org) is an easy-to-use, multi-track audio editor and recorder for Windows, macOS, GNU/Linux and other operating systems. More info can be found on https://www.audacityteam.org
+mixo is a modified version of [Audacity](https://www.audacityteam.org) 4.1. It is not made, supported or endorsed by the Audacity Team or by Muse Group.
 
-## This repository is currently undergoing major structural change.
+## What is different
 
-We're currently working on Audacity 4, which means an entirely new UI and also refactorings aplenty. As such, the `master` branch is currently not particularly friendly to new contributors. It is still possible to submit patches to Audacity 3.x; make sure you branch off `audacity3` if you choose to do so. Build instructions for 3.x can be found [here](https://github.com/audacity/audacity/blob/release-3.7.0/BUILDING.md); build instructions for Audacity 4 can be found [here](https://github.com/audacity/audacity/blob/master/BUILDING.md).
+- **Lettering, icons and colours.** AVHershey Duplex, a CAD icon set drawn for this program, bevelled controls, and a light and a dark theme.
+- **Settings.** Everything is in one window: colours, shortcuts, menus and toolbars, archive, and an advanced part.
+- **Shortcuts.** Every command can have one.
+- **Menus and toolbars.** Every menu and toolbar can be rearranged, renamed, emptied and filled with any command.
+- **Archive.** What you don't use can be put away. It leaves the menus, toolbars and windows, but is not deleted.
+- **Advanced.** Every value the program keeps, all settings as one text, the source of the interface with an editor, and a JavaScript console.
+- **Offline.** No cloud, accounts, usage information, update checks or crash reports.
 
-You can stay updated with our efforts on [YouTube](https://youtube.com/@audacity), [Discord](https://discord.gg/audacity) and [our blog](https://audacityteam.org/blog).
+## When something goes wrong
 
-## License
+Start the program with one of these:
 
-Audacity is open source software licensed GPLv3. Most code files are GPLv2-or-later, with the notable exceptions being `/au3/lib-src` (which contains third party libraries), as well as VST3-related code. Documentation is licensed CC-by 3.0 unless otherwise noted. Details can be found in the [license file](LICENSE.txt).
+| Option | What it does |
+| --- | --- |
+| `--safe-mode` | starts without your changes to the interface source, and with the archive open |
+| `--reset-colours` | puts the original colours back |
+| `--reset-menus` | puts the original menus and toolbars back |
+
+## Where things are
+
+| Folder | What is in it |
+| --- | --- |
+| `src` | the program |
+| `muse` | the framework the interface is built on (a changed copy of [muse_framework](https://github.com/musescore/muse_framework)) |
+| `au3` | the audio engine and effects |
+| `share/fonts`, `share/icons` | the lettering and icons |
+| `src/app/configs` | the themes and the built-in lists of colours, menus and archive items |
+
+[BUILDING.md](BUILDING.md) says how to build it.
+
+## Licence
+
+GNU General Public License, version 3; see [LICENSE.txt](LICENSE.txt). Most source files are GPLv2 or later, except the third-party libraries in `au3/lib-src` and the code for VST3. The copyright of the original remains with its authors.

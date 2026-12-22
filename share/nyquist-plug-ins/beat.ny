@@ -3,7 +3,7 @@ $version 5
 $type analyze nogroup
 $name (_ "Beat finder")
 $debugbutton false
-$author (_ "Audacity")
+$author (_ "Built-in")
 $release 4.0.0
 $copyright (_ "GNU General Public License v2.0")
 
