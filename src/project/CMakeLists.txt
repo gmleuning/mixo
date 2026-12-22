@@ -154,6 +154,10 @@ set(MODULE_USE_UNITY OFF)
 
 setup_module()
 
+if (AU_BUILD_CLOUD_AUDIOCOM)
+    target_compile_definitions(project PRIVATE AU_BUILD_CLOUD_AUDIOCOM)
+endif()
+
 if (AU_BUILD_PROJECT_TESTS)
     add_subdirectory(tests)
 endif()

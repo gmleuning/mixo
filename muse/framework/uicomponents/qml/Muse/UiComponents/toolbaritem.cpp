@@ -56,9 +56,7 @@ QString ToolBarItem::customizationId() const
 
     const std::string intent = this->intent();
     if (strings::startsWith(intent, "command://") && !m_params.empty()) {
-        rcommand::CommandQuery query { rcommand::Command(intent) };
-        query.setParams(m_params);
-        return QString::fromStdString(query.toString());
+        return MenuItem::commandCustomizationId(intent, m_params);
     }
     return m_id;
 }

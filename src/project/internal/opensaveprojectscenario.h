@@ -36,6 +36,7 @@
 
 #include "project/iprojectconfiguration.h"
 #include "project/iprojectfilescontroller.h"
+#include "au3cloud/iau3audiocomservice.h"
 #include "au3cloud/iau3cloudconfiguration.h"
 
 namespace au::project {
@@ -48,6 +49,7 @@ class OpenSaveProjectScenario : public IOpenSaveProjectScenario, public muse::Co
     muse::GlobalInject<au::au3cloud::IAu3CloudConfiguration> cloudConfiguration;
     muse::GlobalInject<muse::mi::IMultiWindowsProvider> multiwindowsProvider;
 
+    muse::ContextInject<au3cloud::IAu3AudioComService> au3AudioComService { this };
     muse::ContextInject<IProjectFilesController> projectFilesController { this };
     muse::ContextInject<muse::IInteractive> interactive { this };
 

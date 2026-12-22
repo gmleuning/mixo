@@ -91,6 +91,9 @@ private:
 
     void onCommandStateChanged(const muse::rcommand::Command& command, const muse::rcommand::CommandState& state) override;
 
+    //! NOTE The same on every system, so that exported settings fit everywhere
+    QString customizationId() const override { return "AppMenu"; }
+
     // effects::IEffectMenuItemFactory
     muse::uicomponents::MenuItem* makeMenuSeparator() override { return makeSeparator(); }
     muse::uicomponents::MenuItem* makeMenuEffectItem(const effects::EffectId& effectId) override;

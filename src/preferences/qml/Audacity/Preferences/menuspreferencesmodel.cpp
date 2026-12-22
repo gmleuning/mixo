@@ -33,7 +33,6 @@ QString MenusPreferencesModel::modelTitle(const QString& modelId) const
 {
     static const QMap<QString, const char*> titles {
         { APP_MENU, QT_TRANSLATE_NOOP("preferences", "Menu bar") },
-        { "NavigableAppMenu", QT_TRANSLATE_NOOP("preferences", "Menu bar") },
         { "ClipContextMenu", QT_TRANSLATE_NOOP("preferences", "Clip menu") },
         { "MultiClipContextMenu", QT_TRANSLATE_NOOP("preferences", "Menu of several clips") },
         { "CanvasContextMenu", QT_TRANSLATE_NOOP("preferences", "Canvas menu") },

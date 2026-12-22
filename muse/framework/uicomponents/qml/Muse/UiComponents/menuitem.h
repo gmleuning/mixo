@@ -90,6 +90,9 @@ public:
     QString code_property() const;
     QString customizationId() const;
 
+    //! The name of a command with parameters among the items the user can move, rename and archive
+    static QString commandCustomizationId(const std::string& intent, const rcommand::Params& params);
+
     void setTitle(const MnemonicString& title);
     QString translatedTitle() const;
     QString titleWithMnemonicUnderline() const;

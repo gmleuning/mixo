@@ -6,6 +6,8 @@
 #include <algorithm>
 #include <utility>
 
+#include "../../projectscenecommands.h"
+
 using namespace muse;
 using namespace au::projectscene;
 
@@ -30,7 +32,29 @@ void RealtimeEffectSectionModel::load()
         emit focusEffectsPanelRequested();
     });
 
+    customization()->archiveChanged().onNotify(this, [this]() {
+        applyArchive();
+    });
+    applyArchive();
+
     emit showEffectsSectionChanged();
+}
+
+void RealtimeEffectSectionModel::applyArchive()
+{
+    //! NOTE As with the other panels: archiving closes it, but its shortcut can still open it
+    const bool isArchived = customization()->isHidden(QString::fromStdString(PROJECTSCENE_TOGGLE_EFFECTS_PANEL_COMMAND.toString()));
+    if (m_isArchived == isArchived) {
+        return;
+    }
+
+    m_isArchived = isArchived;
+    if (isArchived) {
+        m_wasVisibleBeforeArchiving = configuration()->isEffectsPanelVisible();
+        configuration()->setIsEffectsPanelVisible(false);
+    } else if (m_wasVisibleBeforeArchiving) {
+        configuration()->setIsEffectsPanelVisible(true);
+    }
 }
 
 bool RealtimeEffectSectionModel::prop_showEffectsSection() const

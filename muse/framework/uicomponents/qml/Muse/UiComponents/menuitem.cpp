@@ -21,6 +21,8 @@
  */
 #include "menuitem.h"
 
+#include <set>
+
 #include <QMetaMethod>
 
 #include <QVariantMap>
@@ -74,15 +76,33 @@ void MenuItem::setTitle(const MnemonicString& title)
     emit itemChanged();
 }
 
+QString MenuItem::commandCustomizationId(const std::string& intent, const rcommand::Params& params)
+{
+    //! NOTE These say where the menu was opened, not which item it is: what is done to the item of one clip is meant for all of them
+    static const std::set<std::string> placeParams {
+        "trackId", "trackIds", "clipId", "labelId", "instanceId", "projectId", "audioId", "snapshotId"
+    };
+
+    rcommand::Params ownParams;
+    for (const auto& [name, value] : params) {
+        if (placeParams.find(name) == placeParams.end()) {
+            ownParams[name] = value;
+        }
+    }
+
+    if (ownParams.empty()) {
+        return QString::fromStdString(intent);
+    }
+
+    rcommand::CommandQuery query { rcommand::Command(intent) };
+    query.setParams(ownParams);
+    return QString::fromStdString(query.toString());
+}
+
 QString MenuItem::customizationId() const
 {
     if (muse::strings::startsWith(m_intent, "command://")) {
-        if (m_params.empty()) {
-            return QString::fromStdString(m_intent);
-        }
-        rcommand::CommandQuery query { rcommand::Command(m_intent) };
-        query.setParams(m_params);
-        return QString::fromStdString(query.toString());
+        return commandCustomizationId(m_intent, m_params);
     }
 
     if (!m_id.isEmpty()) {
