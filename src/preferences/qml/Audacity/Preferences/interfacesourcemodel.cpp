@@ -20,7 +20,16 @@ void InterfaceSourceModel::load()
 
 void InterfaceSourceModel::updateRows()
 {
-    const QStringList words = m_searchText.toLower().split(' ', Qt::SkipEmptyParts);
+    const QString phrase = m_searchText.toLower().trimmed();
+    const QStringList words = phrase.split(' ', Qt::SkipEmptyParts);
+
+    auto contents = [this](const QString& file) {
+        auto it = m_searchable.constFind(file);
+        if (it == m_searchable.constEnd()) {
+            it = m_searchable.insert(file, overrides()->text(file).toLower());
+        }
+        return it.value();
+    };
 
     beginResetModel();
     m_rows.clear();
@@ -30,22 +39,20 @@ void InterfaceSourceModel::updateRows()
         }
 
         //! NOTE In the contents too: a text that is visible in the interface leads to the file that shows it
-        const bool matches = std::all_of(words.begin(), words.end(), [this, &file](const QString& word) {
-            if (file.toLower().contains(word)) {
-                return true;
-            }
-            if (word.size() < 3) {
-                return false;
-            }
-            auto it = m_searchable.constFind(file);
-            if (it == m_searchable.constEnd()) {
-                it = m_searchable.insert(file, overrides()->text(file).toLower());
-            }
-            return it.value().contains(word);
+        const bool matches = std::all_of(words.begin(), words.end(), [&contents, &file](const QString& word) {
+            return file.toLower().contains(word) || (word.size() >= 3 && contents(file).contains(word));
         });
         if (matches) {
             m_rows << file;
         }
+    }
+
+    //! NOTE First the files with this name, then those with exactly this text, then those that have the words somewhere
+    auto rank = [&contents, &phrase](const QString& file) {
+        return file.section('/', -1).toLower().contains(phrase) ? 0 : contents(file).contains(phrase) ? 1 : 2;
+    };
+    if (!phrase.isEmpty()) {
+        std::stable_sort(m_rows.begin(), m_rows.end(), [&rank](const QString& a, const QString& b) { return rank(a) < rank(b); });
     }
     endResetModel();
 }
@@ -60,7 +67,11 @@ QVariant InterfaceSourceModel::data(const QModelIndex& index, int role) const
     switch (role) {
     case FileRole: return file;
     case NameRole: return file.section('/', -1);
-    case FolderRole: return file.section('/', 0, -2);
+    case FolderRole: {
+        //! NOTE The own modules go without their common prefix
+        const QString folder = file.section('/', 0, -2);
+        return folder.startsWith("Audacity/") ? folder.section('/', 1) : folder;
+    }
     case IsChangedRole: return overrides()->isOverridden(file);
     }
     return QVariant();

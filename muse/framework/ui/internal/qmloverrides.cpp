@@ -6,6 +6,7 @@
 #include <QDir>
 #include <QDirIterator>
 #include <QFile>
+#include <QFileInfo>
 #include <QJSEngine>
 #include <QQmlComponent>
 #include <QQmlEngine>
@@ -18,10 +19,51 @@
 using namespace muse;
 using namespace muse::ui;
 
-//! NOTE Where the QML modules are inside the program, and what they are called in the overrides folder
-static const QString RESOURCES_ROOT(":/qt/qml/");
-static const QString RESOURCES_URL("qrc:/qt/qml/");
-static const QStringList OWN_MODULES { "Audacity", "Muse" };
+//! NOTE Where the interface files are inside the program: the modules made with qt_add_qml_module, those from .qrc files,
+//! and the windows of the built-in effects. In the overrides folder they are side by side, no file is in two of them
+static const QString MODULES_ROOT(":/qt/qml/");
+static const QString QRC_MODULES_ROOT(":/qml/");
+static const QString OTHERS_ROOT(":/");
+static const QStringList ROOTS { MODULES_ROOT, QRC_MODULES_ROOT, OTHERS_ROOT };
+
+//! NOTE Qt and other libraries keep their files there too
+static bool isOwn(const QString& root, const QString& file)
+{
+    static const QStringList OWN_MODULES { "Audacity", "Muse" };
+    static const QStringList NOT_OTHERS { "qt", "qml", "qt-project.org" };
+
+    const QString topFolder = file.section('/', 0, 0);
+    if (root == MODULES_ROOT) {
+        return OWN_MODULES.contains(topFolder);
+    }
+    if (root == OTHERS_ROOT) {
+        return !NOT_OTHERS.contains(topFolder);
+    }
+    return true;
+}
+
+//! The root that this file (or at least its folder) is in
+static QString rootOf(const QString& file)
+{
+    for (const QString& path : { file, file.section('/', 0, -2) }) {
+        for (const QString& root : ROOTS) {
+            if (QFileInfo::exists(root + path)) {
+                return root;
+            }
+        }
+    }
+    return ROOTS.front();
+}
+
+static QString resourcePath(const QString& file)
+{
+    return rootOf(file) + file;
+}
+
+static QString resourceUrl(const QString& file)
+{
+    return "qrc" + resourcePath(file);
+}
 
 static QString readText(const QString& path)
 {
@@ -33,7 +75,7 @@ QmlOverrides::Interceptor::Interceptor(const QString& folder, const QStringList&
     : m_folderUrl(QUrl::fromLocalFile(folder + '/').toString())
 {
     for (const QString& file : files) {
-        m_toOverride.insert(RESOURCES_URL + file, QUrl::fromLocalFile(folder + '/' + file));
+        m_toOverride.insert(resourceUrl(file), QUrl::fromLocalFile(folder + '/' + file));
     }
 }
 
@@ -48,9 +90,9 @@ QUrl QmlOverrides::Interceptor::intercept(const QUrl& path, DataType)
 
     //! NOTE An override looks for its neighbours next to itself. They are still inside the program
     if (url.startsWith(m_folderUrl)) {
-        const QString file = url.mid(m_folderUrl.size());
-        if (!m_toOverride.contains(RESOURCES_URL + file)) {
-            return QUrl(RESOURCES_URL + file);
+        const QString builtIn = resourceUrl(url.mid(m_folderUrl.size()));
+        if (!m_toOverride.contains(builtIn)) {
+            return QUrl(builtIn);
         }
     }
 
@@ -88,10 +130,13 @@ QString QmlOverrides::markerPath() const
 QStringList QmlOverrides::files() const
 {
     QStringList result;
-    for (const QString& module : OWN_MODULES) {
-        QDirIterator it(RESOURCES_ROOT + module, { "*.qml", "*.js" }, QDir::Files, QDirIterator::Subdirectories);
+    for (const QString& root : ROOTS) {
+        QDirIterator it(root, { "*.qml", "*.js" }, QDir::Files, QDirIterator::Subdirectories);
         while (it.hasNext()) {
-            result << it.next().mid(RESOURCES_ROOT.size());
+            const QString file = it.next().mid(root.size());
+            if (isOwn(root, file)) {
+                result << file;
+            }
         }
     }
     result.sort();
@@ -105,7 +150,7 @@ QStringList QmlOverrides::overriddenFiles() const
     QDirIterator it(root, { "*.qml", "*.js" }, QDir::Files, QDirIterator::Subdirectories);
     while (it.hasNext()) {
         const QString file = it.next().mid(root.size() + 1);
-        if (QFile::exists(RESOURCES_ROOT + file)) {
+        if (QFile::exists(resourcePath(file))) {
             result << file;
         } else {
             LOGW() << "There is no such file in the program: " << file;
@@ -116,7 +161,7 @@ QStringList QmlOverrides::overriddenFiles() const
 
 QString QmlOverrides::builtInText(const QString& file) const
 {
-    return readText(RESOURCES_ROOT + file);
+    return readText(resourcePath(file));
 }
 
 QString QmlOverrides::text(const QString& file) const
@@ -131,7 +176,7 @@ bool QmlOverrides::isOverridden(const QString& file) const
 
 Ret QmlOverrides::save(const QString& file, const QString& text)
 {
-    IF_ASSERT_FAILED(QFile::exists(RESOURCES_ROOT + file)) {
+    IF_ASSERT_FAILED(QFile::exists(resourcePath(file))) {
         return make_ret(Ret::Code::BadArgs);
     }
 

@@ -78,7 +78,7 @@ QString RawSettingsModel::text() const
 {
     QJsonObject values;
     for (const auto& [key, item] : settings()->items()) {
-        if (item.value.isNull() || (!item.defaultValue.isNull() && item.value == item.defaultValue)) {
+        if (item.value.isNull() || !AdvancedPreferencesModel::isModified(item)) {
             continue;
         }
 
@@ -201,7 +201,7 @@ QString RawSettingsModel::apply(const QString& text)
 
     //! NOTE What is not in the text gets its original value back: the text is the whole truth
     for (const auto& [key, item] : items) {
-        if (!item.defaultValue.isNull() && item.value != item.defaultValue && newValues.find(key) == newValues.end()) {
+        if (AdvancedPreferencesModel::isModified(item) && newValues.find(key) == newValues.end()) {
             settings()->setSharedValue(key, item.defaultValue);
         }
     }

@@ -710,21 +710,20 @@ MenuItemList AppMenuModel::makeToolItems()
         makeMenuItem(APP_TOGGLE_MACRO_MANAGER_PANEL_COMMAND),
         makeSeparator(),
         makeMenuItem(projectrecovery::PROJECT_RECOVERY_COMMAND),
-        makeSeparator(),
         // makeMenuItem("manage-macros"),
     };
 
     const muse::uicomponents::MenuItemList toolMenus = effectsMenuProvider()->destructiveEffectMenu(*this,
                                                                                                     effects::EffectFilter::ToolsOnly);
 
-    items << toolMenus;
-
     if (!toolMenus.empty()) {
-        items << makeSeparator();
+        items << makeSeparator() << toolMenus;
     }
 
     const muse::uicomponents::MenuItemList extensionItems = makeExtensionItems();
-    items << extensionItems;
+    if (!extensionItems.empty()) {
+        items << makeSeparator() << extensionItems;
+    }
 
     // if (!extensionItems.empty()) {
     //     items << makeSeparator();

@@ -6,6 +6,8 @@
 #include <QFile>
 #include <QQmlComponent>
 #include <QQmlEngine>
+#include <QRegularExpression>
+#include <QSet>
 #include <QTemporaryDir>
 
 #include "framework/global/tests/mocks/globalconfigurationmock.h"
@@ -121,7 +123,7 @@ TEST_F(QmlOverridesTests, FailedStartIsFollowedByOneWithoutOverrides)
 TEST_F(QmlOverridesTests, OnlyChangedFilesAreRedirected)
 {
     const auto overrides = make();
-    const QStringList files = overrides->files();
+    const QStringList files = overrides->files().filter(QRegularExpression("^Muse/"));
     ASSERT_FALSE(files.isEmpty());
     const QString neighbour = files.at(0).section('/', 0, -2) + "/NotChanged.qml";
     EXPECT_TRUE(overrides->save(files.at(0), overrides->builtInText(files.at(0)) + "\n// changed\n"));
@@ -140,4 +142,40 @@ TEST_F(QmlOverridesTests, OnlyChangedFilesAreRedirected)
     EXPECT_EQ(interceptor->intercept(other, QQmlAbstractUrlInterceptor::QmlFile), other);
     // A changed file looks for its neighbours next to itself
     EXPECT_EQ(interceptor->intercept(changedNeighbour, QQmlAbstractUrlInterceptor::QmlFile), other);
+}
+
+//! The files are in three places inside the program, but in one folder outside of it
+TEST_F(QmlOverridesTests, KnowsAllThePlacesInTheProgram)
+{
+    const auto overrides = make();
+    const QStringList files = overrides->files();
+    EXPECT_EQ(QSet<QString>(files.begin(), files.end()).size(), files.size());
+    EXPECT_FALSE(files.filter(QRegularExpression("^Muse/")).isEmpty()); // from a QML module
+
+    const std::map<QString, QUrl> places {
+        { "Audacity/OldModule/Panel.qml", QUrl("qrc:/qml/Audacity/OldModule/Panel.qml") },
+        { "testeffect/EffectView.qml", QUrl("qrc:/testeffect/EffectView.qml") },
+    };
+    for (const auto& [file, url] : places) {
+        ASSERT_TRUE(files.contains(file)) << file.toStdString();
+        EXPECT_FALSE(overrides->builtInText(file).isEmpty());
+        EXPECT_TRUE(overrides->save(file, overrides->builtInText(file) + "\n// changed\n"));
+    }
+
+    QQmlEngine engine;
+    overrides->install(&engine);
+    ASSERT_EQ(engine.urlInterceptors().size(), 1);
+    QQmlAbstractUrlInterceptor* interceptor = engine.urlInterceptors().first();
+
+    const QString folder = overrides->folder().toQString() + '/';
+    for (const auto& [file, url] : places) {
+        EXPECT_EQ(interceptor->intercept(url, QQmlAbstractUrlInterceptor::QmlFile), QUrl::fromLocalFile(folder + file));
+    }
+
+    // What the changed file refers to is still in the same place inside the program, also a folder without a qmldir
+    const QString internal = "Audacity/OldModule/internal/";
+    EXPECT_EQ(interceptor->intercept(QUrl::fromLocalFile(folder + internal + "Part.qml"), QQmlAbstractUrlInterceptor::QmlFile),
+              QUrl("qrc:/qml/" + internal + "Part.qml"));
+    EXPECT_EQ(interceptor->intercept(QUrl::fromLocalFile(folder + internal + "qmldir"), QQmlAbstractUrlInterceptor::QmldirFile),
+              QUrl("qrc:/qml/" + internal + "qmldir"));
 }

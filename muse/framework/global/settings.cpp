@@ -257,6 +257,12 @@ void Settings::writeValue(const Key& key, const Val& value)
 #ifdef MUSE_MODULE_MULTIWINDOWS
     muse::mi::WriteResourceLockGuard resource_lock(multiwindowsProvider.get(), SETTINGS_RESOURCE_NAME);
 #endif
+    //! NOTE A null value removes the setting: whoever asks for it uses a default of its own again
+    if (value.isNull()) {
+        qsettings()->remove(QString::fromStdString(key.key));
+        return;
+    }
+
     // TODO: implement writing/reading first part of key (module name)
     qsettings()->setValue(QString::fromStdString(key.key), value.toQVariant());
 }
@@ -311,7 +317,8 @@ void Settings::setCanBeManuallyEdited(const Settings::Key& key, bool canBeManual
 
 void Settings::insertNewItem(const Settings::Key& key, const Val& value)
 {
-    Item item = Item{ key, value, value, "", false, Val(), Val() };
+    //! NOTE The default is not known: nobody has declared one, and the first value is not one
+    Item item = Item{ key, value, Val(), "", false, Val(), Val() };
     if (m_isTransactionStarted) {
         m_localSettings[key] = item;
     } else {

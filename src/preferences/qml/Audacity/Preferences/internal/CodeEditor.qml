@@ -24,6 +24,9 @@ FocusScope {
     //! Asked for with Ctrl+S
     signal saveRequested
 
+    //! Asked for with F3
+    signal findNextRequested
+
     function goToLine(line) {
         let position = 0
         const lines = area.text.split("\n")
@@ -32,6 +35,21 @@ FocusScope {
         }
         area.cursorPosition = position
         area.forceActiveFocus()
+    }
+
+    //! Selects the next place with this text, from the top again after the last one
+    function findNext(searched) {
+        const all = area.text.toLowerCase()
+        const what = searched.toLowerCase()
+        let position = Boolean(what) ? all.indexOf(what, area.selectionEnd) : -1
+        if (position < 0 && Boolean(what)) {
+            position = all.indexOf(what)
+        }
+        if (position < 0) {
+            return false
+        }
+        area.select(position, position + what.length)
+        return true
     }
 
     NavigationControl {
@@ -97,6 +115,9 @@ FocusScope {
             Keys.onPressed: function (event) {
                 if (event.key === Qt.Key_S && (event.modifiers & Qt.ControlModifier)) {
                     root.saveRequested()
+                    event.accepted = true
+                } else if (event.key === Qt.Key_F3) {
+                    root.findNextRequested()
                     event.accepted = true
                 } else if (event.key === Qt.Key_Tab && !area.readOnly) {
                     area.insert(area.cursorPosition, "    ")

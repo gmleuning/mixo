@@ -45,6 +45,9 @@ public:
     static QString toText(const muse::Val& value);
     static muse::Val fromText(const QString& text, muse::Val::Type type, bool& ok);
 
+    static bool isModified(const muse::Settings::Item& item);
+    static bool isBookkeeping(const muse::Settings::Key& key);
+
 signals:
     void searchTextChanged();
     void onlyModifiedChanged();
@@ -69,7 +72,6 @@ private:
         muse::Val::Type type = muse::Val::Type::Undefined;
     };
 
-    static bool isModified(const muse::Settings::Item& item);
     void updateRows();
     void refresh(int row);
 

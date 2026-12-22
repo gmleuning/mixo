@@ -103,7 +103,22 @@ Val AdvancedPreferencesModel::fromText(const QString& text, Val::Type type, bool
 
 bool AdvancedPreferencesModel::isModified(const Settings::Item& item)
 {
-    return !item.defaultValue.isNull() && item.value != item.defaultValue;
+    if (item.defaultValue.isNull()) {
+        return !item.value.isNull() && !isBookkeeping(item.key);
+    }
+    return item.value != item.defaultValue;
+}
+
+//! Kept by the program for itself, says nothing about how it is set up
+bool AdvancedPreferencesModel::isBookkeeping(const Settings::Key& key)
+{
+    return key.key.starts_with("ActiveProjects/");
+}
+
+static bool isSet(const Settings::Items& items, const Settings::Key& key)
+{
+    const auto it = items.find(key);
+    return it != items.end() && !(it->second.value.isNull() && it->second.defaultValue.isNull());
 }
 
 void AdvancedPreferencesModel::load()
@@ -124,7 +139,7 @@ void AdvancedPreferencesModel::updateRows()
 
     const Settings::Items& items = settings()->items();
     for (const auto& [key, item] : items) {
-        if ((!m_onlyModified || isModified(item)) && matches(item)) {
+        if (isSet(items, key) && (!m_onlyModified || isModified(item)) && matches(item)) {
             const Val::Type type = item.defaultValue.isNull() ? item.value.type() : item.defaultValue.type();
             visibleRows << Row { item, false, type };
         }
@@ -132,7 +147,7 @@ void AdvancedPreferencesModel::updateRows()
 
     if (!m_onlyModified) {
         for (const auto& [key, type] : settings()->missing()) {
-            if (items.find(key) != items.end()) {
+            if (isSet(items, key)) {
                 continue;
             }
             Settings::Item item;
@@ -217,13 +232,17 @@ bool AdvancedPreferencesModel::setValue(int rowIndex, const QString& text)
 
 void AdvancedPreferencesModel::resetValue(int rowIndex)
 {
-    if (rowIndex < 0 || rowIndex >= m_rows.size() || m_rows.at(rowIndex).item.defaultValue.isNull()) {
+    if (rowIndex < 0 || rowIndex >= m_rows.size()) {
         return;
     }
 
     const Settings::Item item = m_rows.at(rowIndex).item;
     settings()->setSharedValue(item.key, item.defaultValue);
-    refresh(rowIndex);
+    if (item.defaultValue.isNull()) {
+        updateRows();
+    } else {
+        refresh(rowIndex);
+    }
 }
 
 void AdvancedPreferencesModel::addValue(const QString& key, const QString& text)
