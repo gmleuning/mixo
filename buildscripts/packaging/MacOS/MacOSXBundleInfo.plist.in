@@ -9,12 +9,12 @@
 	<!-- UTI declarations for OS X >= 10.4	-->
 	<key>UTExportedTypeDeclarations</key>
 	<array>
-		<!-- Audacity documents -->
+		<!-- mixo documents -->
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>org.audacityteam.aup4</string>
+			<string>org.mixoteam.aup4</string>
 			<key>UTTypeDescription</key>
-			<string>Audacity File</string>
+			<string>mixo File</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -28,7 +28,7 @@
 				</array>
 				<key>public.mime-type</key>
 				<array>
-					<string>application/x-audacity</string>
+					<string>application/x-mixo</string>
 				</array>
 			</dict>
 		</dict>
@@ -37,7 +37,7 @@
 	<array>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Audacity File</string>
+			<string>mixo File</string>
 			<key>CFBundleTypeExtensions</key>
 			<array>
 				<string>aup4</string>
@@ -46,7 +46,7 @@
 			<string>AupIcon.icns</string>
 			<key>CFBundleTypeMIMETypes</key>
 			<array>
-				<string>application/x-audacity</string>
+				<string>application/x-mixo</string>
 			</array>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
@@ -131,7 +131,7 @@
 		<!-- Additional project files -->
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Audacity Project</string>
+			<string>mixo Project</string>
 			<key>CFBundleTypeExtensions</key>
 			<array>
 				<string>aup</string>
@@ -272,10 +272,10 @@
             <key>CFBundleTypeRole</key>
             <string>Editor</string>
             <key>CFBundleURLName</key>
-            <string>org.audacityteam.audacity.audacityurl</string>
+            <string>org.mixoteam.mixo.mixourl</string>
             <key>CFBundleURLSchemes</key>
             <array>
-                <string>audacity</string>
+                <string>mixo</string>
             </array>
         </dict>
     </array>
@@ -314,7 +314,7 @@
 	<key>NSHumanReadableCopyright</key>
 	<string>${MACOSX_BUNDLE_COPYRIGHT}</string>        
         <key>NSMicrophoneUsageDescription</key>
-        <string>Audacity requires access to the microphone only if you intend to record from it.</string>
+        <string>mixo requires access to the microphone only if you intend to record from it.</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.music</string>
 	<key>ATSApplicationFontsPath</key>

@@ -84,7 +84,7 @@ bool registerCustomScheme(const QString& scheme)
 
     const std::wstring schemeW = scheme.toStdWString();
     const std::wstring filename(filenameBuffer);
-    const std::wstring progId = schemeW + L".Url.Audacity.4";
+    const std::wstring progId = schemeW + L".Url.mixo.4";
 
     try {
         RegistryKey hkcu;
@@ -94,7 +94,7 @@ bool registerCustomScheme(const QString& scheme)
         //! empty release-channel) that would otherwise prevent the scheme from
         //! being re-claimed
         HKEY capabilities = nullptr;
-        if (RegOpenKeyExW(hkcu.handle(), L"Software\\Audacity 4 \\Capabilities",
+        if (RegOpenKeyExW(hkcu.handle(), L"Software\\mixo\\Capabilities",
                           0, KEY_ALL_ACCESS, &capabilities) == ERROR_SUCCESS) {
             RegDeleteKeyW(capabilities, L"UrlAssociations");
             RegDeleteKeyW(capabilities, L"URLAssociations");

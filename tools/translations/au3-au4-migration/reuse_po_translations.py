@@ -349,7 +349,7 @@ def main() -> int:
         lang = po_path.stem
         if lang_filter and lang not in lang_filter:
             continue
-        ts_path = TS_DIR / f"audacity_{lang}.ts"
+        ts_path = TS_DIR / f"mixo_{lang}.ts"
         if not ts_path.exists():
             continue
         collisions_path = TS_DIR / f"po_reuse_collisions.{lang}.txt"

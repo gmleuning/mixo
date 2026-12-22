@@ -136,7 +136,7 @@ ComponentInterfaceSymbol AudioUnitEffectsModule::GetSymbol() const
 
 VendorSymbol AudioUnitEffectsModule::GetVendor() const
 {
-    return TranslatableString("audio-unit", "The Audacity Team");
+    return TranslatableString("audio-unit", "The mixo Team");
 }
 
 wxString AudioUnitEffectsModule::GetVersion() const
@@ -147,7 +147,7 @@ wxString AudioUnitEffectsModule::GetVersion() const
 
 TranslatableString AudioUnitEffectsModule::GetDescription() const
 {
-    return TranslatableString("audio-unit", "Provides Audio Unit Effects support to Audacity");
+    return TranslatableString("audio-unit", "Provides Audio Unit Effects support to mixo");
 }
 
 // ============================================================================

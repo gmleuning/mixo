@@ -49,7 +49,7 @@ var testCase = {
             Create.newMonoTrack()
             u.selectTrack(0)
             u.select(0, CLIP_END)
-            u.effect("Effect_Audacity_Audacity_Chirp_Built-in Effect: Chirp", { StartFreq: 440, EndFreq: 880, StartAmp: 0.8, EndAmp: 0.1 })
+            u.effect("Effect_mixo_mixo_Chirp_Built-in Effect: Chirp", { StartFreq: 440, EndFreq: 880, StartAmp: 0.8, EndAmp: 0.1 })
             u.sleep(500)
             u.approx(u.totalTime(), CLIP_END, "project end")
             if (Playback.loopRegion.active) u.fail("looping should be off")

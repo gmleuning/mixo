@@ -26,11 +26,11 @@ std::string problemText(Problem problem)
     case Problem::DatabaseNotReadable:
         return "the project database could not be read";
     case Problem::NotAudacityProject:
-        return "the file is not an Audacity project";
+        return "the file is not a mixo project";
     case Problem::WalNotApplied:
         return "the -wal file cannot be applied";
     case Problem::NewerProjectVersion:
-        return "the project was saved by a newer version of Audacity";
+        return "the project was saved by a newer version of mixo";
     case Problem::NoDocument:
         return "the project has no document";
     case Problem::DocumentNotReadable:

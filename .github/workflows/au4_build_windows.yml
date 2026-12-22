@@ -27,12 +27,12 @@ on:
         required: false
         default: 'devel'
       app_repo:
-        description: 'owner/repo to source Audacity from (default: this repo)'
+        description: 'owner/repo to source mixo from (default: this repo)'
         type: string
         required: false
         default: ''
       app_ref:
-        description: 'Audacity ref to check out (default: ref of triggering event)'
+        description: 'mixo ref to check out (default: ref of triggering event)'
         type: string
         required: false
         default: ''
@@ -270,7 +270,7 @@ jobs:
         SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
         SENTRY_ORG: sentry
       run: |
-        cmake -DFILES="build.release/Audacity4.pdb;build.install/bin/Audacity4.exe" \
+        cmake -DFILES="build.release/mixo.pdb;build.install/bin/mixo.exe" \
               -P muse/buildscripts/ci/tools/sentry/upload_debug_files.cmake
 
     - name: Upload artifacts on GitHub
@@ -334,7 +334,7 @@ jobs:
     - name: Run plugin registration app self-test
       shell: bash
       run: |
-        ./build.install/bin/Audacity4.exe --plugin-registration-self-test
+        ./build.install/bin/mixo.exe --plugin-registration-self-test
 
     - name: Delete self-test artifact
       if: always()

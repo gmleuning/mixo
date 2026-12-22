@@ -8,7 +8,7 @@ cmake_minimum_required(VERSION 3.24)
 
 cmake_policy(SET CMP0091 OLD) # not set MSVC default args
 
-project(audacity LANGUAGES C CXX)
+project(mixo LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -68,13 +68,13 @@ option(AU_BUILD_APPSHELL_TESTS "Build appshell tests" ${MUSE_ENABLE_UNIT_TESTS})
 option(AU_BUILD_AU3AUDIO_TESTS "Build au3audio tests" ${MUSE_ENABLE_UNIT_TESTS})
 option(AU_BUILD_AU3CLOUD_TESTS "Build au3cloud tests" ${MUSE_ENABLE_UNIT_TESTS})
 option(AU_BUILD_AUTOMATION_TESTS "Build automation tests" ${MUSE_ENABLE_UNIT_TESTS})
-option(AU_BUILD_CLOUD_AUDIOCOM "Build cloud audiocom module" ON)
+option(AU_BUILD_CLOUD_AUDIOCOM "Build cloud audiocom module" OFF)
 option(AU_BUILD_CONTEXT_TESTS "Build context tests" ${MUSE_ENABLE_UNIT_TESTS})
 option(AU_BUILD_EFFECTS_MODULE "Build effects module" ON)
 option(AU_BUILD_EFFECTS_TESTS "Build effects tests" ${MUSE_ENABLE_UNIT_TESTS})
 option(AU_BUILD_IMPORT_TESTS "Build import tests" ${MUSE_ENABLE_UNIT_TESTS})
 option(AU_BUILD_EXPORT_TESTS "Build export tests" ${MUSE_ENABLE_UNIT_TESTS})
-option(AU_BUILD_MUSEHUB_MODULE "Build Muse Hub module" ON)
+option(AU_BUILD_MUSEHUB_MODULE "Build Muse Hub module" OFF)
 option(AU_BUILD_MACROMANAGER_TESTS "Build macromanager tests" ${MUSE_ENABLE_UNIT_TESTS})
 option(AU_BUILD_PLAYBACK_MODULE "Build playback module" ON)
 option(AU_BUILD_PLAYBACK_TESTS "Build playback tests" ${MUSE_ENABLE_UNIT_TESTS})
@@ -88,7 +88,7 @@ option(AU_BUILD_RECORD_TESTS "Build record tests" ${MUSE_ENABLE_UNIT_TESTS})
 option(AU_BUILD_SHARED_TESTS "Build shared tests" ${MUSE_ENABLE_UNIT_TESTS})
 option(AU_BUILD_TRACKEDIT_TESTS "Build trackedit tests" ${MUSE_ENABLE_UNIT_TESTS})
 option(AU_BUILD_UICOMPONENTS_TESTS "Build uicomponents tests" ${MUSE_ENABLE_UNIT_TESTS})
-option(AU_BUILD_USAGEINFO_MODULE "Build usage info module" ON)
+option(AU_BUILD_USAGEINFO_MODULE "Build usage info module" OFF)
 
 option(AU_MODULE_EFFECTS_VST "Build audacity vst module" ON)
 option(AU_MODULE_EFFECTS_NYQUIST "Build audacity nyquist module" ON)
@@ -140,8 +140,9 @@ set(MUSE_MODULE_SHORTCUTS_V2 ON)
 set(MUSE_MODULE_TESTFLOW ON)
 set(MUSE_MODULE_TOAST ON)
 set(MUSE_MODULE_UI ON)
-set(MUSE_MODULE_UI_TESTS OFF)
 set(MUSE_MODULE_WORKSPACE ON)
+set(MUSE_MODULE_UPDATE OFF)
+set(MUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT OFF)
 set(MUSE_MODULE_VST ON)
 set(MUSE_MODULE_VST_QML ON)
 
@@ -215,7 +216,7 @@ add_subdirectory(share)
 
 if (MSVC)
     # Now that the `audacity` target is defined, we can set it as the startup project in Visual Studio.
-    set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT audacity)
+    set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT mixo)
 endif()
 
 ###########################################

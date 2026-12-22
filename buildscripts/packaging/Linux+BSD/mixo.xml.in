@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>@Variables_substituted_by_CMAKE_on_installation@
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+
+    <!-- mixo documents -->
+
+    <mime-type type="application/x-mixo">
+        <comment>mixo File</comment>
+        <glob pattern="*.aup4"/>
+        <icon name="application-x-mixo@MUSE_APP_INSTALL_SUFFIX@"/>
+    </mime-type>
+
+    <!-- mixo URL Protocol -->
+
+    <mime-type type="x-scheme-handler/mixo">
+        <comment>mixo URL Protocol</comment>
+    </mime-type>
+</mime-info>

@@ -60,7 +60,7 @@ SRC_DIRS=(
     muse/framework/vst
     muse/framework/workspace
 )
-TS_FILE=share/locale/audacity_${1:-en}.ts
+TS_FILE=share/locale/mixo_${1:-en}.ts
 DEFAULT_LUPDATE_ARGS=(
     -recursive
     -tr-function-alias translate+=trc

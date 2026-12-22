@@ -11,14 +11,14 @@ var r = require("steps/AutoRecovery.js");
 
 var testCase = {
     name: "TC3.1.4: Quit",
-    description: "Skip kept the projects for this run; Quit Audacity quits",
+    description: "Skip kept the projects for this run; Quit mixo quits",
     steps: [
         u.step("Skip kept the three projects", function () {
             r.expectProjectCount(3);
         }),
-        u.step("Press `Quit Audacity`, Audacity quits", function () {
+        u.step("Press `Quit mixo`, mixo quits", function () {
             api.testflow.expectQuit()
-            r.click("Quit Audacity")
+            r.click("Quit mixo")
         }),
     ],
 };

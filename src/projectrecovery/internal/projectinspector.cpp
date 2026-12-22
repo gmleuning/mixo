@@ -130,7 +130,7 @@ DocumentInfo summarize(StoredDocument& document, const std::set<int64_t>& blockI
         if (!document.project) {
             summary.error = "the document has no project element";
         } else if (!hasVersions(*document.project)) {
-            summary.error = "the project element has no version or audacityversion attribute that Audacity reads";
+            summary.error = "the project element has no version or audacityversion attribute that mixo reads";
             document.project.reset();
         }
     } else {

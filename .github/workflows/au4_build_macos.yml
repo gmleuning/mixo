@@ -28,12 +28,12 @@ on:
         required: false
         default: 'devel'
       app_repo:
-        description: 'owner/repo to source Audacity from (default: this repo)'
+        description: 'owner/repo to source mixo from (default: this repo)'
         type: string
         required: false
         default: ''
       app_ref:
-        description: 'Audacity ref to check out (default: ref of triggering event)'
+        description: 'mixo ref to check out (default: ref of triggering event)'
         type: string
         required: false
         default: ''
@@ -231,8 +231,8 @@ jobs:
     - name: Generate dSYM
       if: env.DO_UPLOAD_SYMBOLS == 'true'
       run: |
-        cmake -DBIN=build.release/src/app/audacity.app/Contents/MacOS/audacity \
-              -DDSYM=build.release/audacity.dSYM \
+        cmake -DBIN=build.release/src/app/mixo.app/Contents/MacOS/mixo \
+              -DDSYM=build.release/mixo.dSYM \
               -P muse/buildscripts/ci/macos/generate_dsym.cmake
 
     - name: Upload debug files
@@ -242,8 +242,8 @@ jobs:
         SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
         SENTRY_ORG: sentry
       run: |
-        FILES="build.release/audacity.dSYM/Contents/Resources/DWARF/audacity;build.release/src/app/audacity.app/Contents/MacOS/audacity"
-        for LIB in build.install/audacity.app/Contents/Frameworks/*.dylib; do
+        FILES="build.release/mixo.dSYM/Contents/Resources/DWARF/mixo;build.release/src/app/mixo.app/Contents/MacOS/mixo"
+        for LIB in build.install/mixo.app/Contents/Frameworks/*.dylib; do
           FILES="${FILES};${LIB}"
         done
         cmake -DFILES="${FILES}" -P muse/buildscripts/ci/tools/sentry/upload_debug_files.cmake
@@ -318,8 +318,8 @@ jobs:
 
     - name: Run plugin registration app self-test
       run: |
-        chmod +x ./build.install/audacity.app/Contents/MacOS/audacity
-        ./build.install/audacity.app/Contents/MacOS/audacity --plugin-registration-self-test
+        chmod +x ./build.install/mixo.app/Contents/MacOS/mixo
+        ./build.install/mixo.app/Contents/MacOS/mixo --plugin-registration-self-test
 
     - name: Delete self-test artifact
       if: always()

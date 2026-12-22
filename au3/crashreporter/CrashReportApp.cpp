@@ -239,7 +239,7 @@ void DoShowCrashReportFrame(const wxString& header, const wxString& dump, const 
     auto dialog = new wxDialog(
         nullptr,
         wxID_ANY,
-        _("Problem Report for Audacity"),
+        _("Problem Report for mixo"),
         wxDefaultPosition,
         wxDefaultSize,
         wxDEFAULT_FRAME_STYLE & ~(wxRESIZE_BORDER | wxMAXIMIZE_BOX)    //disable frame resize
@@ -264,7 +264,7 @@ void DoShowCrashReportFrame(const wxString& header, const wxString& dump, const 
     if (onSend != nullptr) {
         mainLayout->AddSpacer(5);
         mainLayout->Add(new wxStaticText(dialog, wxID_ANY,
-                                         _("Click \"Send\" to submit the report to Audacity. This information is collected anonymously.")),
+                                         _("Click \"Send\" to submit the report to mixo. This information is collected anonymously.")),
                         wxSizerFlags().Border(wxALL));
     }
     mainLayout->AddSpacer(10);

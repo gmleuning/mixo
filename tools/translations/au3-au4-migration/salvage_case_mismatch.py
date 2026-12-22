@@ -82,7 +82,7 @@ def main():
     args = ap.parse_args()
 
     total = 0
-    for ts in sorted(TS_DIR.glob("audacity_*.ts")):
+    for ts in sorted(TS_DIR.glob("mixo_*.ts")):
         code = ts.stem.removeprefix("audacity_")
         if args.lang and code != args.lang:
             continue

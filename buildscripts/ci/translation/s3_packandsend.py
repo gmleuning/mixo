@@ -107,8 +107,8 @@ for lang_code, languageProps in langCodeNameDict.items():
         zipName = 'locale_' + lang_code + '.zip'
         zipPath = outputDir + zipName
         myzip = zipfile.ZipFile(zipPath, mode='w')
-        qmFilePath = outputDir + 'audacity_' + lang_code + ".qm"
-        myzip.write(qmFilePath, 'audacity_' + lang_code + ".qm")
+        qmFilePath = outputDir + 'mixo_' + lang_code + ".qm"
+        myzip.write(qmFilePath, 'mixo_' + lang_code + ".qm")
         myzip.close()
 
         # get zip file size

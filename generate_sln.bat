@@ -26,7 +26,7 @@ cmake -DCMAKE_INSTALL_PREFIX=install -DDEVELOPER=TRUE -G%GENERATOR% ..
 cmake --build . --config Debug --target install
 
 IF %ERRORLEVEL% EQU 0 (
-    echo Build successfull. audacity.sln was generated in .\build
+    echo Build successfull. mixo.sln was generated in .\build
 ) ELSE (
     echo Build failed.
 )

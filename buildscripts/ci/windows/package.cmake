@@ -21,7 +21,7 @@ if (NOT BUILD_MODE)
   message(FATAL_ERROR "not set BUILD_MODE")
 endif()
 
-include(${CMAKE_CURRENT_LIST_DIR}/../common/audacity_package_name.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/../common/mixo_package_name.cmake)
 
 # Setup package type
 set(PACK_TYPE "7z")
@@ -83,7 +83,7 @@ file(MAKE_DIRECTORY "${ARTIFACTS_DIR}")
 
 # PACK 7z
 message(STATUS "Start 7z packing...")
-audacity_package_name(ARCHIVE_NAME win ${PACKARCH} 7z)
+mixo_package_name(ARCHIVE_NAME win ${PACKARCH} 7z)
 string(REGEX REPLACE "\\.7z$" "" _archive_name "${ARCHIVE_NAME}") # the folder inside the archive is named like the file
 set(_archive_stage "${BUILD_DIR}/archive")
 set(_archive_root "${_archive_stage}/${_archive_name}")
@@ -190,7 +190,7 @@ if(PACK_TYPE STREQUAL "msi")
     message(FATAL_ERROR "No MSI produced in ${BUILD_DIR}")
   endif()
 
-  audacity_package_name(ARTIFACT_NAME win ${PACKARCH} msi)
+  mixo_package_name(ARTIFACT_NAME win ${PACKARCH} msi)
 
   set(ARTIFACT_PATH "${ARTIFACTS_DIR}/${ARTIFACT_NAME}")
   file(COPY "${MSI_FILE}" DESTINATION "${ARTIFACTS_DIR}")

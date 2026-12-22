@@ -798,7 +798,7 @@ bool ProjectFileIO::CheckVersion()
 
     // It's a database that SQLite recognizes, but it's not one of ours
     if (wxStrtoul<char**>(result, nullptr, 10) != ProjectFileID) {
-        SetError(TranslatableString("project-file-io", "This is not an Audacity project file"));
+        SetError(TranslatableString("project-file-io", "This is not a mixo project file"));
         return false;
     }
 
@@ -815,7 +815,7 @@ bool ProjectFileIO::CheckVersion()
     if (ProjectSchemaVersion < version) {
         SetError(
             TranslatableString("project-file-io",
-                               "This project was created with a newer version of Audacity.\n\nYou will need to upgrade to open it.")
+                               "This project was created with a newer version of mixo.\n\nYou will need to upgrade to open it.")
             );
         return false;
     }
@@ -1318,7 +1318,7 @@ bool ProjectFileIO::RenameOrWarn(const FilePath& src, const FilePath& dst)
                   TranslatableString("project-file-io", "Error Writing to File"),
                   //: %1 is the file path
                   TranslatableString("project-file-io",
-                                     "Audacity failed to write file %1.\nPerhaps disk is full or not writable.\nFor tips on freeing up space, click the help button.")
+                                     "mixo failed to write file %1.\nPerhaps disk is full or not writable.\nFor tips on freeing up space, click the help button.")
                   .Format(dst),
                   "Error:_Disk_full_or_not_writable"
                   );
@@ -1645,7 +1645,7 @@ void ProjectFileIO::SetProjectTitle(int number)
     if (number >= 0) {
         name
             =/*: %1 is the project number, %2 is the project name.*/
-              TranslatableString("project-file-io", "[Project %1] Audacity “%2”")
+              TranslatableString("project-file-io", "[Project %1] mixo “%2”")
               .Format(number + 1,
                       name.empty() ? TranslatableString("project-file-io",
                                                         "<untitled>") : TranslatableString::untranslatable((const char*)name))
@@ -1653,7 +1653,7 @@ void ProjectFileIO::SetProjectTitle(int number)
     }
     // If we are not showing numbers, then <untitled> shows as 'Audacity'.
     else if (name.empty()) {
-        name = _TS("Audacity");
+        name = _TS("mixo");
     }
 
     if (mRecovered) {
@@ -1760,13 +1760,13 @@ bool ProjectFileIO::HandleXMLTag(const std::string_view& tag, const AttributesLi
     if (codeVer < fileVer) {
         /*: %1 is the Audacity version that saved the file, %2 is the running version.*/
         auto msg = TranslatableString("project-file-io",
-                                      "This file was saved using Audacity %1.\nYou are using Audacity %2. You may need to upgrade to a newer version to open this file.")
+                                      "This file was saved using mixo %1.\nYou are using mixo %2. You may need to upgrade to a newer version to open this file.")
                    .Format(audacityVersion, AUDACITY_VERSION_STRING);
 
         ShowError(*ProjectFramePlacement(&project),
                   TranslatableString("project-file-io", "Can’t open project file"),
                   msg,
-                  "FAQ:Errors_opening_an_Audacity_project"
+                  "FAQ:Errors_opening_an_mixo_project"
                   );
 
         return false;

@@ -12,7 +12,7 @@
 <?define ExeIcon="$(var.ExePath),0"?>
 <?define DocIcon="$(var.ExePath),1"?>
 
-<?include "audacity_file_types.wxi"?>
+<?include "mixo_file_types.wxi"?>
 
 <?if "$(var.MUSE_APP_RELEASE_CHANNEL)" != ""?>
 <?define ProgIdSuffix="$(var.CPACK_PACKAGE_VERSION_MAJOR).$(var.MUSE_APP_RELEASE_CHANNEL)"?>
@@ -21,8 +21,8 @@
 <?endif?>
 
 <!-- Primary (project) and the media "open with" helper. -->
-<?define Aup4ProgId="Audacity.aup4.$(var.ProgIdSuffix)"?>
-<?define MediaProgId="Audacity.Media.$(var.ProgIdSuffix)"?>
+<?define Aup4ProgId="mixo.aup4.$(var.ProgIdSuffix)"?>
+<?define MediaProgId="mixo.Media.$(var.ProgIdSuffix)"?>
 
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi" RequiredVersion="3.6.3303.0">
 
@@ -63,8 +63,8 @@
         <WixVariable Id="WixUIDialogBmp" Value="$(var.CPACK_WIX_UI_DIALOG)" />
         <?endif?>
 
-        <Property Id='ARPHELPLINK'>https://audacityteam.org</Property>
-        <Property Id='ARPURLINFOABOUT'>https://audacityteam.org</Property>
+        <Property Id='ARPHELPLINK'>https://github.com/gmleuning/mixo</Property>
+        <Property Id='ARPURLINFOABOUT'>https://github.com/gmleuning/mixo</Property>
         <!-- Properties from CMake -->
         <?include "properties.wxi"?>
 
@@ -129,7 +129,7 @@
 
                 <!-- MIME associations -->
                 <RegistryKey Key="MIMEAssociations">
-                    <RegistryValue Name="application/x-audacity" Value="$(var.Aup4ProgId)" Type="string" />
+                    <RegistryValue Name="application/x-mixo" Value="$(var.Aup4ProgId)" Type="string" />
                 </RegistryKey>
             </RegistryKey>
 
@@ -151,7 +151,7 @@
             <RegistryKey Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\Applications\$(var.ExeKey)" ForceDeleteOnUninstall="yes">
                 <RegistryKey Key="SupportedTypes">
                     <RegistryValue Name=".aup4" Value="" Type="string" />
-                    <?foreach EXT in $(var.AudacitySecondaryExts)?>
+                    <?foreach EXT in $(var.mixoSecondaryExts)?>
                     <RegistryValue Name=".$(var.EXT)" Value="" Type="string" />
                     <?endforeach?>
                 </RegistryKey>
@@ -171,25 +171,25 @@
 
             <!-- Add main project file type association -->
             <RegistryKey Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\$(var.Aup4ProgId)" ForceDeleteOnUninstall="yes">
-                <RegistryValue Value="Audacity File" Type="string" />
+                <RegistryValue Value="mixo File" Type="string" />
                 <RegistryValue Key="DefaultIcon" Value="$(var.DocIcon)" Type="string" />
                 <RegistryValue Key="shell\open\command" Value="&quot;$(var.ExePath)&quot; &quot;%1&quot;" Type="string" />
             </RegistryKey>
-            <RegistryValue Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\Audacity.aup4\CurVer" Value="$(var.Aup4ProgId)" Type="string" />
+            <RegistryValue Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\mixo.aup4\CurVer" Value="$(var.Aup4ProgId)" Type="string" />
 
             <RegistryKey Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\.aup4">
                 <RegistryValue Value="$(var.Aup4ProgId)" Type="string" />
-                <RegistryValue Name="Content Type" Value="application/x-audacity" Type="string" />
+                <RegistryValue Name="Content Type" Value="application/x-mixo" Type="string" />
             </RegistryKey>
 
             <!-- Add importable file types association -->
             <RegistryKey Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\$(var.MediaProgId)" ForceDeleteOnUninstall="yes">
-                <RegistryValue Value="Audacity audio file" Type="string" />
+                <RegistryValue Value="mixo audio file" Type="string" />
                 <RegistryValue Key="DefaultIcon" Value="$(var.ExeIcon)" Type="string" />
                 <RegistryValue Key="shell\open\command" Value="&quot;$(var.ExePath)&quot; &quot;%1&quot;" Type="string" />
             </RegistryKey>
 
-            <?foreach EXT in $(var.AudacitySecondaryExts)?>
+            <?foreach EXT in $(var.mixoSecondaryExts)?>
             <RegistryValue Root="$(var.RegistryRoot)" Key="SOFTWARE\Classes\.$(var.EXT)\OpenWithProgids" Name="$(var.MediaProgId)" Value="" Type="string" />
             <?endforeach?>
         </Component>

@@ -1,6 +1,6 @@
-# Building Audacity
+# Building mixo
 
-## NOTE: These instructions are work-in-progress and will be finalized closer to the release of Audacity 4.
+These instructions come from Audacity 4, which mixo is a modified version of.
 
 ## Requirements & Dependencies
 
@@ -20,14 +20,14 @@ NB: Bear in mind that, by default, only the latest version of Qt is available fo
 
 ## Setup
 
-As large parts of Audacity 4 are based on MuseScore Studio, the general setup steps from it are applicable here too:
+As large parts of the interface are based on MuseScore Studio, the general setup steps from it are applicable here too:
 
 1. [Set up a developer environment](https://github.com/musescore/MuseScore/wiki/Set-up-developer-environment)
 2. [Install Qt and Qt Creator](https://github.com/musescore/MuseScore/wiki/Install-Qt-and-Qt-Creator)
 
-### Get the Audacity source and its submodules
+### Get the source and its submodule
 
-To get the source and submodules in one command, `git clone --recurse-submodules https://github.com/audacity/audacity.git` in the folder of your choice. See the [Github help](https://docs.github.com/en/get-started/getting-started-with-git/about-remote-repositories) for more information. 
+To get the source and the submodule `muse_deps` in one command, `git clone --recurse-submodules https://github.com/gmleuning/mixo.git` in the folder of your choice. See the [Github help](https://docs.github.com/en/get-started/getting-started-with-git/about-remote-repositories) for more information. 
 
 ### Get dependencies
 
@@ -54,7 +54,7 @@ To compile, just open CMakeLists.txt with QtCreator, configure the project with 
 Standard CMake building applies: 
 
 ```
-# inside the Audacity source:
+# inside the source folder:
 cmake -S . -B build/ [options]  # configure (first build only)
 cmake --build build/            # build (every build)
 cmake --install build/          # install (every successful build)
@@ -62,7 +62,7 @@ cmake --install build/          # install (every successful build)
 
 ### With Visual Studio (Windows only)
 
-Double-click the `generate_sln.bat` script in the root of the repository. This will generate a Visual Studio solution in the `build` directory and build the `install` target. Open the generated solution (./build/audacity.sln) in Visual Studio and press F5 to run Audacity.
+Double-click the `generate_sln.bat` script in the root of the repository. This will generate a Visual Studio solution in the `build` directory and build the `install` target. Open the generated solution (./build/mixo.sln) in Visual Studio and press F5 to run mixo.
 
 ### With VSCode (Windows only)
 
@@ -82,7 +82,7 @@ You should only have to do this once.
 
 Execute Ctrl+Shift+P and choose "CMake: Configure".
 
-#### Build and run Audacity
+#### Build and run mixo
 
 Just **press F5**. It will build and install everything the first time, but afterwards it should be very fast, especially if you're using Ninja `:)`.
 

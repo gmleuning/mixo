@@ -117,7 +117,7 @@ FILES_API FilePath CacheDir();
 FILES_API FilePath ConfigDir();
 /** \brief Audacity user data directory
     *
-    * Where audacity keeps its user data squirreled away, by default ~/.local/share/audacity/
+    * Where audacity keeps its user data squirreled away, by default ~/.local/share/mixo/
     * on Unix, Application Data/Audacity on windows system */
 FILES_API FilePath DataDir();
 /** \brief Audacity user state directory

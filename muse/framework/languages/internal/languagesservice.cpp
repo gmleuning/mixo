@@ -417,6 +417,12 @@ async::Channel<bool> LanguagesService::restartRequiredToApplyLanguageChanged() c
 
 void LanguagesService::downloadServerLanguagesInfo(const QString& languageCode, std::function<void(const RetVal<QJsonObject>&)> finished)
 {
+    //! NOTE Without a server there are only the translations that came with the program
+    if (configuration()->languagesUpdateUrl().isEmpty()) {
+        finished(RetVal<QJsonObject>::make_ret(make_ret(Err::ErrorDownloadLanguage)));
+        return;
+    }
+
     auto buff = std::make_shared<QBuffer>();
     RetVal<Progress> progress = m_networkManager->get(configuration()->languagesUpdateUrl().toString(), buff);
     if (!progress.ret) {

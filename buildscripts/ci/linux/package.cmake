@@ -18,7 +18,7 @@ if (NOT BUILD_MODE)
     message(FATAL_ERROR "not set BUILD_MODE")
 endif()
 
-include(${CMAKE_CURRENT_LIST_DIR}/../common/audacity_package_name.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/../common/mixo_package_name.cmake)
 
 file (STRINGS "${BUILD_DIR}/PREFIX.txt" INSTALL_DIR)
 
@@ -36,15 +36,15 @@ set(PACKTYPE "appimage")
 # echo "PACKARCH: $PACKARCH"
 # echo "INSTALL_DIR: $INSTALL_DIR"
 
-audacity_package_name(ARTIFACT_NAME linux ${PACKARCH} AppImage)
+mixo_package_name(ARTIFACT_NAME linux ${PACKARCH} AppImage)
 
 if(PACKTYPE STREQUAL "appimage")
     # To enable automatic updates for AppImages, set UPDATE_INFORMATION according to
     # https://github.com/AppImage/AppImageSpec/blob/master/draft.md#update-information
     if (BUILD_MODE STREQUAL "stable")
-        set(ENV{UPDATE_INFORMATION} "gh-releases-zsync|audacity|audacity|latest|audacity-linux-*-${PACKARCH}.AppImage.zsync")
+        set(ENV{UPDATE_INFORMATION} "gh-releases-zsync|gmleuning|mixo|latest|mixo-linux-*-${PACKARCH}.AppImage.zsync")
     elseif (BUILD_MODE STREQUAL "testing")
-        set(ENV{UPDATE_INFORMATION} "gh-releases-zsync|audacity|audacity|latest-all|audacity-linux-*-${PACKARCH}.AppImage.zsync")
+        set(ENV{UPDATE_INFORMATION} "gh-releases-zsync|gmleuning|mixo|latest-all|mixo-linux-*-${PACKARCH}.AppImage.zsync")
     endif()
 
     set(LOCAL_ROOT_PATH "${CMAKE_CURRENT_LIST_DIR}/_deps")

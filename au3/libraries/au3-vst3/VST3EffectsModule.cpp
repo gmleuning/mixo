@@ -164,7 +164,7 @@ ComponentInterfaceSymbol VST3EffectsModule::GetSymbol() const
 
 VendorSymbol VST3EffectsModule::GetVendor() const
 {
-    return TranslatableString("vst3", "The Audacity Team");
+    return TranslatableString("vst3", "The mixo Team");
 }
 
 wxString VST3EffectsModule::GetVersion() const
@@ -174,7 +174,7 @@ wxString VST3EffectsModule::GetVersion() const
 
 TranslatableString VST3EffectsModule::GetDescription() const
 {
-    return TranslatableString("vst3", "Adds the ability to use VST3 effects in Audacity.");
+    return TranslatableString("vst3", "Adds the ability to use VST3 effects in mixo.");
 }
 
 bool VST3EffectsModule::Initialize()

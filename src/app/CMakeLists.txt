@@ -6,7 +6,7 @@
 ###########################################
 # Common
 ###########################################
-set(EXECUTABLE_NAME audacity)
+set(EXECUTABLE_NAME mixo)
 
 ###########################################
 # Platform specific
@@ -14,7 +14,7 @@ set(EXECUTABLE_NAME audacity)
 include(GetPlatformInfo)
 
 if (OS_IS_WIN)
-    set(APP_OUTPUT_NAME ${MUSE_APP_NAME}${MUSE_APP_VERSION_MAJOR})
+    set(APP_OUTPUT_NAME ${MUSE_APP_NAME})
 
     include(GetCompilerInfo)
 
@@ -61,7 +61,7 @@ elseif(OS_IS_LIN)
     endif(BUILD_SHARED_LIBS)
 
 elseif(OS_IS_MAC)
-    set(EXECUTABLE_NAME audacity MACOSX_BUNDLE)
+    set(EXECUTABLE_NAME mixo MACOSX_BUNDLE)
     set(MACOSX_BUNDLE_GUI_IDENTIFIER ${MUSE_APP_GUI_IDENTIFIER})
     set(MACOSX_BUNDLE_BUNDLE_NAME ${MUSE_APP_TITLE})
     set(MACOSX_BUNDLE_LONG_VERSION_STRING ${MUSE_APP_VERSION})
@@ -213,7 +213,7 @@ qt_add_executable(${EXECUTABLE_NAME}
 # Includes
 ###########################################
 
-target_include_directories(audacity PRIVATE
+target_include_directories(mixo PRIVATE
     ${PROJECT_BINARY_DIR}
     ${CMAKE_CURRENT_BINARY_DIR}
 
@@ -243,8 +243,8 @@ endif()
 if (MUSE_ENABLE_UNIT_TESTS_CODE_COVERAGE)
     set(COVERAGE_FLAGS -fprofile-arcs -ftest-coverage --coverage)
     set(COVERAGE_LINK_FLAGS --coverage)
-    target_compile_options(audacity PRIVATE ${COVERAGE_FLAGS})
-    target_link_options(audacity PRIVATE ${COVERAGE_LINK_FLAGS})
+    target_compile_options(mixo PRIVATE ${COVERAGE_FLAGS})
+    target_link_options(mixo PRIVATE ${COVERAGE_LINK_FLAGS})
 endif()
 
 if (OS_IS_MAC)
@@ -265,13 +265,13 @@ if (OS_IS_MAC)
     endforeach()
 
     include(${PROJECT_SOURCE_DIR}/share/icons/SetupIconComposerIcon.cmake)
-    target_setup_iconcomposer_icon(audacity "${PROJECT_SOURCE_DIR}/share/icons/AppIcon/AppIcon.icon")
+    target_setup_iconcomposer_icon(mixo "${PROJECT_SOURCE_DIR}/share/icons/AppIcon/AppIcon.icon")
 
-    set_target_properties(audacity
+    set_target_properties(mixo
         PROPERTIES MACOSX_BUNDLE_INFO_PLIST ${PROJECT_SOURCE_DIR}/buildscripts/packaging/MacOS/MacOSXBundleInfo.plist.in
         XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER ${MACOSX_BUNDLE_GUI_IDENTIFIER}
     )
-    target_link_libraries(audacity PRIVATE "-framework Cocoa")
+    target_link_libraries(mixo PRIVATE "-framework Cocoa")
 
     set_source_files_properties(
         internal/platform/macos/backgroundprocess.mm
@@ -281,16 +281,16 @@ if (OS_IS_MAC)
     )
 
     if (TARGET museupdater)
-        set_property(TARGET audacity APPEND PROPERTY LINK_DEPENDS "$<TARGET_FILE:museupdater>")
-        add_custom_command(TARGET audacity POST_BUILD
-            COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:museupdater>" "$<TARGET_FILE_DIR:audacity>/museupdater"
-            COMMAND codesign --force --sign - "$<TARGET_FILE_DIR:audacity>/museupdater"
+        set_property(TARGET mixo APPEND PROPERTY LINK_DEPENDS "$<TARGET_FILE:museupdater>")
+        add_custom_command(TARGET mixo POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:museupdater>" "$<TARGET_FILE_DIR:mixo>/museupdater"
+            COMMAND codesign --force --sign - "$<TARGET_FILE_DIR:mixo>/museupdater"
             VERBATIM
         )
     endif()
 
-    add_custom_command(TARGET audacity POST_BUILD
-        COMMAND codesign --force --sign - "$<TARGET_BUNDLE_DIR:audacity>"
+    add_custom_command(TARGET mixo POST_BUILD
+        COMMAND codesign --force --sign - "$<TARGET_BUNDLE_DIR:mixo>"
         VERBATIM
     )
 endif (OS_IS_MAC)
@@ -320,7 +320,7 @@ endif(CC_IS_MSVC)
 ###########################################
 # Link
 ##########################################
-target_link_libraries(audacity
+target_link_libraries(mixo
         PRIVATE
         ${LINK_LIB}
         ${COVERAGE_LINK_FLAGS}
@@ -331,10 +331,10 @@ target_link_libraries(audacity
 ###########################################
 
 if (AU_MODULE_EFFECTS_NYQUIST)
-    add_dependencies(audacity nyquist-runtime nyquist-plug-ins)
+    add_dependencies(mixo nyquist-runtime nyquist-plug-ins)
 endif()
 
-add_dependencies(audacity builtin-workspaces)
+add_dependencies(mixo builtin-workspaces)
 
 ###########################################
 # INSTALL
@@ -363,7 +363,7 @@ if (OS_IS_WIN)
 
     # Install Qt
     qt_generate_deploy_qml_app_script(
-        TARGET audacity
+        TARGET mixo
         OUTPUT_SCRIPT deploy_script
         NO_UNSUPPORTED_PLATFORM_ERROR
         NO_TRANSLATIONS
@@ -376,7 +376,7 @@ if (OS_IS_WIN)
     )
 
     add_custom_command(
-        TARGET audacity PRE_LINK
+        TARGET mixo PRE_LINK
         COMMAND ${CMAKE_COMMAND} -DSCRIPT_PATH=${deploy_script} -P ${CMAKE_CURRENT_SOURCE_DIR}/add_NO_OVERWRITE_option.cmake
         COMMENT "Injecting NO_OVERWRITE into Qt deploy script"
     )
@@ -420,16 +420,16 @@ elseif(OS_IS_FBSD)
 ###########################################
 elseif(OS_IS_MAC)
 
-    install(TARGETS audacity BUNDLE DESTINATION ${CMAKE_INSTALL_PREFIX})
+    install(TARGETS mixo BUNDLE DESTINATION ${CMAKE_INSTALL_PREFIX})
 
     if(MUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT)
         install(PROGRAMS "${MUSE_MODULE_DIAGNOSTICS_CRASHPAD_HANDLER_PATH}"
-            DESTINATION audacity.app/Contents/MacOS
+            DESTINATION mixo.app/Contents/MacOS
         )
     endif()
 
     qt_generate_deploy_qml_app_script(
-        TARGET audacity
+        TARGET mixo
         OUTPUT_SCRIPT deploy_script
         NO_TRANSLATIONS
         EXCLUDE_PLUGIN_TYPES qmltooling sqldrivers styles

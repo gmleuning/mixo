@@ -285,7 +285,7 @@ FilePath GetXDGTargetDir(DirTarget target)
 #ifdef AUDACITY_NAME
     newDir = newDir + wxT("/" AUDACITY_NAME);
 #else
-    newDir = newDir + wxT("/audacity4");
+    newDir = newDir + wxT("/mixo");
 #endif
 
     return newDir;
@@ -347,7 +347,7 @@ FilePath FileNames::HtmlHelpDir()
     //for mac this puts us within the .app: Audacity.app/Contents/SharedSupport/
     return wxFileName(exePath.GetPath() + wxT("/help/manual"), wxEmptyString).GetFullPath();
 #else
-    //linux goes into /*prefix*/share/audacity/
+    //linux goes into /*prefix*/share/mixo/
     //windows (probably) goes into the dir containing the .exe
     wxString dataDir
         =FileNames::LowerCaseAppNameInPath(PlatformCompatibility::GetDataDir());
@@ -413,7 +413,7 @@ FilePath FileNames::BaseDir()
     // the "Debug" directory in debug builds.
     baseDir = PlatformCompatibility::GetExecutablePath();
 #else
-    // Linux goes into /*prefix*/share/audacity/
+    // Linux goes into /*prefix*/share/mixo/
     baseDir = FileNames::LowerCaseAppNameInPath(PlatformCompatibility::GetPluginsDir());
 #endif
 

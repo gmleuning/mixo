@@ -79,7 +79,7 @@ void FileNames::InitializePathList()
     std::string installPrefix;
     const std::string portablePrefix = PC::GetParentDir(binDir);
 
-    if (PC::DirectoryExists(portablePrefix + "/share/audacity")) {
+    if (PC::DirectoryExists(portablePrefix + "/share/mixo")) {
         installPrefix = portablePrefix;
     } else {
 #ifdef INSTALL_PREFIX
@@ -97,12 +97,12 @@ void FileNames::InitializePathList()
 
     // Executable directory and lib paths
     addUniquePath(searchPaths, binDir);
-    addUniquePath(searchPaths, binDir + "/lib/audacity");
+    addUniquePath(searchPaths, binDir + "/lib/mixo");
 
     // Parent lib directories (standard Unix layout: bin/../lib)
     std::string binParent = PC::GetParentDir(binDir);
     if (!binParent.empty()) {
-        addUniquePath(searchPaths, binParent + "/lib/audacity");
+        addUniquePath(searchPaths, binParent + "/lib/mixo");
         addUniquePath(searchPaths, binParent + "/lib");
     }
 
@@ -114,10 +114,10 @@ void FileNames::InitializePathList()
 
     // User and system data directories
     addUniquePath(searchPaths, userAppData);
-    addUniquePath(searchPaths, home + "/.audacity-files");
+    addUniquePath(searchPaths, home + "/.mixo-files");
     addUniquePath(searchPaths, FileNames::ModulesDir().ToStdString());
-    addUniquePath(searchPaths, installPrefix + "/share/audacity");
-    addUniquePath(searchPaths, installPrefix + "/share/doc/audacity");
+    addUniquePath(searchPaths, installPrefix + "/share/mixo");
+    addUniquePath(searchPaths, installPrefix + "/share/doc/mixo");
     addUniquePath(searchPaths, installPrefix + "/share/locale");
     addUniquePath(searchPaths, "./locale");
 
@@ -127,7 +127,7 @@ void FileNames::InitializePathList()
         tmpDir = "/var/tmp";
     }
     TempDirectory::SetDefaultTempDir(
-        wxString::FromUTF8((tmpDir + "/audacity-" + PC::GetUserId()).c_str()));
+        wxString::FromUTF8((tmpDir + "/mixo-" + PC::GetUserId()).c_str()));
 
 #elif defined(_WIN32)
     // Windows: executable directory and Languages subdirectory
@@ -146,7 +146,7 @@ void FileNames::InitializePathList()
 
     // Set up temp directory in Application Support (persists across reboots)
     TempDirectory::SetDefaultTempDir(
-        wxString::FromUTF8((home + "/Library/Application Support/audacity/SessionData").c_str()));
+        wxString::FromUTF8((home + "/Library/Application Support/mixo/SessionData").c_str()));
 
 #endif
 

@@ -92,7 +92,7 @@ ComponentInterfaceSymbol LV2EffectsModule::GetSymbol() const
 
 VendorSymbol LV2EffectsModule::GetVendor() const
 {
-    return XO("The Audacity Team");
+    return XO("The mixo Team");
 }
 
 wxString LV2EffectsModule::GetVersion() const
@@ -103,7 +103,7 @@ wxString LV2EffectsModule::GetVersion() const
 
 ::TranslatableString LV2EffectsModule::GetDescription() const
 {
-    return XO("Provides LV2 Effects support to Audacity");
+    return XO("Provides LV2 Effects support to mixo");
 }
 
 // ============================================================================

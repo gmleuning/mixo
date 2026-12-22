@@ -7,10 +7,10 @@ endif()
 include(InstallRequiredSystemLibraries)
 
 set(CPACK_PACKAGE_NAME ${MUSE_APP_NAME})
-set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Audacity is a digital audio editor")
-set(CPACK_PACKAGE_VENDOR "Audacity")
-set(CPACK_PACKAGE_CONTACT "https://audacityteam.org")
-set(CPACK_PACKAGE_HOMEPAGE_URL "https://audacityteam.org")
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "mixo is a digital audio editor")
+set(CPACK_PACKAGE_VENDOR "mixo")
+set(CPACK_PACKAGE_CONTACT "https://github.com/gmleuning/mixo")
+set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/gmleuning/mixo")
 
 set(CPACK_PACKAGE_VERSION_MAJOR "${MUSE_APP_VERSION_MAJOR}")
 set(CPACK_PACKAGE_VERSION_MINOR "${MUSE_APP_VERSION_MINOR}")
@@ -41,7 +41,7 @@ endif(MUSE_APP_UNSTABLE)
 set(CPACK_PACKAGE_FILE_NAME "${MUSE_APP_NAME}-${MUSE_APP_VERSION}${git_date_string}")
 set(CPACK_PACKAGE_INSTALL_DIRECTORY ${MUSE_APP_NAME_VERSION})
 
-set(MUSE_EXECUTABLE_NAME ${MUSE_APP_NAME}${MUSE_APP_VERSION_MAJOR})
+set(MUSE_EXECUTABLE_NAME ${MUSE_APP_NAME})
 
 # Wix-specific options
 set(CPACK_GENERATOR "WIX")
@@ -85,7 +85,7 @@ if (MUSE_APP_IS_PRERELEASE)
     list(APPEND CPACK_WIX_CANDLE_EXTRA_FLAGS "-dMUSE_APP_IS_PRERELEASE=ON")
 endif()
 
-message(STATUS "========== Audacity Packaging Variables ==========")
+message(STATUS "========== mixo Packaging Variables ==========")
   message(STATUS "MUSE_APP_TITLE='${MUSE_APP_TITLE}'")
   message(STATUS "MUSE_APP_TITLE_VERSION='${MUSE_APP_TITLE_VERSION}'")
   message(STATUS "MUSE_APP_RELEASE_CHANNEL='${MUSE_APP_RELEASE_CHANNEL}'")
