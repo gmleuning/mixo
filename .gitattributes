@@ -12,3 +12,7 @@
 *.ttl text=auto
 *.aps text=auto
 *.trig text=auto
+
+# Fonts are binary, never line-ending converted
+*.ttf binary
+*.otf binary

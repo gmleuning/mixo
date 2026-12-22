@@ -37,16 +37,6 @@ on:
         type: string
         required: false
         default: ''
-      framework_repo:
-        description: 'owner/repo to source muse_framework from (default: pinned submodule)'
-        type: string
-        required: false
-        default: ''
-      framework_ref:
-        description: 'Ref to check out into the muse_framework submodule (default: pinned SHA)'
-        type: string
-        required: false
-        default: ''
       sentry_project:
         description: 'Upload symbols and dumps to Sentry (choose a project): au4(default for stable build), au4-sandbox'
         type: string
@@ -84,15 +74,6 @@ jobs:
       with:
         repository: ${{ inputs.app_repo || github.repository }}
         ref: ${{ inputs.app_ref || github.ref }}
-        submodules: recursive
-
-    - name: Override muse_framework
-      if: inputs.framework_ref != '' || github.event_name == 'schedule'
-      uses: actions/checkout@v7
-      with:
-        repository: ${{ inputs.framework_repo || 'musescore/muse_framework' }}
-        ref: ${{ inputs.framework_ref || 'main' }}
-        path: muse
         submodules: recursive
 
     - name: "Configure workflow"
