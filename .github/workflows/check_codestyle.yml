@@ -1,11 +1,10 @@
-name: '[AU4] Check: Codestyle'
+name: 'Check: Code style'
 
 on:
-  pull_request:
   workflow_dispatch:
 
 jobs:
-  au4_codestyle:
+  codestyle:
     runs-on: ubuntu-latest
     steps:
     - name: Clone repository

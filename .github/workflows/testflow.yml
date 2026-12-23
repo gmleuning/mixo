@@ -1,4 +1,4 @@
-name: '[AU4] Test: Testflow'
+name: 'Test: Testflow'
 
 on:
   workflow_call:
@@ -22,7 +22,7 @@ on:
   workflow_dispatch:
     inputs:
       reuse_run_id:
-        description: 'Workflow run ID of an `[AU4] Build: Linux` run to take the AppImage artifact from'
+        description: 'Workflow run ID of an `Build: Linux` run to take the AppImage artifact from'
         required: true
 
 env:
@@ -98,7 +98,7 @@ jobs:
       if: matrix.status != 'DISABLED'
       uses: actions/download-artifact@v8
       with:
-        pattern: AU4_*_Lin_x86_64_*
+        pattern: mixo_*_Lin_x86_64_*
         merge-multiple: true
         path: ./build.artifacts
         run-id: ${{ inputs.reuse_run_id || github.run_id }}

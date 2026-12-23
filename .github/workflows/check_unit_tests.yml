@@ -1,7 +1,6 @@
-name: '[AU4] Check: Unit Tests (utest)'
+name: 'Check: Unit tests'
 
 on:
-  pull_request:
   workflow_dispatch:
     inputs:
       code_coverage:
@@ -9,14 +8,6 @@ on:
         type: boolean
         required: false
         default: false
-      publish_coverage_report:
-        description: 'Publish code coverage badge to S3 (main repository only)'
-        type: boolean
-        required: false
-        default: false
-  schedule:
-    - cron: "0 3 * * 4" # Every Thursday night at 03:00 for master branch
-
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -87,7 +78,7 @@ jobs:
 
         ENABLE_CODE_COVERAGE='false'
 
-        if [[ "$GITHUB_EVENT_NAME" == "schedule" || "$CODE_COVERAGE" == "true" ]]; then
+        if [[ "$CODE_COVERAGE" == "true" ]]; then
           ENABLE_CODE_COVERAGE='true'
         else
           ENABLE_CODE_COVERAGE='false'
@@ -110,13 +101,13 @@ jobs:
         ASAN_OPTIONS: "detect_leaks=0"
 
     - name: Code coverage
-      if: github.event_name == 'schedule' || inputs.code_coverage == true
+      if: inputs.code_coverage == true
       run: |
         # Writes filtered_coverage.info, coverage_badge.svg, coverage_report/ and exports COVERAGE, FUNCTIONS_COVERAGE
         cmake -P ./muse/buildscripts/ci/codecoverage/make_code_coverage.cmake --build_dir build.debug
 
     - name: Upload coverage report
-      if: github.event_name == 'schedule' || inputs.code_coverage == true
+      if: inputs.code_coverage == true
       uses: actions/upload-artifact@v7
       with:
         name: code_coverage_report
@@ -124,18 +115,6 @@ jobs:
           filtered_coverage.info
           coverage_badge.svg
           coverage_report/
-
-    - name: Push to S3
-      if: github.repository == 'audacity/audacity' && ( github.event_name == 'schedule' || ( inputs.code_coverage && inputs.publish_coverage_report ) )
-      run: |
-        S3_URL='s3://extensions.musescore.org/test/code_coverage/au_coverage_badge.svg'
-
-        bash ./muse/buildscripts/ci/tools/s3_push_file.sh \
-          --s3_key '${{ secrets.S3_KEY }}' \
-          --s3_secret '${{ secrets.S3_SECRET }}' \
-          --s3_url "${S3_URL}" \
-          --file_path "coverage_badge.svg" \
-          --cache_control "max-age=300"
 
     - name: Prepare ccache files for saving
       id: prepare-save-ccache
