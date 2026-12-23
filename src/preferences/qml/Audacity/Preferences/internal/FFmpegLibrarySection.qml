@@ -24,8 +24,15 @@ BaseSection {
         spacing: 12
 
         StyledTextLabel {
-            //: %1 is the version, as in "Version: 7.1"
-            text: qsTrc("preferences", "Version: %1").arg(ffmpegPrefModel.ffmpegVersion)
+            text: {
+                if (ffmpegPrefModel.isBuiltInFFmpegInUse) {
+                    //: %1 is the version, as in "Built in, version: 7.1"
+                    return qsTrc("preferences", "Built in, version: %1").arg(ffmpegPrefModel.ffmpegVersion)
+                }
+
+                //: %1 is the version, as in "Version: 7.1"
+                return qsTrc("preferences", "Version: %1").arg(ffmpegPrefModel.ffmpegVersion)
+            }
             visible: ffmpegPrefModel.ffmpegVersion !== ""
         }
 
@@ -57,6 +64,8 @@ BaseSection {
 
                 text: qsTrc("export", "Download FFmpeg")
 
+                visible: !ffmpegPrefModel.hasBuiltInFFmpeg
+
                 navigation.panel: root.navigation
                 navigation.order: 1
 
@@ -66,12 +75,29 @@ BaseSection {
             }
 
             FlatButton {
+                id: builtInBtn
+
+                width: 200
+
+                text: qsTrc("preferences", "Use built-in FFmpeg")
+
+                visible: ffmpegPrefModel.hasBuiltInFFmpeg && !ffmpegPrefModel.isBuiltInFFmpegInUse
+
+                navigation.panel: root.navigation
+                navigation.order: downloadBtn.navigation.order + 1
+
+                onClicked: {
+                    ffmpegPrefModel.useBuiltInFFmpeg()
+                }
+            }
+
+            FlatButton {
                 width: 248
 
                 text: qsTrc("export", "Locate existing installation")
 
                 navigation.panel: root.navigation
-                navigation.order: downloadBtn.navigation.order + 1
+                navigation.order: builtInBtn.navigation.order + 1
 
                 onClicked: {
                     ffmpegPrefModel.locateFFmpegLibrary()

@@ -27,6 +27,8 @@ public:
     std::string ffmpegVersion() const override;
     std::string ffmpegLibraryPath() const override;
     bool setFFmpegLibraryPath(const muse::io::path_t& path) override;
+    bool hasBuiltInFFmpeg() const override;
+    bool isBuiltInFFmpegInUse() const override;
 
 private:
     std::unique_ptr<ExportFFmpegOptions> m_options;

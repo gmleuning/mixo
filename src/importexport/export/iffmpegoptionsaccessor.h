@@ -27,6 +27,11 @@ public:
 
     virtual std::string ffmpegVersion() const = 0;
     virtual std::string ffmpegLibraryPath() const = 0;
+    //! An empty path stands for no choice of the user
     virtual bool setFFmpegLibraryPath(const muse::io::path_t& path) = 0;
+
+    //! Whether an FFmpeg came with the program, and whether that is the one in use
+    virtual bool hasBuiltInFFmpeg() const = 0;
+    virtual bool isBuiltInFFmpegInUse() const = 0;
 };
 }

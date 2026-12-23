@@ -65,7 +65,42 @@ env:
   CI_DIR: buildscripts/ci
 
 jobs:
+  # The FFmpeg that is shipped with the program: audio only, under the LGPL
+  ffmpeg:
+    strategy:
+      matrix:
+        arch: [x86_64, aarch64]
+    runs-on: ubuntu-latest
+    steps:
+    - name: Clone repository
+      uses: actions/checkout@v7
+      with:
+        repository: ${{ inputs.app_repo || github.repository }}
+        ref: ${{ inputs.app_ref || github.ref }}
+        sparse-checkout: buildscripts/ffmpeg
+
+    - name: Build FFmpeg
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y nasm
+        python3 -m venv venv
+        venv/bin/pip install -r buildscripts/ffmpeg/requirements.txt
+        PYTHON=$PWD/venv/bin/python buildscripts/ffmpeg/build.sh windows-${{ matrix.arch }} out
+        mkdir -p artifact/ffmpeg artifact/source
+        cp out/bin/*.dll out/COPYING.LGPLv2.1 out/FFMPEG-README.txt artifact/ffmpeg/
+        cp ffmpeg-*.tar.xz artifact/source/
+        ls -l artifact/*
+
+    - name: Upload FFmpeg
+      uses: actions/upload-artifact@v7
+      with:
+        name: ffmpeg-windows-${{ matrix.arch }}
+        path: artifact
+        retention-days: 1
+
   au4_build_windows:
+    needs: ffmpeg
     strategy:
       fail-fast: false
       matrix:
@@ -244,6 +279,45 @@ jobs:
     - name: Show ccache stats
       run: |
         ccache -sv
+
+    - name: Download FFmpeg
+      if: env.DO_BUILD == 'true'
+      uses: actions/download-artifact@v8
+      with:
+        name: ffmpeg-windows-${{ matrix.arch }}
+        path: ./build.ffmpeg
+
+    # The license asks for the source next to the program, so it goes into the same download
+    - name: Add FFmpeg
+      if: env.DO_BUILD == 'true'
+      shell: bash
+      run: |
+        cp -r build.ffmpeg/ffmpeg build.install/bin/
+        mkdir -p build.artifacts
+        cp build.ffmpeg/source/*.tar.xz build.artifacts/
+
+    - name: Check that FFmpeg loads
+      if: env.DO_BUILD == 'true'
+      shell: pwsh
+      run: |
+        $arch = [Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture
+        if ("$arch" -ne @{ x86_64 = 'X64'; aarch64 = 'Arm64' }['${{ matrix.arch }}']) {
+          Write-Output "::warning::FFmpeg not checked: this is a process for $arch"
+          exit 0
+        }
+        $dir = (Resolve-Path build.install/bin/ffmpeg).Path
+        $env:PATH = "$dir;$env:PATH"
+        Add-Type -Namespace FFmpeg -Name Lib -MemberDefinition @"
+        [DllImport("avformat-62.dll")] public static extern uint avformat_version();
+        [DllImport("avcodec-62.dll")] public static extern System.IntPtr avcodec_find_decoder_by_name(string name);
+        [DllImport("avcodec-62.dll")] public static extern System.IntPtr avcodec_find_encoder_by_name(string name);
+        "@
+        "avformat $([FFmpeg.Lib]::avformat_version() -shr 16) in a process for $arch"
+        foreach ($name in 'aac', 'alac', 'wmav2', 'ac3') {
+          if ([FFmpeg.Lib]::avcodec_find_decoder_by_name($name) -eq 0 -or [FFmpeg.Lib]::avcodec_find_encoder_by_name($name) -eq 0) {
+            throw "FFmpeg lacks $name"
+          }
+        }
 
     - name: Upload build for self-test
       if: env.DO_BUILD == 'true'

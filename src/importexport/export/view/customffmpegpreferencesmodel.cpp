@@ -147,6 +147,24 @@ void CustomFFmpegPreferencesModel::setFFmpegLibraryPath(const QString& path)
                         muse::trc("preferences", "Please restart the application for the changes to take effect."));
 }
 
+bool CustomFFmpegPreferencesModel::hasBuiltInFFmpeg() const
+{
+    return ffmpegOptionsAccessor()->hasBuiltInFFmpeg();
+}
+
+bool CustomFFmpegPreferencesModel::isBuiltInFFmpegInUse() const
+{
+    return ffmpegOptionsAccessor()->isBuiltInFFmpegInUse();
+}
+
+void CustomFFmpegPreferencesModel::useBuiltInFFmpeg()
+{
+    ffmpegOptionsAccessor()->setFFmpegLibraryPath({});
+
+    interactive()->info(muse::trc("preferences", "Success"),
+                        muse::trc("preferences", "Please restart the application for the changes to take effect."));
+}
+
 void CustomFFmpegPreferencesModel::locateFFmpegLibrary()
 {
     QString libraryPath = ffmpegLibraryPath();

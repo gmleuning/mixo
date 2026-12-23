@@ -13,6 +13,7 @@
 #include <wx/string.h>
 #include <wx/dir.h>
 #include <wx/dynlib.h>
+#include <wx/filename.h>
 #include <wx/log.h>
 #include <wx/utils.h>
 
@@ -29,6 +30,7 @@
 
 #include "au3-preferences/Prefs.h"
 #include "au3-files/FileNames.h"
+#include "au3-files/PlatformCompatibility.h"
 
 #include "impl/avutil/AVUtilFunctionsLoader.h"
 #include "impl/avcodec/AVCodecFunctionsLoader.h"
@@ -81,13 +83,13 @@ struct EnvSetter final
     static const wxString VariableName;
     static const wxString Separator;
 
-    explicit EnvSetter(bool fromUserPathOnly)
+    explicit EnvSetter(const std::vector<wxString>& paths)
     {
         ValueExisted = wxGetEnv(VariableName, &OldValue);
 
         wxString value;
 
-        for (const wxString& path : FFmpegFunctions::GetSearchPaths(fromUserPathOnly)) {
+        for (const wxString& path : paths) {
             if (!value.empty()) {
                 value += Separator;
             }
@@ -138,6 +140,14 @@ std::vector<wxString> BuildAVFormatPaths(int version)
     };
 }
 
+//! A step of the search for the libraries
+struct FFmpegLocation
+{
+    std::vector<wxString> paths;
+    //! When false, the places in which the system looks for libraries count as well
+    bool onlyThesePaths = false;
+};
+
 struct FFmpegFunctions::Private final
 {
     std::shared_ptr<wxDynamicLibrary> AVFormatLibrary;
@@ -150,7 +160,7 @@ struct FFmpegFunctions::Private final
     AVCodecFactories CodecFactories;
     AVUtilFactories UtilFactories;
 
-    std::shared_ptr<wxDynamicLibrary> LibraryWithSymbol(const char* symbol, bool fromUserPathOnly) const
+    std::shared_ptr<wxDynamicLibrary> LibraryWithSymbol(const char* symbol, const FFmpegLocation& location) const
     {
         if (AVFormatLibrary->HasSymbol(symbol)) {
             return AVFormatLibrary;
@@ -168,23 +178,38 @@ struct FFmpegFunctions::Private final
             return nullptr;
         }
 
-        return LoadLibrary(wxFileNameFromPath(path), fromUserPathOnly);
+        // The library is in the process already: ask for that very file, so that
+        // another one with the same name does not get in between
+        if (wxFileExists(path)) {
+            auto library = std::make_shared<wxDynamicLibrary>(path);
+
+            if (library->IsLoaded()) {
+                return library;
+            }
+        }
+
+        return LoadLibrary(wxFileNameFromPath(path), location);
     }
 
-    bool Load(FFmpegFunctions& functions, const wxString& path, bool fromUserPathOnly)
+    bool Load(FFmpegFunctions& functions, const wxString& path, const FFmpegLocation& location)
     {
+        // Let go of what an earlier attempt has loaded, LibraryWithSymbol would find it
+        AVUtilLibrary.reset();
+        AVCodecLibrary.reset();
+        AVFormatLibrary.reset();
+
         // We start by loading AVFormat
-        AVFormatLibrary = LoadLibrary(path, fromUserPathOnly);
+        AVFormatLibrary = LoadLibrary(path, location);
 
         if (AVFormatLibrary == nullptr) {
             return false;
         }
 
-        if ((AVCodecLibrary = LibraryWithSymbol("avcodec_version", fromUserPathOnly)) == nullptr) {
+        if ((AVCodecLibrary = LibraryWithSymbol("avcodec_version", location)) == nullptr) {
             return false;
         }
 
-        if ((AVUtilLibrary = LibraryWithSymbol("avutil_version", fromUserPathOnly)) == nullptr) {
+        if ((AVUtilLibrary = LibraryWithSymbol("avutil_version", location)) == nullptr) {
             return false;
         }
 
@@ -237,25 +262,34 @@ struct FFmpegFunctions::Private final
         return true;
     }
 
-    std::shared_ptr<wxDynamicLibrary> LoadLibrary(const wxString& libraryName, bool fromUserPathOnly) const
+    std::shared_ptr<wxDynamicLibrary> LoadLibrary(const wxString& libraryName, const FFmpegLocation& location) const
     {
+        bool lookInPaths = location.onlyThesePaths;
 #if defined(__WXMAC__)
         // On macOS dyld reads environment only when application starts.
         // Let's emulate the process manually
-        for (const wxString& path : FFmpegFunctions::GetSearchPaths(fromUserPathOnly)) {
-            const wxString fullName = wxFileName(path, libraryName).GetFullPath();
+        lookInPaths = true;
+#endif
+        if (lookInPaths) {
+            for (const wxString& path : location.paths) {
+                const wxString fullName = wxFileName(path, libraryName).GetFullPath();
 
-            if (!wxFileExists(fullName)) {
-                continue;
-            }
+                if (!wxFileExists(fullName)) {
+                    continue;
+                }
 
-            auto library = std::make_shared<wxDynamicLibrary>(fullName);
+                auto library = std::make_shared<wxDynamicLibrary>(fullName);
 
-            if (library->IsLoaded()) {
-                return library;
+                if (library->IsLoaded()) {
+                    return library;
+                }
             }
         }
-#endif
+
+        if (location.onlyThesePaths) {
+            return {};
+        }
+
         auto library = std::make_shared<wxDynamicLibrary>(libraryName);
 
         if (library->IsLoaded()) {
@@ -291,15 +325,38 @@ std::shared_ptr<FFmpegFunctions> FFmpegFunctions::Load(bool fromUserPathOnly)
     const auto supportedVersions
         =FFmpegAPIResolver::Get().GetSuportedAVFormatVersions();
 
+    // The newest version comes first within a step. So these are separate steps: an older
+    // FFmpeg that the user has chosen goes before the built-in one, which goes before any other.
+    std::vector<FFmpegLocation> locations;
+
+    if (!fromUserPathOnly) {
+        const std::vector<wxString> userPaths = GetSearchPaths(true);
+
+        if (!userPaths.empty()) {
+            locations.push_back({ userPaths, true });
+        }
+
+        const wxString builtInPath = GetBuiltInPath();
+
+        if (!builtInPath.empty()) {
+            locations.push_back({ { builtInPath }, true });
+        }
+    }
+
+    locations.push_back({ GetSearchPaths(fromUserPathOnly), false });
+
+    for (const FFmpegLocation& location : locations) {
 #if !defined(__WXMAC__)
-    EnvSetter envSetter(fromUserPathOnly);
+        // On Windows this is also how the libraries find each other
+        EnvSetter envSetter(location.paths);
 #endif
 
-    for (int version : supportedVersions) {
-        for (const wxString& path : BuildAVFormatPaths(version)) {
-            if (ffmpeg->mPrivate->Load(*ffmpeg, path, fromUserPathOnly)) {
-                weakFunctions = ffmpeg;
-                return ffmpeg;
+        for (int version : supportedVersions) {
+            for (const wxString& path : BuildAVFormatPaths(version)) {
+                if (ffmpeg->mPrivate->Load(*ffmpeg, path, location)) {
+                    weakFunctions = ffmpeg;
+                    return ffmpeg;
+                }
             }
         }
     }
@@ -383,6 +440,23 @@ std::vector<wxString> FFmpegFunctions::GetSearchPaths(bool fromUserPathOnly)
 #endif
 
     return paths;
+}
+
+wxString FFmpegFunctions::GetBuiltInPath()
+{
+    // wxFileName turns the slashes of Qt into the separators of the system
+    wxFileName dir = wxFileName::DirName(wxString::FromUTF8(PlatformCompatibility::GetExecutableDir()));
+    dir.AppendDir(wxT("ffmpeg"));
+
+    return dir.DirExists() ? dir.GetPath() : wxString {};
+}
+
+bool FFmpegFunctions::IsBuiltIn() const
+{
+    const wxString builtInPath = GetBuiltInPath();
+
+    return !builtInPath.empty()
+           && wxFileName::DirName(wxPathOnly(GetLoadedAVFormatPath())).SameAs(wxFileName::DirName(builtInPath));
 }
 
 wxString FFmpegFunctions::GetLoadedAVFormatPath() const

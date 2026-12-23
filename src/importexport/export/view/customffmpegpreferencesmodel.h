@@ -28,6 +28,8 @@ class CustomFFmpegPreferencesModel : public QObject, public muse::async::Asyncab
 
     Q_PROPERTY(QString ffmpegVersion READ ffmpegVersion NOTIFY ffmpegVersionChanged)
     Q_PROPERTY(QString ffmpegLibraryPath READ ffmpegLibraryPath NOTIFY ffmpegLibraryPathChanged)
+    Q_PROPERTY(bool hasBuiltInFFmpeg READ hasBuiltInFFmpeg CONSTANT)
+    Q_PROPERTY(bool isBuiltInFFmpegInUse READ isBuiltInFFmpegInUse NOTIFY ffmpegLibraryPathChanged)
 
     // formats
     Q_PROPERTY(int ffmpegFormatIndex READ ffmpegFormatIndex NOTIFY ffmpegFormatIndexChanged)
@@ -75,6 +77,9 @@ public:
     QString ffmpegVersion() const;
     QString ffmpegLibraryPath() const;
     Q_INVOKABLE void setFFmpegLibraryPath(const QString& path);
+    bool hasBuiltInFFmpeg() const;
+    bool isBuiltInFFmpegInUse() const;
+    Q_INVOKABLE void useBuiltInFFmpeg();
     Q_INVOKABLE void locateFFmpegLibrary();
     QString avformatString() const;
 
