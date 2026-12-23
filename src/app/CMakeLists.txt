@@ -153,7 +153,6 @@ add_to_link_if_exists(effects_vst)
 add_to_link_if_exists(exporter)
 add_to_link_if_exists(iex_labels)
 add_to_link_if_exists(importer)
-add_to_link_if_exists(musehub)
 add_to_link_if_exists(macromanager)
 add_to_link_if_exists(playback)
 add_to_link_if_exists(preferences)
@@ -386,14 +385,6 @@ if (OS_IS_WIN)
     install(SCRIPT
         "${PROJECT_SOURCE_DIR}/buildscripts/packaging/prune_qt_runtime.cmake"
     )
-
-    if (WIN_PORTABLE)
-        # deploy the files and directory structure needed for the PortableApps.com format
-        install(DIRECTORY ${PROJECT_SOURCE_DIR}/build/PortableApps/App DESTINATION ${CMAKE_INSTALL_PREFIX}/../..)
-        install(DIRECTORY ${PROJECT_SOURCE_DIR}/build/PortableApps/Other DESTINATION ${CMAKE_INSTALL_PREFIX}/../..)
-        install(FILES ${PROJECT_SOURCE_DIR}/build/PortableApps/help.html DESTINATION ${CMAKE_INSTALL_PREFIX}/../..)
-        configure_file(${PROJECT_SOURCE_DIR}/build/PortableApps/appinfo.ini.in     ${CMAKE_INSTALL_PREFIX}/../../App/AppInfo/appinfo.ini   @ONLY)
-    endif (WIN_PORTABLE)
 
     if (MSVC)
         set_target_properties(${EXECUTABLE_NAME} PROPERTIES

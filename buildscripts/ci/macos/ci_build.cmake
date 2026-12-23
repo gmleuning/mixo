@@ -9,8 +9,6 @@ set(ROOT_DIR ${CMAKE_CURRENT_LIST_DIR}/../../..)
 set(BUILD_NUMBER "" CACHE STRING "Build number")
 set(BUILD_MODE "" CACHE STRING "Build mode")
 set(BUILD_REVISION "" CACHE STRING "Build revision")
-set(CRASH_REPORT_URL "" CACHE STRING "Crash report url")
-set(AUDIOPLUGINS_CRASHREPORT_URL "" CACHE STRING "Crash report url for the audio plugin validation processes")
 
 if (NOT BUILD_NUMBER)
     file (STRINGS "${ARTIFACTS_DIR}/env/build_number.env" BUILD_NUMBER)
@@ -48,8 +46,6 @@ set(CONFIG
     -DBUILD_NUMBER=${BUILD_NUMBER}
     -DBUILD_REVISION=${BUILD_REVISION}
     -DBUILD_ENABLE_UNIT_TESTS=OFF
-    -DCRASH_REPORT_URL=${CRASH_REPORT_URL}
-    -DAUDIOPLUGINS_CRASHREPORT_URL=${AUDIOPLUGINS_CRASHREPORT_URL}
 )
 
 execute_process(

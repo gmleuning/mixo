@@ -1,9 +1,5 @@
 muse_create_qml_module(preferences_qml FOR preferences)
 
-if (AU_BUILD_CLOUD_AUDIOCOM)
-    target_compile_definitions(preferences_qml PRIVATE AU_BUILD_CLOUD_AUDIOCOM)
-endif()
-
 qt_add_qml_module(preferences_qml
     URI Audacity.Preferences
     VERSION 1.0
@@ -24,8 +20,6 @@ qt_add_qml_module(preferences_qml
         consolemodel.h
         editpreferencesmodel.cpp
         editpreferencesmodel.h
-        exportpreferencespagemodel.cpp
-        exportpreferencespagemodel.h
         foreign.h
         generalpreferencesmodel.cpp
         generalpreferencesmodel.h
@@ -61,7 +55,6 @@ qt_add_qml_module(preferences_qml
         AudioPreferencesPage.qml
         ColorsPreferencesPage.qml
         EditPreferencesPage.qml
-        ExportPreferencesPage.qml
         GeneralPreferencesPage.qml
         internal/AccentColorsSection.qml
         internal/AdvancedConsoleTab.qml

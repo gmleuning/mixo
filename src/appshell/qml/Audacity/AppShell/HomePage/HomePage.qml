@@ -73,9 +73,6 @@ DockPage {
         case "learn":
             root.central = learnComp
             break
-        case "account":
-            root.central = accountComp
-            break
         }
     }
 
@@ -110,13 +107,6 @@ DockPage {
     ]
 
     central: projetsComp
-
-    Component {
-        id: accountComp
-        Loader {
-            source: "AccountPage.qml"
-        }
-    }
 
     Component {
         id: projetsComp

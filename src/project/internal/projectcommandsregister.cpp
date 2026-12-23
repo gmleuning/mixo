@@ -243,7 +243,6 @@ const std::vector<CommandInfo> commandInfos = {
 std::vector<CommandInfo> availableCommandInfos()
 {
     std::vector<CommandInfo> infos = commandInfos;
-#ifndef AU_BUILD_CLOUD_AUDIOCOM
     static const std::vector<Command> cloudCommands {
         PROJECT_OPEN_CLOUD_COMMAND,
         PROJECT_SAVE_TO_CLOUD_COMMAND,
@@ -253,7 +252,6 @@ std::vector<CommandInfo> availableCommandInfos()
         PROJECT_UPDATE_CLOUD_AUDIO_PREVIEW_FOR_PROJECT_COMMAND,
     };
     muse::remove_if(infos, [](const CommandInfo& info) { return muse::contains(cloudCommands, info.command); });
-#endif
     return infos;
 }
 }

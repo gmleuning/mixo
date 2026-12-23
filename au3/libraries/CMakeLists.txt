@@ -27,11 +27,9 @@ set( LIBRARIES
    au3-string-utils
    au3-strings
    au3-utility
-#   au3-uuid # not yet used in AU4
    au3-components
    au3-basic-ui
    au3-exceptions
-#   au3-export-ui # not yet used in AU4
    au3-preferences
    au3-math
    au3-files
@@ -44,8 +42,6 @@ set( LIBRARIES
    au3-screen-geometry
    au3-project-rate
    au3-file-formats
-#   au3-theme # not yet used in AU4
-#   au3-theme-resources # not yet used in AU4
    au3-track
    au3-transactions
    au3-sample-track
@@ -65,27 +61,19 @@ set( LIBRARIES
    au3-numeric-formats
    au3-effects
    au3-time-frequency-selection
-#   au3-wx-wrappers # not yet used in AU4
-#   au3-shuttlegui # not yet used in AU4
-#   au3-wx-init # not yet used in AU4
    au3-time-track
    au3-snapping
-#   au3-vst # not yet used in AU4
    au3-playable-track
    au3-time-and-pitch
    au3-mixer
    au3-channel
    au3-clip-processing
-#   au3-menus
-#   au3-note-track # not yet used in AU4
    au3-viewport
    au3-crypto
    au3-fft
    au3-concurrency
    au3-sqlite-helpers
-#   au3-preference-pages # not yet used in AU4
    au3-dynamic-range-processor
-#   au3-audacity-application-logic # not yet used in AU4
    au3-builtin-effects
    au3-label-track
    au3-wave-track-fft
@@ -109,35 +97,6 @@ endif()
 if (AU_MODULE_EFFECTS_NYQUIST)
    list( APPEND LIBRARIES au3-nyquist-effects )
 endif()
-
-# au3-network-manager is a general networking library used by au3-musehub
-# and other modules, so it must be built unconditionally.
-list( APPEND LIBRARIES au3-network-manager)
-
-if (AU_BUILD_CLOUD_AUDIOCOM)
-   list( APPEND LIBRARIES au3-url-schemes au3-cloud-audiocom)
-endif()
-
-if (AU_BUILD_MUSEHUB_MODULE)
-   list( APPEND LIBRARIES au3-musehub)
-endif()
-
-if( DEFINED ${_OPT}has_crashreports AND ${_OPT}has_crashreports )
-   if( ${_OPT}crashreport_backend STREQUAL "breakpad" )
-      list( APPEND LIBRARIES au3-breakpad-configurer )
-   elseif( ${_OPT}crashreport_backend STREQUAL "crashpad" )
-      list( APPEND LIBRARIES au3-crashpad-configurer )
-   endif()
-endif()
-
-if ( DEFINED ${_OPT}use_ladspa AND ${_OPT}use_ladspa )
-   list( APPEND LIBRARIES au3-ladspa )
-endif()
-
-# This library depends on au3-network-manager
-# If Sentry reporting is disabled, an INTERFACE library
-# will be defined
-list( APPEND LIBRARIES au3-sentry-reporting)
 
 # Set a CACHE variable with all AU3 library names so that au3defs.cmake can use it
 # to generate API macros for all libraries
