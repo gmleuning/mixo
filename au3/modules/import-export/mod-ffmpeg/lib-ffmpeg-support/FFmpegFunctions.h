@@ -89,7 +89,10 @@ struct FFMPEG_SUPPORT_API FFmpegFunctions : AVCodecFunctions, AVFormatFunctions,
     AudacityAVCodecID (*GetAudacityCodecID)(AVCodecIDFwd) = nullptr;
 
     static std::vector<wxString> GetSearchPaths(bool fromUserPathOnly);
+    //! The folder of the FFmpeg that came with the program, empty if there is none
+    static wxString GetBuiltInPath();
     wxString GetLoadedAVFormatPath() const;
+    bool IsBuiltIn() const;
 
     std::unique_ptr<AVIOContextWrapper> CreateAVIOContext() const;
     std::unique_ptr<AVFormatContextWrapper> CreateAVFormatContext() const;

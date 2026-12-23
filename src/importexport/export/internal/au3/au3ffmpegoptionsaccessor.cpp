@@ -73,6 +73,17 @@ bool Au3FFmpegOptionsAccessor::setFFmpegLibraryPath(const muse::io::path_t& path
     return SetFFmpegPath(au::au3::wxFromPath(path));
 }
 
+bool Au3FFmpegOptionsAccessor::hasBuiltInFFmpeg() const
+{
+    return !FFmpegFunctions::GetBuiltInPath().empty();
+}
+
+bool Au3FFmpegOptionsAccessor::isBuiltInFFmpegInUse() const
+{
+    auto ffmpeg = FFmpegFunctions::Load();
+    return ffmpeg && ffmpeg->IsBuiltIn();
+}
+
 std::vector<std::string> Au3FFmpegOptionsAccessor::profileList() const
 {
     return m_options->GetProfiles();

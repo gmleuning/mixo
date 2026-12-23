@@ -152,6 +152,7 @@ constexpr CreditEntry sGraphics[] = {
 constexpr LibraryEntry sLibraries[] = {
     { "AVHershey Duplex, by Stewart C. Russell, after the Hershey fonts of Dr. A. V. Hershey", "https://github.com/scruss/avhershey-otf" },
     { "expat", "https://libexpat.github.io/" },
+    { "FFmpeg, libraries under the LGPLv2.1", "https://ffmpeg.org/" },
     { "FLAC", "https://xiph.org/flac/" },
     { "LAME", "http://lame.sourceforge.net/" },
     { "libsndfile", "http://www.mega-nerd.com/libsndfile/" },
