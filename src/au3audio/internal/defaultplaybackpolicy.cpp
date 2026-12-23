@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "defaultplaybackpolicy.h"
 
@@ -9,7 +9,7 @@
 #include "au3-time-frequency-selection/ViewInfo.h"
 
 namespace au::au3audio {
-DefaultPlaybackPolicy::DefaultPlaybackPolicy(AudacityProject& project,
+DefaultPlaybackPolicy::DefaultPlaybackPolicy(MixoProject& project,
                                              double playableEndTime, double loopEndTime,
                                              bool loopEnabled)
     : mProject{project}

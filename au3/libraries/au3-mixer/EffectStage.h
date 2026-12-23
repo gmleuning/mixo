@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file EffectStage.h
   @brief decorator of a Sink with a non-time-warping effect
@@ -12,8 +12,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_STAGE__
-#define __AUDACITY_EFFECT_STAGE__
+#ifndef __MIXO_EFFECT_STAGE__
+#define __MIXO_EFFECT_STAGE__
 
 #include "au3-audio-graph/AudioGraphSource.h" // to inherit
 #include "au3-components/EffectInterface.h"

@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include <gtest/gtest.h>
 
@@ -20,7 +20,7 @@ public:
     {
         m_selectionController = std::make_shared<Au3SelectionController>(muse::modularity::globalCtx());
         m_globalContext = std::make_shared<NiceMock<context::GlobalContextMock> >();
-        m_currentProject = std::make_shared<NiceMock<project::AudacityProjectMock> >();
+        m_currentProject = std::make_shared<NiceMock<project::MixoProjectMock> >();
         m_trackEditProject = std::make_shared<NiceMock<TrackeditProjectMock> >();
         m_playbackState = std::make_shared<NiceMock<context::PlaybackStateMock> >();
         m_projectHistory = std::make_shared<NiceMock<ProjectHistoryMock> >();

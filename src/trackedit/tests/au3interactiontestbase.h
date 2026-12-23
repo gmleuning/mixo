@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -8,7 +8,7 @@
 
 #include "context/tests/mocks/globalcontextmock.h"
 #include "context/tests/mocks/playbackstatemock.h"
-#include "project/tests/mocks/audacityprojectmock.h"
+#include "project/tests/mocks/mixoprojectmock.h"
 #include "mocks/trackeditprojectmock.h"
 
 #include "au3wrap/tests/tracktemplatefactory.h"
@@ -321,7 +321,7 @@ public:
 
 protected:
     std::shared_ptr<context::GlobalContextMock> m_globalContext;
-    std::shared_ptr<project::AudacityProjectMock> m_currentProject;
+    std::shared_ptr<project::MixoProjectMock> m_currentProject;
     std::shared_ptr<TrackeditProjectMock> m_trackEditProject;
     std::shared_ptr<context::PlaybackStateMock> m_playbackState;
 

@@ -1,8 +1,7 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-only
- * Audacity-CLA-applies
  *
- * Audacity
+ * mixo
  * Music Composition & Notation
  *
  * Copyright (C) 2024 Audacity Limited

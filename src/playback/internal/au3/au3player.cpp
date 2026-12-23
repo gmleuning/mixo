@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "au3player.h"
 
@@ -247,7 +247,7 @@ muse::Ret Au3Player::doPlayTracks(TrackList& trackList, double startTime, double
         mixerEndTime = endTime;
     }
 
-    AudacityProject& project = projectRef();
+    MixoProject& project = projectRef();
 
     au::audio::IAudioEngine::StartTransportOptions engineOptions;
     engineOptions.isDefaultPolicy = options.isDefaultPolicy;

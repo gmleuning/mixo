@@ -1,19 +1,19 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
 #include "au3-registries/ClientData.h"
 #include "au3-project/Project.h"
 
-class AudacityProject;
+class MixoProject;
 
 namespace au::au3 {
 class ProjectSnap : public ClientData::Base
 {
 public:
-    static ProjectSnap& Get(AudacityProject& project);
-    static const ProjectSnap& Get(const AudacityProject& project);
+    static ProjectSnap& Get(MixoProject& project);
+    static const ProjectSnap& Get(const MixoProject& project);
 
     ProjectSnap();
     ~ProjectSnap();

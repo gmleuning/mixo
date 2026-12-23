@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "winleaktracker.h"
 
@@ -255,7 +255,7 @@ void install()
     // OutputDebugString, which is synchronous and adds ~10 s to shutdown for
     // a long report.
     FILE* crtLog = nullptr;
-    if (freopen_s(&crtLog, "audacity_crt_leaks.log", "w", stderr) == 0) {
+    if (freopen_s(&crtLog, "mixo_crt_leaks.log", "w", stderr) == 0) {
         _CrtSetReportMode(_CRT_WARN, _CRTDBG_MODE_FILE);
         _CrtSetReportFile(_CRT_WARN, _CRTDBG_FILE_STDERR);
         _CrtSetReportMode(_CRT_ERROR, _CRTDBG_MODE_FILE);
@@ -263,7 +263,7 @@ void install()
     }
 
     _CrtSetAllocHook(allocHook);
-    std::atexit([] { dumpReport("audacity_leak_stacks.log"); });
+    std::atexit([] { dumpReport("mixo_leak_stacks.log"); });
 }
 } // namespace au::app::winleaktracker
 

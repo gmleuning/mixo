@@ -1,14 +1,14 @@
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file CRTPBase.h
 
  Paul Licameli
 
  **********************************************************************/
-#ifndef __AUDACITY_CRTP_BASE__
-#define __AUDACITY_CRTP_BASE__
+#ifndef __MIXO_CRTP_BASE__
+#define __MIXO_CRTP_BASE__
 
 #ifdef _WIN32
 /*!

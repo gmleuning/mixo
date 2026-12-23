@@ -11,7 +11,7 @@
 #include <mutex>
 #include <vector>
 
-namespace audacity::concurrency {
+namespace mixo::concurrency {
 class ICancellable;
 
 class CancellationContext;
@@ -45,4 +45,4 @@ private:
     std::mutex mCancellableObjectsMutex;
     std::vector<CancellableWPtr> mCancellableObjects;
 }; // struct CancellationContext
-} // namespace audacity::concurrency
+} // namespace mixo::concurrency

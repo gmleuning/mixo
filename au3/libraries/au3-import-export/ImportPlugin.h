@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ImportPlugin.h
 
@@ -15,7 +15,7 @@
   them that) must implement.  Defines ImportFileHandle, ImportPlugin,
   UnusableImportPlugin, ImportPluginList and UnusableImportPluginList.
 
-  Since this is part of libaudacity, it must not use any GUI parts
+  Since this is part of libmixo, it must not use any GUI parts
   of wxWidgets.
 
 *//****************************************************************//**
@@ -36,14 +36,14 @@ Gives API for sound file import.
 
 \class UnusableImportPlugin
 \brief Used in place of a real plug in for plug ins that have not
-been compiled or are not available in this version of Audacity.  Has
+been compiled or are not available in this version of mixo.  Has
 enough information to identify the file extensions that would be used,
 but little else.
 
 *//*******************************************************************/
 
-#ifndef __AUDACITY_IMPORTER__
-#define __AUDACITY_IMPORTER__
+#ifndef __MIXO_IMPORTER__
+#define __MIXO_IMPORTER__
 
 #include "au3-file-formats/AcidizerTags.h"
 #include "au3-strings/Identifier.h"
@@ -52,7 +52,7 @@ but little else.
 #include <memory>
 #include <optional>
 
-class AudacityProject;
+class MixoProject;
 class WaveTrackFactory;
 class Track;
 class TrackList;
@@ -69,7 +69,7 @@ public:
 
     // Get unique string ID of this plugin, usually it corresponds
     // to the underlying library, i.e. "libsndfile", "libflac", "libav"
-    // These MUST NOT change across Audacity versions (but NEW IDs can
+    // These MUST NOT change across mixo versions (but NEW IDs can
     // be added).
     virtual wxString GetPluginStringID() = 0;
 
@@ -92,7 +92,7 @@ public:
     // format, false otherwise.  This puts the importer into the open
     // state.
     virtual std::unique_ptr<ImportFileHandle> Open(
-        const FilePath& Filename, AudacityProject*) = 0;
+        const FilePath& Filename, MixoProject*) = 0;
 
     virtual ~ImportPlugin();
 

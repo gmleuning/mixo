@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -15,7 +15,7 @@
 #include "diagnostics/idiagnosticsconfiguration.h"
 
 namespace au::app {
-struct AudacityCmdOptions : public muse::CmdOptions {
+struct MixoCmdOptions : public muse::CmdOptions {
     struct App {
         std::optional<bool> revertToFactorySettings;
         bool safeMode = false;

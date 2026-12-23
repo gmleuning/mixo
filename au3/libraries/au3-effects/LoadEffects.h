@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   LoadEffects.h
 
@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_LOAD_EFFECTS__
-#define __AUDACITY_LOAD_EFFECTS__
+#ifndef __MIXO_LOAD_EFFECTS__
+#define __MIXO_LOAD_EFFECTS__
 
 #include "au3-components/PluginProvider.h"
 

@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
@@ -210,7 +210,7 @@ TEST_F(MacroManager_MacrosRepositoryTests, SaveStampsMetadataOnNewMacro)
     ASSERT_TRUE(macro);
     ASSERT_TRUE(macro->metadata);
     EXPECT_EQ(macro->metadata->created, macro->metadata->edited);
-    EXPECT_EQ(macro->metadata->audacityVersion, "4.1.0");
+    EXPECT_EQ(macro->metadata->mixoVersion, "4.1.0");
 }
 
 TEST_F(MacroManager_MacrosRepositoryTests, SaveKeepsCreatedAndUpdatesEdited)
@@ -223,5 +223,5 @@ TEST_F(MacroManager_MacrosRepositoryTests, SaveKeepsCreatedAndUpdatesEdited)
     ASSERT_TRUE(macro->metadata);
     EXPECT_EQ(macro->metadata->created, created);
     EXPECT_NE(macro->metadata->edited, created);
-    EXPECT_EQ(macro->metadata->audacityVersion, "4.1.0");
+    EXPECT_EQ(macro->metadata->mixoVersion, "4.1.0");
 }

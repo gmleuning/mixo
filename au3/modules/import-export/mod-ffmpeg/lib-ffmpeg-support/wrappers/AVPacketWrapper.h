@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   AVPacketWrapper.h
 
@@ -33,16 +33,16 @@ public:
 
     virtual ~AVPacketWrapper();
 
-    virtual AudacityAVBufferRef* GetBuf() const noexcept = 0;
+    virtual MixoAVBufferRef* GetBuf() const noexcept = 0;
 
     virtual int64_t GetPresentationTimestamp() const noexcept = 0;
     virtual int64_t GetDecompressionTimestamp() const noexcept = 0;
 
     virtual int GetDuration() const noexcept = 0;
 
-    virtual void RescalePresentationTimestamp(AudacityAVRational bq, AudacityAVRational cq) noexcept = 0;
-    virtual void RescaleDecompressionTimestamp(AudacityAVRational bq, AudacityAVRational cq) noexcept = 0;
-    virtual void RescaleDuration(AudacityAVRational bq, AudacityAVRational cq) noexcept = 0;
+    virtual void RescalePresentationTimestamp(MixoAVRational bq, MixoAVRational cq) noexcept = 0;
+    virtual void RescaleDecompressionTimestamp(MixoAVRational bq, MixoAVRational cq) noexcept = 0;
+    virtual void RescaleDuration(MixoAVRational bq, MixoAVRational cq) noexcept = 0;
 
     virtual uint8_t* GetData() const noexcept = 0;
     virtual int GetSize() const noexcept = 0;

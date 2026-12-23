@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -66,7 +66,7 @@ enum class EffectMenuOrganization {
 
 enum class EffectUIMode {
     VendorUI = 0,      // Use plugin's native/graphical UI
-    FallbackUI = 1,   // Use Audacity's fallback UI
+    FallbackUI = 1,   // Use mixo's fallback UI
 };
 
 //! What to do with third-party plugins discovered at startup
@@ -272,7 +272,7 @@ struct EffectDisplayInfo {
     muse::String vendor;
 };
 
-const std::string DESTRUCTIVE_EFFECT_VIEWER_URI = "audacity://effects/destructive_viewer?instanceId=%1&effectFamily=%2";
+const std::string DESTRUCTIVE_EFFECT_VIEWER_URI = "mixo://effects/destructive_viewer?instanceId=%1&effectFamily=%2";
 
 using PresetId = wxString;
 using PresetIdList = std::vector<PresetId>;

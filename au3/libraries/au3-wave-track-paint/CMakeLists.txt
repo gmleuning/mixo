@@ -1,5 +1,5 @@
 #[[
-A library responsible for custom rendering in Audacity
+A library responsible for custom rendering in mixo
 ]]
 
 set( TARGET au3-wave-track-paint )
@@ -34,6 +34,6 @@ PRIVATE
    au3-wave-track
    wxBase
 )
-audacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
+mixo_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

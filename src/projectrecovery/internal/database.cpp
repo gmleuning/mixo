@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "database.h"
 
@@ -116,7 +116,7 @@ Database::~Database()
 muse::Ret Database::open(const muse::io::path_t& path, Mode mode)
 {
     close();
-    if (audacity::sqlite::Initialize().IsError()) {
+    if (mixo::sqlite::Initialize().IsError()) {
         return muse::make_ret(muse::Ret::Code::InternalError, "cannot initialize SQLite");
     }
     std::string uri = fileUri(path);

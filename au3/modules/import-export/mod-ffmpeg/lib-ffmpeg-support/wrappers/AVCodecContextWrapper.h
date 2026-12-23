@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   AVCodecContextWrapper.h
 
@@ -46,7 +46,7 @@ public:
 
     std::vector<uint8_t> DecodeAudioPacket(const AVPacketWrapper* packet);
 
-    virtual sampleFormat GetPreferredAudacitySampleFormat() const noexcept = 0;
+    virtual sampleFormat GetPreferredMixoSampleFormat() const noexcept = 0;
 
     virtual std::vector<int16_t> DecodeAudioPacketInt16(const AVPacketWrapper* packet) = 0;
     virtual std::vector<float> DecodeAudioPacketFloat(const AVPacketWrapper* packet) = 0;
@@ -102,8 +102,8 @@ public:
     virtual int GetStrictStdCompliance() const noexcept = 0;
     virtual void SetStrictStdCompliance(int value) noexcept = 0;
 
-    virtual struct AudacityAVRational GetTimeBase () const noexcept = 0;
-    virtual void SetTimeBase(struct AudacityAVRational value) noexcept = 0;
+    virtual struct MixoAVRational GetTimeBase () const noexcept = 0;
+    virtual void SetTimeBase(struct MixoAVRational value) noexcept = 0;
 
     /*!
      @param options   A dictionary filled with AVCodecContext and

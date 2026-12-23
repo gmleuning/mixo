@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   AVCodecImpl.cpp
 
@@ -57,9 +57,9 @@ const bool registered = ([]() {
 
 #include "mod-ffmpeg/lib-ffmpeg-support/FFmpegTypes.h"
 static_assert(
-    CODEC_FLAG_GLOBAL_HEADER == AUDACITY_AV_CODEC_FLAG_GLOBAL_HEADER
-    && CODEC_CAP_SMALL_LAST_FRAME == AUDACITY_AV_CODEC_CAP_SMALL_LAST_FRAME
-    && CODEC_FLAG_QSCALE == AUDACITY_AV_CODEC_FLAG_QSCALE
+    CODEC_FLAG_GLOBAL_HEADER == MIXO_AV_CODEC_FLAG_GLOBAL_HEADER
+    && CODEC_CAP_SMALL_LAST_FRAME == MIXO_AV_CODEC_CAP_SMALL_LAST_FRAME
+    && CODEC_FLAG_QSCALE == MIXO_AV_CODEC_FLAG_QSCALE
     ,
     "FFmpeg constants don't match"
     );

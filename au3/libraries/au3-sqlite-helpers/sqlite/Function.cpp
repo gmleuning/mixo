@@ -10,7 +10,7 @@
 
 #include "sqlite3.h"
 
-namespace audacity::sqlite {
+namespace mixo::sqlite {
 namespace details {
 void FromSQLiteValue(sqlite3_value& value, bool& result)
 {
@@ -232,4 +232,4 @@ AggregateFunction::~AggregateFunction()
             nullptr, nullptr, nullptr);
     }
 }
-} // namespace audacity::sqlite
+} // namespace mixo::sqlite

@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "lv2effectsmodule.h"
 
@@ -72,7 +72,7 @@ void Lv2EffectsModule::resolveImports()
 
     // auto ir = ioc()->resolve<IInteractiveUriRegister>(mname);
     // if (ir) {
-    //     ir->registerQmlUri(Uri("audacity://effects/lv2_viewer"), "Audacity/Lv2/Lv2ViewerDialog.qml");
+    //     ir->registerQmlUri(Uri("mixo://effects/lv2_viewer"), "Mixo/Lv2/Lv2ViewerDialog.qml");
     // }
 }
 
@@ -83,7 +83,7 @@ void Lv2EffectsModule::registerResources()
 
 void Lv2EffectsModule::registerUiTypes()
 {
-    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(Lv2ViewModelFactory);
+    REGISTER_MIXO_EFFECTS_SINGLETON_TYPE(Lv2ViewModelFactory);
 }
 
 void Lv2EffectsModule::onInit(const muse::IApplication::RunMode& mode)

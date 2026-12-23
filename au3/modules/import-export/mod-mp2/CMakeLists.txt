@@ -22,6 +22,6 @@ PRIVATE
    wxBase
 )
 
-audacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
+mixo_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
    "PRIVATE;-DUSE_LIBID3TAG" ""
 )

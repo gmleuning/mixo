@@ -332,7 +332,7 @@ void DropController::handleDroppedFiles(const std::vector<trackedit::TrackId>& t
         std::advance(dstTrackIter, info.trackCount);
     }
 
-    project::IAudacityProjectPtr prj = globalContext()->currentProject();
+    project::IMixoProjectPtr prj = globalContext()->currentProject();
 
     prj->importIntoTracks(localPaths, adjustedDstTrackIds, startTime);
 }

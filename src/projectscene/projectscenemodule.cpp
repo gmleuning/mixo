@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "projectscenemodule.h"
 
@@ -119,14 +119,14 @@ void ProjectSceneModule::resolveImports()
 {
     auto ir = globalIoc()->resolve<IInteractiveUriRegister>(mname);
     if (ir) {
-        ir->registerQmlUri(muse::Uri("audacity://projectscene/editpitchandspeed"),
-                           "Audacity/ProjectScene/tracksitemsview/pitchandspeed/PitchAndSpeedChangeDialog.qml");
-        ir->registerQmlUri(muse::Uri("audacity://projectscene/editclipfades"),
-                           "Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml");
-        ir->registerQmlUri(muse::Uri("audacity://projectscene/openlabeleditor"),
-                           "Audacity/ProjectScene/tracksitemsview/labeleditor/LabelEditorDialog.qml");
-        ir->registerQmlUri(muse::Uri("audacity://projectscene/addnewlabeltrack"),
-                           "Audacity/ProjectScene/tracksitemsview/labeleditor/AddNewLabelTrackDialog.qml");
+        ir->registerQmlUri(muse::Uri("mixo://projectscene/editpitchandspeed"),
+                           "Mixo/ProjectScene/tracksitemsview/pitchandspeed/PitchAndSpeedChangeDialog.qml");
+        ir->registerQmlUri(muse::Uri("mixo://projectscene/editclipfades"),
+                           "Mixo/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml");
+        ir->registerQmlUri(muse::Uri("mixo://projectscene/openlabeleditor"),
+                           "Mixo/ProjectScene/tracksitemsview/labeleditor/LabelEditorDialog.qml");
+        ir->registerQmlUri(muse::Uri("mixo://projectscene/addnewlabeltrack"),
+                           "Mixo/ProjectScene/tracksitemsview/labeleditor/AddNewLabelTrackDialog.qml");
     }
 
     auto cr = globalIoc()->resolve<muse::rcommand::ICommandsRegister>(mname);
@@ -138,94 +138,94 @@ void ProjectSceneModule::resolveImports()
 void ProjectSceneModule::registerUiTypes()
 {
     // types
-    qmlRegisterUncreatableType<TrackTypes>("Audacity.ProjectScene", 1, 0, "TrackType", "Not creatable from QML");
-    qmlRegisterUncreatableType<ClipKey>("Audacity.ProjectScene", 1, 0, "ClipKey", "Not creatable from QML");
-    qmlRegisterUncreatableType<ClipStyles>("Audacity.ProjectScene", 1, 0, "ClipStyle", "Not creatable from QML");
-    qmlRegisterUncreatableType<FadeTypes>("Audacity.ProjectScene", 1, 0, "FadeType", "Not creatable from QML");
-    qmlRegisterUncreatableType<ClipSides>("Audacity.ProjectScene", 1, 0, "ClipSide", "Not creatable from QML");
-    qmlRegisterUncreatableType<StereoHeightsPref>("Audacity.ProjectScene", 1, 0, "AsymmetricStereoHeights", "Not creatable from QML");
-    qmlRegisterUncreatableType<ClipBoundary>("Audacity.ProjectScene", 1, 0, "ClipBoundaryAction", "Not creatable from QML");
-    qmlRegisterUncreatableType<DirectionType>("Audacity.ProjectScene", 1, 0, "Direction", "Not creatable from QML");
+    qmlRegisterUncreatableType<TrackTypes>("Mixo.ProjectScene", 1, 0, "TrackType", "Not creatable from QML");
+    qmlRegisterUncreatableType<ClipKey>("Mixo.ProjectScene", 1, 0, "ClipKey", "Not creatable from QML");
+    qmlRegisterUncreatableType<ClipStyles>("Mixo.ProjectScene", 1, 0, "ClipStyle", "Not creatable from QML");
+    qmlRegisterUncreatableType<FadeTypes>("Mixo.ProjectScene", 1, 0, "FadeType", "Not creatable from QML");
+    qmlRegisterUncreatableType<ClipSides>("Mixo.ProjectScene", 1, 0, "ClipSide", "Not creatable from QML");
+    qmlRegisterUncreatableType<StereoHeightsPref>("Mixo.ProjectScene", 1, 0, "AsymmetricStereoHeights", "Not creatable from QML");
+    qmlRegisterUncreatableType<ClipBoundary>("Mixo.ProjectScene", 1, 0, "ClipBoundaryAction", "Not creatable from QML");
+    qmlRegisterUncreatableType<DirectionType>("Mixo.ProjectScene", 1, 0, "Direction", "Not creatable from QML");
 
     // common
-    qmlRegisterType<TracksViewStateModel>("Audacity.ProjectScene", 1, 0, "TracksViewStateModel");
-    qmlRegisterType<TrackViewStateModel>("Audacity.ProjectScene", 1, 0, "TrackViewStateModel");
-    qmlRegisterType<CustomCursor>("Audacity.ProjectScene", 1, 0, "CustomCursor");
-    qmlRegisterSingletonType<CustomCursorProvider>("Audacity.ProjectScene", 1, 0, "CustomCursorProvider",
+    qmlRegisterType<TracksViewStateModel>("Mixo.ProjectScene", 1, 0, "TracksViewStateModel");
+    qmlRegisterType<TrackViewStateModel>("Mixo.ProjectScene", 1, 0, "TrackViewStateModel");
+    qmlRegisterType<CustomCursor>("Mixo.ProjectScene", 1, 0, "CustomCursor");
+    qmlRegisterSingletonType<CustomCursorProvider>("Mixo.ProjectScene", 1, 0, "CustomCursorProvider",
                                                    [](QQmlEngine*, QJSEngine*) -> QObject* {
         return new CustomCursorProvider();
     });
-    qmlRegisterType<ClipFadeCurveItem>("Audacity.ProjectScene", 1, 0, "ClipFadeCurveItem");
+    qmlRegisterType<ClipFadeCurveItem>("Mixo.ProjectScene", 1, 0, "ClipFadeCurveItem");
 
     // toolbars
-    qmlRegisterType<ProjectToolBarModel>("Audacity.ProjectScene", 1, 0, "ProjectToolBarModel");
-    qmlRegisterType<UndoRedoToolBarModel>("Audacity.ProjectScene", 1, 0, "UndoRedoToolBarModel");
-    qmlRegisterType<WorkspacesToolBarModel>("Audacity.ProjectScene", 1, 0, "WorkspacesToolBarModel");
-    qmlRegisterType<AudioSetupContextMenuModel>("Audacity.ProjectScene", 1, 0, "AudioSetupContextMenuModel");
+    qmlRegisterType<ProjectToolBarModel>("Mixo.ProjectScene", 1, 0, "ProjectToolBarModel");
+    qmlRegisterType<UndoRedoToolBarModel>("Mixo.ProjectScene", 1, 0, "UndoRedoToolBarModel");
+    qmlRegisterType<WorkspacesToolBarModel>("Mixo.ProjectScene", 1, 0, "WorkspacesToolBarModel");
+    qmlRegisterType<AudioSetupContextMenuModel>("Mixo.ProjectScene", 1, 0, "AudioSetupContextMenuModel");
 
-    qmlRegisterType<PlaybackToolBarModel>("Audacity.ProjectScene", 1, 0, "PlaybackToolBarModel");
-    qmlRegisterType<PlaybackToolBarCustomiseModel>("Audacity.ProjectScene", 1, 0, "PlaybackToolBarCustomiseModel");
-    qmlRegisterUncreatableType<PlaybackToolBarCustomiseItem>("Audacity.ProjectScene", 1, 0, "PlaybackToolBarCustomiseItem",
+    qmlRegisterType<PlaybackToolBarModel>("Mixo.ProjectScene", 1, 0, "PlaybackToolBarModel");
+    qmlRegisterType<PlaybackToolBarCustomiseModel>("Mixo.ProjectScene", 1, 0, "PlaybackToolBarCustomiseModel");
+    qmlRegisterUncreatableType<PlaybackToolBarCustomiseItem>("Mixo.ProjectScene", 1, 0, "PlaybackToolBarCustomiseItem",
                                                              "Cannot create");
 
     // tracks panel
-    qmlRegisterType<PanelTracksListModel>("Audacity.ProjectScene", 1, 0, "PanelTracksListModel");
-    qmlRegisterType<AddEffectMenuModel>("Audacity.ProjectScene", 1, 0, "AddEffectMenuModel");
-    qmlRegisterType<RealtimeEffectListModel>("Audacity.ProjectScene", 1, 0, "RealtimeEffectListModel");
-    qmlRegisterType<RealtimeEffectListItemMenuModel>("Audacity.ProjectScene", 1, 0, "RealtimeEffectListItemMenuModel");
-    qmlRegisterType<RealtimeEffectRowActionsController>("Audacity.ProjectScene", 1, 0, "RealtimeEffectRowActionsController");
-    qmlRegisterType<RealtimeEffectSectionModel>("Audacity.ProjectScene", 1, 0, "RealtimeEffectSectionModel");
-    qmlRegisterType<TrackContextMenuModel>("Audacity.ProjectScene", 1, 0, "TrackContextMenuModel");
-    qmlRegisterType<TracksPanelContextMenuModel>("Audacity.ProjectScene", 1, 0, "TracksPanelContextMenuModel");
-    qmlRegisterType<VolumePressureMeterItem>("Audacity.ProjectScene", 1, 0, "VolumePressureMeterItem");
+    qmlRegisterType<PanelTracksListModel>("Mixo.ProjectScene", 1, 0, "PanelTracksListModel");
+    qmlRegisterType<AddEffectMenuModel>("Mixo.ProjectScene", 1, 0, "AddEffectMenuModel");
+    qmlRegisterType<RealtimeEffectListModel>("Mixo.ProjectScene", 1, 0, "RealtimeEffectListModel");
+    qmlRegisterType<RealtimeEffectListItemMenuModel>("Mixo.ProjectScene", 1, 0, "RealtimeEffectListItemMenuModel");
+    qmlRegisterType<RealtimeEffectRowActionsController>("Mixo.ProjectScene", 1, 0, "RealtimeEffectRowActionsController");
+    qmlRegisterType<RealtimeEffectSectionModel>("Mixo.ProjectScene", 1, 0, "RealtimeEffectSectionModel");
+    qmlRegisterType<TrackContextMenuModel>("Mixo.ProjectScene", 1, 0, "TrackContextMenuModel");
+    qmlRegisterType<TracksPanelContextMenuModel>("Mixo.ProjectScene", 1, 0, "TracksPanelContextMenuModel");
+    qmlRegisterType<VolumePressureMeterItem>("Mixo.ProjectScene", 1, 0, "VolumePressureMeterItem");
 
     // clips view
-    qmlRegisterType<ViewTracksListModel>("Audacity.ProjectScene", 1, 0, "ViewTracksListModel");
-    qmlRegisterType<TrackItemsMoveController>("Audacity.ProjectScene", 1, 0, "TrackItemsMoveController");
-    qmlRegisterType<TrackClipsListModel>("Audacity.ProjectScene", 1, 0, "TrackClipsListModel");
-    qmlRegisterUncreatableType<TrackClipItem>("Audacity.ProjectScene", 1, 0, "TrackClipItem", "Not creatable from QML");
-    qmlRegisterType<MouseHelper>("Audacity.ProjectScene", 1, 0, "MouseHelper");
-    qmlRegisterType<TrackLabelsListModel>("Audacity.ProjectScene", 1, 0, "TrackLabelsListModel");
-    qmlRegisterType<TrackLabelsLayoutManager>("Audacity.ProjectScene", 1, 0, "TrackLabelsLayoutManager");
-    qmlRegisterUncreatableType<TrackLabelItem>("Audacity.ProjectScene", 1, 0, "TrackLabelItem", "Not creatable from QML");
-    qmlRegisterType<WaveView>("Audacity.ProjectScene", 1, 0, "WaveView");
-    qmlRegisterType<TrackClipsView>("Audacity.ProjectScene", 1, 0, "TrackClipsView");
-    qmlRegisterType<ClipContextMenuModel>("Audacity.ProjectScene", 1, 0, "ClipContextMenuModel");
-    qmlRegisterType<MultiClipContextMenuModel>("Audacity.ProjectScene", 1, 0, "MultiClipContextMenuModel");
-    qmlRegisterType<LabelContextMenuModel>("Audacity.ProjectScene", 1, 0, "LabelContextMenuModel");
-    qmlRegisterType<SelectionContextMenuModel>("Audacity.ProjectScene", 1, 0, "SelectionContextMenuModel");
-    qmlRegisterType<CanvasContextMenuModel>("Audacity.ProjectScene", 1, 0, "CanvasContextMenuModel");
-    qmlRegisterType<SelectionViewController>("Audacity.ProjectScene", 1, 0, "SelectionViewController");
-    qmlRegisterType<PitchAndSpeedChangeModel>("Audacity.ProjectScene", 1, 0, "PitchAndSpeedChangeModel");
-    qmlRegisterType<ClipFadesEditModel>("Audacity.ProjectScene", 1, 0, "ClipFadesEditModel");
-    qmlRegisterType<SplitToolController>("Audacity.ProjectScene", 1, 0, "SplitToolController");
-    qmlRegisterType<DropController>("Audacity.ProjectScene", 1, 0, "DropController");
-    qmlRegisterType<LabelsTableViewModel>("Audacity.ProjectScene", 1, 0, "LabelsTableViewModel");
+    qmlRegisterType<ViewTracksListModel>("Mixo.ProjectScene", 1, 0, "ViewTracksListModel");
+    qmlRegisterType<TrackItemsMoveController>("Mixo.ProjectScene", 1, 0, "TrackItemsMoveController");
+    qmlRegisterType<TrackClipsListModel>("Mixo.ProjectScene", 1, 0, "TrackClipsListModel");
+    qmlRegisterUncreatableType<TrackClipItem>("Mixo.ProjectScene", 1, 0, "TrackClipItem", "Not creatable from QML");
+    qmlRegisterType<MouseHelper>("Mixo.ProjectScene", 1, 0, "MouseHelper");
+    qmlRegisterType<TrackLabelsListModel>("Mixo.ProjectScene", 1, 0, "TrackLabelsListModel");
+    qmlRegisterType<TrackLabelsLayoutManager>("Mixo.ProjectScene", 1, 0, "TrackLabelsLayoutManager");
+    qmlRegisterUncreatableType<TrackLabelItem>("Mixo.ProjectScene", 1, 0, "TrackLabelItem", "Not creatable from QML");
+    qmlRegisterType<WaveView>("Mixo.ProjectScene", 1, 0, "WaveView");
+    qmlRegisterType<TrackClipsView>("Mixo.ProjectScene", 1, 0, "TrackClipsView");
+    qmlRegisterType<ClipContextMenuModel>("Mixo.ProjectScene", 1, 0, "ClipContextMenuModel");
+    qmlRegisterType<MultiClipContextMenuModel>("Mixo.ProjectScene", 1, 0, "MultiClipContextMenuModel");
+    qmlRegisterType<LabelContextMenuModel>("Mixo.ProjectScene", 1, 0, "LabelContextMenuModel");
+    qmlRegisterType<SelectionContextMenuModel>("Mixo.ProjectScene", 1, 0, "SelectionContextMenuModel");
+    qmlRegisterType<CanvasContextMenuModel>("Mixo.ProjectScene", 1, 0, "CanvasContextMenuModel");
+    qmlRegisterType<SelectionViewController>("Mixo.ProjectScene", 1, 0, "SelectionViewController");
+    qmlRegisterType<PitchAndSpeedChangeModel>("Mixo.ProjectScene", 1, 0, "PitchAndSpeedChangeModel");
+    qmlRegisterType<ClipFadesEditModel>("Mixo.ProjectScene", 1, 0, "ClipFadesEditModel");
+    qmlRegisterType<SplitToolController>("Mixo.ProjectScene", 1, 0, "SplitToolController");
+    qmlRegisterType<DropController>("Mixo.ProjectScene", 1, 0, "DropController");
+    qmlRegisterType<LabelsTableViewModel>("Mixo.ProjectScene", 1, 0, "LabelsTableViewModel");
     qmlRegisterUncreatableMetaObject(LabelsTableViewCellType::staticMetaObject,
-                                     "Audacity.ProjectScene", 1, 0, "LabelsTableViewCellType", "");
-    qmlRegisterType<AddNewLabelTrackModel>("Audacity.ProjectScene", 1, 0, "AddNewLabelTrackModel");
+                                     "Mixo.ProjectScene", 1, 0, "LabelsTableViewCellType", "");
+    qmlRegisterType<AddNewLabelTrackModel>("Mixo.ProjectScene", 1, 0, "AddNewLabelTrackModel");
 
     // timeline
-    qmlRegisterType<TimelineContext>("Audacity.ProjectScene", 1, 0, "TimelineContext");
-    qmlRegisterType<TimelineRuler>("Audacity.ProjectScene", 1, 0, "TimelineRuler");
-    qmlRegisterType<TimelineContextMenuModel>("Audacity.ProjectScene", 1, 0, "TimelineContextMenuModel");
-    qmlRegisterType<PlayRegionController>("Audacity.ProjectScene", 1, 0, "PlayRegionController");
-    qmlRegisterType<PlayRegionModel>("Audacity.ProjectScene", 1, 0, "PlayRegionModel");
+    qmlRegisterType<TimelineContext>("Mixo.ProjectScene", 1, 0, "TimelineContext");
+    qmlRegisterType<TimelineRuler>("Mixo.ProjectScene", 1, 0, "TimelineRuler");
+    qmlRegisterType<TimelineContextMenuModel>("Mixo.ProjectScene", 1, 0, "TimelineContextMenuModel");
+    qmlRegisterType<PlayRegionController>("Mixo.ProjectScene", 1, 0, "PlayRegionController");
+    qmlRegisterType<PlayRegionModel>("Mixo.ProjectScene", 1, 0, "PlayRegionModel");
 
     // gridlines
-    qmlRegisterType<GridLines>("Audacity.ProjectScene", 1, 0, "GridLines");
+    qmlRegisterType<GridLines>("Mixo.ProjectScene", 1, 0, "GridLines");
 
     // play cursor
-    qmlRegisterType<PlayCursorController>("Audacity.ProjectScene", 1, 0, "PlayCursorController");
+    qmlRegisterType<PlayCursorController>("Mixo.ProjectScene", 1, 0, "PlayCursorController");
 
     // status bar
-    qmlRegisterType<SelectionStatusModel>("Audacity.ProjectScene", 1, 0, "SelectionStatusModel");
+    qmlRegisterType<SelectionStatusModel>("Mixo.ProjectScene", 1, 0, "SelectionStatusModel");
 
     // history panel
-    qmlRegisterType<HistoryPanelModel>("Audacity.ProjectScene", 1, 0, "HistoryPanelModel");
+    qmlRegisterType<HistoryPanelModel>("Mixo.ProjectScene", 1, 0, "HistoryPanelModel");
 
     //track ruler
-    qmlRegisterType<TrackRulerModel>("Audacity.ProjectScene", 1, 0, "TrackRulerModel");
+    qmlRegisterType<TrackRulerModel>("Mixo.ProjectScene", 1, 0, "TrackRulerModel");
 }
 
 void ProjectSceneModule::onInit(const muse::IApplication::RunMode&)

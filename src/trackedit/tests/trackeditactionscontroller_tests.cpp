@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include <gtest/gtest.h>
 
@@ -16,7 +16,7 @@
 #include "framework/rcommand/tests/mocks/commanddispatchermock.h"
 #include "context/tests/mocks/globalcontextmock.h"
 #include "context/tests/mocks/playbackstatemock.h"
-#include "project/tests/mocks/audacityprojectmock.h"
+#include "project/tests/mocks/mixoprojectmock.h"
 
 using ::testing::NiceMock;
 using ::testing::Return;
@@ -45,7 +45,7 @@ public:
         m_controller->commandDispatcher.set(m_commandDispatcher);
 
         m_globalContext = std::make_shared<NiceMock<context::GlobalContextMock> >();
-        m_project = std::make_shared<NiceMock<project::AudacityProjectMock> >();
+        m_project = std::make_shared<NiceMock<project::MixoProjectMock> >();
         m_trackeditProject = std::make_shared<NiceMock<TrackeditProjectMock> >();
         m_playbackState = std::make_shared<NiceMock<context::PlaybackStateMock> >();
         m_controller->globalContext.set(m_globalContext);
@@ -261,7 +261,7 @@ public:
     std::vector<Track> m_tracks;
     std::shared_ptr<TracksViewRequestsService> m_requests;
     std::shared_ptr<context::GlobalContextMock> m_globalContext;
-    std::shared_ptr<project::AudacityProjectMock> m_project;
+    std::shared_ptr<project::MixoProjectMock> m_project;
     std::shared_ptr<TrackeditProjectMock> m_trackeditProject;
     std::shared_ptr<context::PlaybackStateMock> m_playbackState;
 };

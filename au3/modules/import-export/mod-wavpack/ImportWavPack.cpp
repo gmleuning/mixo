@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
   Audacity(R) is copyright (c) 1999-2021 Audacity Team.
   SPDX-License-Identifier: GPL-2.0-or-later.  See License.txt.
 
@@ -94,7 +94,7 @@ TranslatableString WavPackImportPlugin::GetPluginFormatDescription()
     return DESC;
 }
 
-std::unique_ptr<ImportFileHandle> WavPackImportPlugin::Open(const FilePath& filename, AudacityProject*)
+std::unique_ptr<ImportFileHandle> WavPackImportPlugin::Open(const FilePath& filename, MixoProject*)
 {
     char errMessage[100]; // To hold possible error message
     int flags = OPEN_WVC | OPEN_FILE_UTF8 | OPEN_TAGS | OPEN_DSD_AS_PCM | OPEN_NORMALIZE;
@@ -285,7 +285,7 @@ void WavPackImportFileHandle::Import(
                 std::string item(itemLen + 1, '\0');
                 WavpackGetTagItemIndexed(mWavPackContext, i, item.data(), itemLen + 1);
                 item.resize(itemLen);       // remove terminating NULL from std::string
-                name = audacity::ToWXString(item);
+                name = mixo::ToWXString(item);
 
                 // Get the actual length of the value for this item key
                 valueLen = WavpackGetTagItem(mWavPackContext, item.data(), NULL, 0);
@@ -301,7 +301,7 @@ void WavPackImportFileHandle::Import(
                         }
                     }
                 }
-                value = audacity::ToWXString(itemValue);
+                value = mixo::ToWXString(itemValue);
 
                 if (name.Upper() == wxT("DATE") && !tags->HasTag(TAG_YEAR)) {
                     long val;

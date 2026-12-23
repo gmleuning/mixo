@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   PlotSpectrumBase.cpp
 
@@ -15,7 +15,7 @@
 #include "au3-time-frequency-selection/ViewInfo.h"
 #include "au3-wave-track/WaveTrack.h"
 
-PlotSpectrumBase::PlotSpectrumBase(AudacityProject& project)
+PlotSpectrumBase::PlotSpectrumBase(MixoProject& project)
     : mProject{&project}
     , mAnalyst(std::make_unique<SpectrumAnalyst>())
 {

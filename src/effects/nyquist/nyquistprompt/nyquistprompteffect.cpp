@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "nyquistprompteffect.h"
 
@@ -20,6 +20,6 @@ ComponentInterfaceSymbol NyquistPromptEffect::GetSymbol() const
 
 EffectFamilySymbol NyquistPromptEffect::GetFamily() const
 {
-    return { wxT("Audacity"), ::TranslatableString("effects-nyquist", "Built-in") };
+    return { wxT("mixo"), ::TranslatableString("effects-nyquist", "Built-in") };
 }
 }

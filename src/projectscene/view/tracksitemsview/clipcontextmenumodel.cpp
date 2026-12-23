@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "clipcontextmenumodel.h"
 
@@ -153,7 +153,7 @@ void ClipContextMenuModel::onCommandStateChanged(const Command& command, const C
 
 void ClipContextMenuModel::updateStretchEnabledState(MenuItem& item)
 {
-    project::IAudacityProjectPtr project = globalContext()->currentProject();
+    project::IMixoProjectPtr project = globalContext()->currentProject();
     if (!project) {
         return;
     }
@@ -166,7 +166,7 @@ void ClipContextMenuModel::updateStretchEnabledState(MenuItem& item)
 
 void ClipContextMenuModel::updatePitchSpeedModifiedEnabledState(MenuItem& item)
 {
-    project::IAudacityProjectPtr project = globalContext()->currentProject();
+    project::IMixoProjectPtr project = globalContext()->currentProject();
     if (!project) {
         return;
     }
@@ -181,7 +181,7 @@ void ClipContextMenuModel::updatePitchSpeedModifiedEnabledState(MenuItem& item)
 
 void ClipContextMenuModel::updateColorCheckedState()
 {
-    project::IAudacityProjectPtr project = globalContext()->currentProject();
+    project::IMixoProjectPtr project = globalContext()->currentProject();
     if (!project) {
         return;
     }

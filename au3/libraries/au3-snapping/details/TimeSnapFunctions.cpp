@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   TimeSnapFunctions.cpp
 
@@ -13,7 +13,7 @@
 #include "au3-project-rate/ProjectRate.h"
 
 namespace {
-double SnapToSamples(const AudacityProject& project)
+double SnapToSamples(const MixoProject& project)
 {
     return ProjectRate::Get(project).GetRate();
 }

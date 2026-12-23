@@ -10,32 +10,32 @@
 
 std::string ToLower(const std::string& str)
 {
-    return audacity::ToUTF8(ToLower(audacity::ToWXString(str)));
+    return mixo::ToUTF8(ToLower(mixo::ToWXString(str)));
 }
 
 std::string ToLower(const std::string_view& str)
 {
-    return audacity::ToUTF8(ToLower(audacity::ToWXString(str)));
+    return mixo::ToUTF8(ToLower(mixo::ToWXString(str)));
 }
 
 std::string ToLower(const char* str)
 {
-    return audacity::ToUTF8(ToLower(audacity::ToWXString(str)));
+    return mixo::ToUTF8(ToLower(mixo::ToWXString(str)));
 }
 
 std::wstring ToLower(const std::wstring& str)
 {
-    return audacity::ToWString(ToLower(audacity::ToWXString(str)));
+    return mixo::ToWString(ToLower(mixo::ToWXString(str)));
 }
 
 std::wstring ToLower(const std::wstring_view& str)
 {
-    return audacity::ToWString(ToLower(audacity::ToWXString(str)));
+    return mixo::ToWString(ToLower(mixo::ToWXString(str)));
 }
 
 std::wstring ToLower(const wchar_t* str)
 {
-    return audacity::ToWString(ToLower(audacity::ToWXString(str)));
+    return mixo::ToWString(ToLower(mixo::ToWXString(str)));
 }
 
 wxString ToLower(const wxString& str)
@@ -45,32 +45,32 @@ wxString ToLower(const wxString& str)
 
 std::string ToUpper(const std::string& str)
 {
-    return audacity::ToUTF8(ToUpper(audacity::ToWXString(str)));
+    return mixo::ToUTF8(ToUpper(mixo::ToWXString(str)));
 }
 
 std::string ToUpper(const std::string_view& str)
 {
-    return audacity::ToUTF8(ToUpper(audacity::ToWXString(str)));
+    return mixo::ToUTF8(ToUpper(mixo::ToWXString(str)));
 }
 
 std::string ToUpper(const char* str)
 {
-    return audacity::ToUTF8(ToUpper(audacity::ToWXString(str)));
+    return mixo::ToUTF8(ToUpper(mixo::ToWXString(str)));
 }
 
 std::wstring ToUpper(const std::wstring& str)
 {
-    return audacity::ToWString(ToUpper(audacity::ToWXString(str)));
+    return mixo::ToWString(ToUpper(mixo::ToWXString(str)));
 }
 
 std::wstring ToUpper(const std::wstring_view& str)
 {
-    return audacity::ToWString(ToUpper(audacity::ToWXString(str)));
+    return mixo::ToWString(ToUpper(mixo::ToWXString(str)));
 }
 
 std::wstring ToUpper(const wchar_t* str)
 {
-    return audacity::ToWString(ToUpper(audacity::ToWXString(str)));
+    return mixo::ToWString(ToUpper(mixo::ToWXString(str)));
 }
 
 wxString ToUpper(const wxString& str)

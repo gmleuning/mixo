@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   WaveChannelUtilities.h
 
@@ -10,8 +10,8 @@
   @brief Various operations on WaveChannel, needing only its public interface
 
 **********************************************************************/
-#ifndef __AUDACITY_WAVE_CHANNEL_UTILITIES__
-#define __AUDACITY_WAVE_CHANNEL_UTILITIES__
+#ifndef __MIXO_WAVE_CHANNEL_UTILITIES__
+#define __MIXO_WAVE_CHANNEL_UTILITIES__
 
 class Envelope;
 enum class PlaybackDirection;

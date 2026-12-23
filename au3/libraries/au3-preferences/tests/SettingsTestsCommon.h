@@ -1,9 +1,9 @@
 #pragma once
 #include "BasicSettings.h"
 
-namespace audacity {
+namespace mixo {
 class BasicSettings;
 }
 
-void TestRW(audacity::BasicSettings& settings);
-void TestGroups(audacity::BasicSettings& settings);
+void TestRW(mixo::BasicSettings& settings);
+void TestGroups(mixo::BasicSettings& settings);

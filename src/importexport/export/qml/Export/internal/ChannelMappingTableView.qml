@@ -1,11 +1,11 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 import QtQuick 2.15
 import Muse.Ui 1.0
 import Muse.UiComponents
 
-import Audacity.Export 1.0
+import Mixo.Export 1.0
 
 StyledTableView {
     id: root

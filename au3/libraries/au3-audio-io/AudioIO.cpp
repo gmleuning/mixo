@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   AudioIO.cpp
 
@@ -153,7 +153,7 @@ int64_t AudioIoCallback::Track::trackId() const
 }
 
 struct AudioIoCallback::TransportState {
-    TransportState(std::weak_ptr<AudacityProject> wOwningProject,
+    TransportState(std::weak_ptr<MixoProject> wOwningProject,
                    const ConstPlayableSequences& playbackSequences,
                    unsigned numPlaybackChannels, double sampleRate, size_t audioThreadBufferSize)
     {
@@ -199,7 +199,7 @@ bool AudioIoCallback::mCachedBestRateCapturing;
 #include "pa_linux_alsa.h"
 #endif
 
-int audacityAudioCallback(const void* inputBuffer, void* outputBuffer, unsigned long framesPerBuffer,
+int mixoAudioCallback(const void* inputBuffer, void* outputBuffer, unsigned long framesPerBuffer,
                           const PaStreamCallbackTimeInfo* timeInfo, PaStreamCallbackFlags statusFlags, void* userData);
 
 //////////////////////////////////////////////////////////////////////
@@ -274,7 +274,7 @@ AudioIO::AudioIO()
         if (!paErrStr.empty()) {
             errStr += TranslatableString("audio-io", "Error: %1").arg(paErrStr);
         }
-        // XXX: we are in libaudacity, popping up dialogs not allowed!  A
+        // XXX: we are in libmixo, popping up dialogs not allowed!  A
         // long-term solution will probably involve exceptions
         using namespace BasicUI;
         ShowMessageBox(
@@ -343,7 +343,7 @@ AudioIO::~AudioIO()
 }
 
 std::shared_ptr<RealtimeEffectState>
-AudioIO::AddState(AudacityProject& project,
+AudioIO::AddState(MixoProject& project,
                   ChannelGroup* pGroup, const PluginID& id)
 {
     RealtimeEffects::InitializationScope* pInit = nullptr;
@@ -356,7 +356,7 @@ AudioIO::AddState(AudacityProject& project,
 }
 
 std::shared_ptr<RealtimeEffectState>
-AudioIO::ReplaceState(AudacityProject& project,
+AudioIO::ReplaceState(MixoProject& project,
                       ChannelGroup* pGroup, size_t index, const PluginID& id)
 {
     RealtimeEffects::InitializationScope* pInit = nullptr;
@@ -369,7 +369,7 @@ AudioIO::ReplaceState(AudacityProject& project,
            .ReplaceState(pInit, pGroup, index, id);
 }
 
-void AudioIO::RemoveState(AudacityProject& project,
+void AudioIO::RemoveState(MixoProject& project,
                           ChannelGroup* pGroup,
                           const std::shared_ptr<RealtimeEffectState> pState)
 {
@@ -463,7 +463,7 @@ wxArrayString AudioIO::GetInputSourceNames()
 #endif
 }
 
-static PaSampleFormat AudacityToPortAudioSampleFormat(sampleFormat format)
+static PaSampleFormat MixoToPortAudioSampleFormat(sampleFormat format)
 {
     switch (format) {
     case int16Sample:
@@ -525,7 +525,7 @@ bool AudioIO::StartPortAudioStream(const AudioIOStartTransportOptions& options,
     // since we need float values anyway to apply the volume.
     // ANSWER-ME: So we *never* actually handle 24-bit?! This causes mCapture to
     // be set to floatSample below.
-    // JKC: YES that's right.  Internally Audacity uses float, and float has space for
+    // JKC: YES that's right.  Internally mixo uses float, and float has space for
     // 24 bits as well as exponent.  Actual 24 bit would require packing and
     // unpacking unaligned bytes and would be inefficient.
     // ANSWER ME: is floatSample 64 bit on 64 bit machines?
@@ -629,7 +629,7 @@ bool AudioIO::StartPortAudioStream(const AudioIOStartTransportOptions& options,
         }
 
         captureParameters.sampleFormat
-            =AudacityToPortAudioSampleFormat(mCaptureFormat);
+            =MixoToPortAudioSampleFormat(mCaptureFormat);
 
         captureParameters.hostApiSpecificStreamInfo = NULL;
         captureParameters.channelCount = mNumCaptureChannels;
@@ -696,7 +696,7 @@ bool AudioIO::StartPortAudioStream(const AudioIOStartTransportOptions& options,
                                      usePlayback ? &playbackParameters : NULL,
                                      mRate, paFramesPerBufferUnspecified,
                                      paNoFlag,
-                                     options.deviceCallback ? options.deviceCallback : audacityAudioCallback, lpUserData);
+                                     options.deviceCallback ? options.deviceCallback : mixoAudioCallback, lpUserData);
         if (mLastPaError == paNoError) {
             const auto stream = Pa_GetStreamInfo(mPortStreamV19);
             // Use the reported latency as a hint about the hardware buffer size
@@ -706,7 +706,7 @@ bool AudioIO::StartPortAudioStream(const AudioIOStartTransportOptions& options,
                   ? // When using Jack as a host, PA calculates the wrong latency
                     // if a non system port is used. Assume, that Jack provides a very
                     // low latency, lower than user requested
-                    // (https://github.com/audacity/audacity/issues/4646)
+                    // (upstream issue 4646)
                   (latencyDuration / 1000.0)
                   : // Otherwise, use the (likely incorrect) latency reported by PA
                   stream->outputLatency;
@@ -723,7 +723,7 @@ bool AudioIO::StartPortAudioStream(const AudioIOStartTransportOptions& options,
             // Instead, it reports periodSize * (periodsCount - 1). It is impossible
             // to retrieve periodSize or periodsCount either. By default PA sets
             // periodsCount to 4. However it was observed, that PA reports back ~100msec
-            // latency and expects a buffer of ~200msecs on Audacity default settings
+            // latency and expects a buffer of ~200msecs on mixo default settings
             // which suggests that ALSA changes the periodsCount to suit its needs.
             //
             // Why 3? 2 doesn't work for me, 3 does :-) So similar to PA - this
@@ -814,7 +814,7 @@ wxString AudioIO::LastPaErrorString()
 }
 
 void AudioIO::SetOwningProject(
-    const std::shared_ptr<AudacityProject>& pProject)
+    const std::shared_ptr<MixoProject>& pProject)
 {
     if (!mOwningProject.expired()) {
         wxASSERT(false);
@@ -1188,11 +1188,11 @@ int AudioIO::StartTransport(const TransportSequences& sequences,
     if (mNumPlaybackChannels > 0 || mNumCaptureChannels > 0) {
 #ifdef REALTIME_ALSA_THREAD
         // PRL: Do this in hope of less thread scheduling jitter in calls to
-        // audacityAudioCallback.
+        // mixoAudioCallback.
         // Not needed to make audio playback work smoothly.
         // But needed in case we also play MIDI, so that the variable "offset"
         // in AudioIO::MidiTime() is a better approximation of the duration
-        // between the call of audacityAudioCallback and the actual output of
+        // between the call of mixoAudioCallback and the actual output of
         // the first audio sample.
         // (Which we should be able to determine from fields of
         // PaStreamCallbackTimeInfo, but that seems not to work as documented with
@@ -1577,7 +1577,7 @@ void AudioIO::StartStreamCleanup(bool bOnlyBuffers)
     mPlaybackSchedule.GetPolicy().Finalize(mPlaybackSchedule);
 }
 
-bool AudioIO::IsAvailable(AudacityProject& project) const
+bool AudioIO::IsAvailable(MixoProject& project) const
 {
     auto pOwningProject = mOwningProject.lock();
     return !pOwningProject || pOwningProject.get() == &project;
@@ -1722,7 +1722,7 @@ void AudioIO::StopTransport()
             // The calls to Flush
             // may cause exceptions because of exhaustion of disk space.
             // Stop those exceptions here, or else they propagate through too
-            // many parts of Audacity that are not effects or editing
+            // many parts of mixo that are not effects or editing
             // operations.  GuardedCall ensures that the user sees a warning.
 
             // Also be sure to Flush each sequence, at the top of the
@@ -2399,7 +2399,7 @@ void AudioIO::DrainRecordBuffers()
         ConfigureCaptureRouting(mNumCaptureChannels);
     }
 
-    auto delayedHandler = [this] ( AudacityException* pException ) {
+    auto delayedHandler = [this] ( MixoException* pException ) {
         // In the main thread, stop recording
         // This is one place where the application handles disk
         // exhaustion exceptions from RecordableSequence operations, without
@@ -2412,7 +2412,7 @@ void AudioIO::DrainRecordBuffers()
 
         // Note that the Flush in StopStream() may throw another exception,
         // but StopStream() contains that exception, and the logic in
-        // AudacityException::DelayedHandlerAction prevents redundant message
+        // MixoException::DelayedHandlerAction prevents redundant message
         // boxes.
         StopTransport();
         WaitWhileBusy();
@@ -2673,7 +2673,7 @@ void AudioIO::DrainRecordBuffers()
         // end of record buffering
     },
                 // handler
-                [this] ( AudacityException* pException ) {
+                [this] ( MixoException* pException ) {
         if (pException) {
             // So that we don't attempt to fill the recording buffer again
             // before the main thread stops recording
@@ -2718,7 +2718,7 @@ static void DoSoftwarePlaythrough(constSamplePtr inputBuffer,
     }
 }
 
-int audacityAudioCallback(const void* inputBuffer, void* outputBuffer,
+int mixoAudioCallback(const void* inputBuffer, void* outputBuffer,
                           unsigned long framesPerBuffer,
                           const PaStreamCallbackTimeInfo* timeInfo,
                           const PaStreamCallbackFlags statusFlags, void* userData)
@@ -3068,7 +3068,7 @@ unsigned long AudioIoCallback::DrainInputBuffers(
             }
         } break;
         case int24Sample:
-            // We should never get here. Audacity's int24Sample format
+            // We should never get here. mixo's int24Sample format
             // is different from PortAudio's sample format and so we
             // make PortAudio return float samples when recording in
             // 24-bit samples.

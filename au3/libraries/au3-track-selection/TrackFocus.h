@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   TrackFocus.h
 
@@ -9,15 +9,15 @@
   Paul Licameli split from TrackPanelAx.h
 
 **********************************************************************/
-#ifndef __AUDACITY_TRACK_FOCUS__
-#define __AUDACITY_TRACK_FOCUS__
+#ifndef __MIXO_TRACK_FOCUS__
+#define __MIXO_TRACK_FOCUS__
 
 #include <memory>
 
 #include "au3-registries/ClientData.h" // to inherit
 #include "au3-utility/Observer.h"
 
-class AudacityProject;
+class MixoProject;
 class Track;
 class TrackList;
 
@@ -39,10 +39,10 @@ class TRACK_SELECTION_API TrackFocus final : public ClientData::Base, public Obs
     public std::enable_shared_from_this<TrackFocus>
 {
 public:
-    static TrackFocus& Get(AudacityProject& project);
-    static const TrackFocus& Get(const AudacityProject& project);
+    static TrackFocus& Get(MixoProject& project);
+    static const TrackFocus& Get(const MixoProject& project);
 
-    explicit TrackFocus(AudacityProject& project);
+    explicit TrackFocus(MixoProject& project);
     ~TrackFocus() final;
 
     TrackFocus(const TrackFocus&) = delete;
@@ -92,10 +92,10 @@ public:
 private:
     TrackList& GetTracks();
 
-    AudacityProject& mProject;
+    MixoProject& mProject;
     std::unique_ptr<TrackFocusCallbacks> mpCallbacks;
     std::weak_ptr<Track> mFocusedTrack;
     int mNumFocusedTrack{ 0 };
 };
 
-#endif // __AUDACITY_TRACK_FOCUS__
+#endif // __MIXO_TRACK_FOCUS__

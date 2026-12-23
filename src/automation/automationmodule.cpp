@@ -20,7 +20,7 @@ std::string AutomationModule::moduleName() const
 
 void AutomationModule::registerUiTypes()
 {
-    qmlRegisterType<ClipGainModel>("Audacity.Automation", 1, 0, "ClipGainModel");
+    qmlRegisterType<ClipGainModel>("Mixo.Automation", 1, 0, "ClipGainModel");
 }
 
 muse::modularity::IContextSetup* AutomationModule::newContext(

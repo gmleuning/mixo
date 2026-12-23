@@ -1,6 +1,6 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 MixAndRender.cpp
 
@@ -210,7 +210,7 @@ GetEffectStages(const WaveTrack& track)
 }
 
 std::vector<MixerOptions::StageSpecification>
-GetMasterEffectStages(const AudacityProject& project)
+GetMasterEffectStages(const MixoProject& project)
 {
     return GetEffectStagesImpl(project);
 }
@@ -219,7 +219,7 @@ GetMasterEffectStages(const AudacityProject& project)
  dependency either way between WaveTrack or RealtimeEffectList, which need to
  be in different libraries that do not depend either on the other.
 
- WaveTrack, like AudacityProject, has a registry for attachment of serializable
+ WaveTrack, like MixoProject, has a registry for attachment of serializable
  data.  RealtimeEffectList exposes an interface for serialization.  This is
  where we connect them.
 
@@ -229,7 +229,7 @@ GetMasterEffectStages(const AudacityProject& project)
 #include "au3-project/Project.h"
 static ProjectFileIORegistry::ObjectReaderEntry projectAccessor {
     RealtimeEffectList::XMLTag(),
-    [](AudacityProject& project) { return &RealtimeEffectList::Get(project); }
+    [](MixoProject& project) { return &RealtimeEffectList::Get(project); }
 };
 
 static WaveTrackIORegistry::ObjectReaderEntry waveTrackAccessor {

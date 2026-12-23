@@ -1,13 +1,13 @@
 #pragma once
 
-#include "project/iaudacityproject.h"
+#include "project/imixoproject.h"
 
 #include "../iwavepainter.h"
 #include "WaveMetrics.h"
 
 namespace au::projectscene::wavepainterutils {
-IWavePainter::PlotType getPlotType(std::shared_ptr<au::project::IAudacityProject> project, const trackedit::ClipKey& clipKey, double zoom);
-WaveMetrics getWaveMetrics(std::shared_ptr<au::project::IAudacityProject> project, const trackedit::ClipKey& clipKey,
+IWavePainter::PlotType getPlotType(std::shared_ptr<au::project::IMixoProject> project, const trackedit::ClipKey& clipKey, double zoom);
+WaveMetrics getWaveMetrics(std::shared_ptr<au::project::IMixoProject> project, const trackedit::ClipKey& clipKey,
                            const IWavePainter::Params& params, bool snapToSamples = false);
 
 //! The same from what is known about the clip, without looking the clip up

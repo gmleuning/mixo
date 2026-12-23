@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   PlainExportOptionsEditor.cpp
 
@@ -68,7 +68,7 @@ bool PlainExportOptionsEditor::SetValue(int id, const ExportValue& value)
     return false;
 }
 
-void PlainExportOptionsEditor::Load(const audacity::BasicSettings& config)
+void PlainExportOptionsEditor::Load(const mixo::BasicSettings& config)
 {
     auto index = 0;
     for (const auto& option : mOptions) {
@@ -90,7 +90,7 @@ void PlainExportOptionsEditor::Load(const audacity::BasicSettings& config)
     }
 }
 
-void PlainExportOptionsEditor::Store(audacity::BasicSettings& config) const
+void PlainExportOptionsEditor::Store(mixo::BasicSettings& config) const
 {
     auto index = 0;
     for (const auto& option : mOptions) {

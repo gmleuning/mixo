@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "labelstableviewmodel.h"
 
@@ -8,8 +8,8 @@
 #include "framework/global/translation.h"
 #include "framework/global/log.h"
 
-#include "uicomponents/qml/Audacity/UiComponents/timecodemodel.h"
-#include "uicomponents/qml/Audacity/UiComponents/frequencymodel.h"
+#include "uicomponents/qml/Mixo/UiComponents/timecodemodel.h"
+#include "uicomponents/qml/Mixo/UiComponents/frequencymodel.h"
 
 #include "labelstableviewverticalheader.h"
 #include "labelstableviewtrackcell.h"
@@ -565,7 +565,7 @@ muse::RetVal<QString> LabelsTableViewModel::createNewLabelTrack(int currentRow)
 {
     muse::RetVal<QString> result;
 
-    RetVal<muse::Val> rv = interactive()->openSync(UriQuery("audacity://projectscene/addnewlabeltrack"));
+    RetVal<muse::Val> rv = interactive()->openSync(UriQuery("mixo://projectscene/addnewlabeltrack"));
     if (!rv.ret) {
         result.ret = rv.ret;
         return result;

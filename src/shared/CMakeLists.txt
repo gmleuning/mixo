@@ -1,5 +1,5 @@
 #
-# Audacity: A Digital Audio Editor
+# mixo: A Digital Audio Editor
 #
 
 # Cross-cutting C++ types and utilities that don't belong to any one feature

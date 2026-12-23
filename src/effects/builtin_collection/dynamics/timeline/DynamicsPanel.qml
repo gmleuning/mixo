@@ -1,10 +1,10 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 import QtQuick
 import QtQuick.Controls
 import Muse.UiComponents
-import Audacity.BuiltinEffectsCollection
+import Mixo.BuiltinEffectsCollection
 
 import "./meters"
 

@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "projectrepairer.h"
 
@@ -25,7 +25,7 @@ std::string problemText(Problem problem)
     switch (problem) {
     case Problem::DatabaseNotReadable:
         return "the project database could not be read";
-    case Problem::NotAudacityProject:
+    case Problem::NotMixoProject:
         return "the file is not a mixo project";
     case Problem::WalNotApplied:
         return "the -wal file cannot be applied";
@@ -61,7 +61,7 @@ muse::Ret checkRepairable(const Inspection& inspection)
         if (inspection.has(Problem::NewerProjectVersion)) {
             return make_ret(Err::NewerVersion, text);
         }
-        if (inspection.has(Problem::NotAudacityProject) || inspection.has(Problem::DatabaseNotReadable)) {
+        if (inspection.has(Problem::NotMixoProject) || inspection.has(Problem::DatabaseNotReadable)) {
             return make_ret(Err::NotAProject, text);
         }
         return muse::make_ret(muse::Ret::Code::NotSupported, text);
@@ -201,7 +201,7 @@ muse::Ret ProjectRepairer::writeState(const muse::io::path_t& output, const Proj
         return ret;
     }
 
-    // Audacity opens a project with a -wal file as one that did not close
+    // mixo opens a project with a -wal file as one that did not close
     for (const char* suffix : SIDE_FILES) {
         if (fileSystem()->exists(output + suffix)) {
             return make_ret(Err::ResultFailedCheck, std::string("the output keeps its ") + suffix + " file");

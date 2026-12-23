@@ -1,8 +1,7 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-only
- * Audacity-CLA-applies
  *
- * Audacity
+ * mixo
  * A Digital Audio Editor
  *
  * Copyright (C) 2024 Audacity BVBA and others
@@ -24,7 +23,7 @@
 using namespace au::context;
 using namespace au::project;
 
-void GlobalContext::setCurrentProject(const IAudacityProjectPtr& project)
+void GlobalContext::setCurrentProject(const IMixoProjectPtr& project)
 {
     if (m_currentProject == project) {
         return;
@@ -34,7 +33,7 @@ void GlobalContext::setCurrentProject(const IAudacityProjectPtr& project)
     m_currentProjectChanged.notify();
 }
 
-IAudacityProjectPtr GlobalContext::currentProject() const
+IMixoProjectPtr GlobalContext::currentProject() const
 {
     return m_currentProject;
 }

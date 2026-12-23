@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "recordconfiguration.h"
 
@@ -21,7 +21,7 @@ const muse::Settings::Key SOUND_ACTIVATION_LEVEL_KEY("record", "record/soundActi
 const muse::Settings::Key TIMED_RECORDING_DURATION_KEY("record", "record/timedRecording/durationSeconds");
 const muse::Settings::Key TIMED_RECORDING_SAVE_PROJECT_KEY("record", "record/timedRecording/saveProject");
 const muse::Settings::Key TIMED_RECORDING_EXPORT_AUDIO_KEY("record", "record/timedRecording/exportAudio");
-const muse::Settings::Key TIMED_RECORDING_QUIT_AUDACITY_KEY("record", "record/timedRecording/quitApp");
+const muse::Settings::Key TIMED_RECORDING_QUIT_MIXO_KEY("record", "record/timedRecording/quitApp");
 
 //! NOTE: these keys deliberately match the au3 preference paths (bridged to the
 //! same settings storage), so values recorded by au3 code stay readable;
@@ -77,7 +77,7 @@ void RecordConfiguration::init()
     muse::settings()->setDefaultValue(TIMED_RECORDING_DURATION_KEY, muse::Val(timedRecordingDefaults.durationSeconds));
     muse::settings()->setDefaultValue(TIMED_RECORDING_SAVE_PROJECT_KEY, muse::Val(timedRecordingDefaults.saveProject));
     muse::settings()->setDefaultValue(TIMED_RECORDING_EXPORT_AUDIO_KEY, muse::Val(timedRecordingDefaults.exportAudio));
-    muse::settings()->setDefaultValue(TIMED_RECORDING_QUIT_AUDACITY_KEY, muse::Val(timedRecordingDefaults.quitAudacity));
+    muse::settings()->setDefaultValue(TIMED_RECORDING_QUIT_MIXO_KEY, muse::Val(timedRecordingDefaults.quitMixo));
 
     muse::settings()->setDefaultValue(SOUND_ACTIVATED_RECORDING_KEY, muse::Val(false));
     muse::settings()->valueChanged(SOUND_ACTIVATED_RECORDING_KEY).onReceive(nullptr, [this](const muse::Val&) {
@@ -242,7 +242,7 @@ TimedRecordingOptions RecordConfiguration::timedRecordingOptions() const
     options.durationSeconds = muse::settings()->value(TIMED_RECORDING_DURATION_KEY).toInt64();
     options.saveProject = muse::settings()->value(TIMED_RECORDING_SAVE_PROJECT_KEY).toBool();
     options.exportAudio = muse::settings()->value(TIMED_RECORDING_EXPORT_AUDIO_KEY).toBool();
-    options.quitAudacity = muse::settings()->value(TIMED_RECORDING_QUIT_AUDACITY_KEY).toBool();
+    options.quitMixo = muse::settings()->value(TIMED_RECORDING_QUIT_MIXO_KEY).toBool();
     return options;
 }
 
@@ -251,5 +251,5 @@ void RecordConfiguration::setTimedRecordingOptions(const TimedRecordingOptions& 
     muse::settings()->setSharedValue(TIMED_RECORDING_DURATION_KEY, muse::Val(options.durationSeconds));
     muse::settings()->setSharedValue(TIMED_RECORDING_SAVE_PROJECT_KEY, muse::Val(options.saveProject));
     muse::settings()->setSharedValue(TIMED_RECORDING_EXPORT_AUDIO_KEY, muse::Val(options.exportAudio));
-    muse::settings()->setSharedValue(TIMED_RECORDING_QUIT_AUDACITY_KEY, muse::Val(options.quitAudacity));
+    muse::settings()->setSharedValue(TIMED_RECORDING_QUIT_MIXO_KEY, muse::Val(options.quitMixo));
 }

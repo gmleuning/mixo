@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "trackheightcontroller.h"
 
@@ -8,7 +8,7 @@
 #include "framework/global/containers.h"
 #include "framework/global/log.h"
 
-#include "project/iaudacityproject.h"
+#include "project/imixoproject.h"
 
 #include "../projectscenecommands.h"
 
@@ -189,7 +189,7 @@ void TrackHeightController::fitToHeight(const trackedit::TrackIdList& tracks)
 
 IProjectViewStatePtr TrackHeightController::viewState() const
 {
-    const project::IAudacityProjectPtr project = globalContext()->currentProject();
+    const project::IMixoProjectPtr project = globalContext()->currentProject();
     return project ? project->viewState() : nullptr;
 }
 

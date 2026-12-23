@@ -75,13 +75,13 @@ TEST_F(QmlOverridesTests, SaveAndReset)
 TEST_F(QmlOverridesTests, FindsMistakesInTheLanguageOnly)
 {
     const auto overrides = make();
-    EXPECT_EQ(overrides->check("Audacity/A.qml", "import No.Such.Module\nItem { width: 5 }\n"), QString());
+    EXPECT_EQ(overrides->check("Mixo/A.qml", "import No.Such.Module\nItem { width: 5 }\n"), QString());
 
-    const QString mistakes = overrides->check("Audacity/A.qml", "import QtQuick\nItem {\n    width: 5 +\n}\n");
+    const QString mistakes = overrides->check("Mixo/A.qml", "import QtQuick\nItem {\n    width: 5 +\n}\n");
     EXPECT_FALSE(mistakes.isEmpty());
 
-    EXPECT_EQ(overrides->check("Audacity/a.js", "function f() { return 1 }"), QString());
-    EXPECT_FALSE(overrides->check("Audacity/a.js", "function f() { return 1 +* }").isEmpty());
+    EXPECT_EQ(overrides->check("Mixo/a.js", "function f() { return 1 }"), QString());
+    EXPECT_FALSE(overrides->check("Mixo/a.js", "function f() { return 1 +* }").isEmpty());
 
     // All that is built in must pass, or it could not be saved with a small change
     for (const QString& file : overrides->files()) {
@@ -159,7 +159,7 @@ TEST_F(QmlOverridesTests, KnowsAllThePlacesInTheProgram)
     EXPECT_FALSE(files.filter(QRegularExpression("^Muse/")).isEmpty()); // from a QML module
 
     const std::map<QString, QUrl> places {
-        { "Audacity/OldModule/Panel.qml", QUrl("qrc:/qml/Audacity/OldModule/Panel.qml") },
+        { "Mixo/OldModule/Panel.qml", QUrl("qrc:/qml/Mixo/OldModule/Panel.qml") },
         { "testeffect/EffectView.qml", QUrl("qrc:/testeffect/EffectView.qml") },
     };
     for (const auto& [file, url] : places) {
@@ -178,7 +178,7 @@ TEST_F(QmlOverridesTests, KnowsAllThePlacesInTheProgram)
     }
 
     // What the changed file refers to is still in the same place inside the program, also a folder without a qmldir
-    const QString internal = "Audacity/OldModule/internal/";
+    const QString internal = "Mixo/OldModule/internal/";
     EXPECT_EQ(interceptor->intercept(urlInUse(internal + "Part.qml"), QQmlAbstractUrlInterceptor::QmlFile),
               QUrl("qrc:/qml/" + internal + "Part.qml"));
     EXPECT_EQ(interceptor->intercept(urlInUse(internal + "qmldir"), QQmlAbstractUrlInterceptor::QmldirFile),
@@ -188,7 +188,7 @@ TEST_F(QmlOverridesTests, KnowsAllThePlacesInTheProgram)
 //! A changed file has to find the types next to it and in the folders it imports
 TEST_F(QmlOverridesTests, ChangedFileCanBeLoaded)
 {
-    const QString file = "Audacity/OldModule/Panel.qml";
+    const QString file = "Mixo/OldModule/Panel.qml";
     const QUrl url("qrc:/qml/" + file);
 
     const auto overrides = make();
@@ -210,7 +210,7 @@ TEST_F(QmlOverridesTests, ChangedFileCanBeLoaded)
 //! With a mistake that only shows when the file is used, the interface is loaded without the changes
 TEST_F(QmlOverridesTests, GivesUpWhenAFileCanNotBeLoaded)
 {
-    const QString file = "Audacity/OldModule/Panel.qml";
+    const QString file = "Mixo/OldModule/Panel.qml";
     const QUrl url("qrc:/qml/" + file);
     {
         const auto overrides = make();

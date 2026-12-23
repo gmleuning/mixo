@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   UndoManager.h
 
@@ -41,8 +41,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_UNDOMANAGER__
-#define __AUDACITY_UNDOMANAGER__
+#ifndef __MIXO_UNDOMANAGER__
+#define __MIXO_UNDOMANAGER__
 
 #include <functional>
 #include <memory>
@@ -80,7 +80,7 @@ struct UndoRedoMessage {
     const size_t begin = 0, end = 0;
 };
 
-class AudacityProject;
+class MixoProject;
 
 //! Base class for extra information attached to undo/redo states
 class PROJECT_HISTORY_API UndoStateExtension
@@ -89,10 +89,10 @@ public:
     virtual ~UndoStateExtension();
 
     //! Modify the project when undoing or redoing to some state in history
-    virtual void RestoreUndoRedoState(AudacityProject& project) = 0;
+    virtual void RestoreUndoRedoState(MixoProject& project) = 0;
 
     //! Whether undo or redo is now permitted; default returns true
-    virtual bool CanUndoOrRedo(const AudacityProject& project);
+    virtual bool CanUndoOrRedo(const MixoProject& project);
 };
 
 struct UndoState {
@@ -110,7 +110,7 @@ class PROJECT_HISTORY_API UndoRedoExtensionRegistry
 public:
     //! Type of function that produces an UndoStateExtension object when saving state of a project
     /*! Shared pointer allows easy sharing of unchanging parts of project state among history states */
-    using Saver = std::function<std::shared_ptr<UndoStateExtension>(AudacityProject&)>;
+    using Saver = std::function<std::shared_ptr<UndoStateExtension>(MixoProject&)>;
     using Savers = std::unordered_map<std::type_index, Saver>;
 
     //! Typically statically constructed
@@ -129,7 +129,7 @@ public:
     };
 
     static Savers& GetSavers();
-    static UndoState::Extensions GetExtensions(AudacityProject& project);
+    static UndoState::Extensions GetExtensions(MixoProject& project);
 };
 
 struct UndoStackElem {
@@ -170,11 +170,11 @@ class PROJECT_HISTORY_API UndoManager final : public ClientData::Base, public Ob
     public std::enable_shared_from_this<UndoManager>
 {
 public:
-    static UndoManager& Get(AudacityProject& project);
-    static const UndoManager& Get(const AudacityProject& project);
+    static UndoManager& Get(MixoProject& project);
+    static const UndoManager& Get(const MixoProject& project);
 
     explicit
-    UndoManager(AudacityProject& project);
+    UndoManager(MixoProject& project);
     ~UndoManager();
 
     UndoManager(const UndoManager&) = delete;
@@ -182,7 +182,7 @@ public:
 
     //! Hash of the project as the undo history has it
     struct PROJECT_HISTORY_API StateHash : GlobalHook<StateHash,
-                                                      std::optional<uint64_t>(AudacityProject&)
+                                                      std::optional<uint64_t>(MixoProject&)
                                                       > {};
 
     //! If nothing that can be undone changed since the current state, modifies it instead
@@ -236,7 +236,7 @@ private:
     void RemoveStateAt(int n);
     void DoModifyState(std::optional<uint64_t> stateHash);
 
-    AudacityProject& mProject;
+    MixoProject& mProject;
 
     int current;
     int saved;

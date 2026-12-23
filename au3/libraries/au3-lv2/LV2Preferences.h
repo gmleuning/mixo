@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file LV2Preferences.h
   @brief Persistent settings that can apply to any LV2 effect
@@ -12,8 +12,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_LV2_PREFERENCES__
-#define __AUDACITY_LV2_PREFERENCES__
+#ifndef __MIXO_LV2_PREFERENCES__
+#define __MIXO_LV2_PREFERENCES__
 
 #if defined(__GNUC__)
 #pragma GCC diagnostic ignored "-Wparentheses"

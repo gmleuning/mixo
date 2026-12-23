@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ExportPlugin.h
 
@@ -24,7 +24,7 @@
 class wxFileName;
 class wxString;
 
-class AudacityProject;
+class MixoProject;
 class Tags;
 
 namespace MixerOptions {
@@ -110,7 +110,7 @@ public:
      * This is to temporarily preserve old behavior, which is to be removed in the
      * nearest future.
      */
-    virtual bool Initialize(AudacityProject& project, const Parameters& parameters, const wxFileNameWrapper& filename, double t0, double t1,
+    virtual bool Initialize(MixoProject& project, const Parameters& parameters, const wxFileNameWrapper& filename, double t0, double t1,
                             bool selectedOnly, double rate, unsigned channels, MixerOptions::Downmix* mixerSpec = nullptr,
                             const Tags* tags = nullptr) = 0;
 

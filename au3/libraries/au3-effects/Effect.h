@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   Effect.h
 
@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT__
-#define __AUDACITY_EFFECT__
+#ifndef __MIXO_EFFECT__
+#define __MIXO_EFFECT__
 
 #include "EffectBase.h"
 

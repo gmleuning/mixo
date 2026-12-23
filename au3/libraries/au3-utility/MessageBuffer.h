@@ -1,6 +1,6 @@
 /*!********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file MessageBuffer.h
 
@@ -8,8 +8,8 @@
 
  **********************************************************************/
 
-#ifndef __AUDACITY_MESSAGE_BUFFER__
-#define __AUDACITY_MESSAGE_BUFFER__
+#ifndef __MIXO_MESSAGE_BUFFER__
+#define __MIXO_MESSAGE_BUFFER__
 
 #include <atomic>
 

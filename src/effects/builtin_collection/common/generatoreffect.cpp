@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "generatoreffect.h"
 #include "au3-components/EffectInterface.h"

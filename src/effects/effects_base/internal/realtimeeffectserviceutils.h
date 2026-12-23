@@ -1,11 +1,11 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
 #include "effectstypes.h"
 #include "au3wrap/au3types.h"
-#include "project/iaudacityproject.h"
+#include "project/imixoproject.h"
 #include "au3-realtime-effects/RealtimeEffectState.h"
 #include "au3-realtime-effects/RealtimeEffectList.h"
 
@@ -19,7 +19,7 @@ struct UtilData
     RealtimeEffectList* const effectList;
 };
 
-std::optional<TrackId> trackId(const project::IAudacityProjectPtr& project, const RealtimeEffectStatePtr& state);
-std::optional<EffectChainLinkIndex> effectIndex(const project::IAudacityProjectPtr& project, const RealtimeEffectStatePtr& state);
-std::optional<UtilData> utilData(const project::IAudacityProjectPtr& project, TrackId trackId);
+std::optional<TrackId> trackId(const project::IMixoProjectPtr& project, const RealtimeEffectStatePtr& state);
+std::optional<EffectChainLinkIndex> effectIndex(const project::IMixoProjectPtr& project, const RealtimeEffectStatePtr& state);
+std::optional<UtilData> utilData(const project::IMixoProjectPtr& project, TrackId trackId);
 }

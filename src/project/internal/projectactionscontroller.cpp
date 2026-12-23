@@ -19,7 +19,7 @@
 #include "au3cloud/au3clouderrors.h"
 #include "au3cloud/cloudcommands.h"
 
-#include "audacityproject.h"
+#include "mixoproject.h"
 #include "projecterrors.h"
 #include "project/projectcommands.h"
 #include "project/types/projecttypes.h"
@@ -28,19 +28,19 @@ using namespace muse;
 using namespace muse::rcommand;
 using namespace au::project;
 
-static const muse::Uri PROJECT_PAGE_URI("audacity://project");
-static const muse::Uri HOME_PAGE_URI("audacity://home");
+static const muse::Uri PROJECT_PAGE_URI("mixo://project");
+static const muse::Uri HOME_PAGE_URI("mixo://home");
 
-static const muse::Uri SAVE_TO_CLOUD_URI("audacity://project/savetocloud");
-static const muse::Uri EXPORT_URI("audacity://project/export");
-static const muse::Uri ASK_LOCATION_TYPE_URI("audacity://project/asklocationtype");
-static const muse::Uri CUSTOM_FFMPEG_OPTIONS("audacity://project/export/ffmpeg");
-static const muse::Uri METADATA_DIALOG_URI("audacity://project/export/metadata");
-static const muse::Uri EXPORT_LABELS_URI("audacity://project/export/labels");
-static const muse::Uri CUSTOM_MAPPING("audacity://project/export/mapping");
-static const muse::Uri PROJECT_RECOVERY_URI("audacity://project/recovery");
+static const muse::Uri SAVE_TO_CLOUD_URI("mixo://project/savetocloud");
+static const muse::Uri EXPORT_URI("mixo://project/export");
+static const muse::Uri ASK_LOCATION_TYPE_URI("mixo://project/asklocationtype");
+static const muse::Uri CUSTOM_FFMPEG_OPTIONS("mixo://project/export/ffmpeg");
+static const muse::Uri METADATA_DIALOG_URI("mixo://project/export/metadata");
+static const muse::Uri EXPORT_LABELS_URI("mixo://project/export/labels");
+static const muse::Uri CUSTOM_MAPPING("mixo://project/export/mapping");
+static const muse::Uri PROJECT_RECOVERY_URI("mixo://project/recovery");
 
-static const QString AUDACITY_URL_SCHEME("audacity");
+static const QString MIXO_URL_SCHEME("mixo");
 static const QString OPEN_PROJECT_URL_HOSTNAME("open-project");
 
 namespace {
@@ -48,7 +48,7 @@ constexpr std::chrono::seconds UPLOAD_CANCELLED_TOAST_TIMEOUT(5);
 
 QString cloudProjectOpenUrl(const muse::String& projectId, const muse::String& snapshotId)
 {
-    muse::UriQuery cloudUri(AUDACITY_URL_SCHEME.toStdString() + "://open");
+    muse::UriQuery cloudUri(MIXO_URL_SCHEME.toStdString() + "://open");
     cloudUri.addParam("projectId", muse::Val(projectId.toStdString()));
     if (!snapshotId.isEmpty()) {
         cloudUri.addParam("snapshotId", muse::Val(snapshotId.toStdString()));
@@ -134,7 +134,7 @@ void ProjectActionsController::init()
     cd->onRequest(this, PROJECT_OPEN_CUSTOM_MAPPING_COMMAND, [this]() { return openCustomMapping(); });
 }
 
-IAudacityProjectPtr ProjectActionsController::currentProject() const
+IMixoProjectPtr ProjectActionsController::currentProject() const
 {
     return globalContext()->currentProject();
 }
@@ -151,7 +151,7 @@ Ret ProjectActionsController::openProject(const ProjectFile& file)
             return make_ret(Ret::Code::Cancel);
         }
 
-        if (au::project::isAudacity3File(filename)) {
+        if (au::project::isMixo3File(filename)) {
             auto resolved = openSaveProjectScenario()->resolveLegacyProjectFormat(filename);
             if (!resolved.ret) {
                 return resolved.ret;
@@ -162,7 +162,7 @@ Ret ProjectActionsController::openProject(const ProjectFile& file)
         return openProject(filename, file.displayNameOverride);
     }
 
-    if (file.url.scheme() == AUDACITY_URL_SCHEME) {
+    if (file.url.scheme() == MIXO_URL_SCHEME) {
         muse::UriQuery query(file.url.toString().toStdString());
         const std::string projectId = query.param("projectId").toString();
         if (!projectId.empty()) {
@@ -243,7 +243,7 @@ muse::Ret ProjectActionsController::open(const Params& params)
         ret = make_ret(Ret::Code::Cancel);
     } else if (filePaths.size() > 1) {
         auto projectIt = std::find_if(filePaths.cbegin(), filePaths.cend(), [](const auto& filePath) {
-            return au::project::isAudacityFile(filePath);
+            return au::project::isMixoFile(filePath);
         });
 
         if (projectIt != filePaths.cend()) {
@@ -267,7 +267,7 @@ muse::Ret ProjectActionsController::open(const Params& params)
         interactive()->error(muse::trc("project", "Error opening file"),
                              muse::mtrc("project", "Could not open file: %1").arg(filePaths.front().toString()).toStdString());
         ret = make_ret(Err::UnsupportedUrl);
-    } else if (au::project::isAudacityFile(filePaths.front())) {
+    } else if (au::project::isMixoFile(filePaths.front())) {
         ret = openProject(ProjectFile(QUrl::fromLocalFile(filePaths.front().toQString()), displayNameOverride));
     } else {
         ret = processMediaFiles({ filePaths.front() });
@@ -343,7 +343,7 @@ muse::Ret ProjectActionsController::openCloudProject(const QString& cloudProject
 
 muse::Ret ProjectActionsController::importFiles(const Params& params)
 {
-    const IAudacityProjectPtr project = globalContext()->currentProject();
+    const IMixoProjectPtr project = globalContext()->currentProject();
     if (!project) {
         return make_ret(Ret::Code::NotSupported);
     }
@@ -436,7 +436,7 @@ muse::Ret ProjectActionsController::processMediaFiles(const muse::io::paths_t& p
         return make_ret(Ret::Code::Ok);
     }
 
-    IAudacityProjectPtr project = createProjectInCurrentWindow();
+    IMixoProjectPtr project = createProjectInCurrentWindow();
     if (!project) {
         return make_ret(Ret::Code::InternalError);
     }
@@ -455,7 +455,7 @@ bool ProjectActionsController::isUrlSupported(const QUrl& url) const
         return isFileSupported(muse::io::path_t(url));
     }
 
-    if (url.scheme() == AUDACITY_URL_SCHEME) {
+    if (url.scheme() == MIXO_URL_SCHEME) {
         if (url.host() == OPEN_PROJECT_URL_HOSTNAME) {
             return true;
         }
@@ -466,7 +466,7 @@ bool ProjectActionsController::isUrlSupported(const QUrl& url) const
 
 bool ProjectActionsController::isFileSupported(const muse::io::path_t& path) const
 {
-    if (au::project::isAudacityFile(path)) {
+    if (au::project::isMixoFile(path)) {
         return true;
     }
 
@@ -498,7 +498,7 @@ bool ProjectActionsController::closeOpenedProject(const bool quitApp)
         return false;
     }
 
-    const IAudacityProjectPtr project = globalContext()->currentProject();
+    const IMixoProjectPtr project = globalContext()->currentProject();
     if (!project) {
         return true;
     }
@@ -523,7 +523,7 @@ bool ProjectActionsController::quitDiscardingUnsavedChanges()
     return true;
 }
 
-bool ProjectActionsController::confirmCloseWithUnsavedChanges(const IAudacityProjectPtr& project)
+bool ProjectActionsController::confirmCloseWithUnsavedChanges(const IMixoProjectPtr& project)
 {
     if (!project->hasUnsavedChanges()) {
         return true;
@@ -567,7 +567,7 @@ bool ProjectActionsController::doCloseOpenedProject(const bool quitApp)
         m_isProjectClosing = false;
     };
 
-    const IAudacityProjectPtr project = globalContext()->currentProject();
+    const IMixoProjectPtr project = globalContext()->currentProject();
     if (!project) {
         return true;
     }
@@ -606,7 +606,7 @@ bool ProjectActionsController::askAboutStoppingCloudSync()
         return true;
     }
 
-    static const Uri CLOUD_PROJECT_SYNC_URI("audacity://project/cloudprojectsyncing");
+    static const Uri CLOUD_PROJECT_SYNC_URI("mixo://project/cloudprojectsyncing");
 
     RetVal<Val> rv = interactive()->openSync(UriQuery(CLOUD_PROJECT_SYNC_URI));
     std::string status = rv.val.toString();
@@ -638,7 +638,7 @@ muse::Ret ProjectActionsController::saveProjectToCloud(const CloudProjectInfo& c
         return make_ret(Ret::Code::UnknownError, std::string { "Cloud projects path is not set" });
     }
 
-    IAudacityProjectPtr project = currentProject();
+    IMixoProjectPtr project = currentProject();
     if (!project) {
         return make_ret(Ret::Code::UnknownError, std::string { "No project opened" });
     }
@@ -734,7 +734,7 @@ muse::Ret ProjectActionsController::saveProjectToCloud(const CloudProjectInfo& c
 
 bool ProjectActionsController::saveProjectLocally(const muse::io::path_t& filePath, SaveMode saveMode)
 {
-    IAudacityProjectPtr project = currentProject();
+    IMixoProjectPtr project = currentProject();
     if (!project) {
         return false;
     }
@@ -753,7 +753,7 @@ bool ProjectActionsController::saveProjectLocally(const muse::io::path_t& filePa
 
 bool ProjectActionsController::doSaveProjectLocally(const muse::io::path_t& filePath, SaveMode saveMode)
 {
-    IAudacityProjectPtr project = currentProject();
+    IMixoProjectPtr project = currentProject();
     if (!project) {
         return false;
     }
@@ -872,7 +872,7 @@ muse::io::paths_t ProjectActionsController::selectImportFiles()
     return filePaths;
 }
 
-IInteractive::Button ProjectActionsController::askAboutSavingProject(IAudacityProjectPtr project)
+IInteractive::Button ProjectActionsController::askAboutSavingProject(IMixoProjectPtr project)
 {
     std::string title;
 
@@ -917,7 +917,7 @@ bool ProjectActionsController::saveProject(SaveMode saveMode, SaveLocationType s
         m_isProjectSaving = false;
     };
 
-    IAudacityProjectPtr project = currentProject();
+    IMixoProjectPtr project = currentProject();
     if (!project) {
         return false;
     }
@@ -1026,9 +1026,9 @@ muse::Ret ProjectActionsController::openProject(const muse::io::path_t& path, co
     return doOpenProject(actualPath);
 }
 
-IAudacityProjectPtr ProjectActionsController::createProjectInCurrentWindow()
+IMixoProjectPtr ProjectActionsController::createProjectInCurrentWindow()
 {
-    IAudacityProjectPtr project = std::make_shared<Audacity4Project>(iocContext());
+    IMixoProjectPtr project = std::make_shared<Mixo4Project>(iocContext());
     Ret ret = project->createNew();
     if (!ret) {
         LOGE() << ret.toString();
@@ -1038,7 +1038,7 @@ IAudacityProjectPtr ProjectActionsController::createProjectInCurrentWindow()
         }
 
         configuration()->setTemporaryDir(fallbackTempDir.val);
-        project = std::make_shared<Audacity4Project>(iocContext());
+        project = std::make_shared<Mixo4Project>(iocContext());
         ret = project->createNew();
         if (!ret) {
             LOGE() << ret.toString();
@@ -1205,15 +1205,15 @@ Ret ProjectActionsController::doOpenProject(const io::path_t& filePath)
 {
     TRACEFUNC;
 
-    RetVal<IAudacityProjectPtr> rv = loadProject(filePath);
+    RetVal<IMixoProjectPtr> rv = loadProject(filePath);
     if (!rv.ret) {
         return rv.ret;
     }
 
-    IAudacityProjectPtr project = rv.val;
+    IMixoProjectPtr project = rv.val;
 
     // Check if this is an autosave of a newly created project
-    if (!project->isNewlyCreated() && !au::project::isAudacityUnsavedFile(project->path())) {
+    if (!project->isNewlyCreated() && !au::project::isMixoUnsavedFile(project->path())) {
         recentFilesController()->prependRecentFile(makeRecentFile(project));
     }
 
@@ -1247,7 +1247,7 @@ Ret ProjectActionsController::doOpenProject(const io::path_t& filePath)
 }
 
 //! TODO AU4
-// Ret ProjectActionsController::openAudacityUrl(const QUrl& url)
+// Ret ProjectActionsController::openMixoUrl(const QUrl& url)
 // {
 //
 //     if (url.host() == OPEN_PROJECT_URL_HOSTNAME) {
@@ -1257,7 +1257,7 @@ Ret ProjectActionsController::doOpenProject(const io::path_t& filePath)
 //     return make_ret(Err::UnsupportedUrl);
 // }
 
-RetVal<IAudacityProjectPtr> ProjectActionsController::loadProject(const io::path_t& filePath)
+RetVal<IMixoProjectPtr> ProjectActionsController::loadProject(const io::path_t& filePath)
 {
     TRACEFUNC;
 
@@ -1266,7 +1266,7 @@ RetVal<IAudacityProjectPtr> ProjectActionsController::loadProject(const io::path
     // IF_ASSERT_FAILED(project) {
     //     return make_ret(Ret::Code::InternalError);
     // }
-    IAudacityProjectPtr project = std::make_shared<Audacity4Project>(iocContext());
+    IMixoProjectPtr project = std::make_shared<Mixo4Project>(iocContext());
 
     //! TODO AU4
     // bool hasUnsavedChanges = project->hasUnsavedChanges();
@@ -1293,10 +1293,10 @@ RetVal<IAudacityProjectPtr> ProjectActionsController::loadProject(const io::path
         // project->markAsNewlyCreated();
     }
 
-    return RetVal<IAudacityProjectPtr>::make_ok(project);
+    return RetVal<IMixoProjectPtr>::make_ok(project);
 }
 
-Ret ProjectActionsController::loadWithFallback(const IAudacityProjectPtr& project,
+Ret ProjectActionsController::loadWithFallback(const IMixoProjectPtr& project,
                                                const muse::io::path_t& loadPath,
                                                const std::string& format)
 {
@@ -1330,7 +1330,7 @@ bool ProjectActionsController::isProjectOpened(const muse::io::path_t& projectPa
     return false;
 }
 
-RecentFile ProjectActionsController::makeRecentFile(IAudacityProjectPtr project)
+RecentFile ProjectActionsController::makeRecentFile(IMixoProjectPtr project)
 {
     RecentFile file;
     file.path = project->path();
@@ -1366,8 +1366,8 @@ void ProjectActionsController::warnProjectCannotBeOpened(const Ret& ret, const m
         = ret.data<std::string>("body", !ret.text().empty() ? ret.text() : muse::trc("project",
                                                                                      "An error occurred while reading this file."));
 
-    // AudacityExceptionError during loading, usually means the project is corrupted, suggest running the recovery tool instead
-    if (static_cast<Err>(ret.code()) != Err::AudacityExceptionError) {
+    // MixoExceptionError during loading, usually means the project is corrupted, suggest running the recovery tool instead
+    if (static_cast<Err>(ret.code()) != Err::MixoExceptionError) {
         interactive()->error(title, body);
         return;
     }
@@ -1553,7 +1553,7 @@ muse::Ret ProjectActionsController::updateCloudAudioPreview(const Params& params
             return make_ok();
         }
 
-        downloadCloudProject(projectId, localPath.value_or(muse::io::path_t {}), [this](IAudacityProjectPtr downloaded) {
+        downloadCloudProject(projectId, localPath.value_or(muse::io::path_t {}), [this](IMixoProjectPtr downloaded) {
             doUpdateCloudAudioPreview(downloaded, [downloaded]() { downloaded->close(); });
         });
         return make_ok();
@@ -1578,7 +1578,7 @@ muse::Ret ProjectActionsController::updateCloudAudioPreview(const Params& params
     });
 }
 
-void ProjectActionsController::doUpdateCloudAudioPreview(const IAudacityProjectPtr& project, const std::function<void()>& onFinished)
+void ProjectActionsController::doUpdateCloudAudioPreview(const IMixoProjectPtr& project, const std::function<void()>& onFinished)
 {
     auto [ret, progress] = audioComService()->updateAudioPreview(project);
     if (!ret) {
@@ -1632,7 +1632,7 @@ void ProjectActionsController::doUpdateCloudAudioPreview(const IAudacityProjectP
 }
 
 void ProjectActionsController::downloadCloudProject(const std::string& projectId, const muse::io::path_t& localPath,
-                                                    std::function<void(IAudacityProjectPtr)> onSuccess)
+                                                    std::function<void(IMixoProjectPtr)> onSuccess)
 {
     auto [ret, progress] = audioComService()->openCloudProject(localPath, projectId);
     if (!ret) {
@@ -1661,7 +1661,7 @@ void ProjectActionsController::downloadCloudProject(const std::string& projectId
                 return;
             }
 
-            const RetVal<IAudacityProjectPtr> loaded = loadProject(projectPath);
+            const RetVal<IMixoProjectPtr> loaded = loadProject(projectPath);
             if (!loaded.ret) {
                 interactive()->error(trc("cloud", "Generate audio preview"), loaded.ret.text());
                 return;
@@ -1812,7 +1812,7 @@ void ProjectActionsController::handleCloudOpenError(const muse::Ret& error, cons
             break;
         }
 
-        IAudacityProjectPtr project = currentProject();
+        IMixoProjectPtr project = currentProject();
         if (!project) {
             break;
         }
@@ -1847,7 +1847,7 @@ void ProjectActionsController::handleCloudOpenError(const muse::Ret& error, cons
             break;
         }
 
-        IAudacityProjectPtr project = currentProject();
+        IMixoProjectPtr project = currentProject();
         if (!project) {
             break;
         }
@@ -1897,7 +1897,7 @@ void ProjectActionsController::handleCloudOpenError(const muse::Ret& error, cons
 
 void ProjectActionsController::handleCloudSaveError(const muse::Ret& error)
 {
-    IAudacityProjectPtr project = currentProject();
+    IMixoProjectPtr project = currentProject();
     if (!project) {
         return;
     }

@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file AudioUnitInstance.cpp
 
@@ -16,7 +16,7 @@
 #include <AudioToolbox/AudioUnitUtilities.h>
 #include <dispatch/dispatch.h>
 #include "au3-basic-ui/BasicUI.h"
-#include "au3-exceptions/AudacityException.h"
+#include "au3-exceptions/MixoException.h"
 #include <wx/log.h>
 
 namespace {

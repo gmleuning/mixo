@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   AudioSegmentSampleViewTest.cpp
 
@@ -52,7 +52,7 @@ bool wxFromString(const wxString& str, Stringifyable* obj)
     return false;
 }
 
-void TestRW(audacity::BasicSettings& settings)
+void TestRW(mixo::BasicSettings& settings)
 {
     bool orangeValue;
     REQUIRE(settings.Write("orange", true));
@@ -132,7 +132,7 @@ void TestRW(audacity::BasicSettings& settings)
     REQUIRE(settings.Read("star") == L"yellow");
 }
 
-void TestGroups(audacity::BasicSettings& settings)
+void TestGroups(mixo::BasicSettings& settings)
 {
     settings.Clear();
     REQUIRE(settings.GetGroup().empty());

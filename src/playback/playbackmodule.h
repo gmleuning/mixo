@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #ifndef AU_PLAYBACK_PLAYBACKMODULE_H
 #define AU_PLAYBACK_PLAYBACKMODULE_H

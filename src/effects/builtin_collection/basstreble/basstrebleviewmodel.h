@@ -1,6 +1,6 @@
 #pragma once
 
-#include "effects/builtin/qml/Audacity/BuiltinEffects/builtineffectmodel.h"
+#include "effects/builtin/qml/Mixo/BuiltinEffects/builtineffectmodel.h"
 
 struct BassTrebleSettings;
 

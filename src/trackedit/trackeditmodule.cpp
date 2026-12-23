@@ -93,17 +93,17 @@ void TrackeditModule::registerExports()
 
 void TrackeditModule::registerUiTypes()
 {
-    qmlRegisterType<DeleteBehaviorPanelModel>("Audacity.TrackEdit", 1, 0, "DeleteBehaviorPanelModel");
-    qmlRegisterType<PasteBehaviorPanelModel>("Audacity.TrackEdit", 1, 0, "PasteBehaviorPanelModel");
-    qmlRegisterType<TrackNavigationModel>("Audacity.TrackEdit", 1, 0, "TrackNavigationModel");
-    qmlRegisterType<SelectStepParamsModel>("Audacity.TrackEdit", 1, 0, "SelectStepParamsModel");
+    qmlRegisterType<DeleteBehaviorPanelModel>("Mixo.TrackEdit", 1, 0, "DeleteBehaviorPanelModel");
+    qmlRegisterType<PasteBehaviorPanelModel>("Mixo.TrackEdit", 1, 0, "PasteBehaviorPanelModel");
+    qmlRegisterType<TrackNavigationModel>("Mixo.TrackEdit", 1, 0, "TrackNavigationModel");
+    qmlRegisterType<SelectStepParamsModel>("Mixo.TrackEdit", 1, 0, "SelectStepParamsModel");
 }
 
 void TrackeditModule::resolveImports()
 {
     auto ar = globalIoc()->resolve<muse::api::IApiRegister>(mname);
     if (ar) {
-        ar->regApiCreator(mname, "Audacity.Project", new muse::api::ApiCreator<api::ProjectApi>());
+        ar->regApiCreator(mname, "Mixo.Project", new muse::api::ApiCreator<api::ProjectApi>());
     }
 
     auto cr = globalIoc()->resolve<muse::rcommand::ICommandsRegister>(mname);
@@ -113,13 +113,13 @@ void TrackeditModule::resolveImports()
 
     auto ir = globalIoc()->resolve<muse::interactive::IInteractiveUriRegister>(mname);
     if (ir) {
-        ir->registerQmlUri(muse::Uri("audacity://trackedit/custom_rate"), "Audacity/TrackEdit/CustomRateDialog.qml");
-        ir->registerQmlUri(muse::Uri("audacity://trackedit/custom_time"), "Audacity/TrackEdit/CustomTimeDialog.qml");
-        ir->registerQmlUri(muse::Uri("audacity://trackedit/delete_behavior"), "Audacity/TrackEdit/DeleteBehaviorOnboardingDialog.qml");
+        ir->registerQmlUri(muse::Uri("mixo://trackedit/custom_rate"), "Mixo/TrackEdit/CustomRateDialog.qml");
+        ir->registerQmlUri(muse::Uri("mixo://trackedit/custom_time"), "Mixo/TrackEdit/CustomTimeDialog.qml");
+        ir->registerQmlUri(muse::Uri("mixo://trackedit/delete_behavior"), "Mixo/TrackEdit/DeleteBehaviorOnboardingDialog.qml");
         ir->registerQmlUri(muse::Uri(
-                               "audacity://trackedit/delete_behavior_followup"),
-                           "Audacity/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml");
-        ir->registerQmlUri(SELECT_STEP_DIALOG_URI, "Audacity/TrackEdit/SelectStepDialog.qml");
+                               "mixo://trackedit/delete_behavior_followup"),
+                           "Mixo/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml");
+        ir->registerQmlUri(SELECT_STEP_DIALOG_URI, "Mixo/TrackEdit/SelectStepDialog.qml");
     }
 }
 

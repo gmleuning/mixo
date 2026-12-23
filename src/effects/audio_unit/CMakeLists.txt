@@ -1,5 +1,5 @@
 #
-# Audacity: A Digital Audio Editor
+# mixo: A Digital Audio Editor
 #
 muse_create_module(effects_audio_unit)
 
@@ -26,4 +26,4 @@ target_link_libraries(effects_audio_unit PRIVATE
     au3-audio-unit
 )
 
-add_subdirectory(qml/Audacity/AudioUnit)
+add_subdirectory(qml/Mixo/AudioUnit)

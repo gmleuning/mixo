@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   LabelTrack.h
 
@@ -19,7 +19,7 @@
 
 class wxTextFile;
 
-class AudacityProject;
+class MixoProject;
 class TimeWarper;
 
 class LabelTrack;
@@ -118,7 +118,7 @@ public:
     static wxString GetDefaultName();
 
     // Construct and also build all attachments
-    static LabelTrack* New(AudacityProject& project);
+    static LabelTrack* New(MixoProject& project);
 
     /**
      * \brief Create a new LabelTrack with specified @p name and append it to the @p trackList
@@ -212,7 +212,7 @@ public:
     const TypeInfo& GetTypeInfo() const override;
     static const TypeInfo& ClassTypeInfo();
 
-    Track::Holder PasteInto(AudacityProject& project, TrackList& list)
+    Track::Holder PasteInto(MixoProject& project, TrackList& list)
     const override;
 
     struct Interval final : WideChannelGroupInterval {

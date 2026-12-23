@@ -15,6 +15,6 @@ void PreferencesModule::resolveImports()
 {
     auto ir = globalIoc()->resolve<muse::interactive::IInteractiveUriRegister>(moduleName());
     if (ir) {
-        ir->registerQmlUri(muse::Uri("audacity://preferences"), "Audacity.Preferences", "PreferencesDialog");
+        ir->registerQmlUri(muse::Uri("mixo://preferences"), "Mixo.Preferences", "PreferencesDialog");
     }
 }

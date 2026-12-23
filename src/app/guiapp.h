@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -36,7 +36,7 @@ class GuiApp : public muse::ui::GuiApplication, public muse::async::Asyncable
     muse::GlobalInject<muse::ui::IQmlOverrides> qmlOverrides;
 
 public:
-    GuiApp(const std::shared_ptr<AudacityCmdOptions>& options);
+    GuiApp(const std::shared_ptr<MixoCmdOptions>& options);
 
 private:
     std::shared_ptr<muse::CmdOptions> makeContextOptions(const muse::StringList& args) const override;
@@ -47,7 +47,7 @@ private:
     void applyCommandLineOptions(const std::shared_ptr<muse::CmdOptions>& options) override;
 
     //! NOTE The ways out of a look or a layout that can't be used
-    void applyRescueOptions(const AudacityCmdOptions::App& options);
+    void applyRescueOptions(const MixoCmdOptions::App& options);
 
     void onSecondInstanceArgs(const QStringList& args);
 

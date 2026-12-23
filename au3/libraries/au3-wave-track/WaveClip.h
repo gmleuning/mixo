@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   WaveClip.h
 
@@ -8,8 +8,8 @@
   ?? Markus Meyer
 
 *******************************************************************/
-#ifndef __AUDACITY_WAVECLIP__
-#define __AUDACITY_WAVECLIP__
+#ifndef __MIXO_WAVECLIP__
+#define __MIXO_WAVECLIP__
 
 #include "au3-channel/Channel.h"
 #include "au3-registries/ClientData.h"

@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 SpectrumTransformer.h
 @brief Transformer of sample sequences by FFT, coefficient changes, inverse FFT, overlap-add
@@ -9,8 +9,8 @@ Paul Licameli
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SPECTRUM_TRANSFORMER__
-#define __AUDACITY_SPECTRUM_TRANSFORMER__
+#ifndef __MIXO_SPECTRUM_TRANSFORMER__
+#define __MIXO_SPECTRUM_TRANSFORMER__
 
 #include <cassert>
 #include <functional>

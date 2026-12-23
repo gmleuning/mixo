@@ -1,19 +1,19 @@
 <RCC>
     <qresource prefix="/">
-        <file>qml/Audacity/Effects/qmldir</file>
-        <file>qml/Audacity/Effects/BypassEffectButton.qml</file>
-        <file>qml/Audacity/Effects/EffectControlsDisablingOverlay.qml</file>
-        <file>qml/Audacity/Effects/EffectPresetsBar.qml</file>
-        <file>qml/Audacity/Effects/DestructiveEffectsViewerDialog.qml</file>
-        <file>qml/Audacity/Effects/EffectStyledDialogView.qml</file>
-        <file>qml/Audacity/Effects/RealtimeEffectViewerDialog.qml</file>
-        <file>qml/Audacity/Effects/MissingPluginsDialog.qml</file>
-        <file>qml/Audacity/Effects/PresetNameDialog.qml</file>
-        <file>qml/Audacity/Effects/GeneratedEffectViewer.qml</file>
-        <file>qml/Audacity/Effects/GeneratedIncrementalPropertyControl.qml</file>
-        <file>qml/Audacity/Effects/ParameterControl.qml</file>
-        <file>qml/Audacity/Effects/PluginManagerDialog.qml</file>
-        <file>qml/Audacity/Effects/PluginManagerTableView.qml</file>
-        <file>qml/Audacity/Effects/PluginManagerTopPanel.qml</file>
+        <file>qml/Mixo/Effects/qmldir</file>
+        <file>qml/Mixo/Effects/BypassEffectButton.qml</file>
+        <file>qml/Mixo/Effects/EffectControlsDisablingOverlay.qml</file>
+        <file>qml/Mixo/Effects/EffectPresetsBar.qml</file>
+        <file>qml/Mixo/Effects/DestructiveEffectsViewerDialog.qml</file>
+        <file>qml/Mixo/Effects/EffectStyledDialogView.qml</file>
+        <file>qml/Mixo/Effects/RealtimeEffectViewerDialog.qml</file>
+        <file>qml/Mixo/Effects/MissingPluginsDialog.qml</file>
+        <file>qml/Mixo/Effects/PresetNameDialog.qml</file>
+        <file>qml/Mixo/Effects/GeneratedEffectViewer.qml</file>
+        <file>qml/Mixo/Effects/GeneratedIncrementalPropertyControl.qml</file>
+        <file>qml/Mixo/Effects/ParameterControl.qml</file>
+        <file>qml/Mixo/Effects/PluginManagerDialog.qml</file>
+        <file>qml/Mixo/Effects/PluginManagerTableView.qml</file>
+        <file>qml/Mixo/Effects/PluginManagerTopPanel.qml</file>
     </qresource>
 </RCC>

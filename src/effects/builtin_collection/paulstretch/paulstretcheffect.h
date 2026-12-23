@@ -1,9 +1,9 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 /**********************************************************************
 
-   Audacity: A Digital Audio Editor
+   mixo: A Digital Audio Editor
    paulstretcheffect.h
 
    Nasca Octavian Paul (Paul Nasca)

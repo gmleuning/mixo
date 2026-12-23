@@ -1,14 +1,14 @@
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file PendingTracks.h
 
  Paul Licameli
 
  **********************************************************************/
-#ifndef __AUDACITY_PENDING_TRACKS__
-#define __AUDACITY_PENDING_TRACKS__
+#ifndef __MIXO_PENDING_TRACKS__
+#define __MIXO_PENDING_TRACKS__
 
 #include "au3-registries/ClientData.h"
 #include "au3-utility/Observer.h"
@@ -16,16 +16,16 @@
 
 #include <vector>
 
-class AudacityProject;
+class MixoProject;
 class Channel;
 
 class TRACK_API PendingTracks final : public ClientData::Base, public Observer::Publisher<TrackListEvent>
 {
 public:
-    static PendingTracks& Get(AudacityProject& project);
-    static const PendingTracks& Get(const AudacityProject& project);
+    static PendingTracks& Get(MixoProject& project);
+    static const PendingTracks& Get(const MixoProject& project);
 
-    explicit PendingTracks(AudacityProject& project);
+    explicit PendingTracks(MixoProject& project);
     PendingTracks(const PendingTracks&) = delete;
     PendingTracks& operator=(const PendingTracks&) = delete;
     ~PendingTracks();

@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 #include <algorithm>
@@ -29,7 +29,7 @@ static const muse::Settings::Key PLAYBACK_SPEED(moduleName, "playback/speed");
 static const muse::Settings::Key LAST_ALTERED_PLAYBACK_SPEED(moduleName, "playback/lastAlteredSpeed");
 static const muse::Settings::Key PRESERVE_PITCH_AT_SPEED(moduleName, "playback/preservePitchAtSpeed");
 
-// quality/dithering settings are stored as string in audacity.cfg
+// quality/dithering settings are stored as string in mixo.cfg
 // we need to convert these when reading/writing
 // it doesn't need translations
 static const std::vector<std::string> playbackNames{

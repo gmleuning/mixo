@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file Tuple.h
   @brief Extraction of sub-tuples of std::tuple (or other tuple-like classes)
@@ -9,8 +9,8 @@
   Paul Licameli
 
 **********************************************************************/
-#ifndef __AUDACITY_TUPLE__
-#define __AUDACITY_TUPLE__
+#ifndef __MIXO_TUPLE__
+#define __MIXO_TUPLE__
 
 #include <cstddef>
 #include <tuple>

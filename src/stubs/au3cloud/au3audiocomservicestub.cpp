@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "au3audiocomservicestub.h"
 
@@ -32,13 +32,13 @@ void Au3AudioComServiceStub::clearAudioListCache()
 {
 }
 
-muse::RetVal<muse::ProgressPtr> Au3AudioComServiceStub::uploadProject(au::project::IAudacityProjectPtr, const std::string&,
+muse::RetVal<muse::ProgressPtr> Au3AudioComServiceStub::uploadProject(au::project::IMixoProjectPtr, const std::string&,
                                                                       LocalState, UploadMode)
 {
     return muse::RetVal<muse::ProgressPtr>::make_ret(muse::Ret::Code::NotSupported);
 }
 
-muse::RetVal<muse::ProgressPtr> Au3AudioComServiceStub::updateAudioPreview(au::project::IAudacityProjectPtr)
+muse::RetVal<muse::ProgressPtr> Au3AudioComServiceStub::updateAudioPreview(au::project::IMixoProjectPtr)
 {
     return muse::RetVal<muse::ProgressPtr>::make_ret(muse::Ret::Code::NotSupported);
 }
@@ -59,7 +59,7 @@ muse::RetVal<muse::ProgressPtr> Au3AudioComServiceStub::openCloudProject(const m
     return muse::RetVal<muse::ProgressPtr>::make_ret(muse::Ret::Code::NotSupported);
 }
 
-muse::RetVal<muse::ProgressPtr> Au3AudioComServiceStub::resumeProjectSync(au::project::IAudacityProjectPtr)
+muse::RetVal<muse::ProgressPtr> Au3AudioComServiceStub::resumeProjectSync(au::project::IMixoProjectPtr)
 {
     return muse::RetVal<muse::ProgressPtr>::make_ret(muse::Ret::Code::NotSupported);
 }

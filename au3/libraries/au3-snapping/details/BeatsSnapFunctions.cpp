@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   BeatsSnapFunctions.cpp
 
@@ -19,7 +19,7 @@ bps = tempo / 60
 1/lower takes 1/bps
 */
 
-double SnapToBar(const AudacityProject& project)
+double SnapToBar(const MixoProject& project)
 {
     auto& timeSignature = ProjectTimeSignature::Get(project);
 
@@ -31,7 +31,7 @@ double SnapToBar(const AudacityProject& project)
 
 MultiplierFunctor SnapToBeat(int divisor)
 {
-    return [divisor](const AudacityProject& project)
+    return [divisor](const MixoProject& project)
     {
         auto& timeSignature = ProjectTimeSignature::Get(project);
 
@@ -48,7 +48,7 @@ MultiplierFunctor SnapToBeat(int divisor)
 
 MultiplierFunctor SnapToTriplets(int divisor)
 {
-    return [divisor](const AudacityProject& project)
+    return [divisor](const MixoProject& project)
     {
         auto& timeSignature = ProjectTimeSignature::Get(project);
 

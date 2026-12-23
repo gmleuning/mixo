@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -11,7 +11,7 @@
 #include "shared/axis/numberscale.h"
 
 namespace au::spectrogram {
-static const muse::Uri TRACK_SPECTROGRAM_SETTINGS_URI("audacity://spectrogram/track-settings");
+static const muse::Uri TRACK_SPECTROGRAM_SETTINGS_URI("mixo://spectrogram/track-settings");
 
 /** SpectrogramScale and NumberScale are aliases for the generic axis types
  *  from the shared module. Kept here to avoid churn across spectrogram call

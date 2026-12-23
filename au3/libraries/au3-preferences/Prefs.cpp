@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   Prefs.cpp
 
@@ -12,7 +12,7 @@
 \brief Utility functions for working with our wxConf (gPrefs)
 
 
-  Audacity uses wxWidgets' wxConfig class to handle preferences.
+  mixo uses wxWidgets' wxConfig class to handle preferences.
   See Prefs.h for more information on how it works...
 
 \verbatim
@@ -20,7 +20,7 @@
 
   Preference field specification:
    /
-      Version					- Audacity Version that created these prefs
+      Version					- mixo Version that created these prefs
       DefaultOpenPath			- Default directory for NEW file selector
    /FileFormats
       ExportFormat_SF1		   - Format to export PCM data in
@@ -66,9 +66,9 @@ StickySetting<BoolSetting> SendAnonymousUsageInfo{ L"SendAnonymousUsageInfo", fa
 
 StickySetting<StringSetting> InstanceId{ L"InstanceId" };
 
-std::unique_ptr<audacity::BasicSettings> ugPrefs {};
+std::unique_ptr<mixo::BasicSettings> ugPrefs {};
 
-audacity::BasicSettings* gPrefs = nullptr;
+mixo::BasicSettings* gPrefs = nullptr;
 int gMenusDirty = 0;
 
 int gVersionMajorKeyInit{};
@@ -231,7 +231,7 @@ static void CopyEntriesRecursive(wxString path, wxConfigBase* src, wxConfigBase*
 
 #endif
 
-void InitPreferences(std::unique_ptr<audacity::BasicSettings> uPrefs)
+void InitPreferences(std::unique_ptr<mixo::BasicSettings> uPrefs)
 {
     gPrefs = uPrefs.get();
     ugPrefs = std::move(uPrefs);
@@ -494,7 +494,7 @@ void EnumSettingBase::Migrate(wxString& value)
         && gPrefs->Read(mOldKey, &intValue, 0)) {
         // Make the migration, only once and persistently.
         // Do not DELETE the old key -- let that be read if user downgrades
-        // Audacity.  But further changes will be stored only to the NEW key
+        // mixo.  But further changes will be stored only to the NEW key
         // and won't be seen then.
         auto index = (long)FindInt(intValue);
         if (index >= (long)mSymbols.size()) {
@@ -559,7 +559,7 @@ void PreferenceInitializer::ReinitializeAll()
     }
 }
 
-audacity::BasicSettings* SettingBase::GetConfig() const
+mixo::BasicSettings* SettingBase::GetConfig() const
 {
     return gPrefs;
 }

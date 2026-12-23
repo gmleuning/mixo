@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   EqualizationFilter.h
 
@@ -11,8 +11,8 @@
 
 ***********************************************************************/
 
-#ifndef __AUDACITY_EQUALIZATION_FILTER__
-#define __AUDACITY_EQUALIZATION_FILTER__
+#ifndef __MIXO_EQUALIZATION_FILTER__
+#define __MIXO_EQUALIZATION_FILTER__
 
 #include "EqualizationParameters.h" // base class
 #include "au3-mixer/Envelope.h" // member

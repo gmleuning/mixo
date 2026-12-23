@@ -1,13 +1,13 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ActiveProjects.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_ACTIVE_PROJECTS__
-#define __AUDACITY_ACTIVE_PROJECTS__
+#ifndef __MIXO_ACTIVE_PROJECTS__
+#define __MIXO_ACTIVE_PROJECTS__
 
 #include "au3-strings/Identifier.h"
 

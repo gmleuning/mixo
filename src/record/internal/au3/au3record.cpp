@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 #include "au3record.h"
@@ -546,7 +546,7 @@ Ret Au3Record::doRecord(Au3Project& project,
         for (auto i = 1;; ++i) {
             //: a numerical suffix added to distinguish otherwise like-named clips when new record started
             //: %1 is the track name, %2 is the numerical suffix distinguishing like-named clips
-            name = ::au3::qtToWx(::TranslatableString("audacity", "%1 #%2", "clip name template")
+            name = ::au3::qtToWx(::TranslatableString("mixo", "%1 #%2", "clip name template")
                                  .arg(track.GetName()).arg(i).translated());
             if (!track.HasClipNamed(name)) {
                 break;

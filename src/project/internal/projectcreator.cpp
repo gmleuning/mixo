@@ -1,25 +1,25 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "projectcreator.h"
 
-#include "audacityproject.h"
+#include "mixoproject.h"
 
 using namespace au::project;
 
-IAudacityProjectPtr ProjectCreator::newProject() const
+IMixoProjectPtr ProjectCreator::newProject() const
 {
-    return std::make_shared<Audacity4Project>(iocContext());
+    return std::make_shared<Mixo4Project>(iocContext());
 }
 
-muse::RetVal<IAudacityProjectPtr> ProjectCreator::loadProject(const muse::io::path_t& path) const
+muse::RetVal<IMixoProjectPtr> ProjectCreator::loadProject(const muse::io::path_t& path) const
 {
-    IAudacityProjectPtr project = std::make_shared<Audacity4Project>(iocContext());
+    IMixoProjectPtr project = std::make_shared<Mixo4Project>(iocContext());
 
     const muse::Ret ret = project->load(path);
     if (!ret) {
-        return muse::RetVal<IAudacityProjectPtr>::make_ret(ret);
+        return muse::RetVal<IMixoProjectPtr>::make_ret(ret);
     }
 
-    return muse::RetVal<IAudacityProjectPtr>::make_ok(project);
+    return muse::RetVal<IMixoProjectPtr>::make_ok(project);
 }

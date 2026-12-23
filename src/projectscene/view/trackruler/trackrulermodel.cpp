@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "trackedit/dom/track.h"
 #include "projectscene/view/trackruler/linearstereoruler.h"
@@ -22,7 +22,7 @@ TrackRulerModel::TrackRulerModel(QObject* parent)
 
 IProjectViewStatePtr TrackRulerModel::viewState() const
 {
-    au::project::IAudacityProjectPtr prj = globalContext()->currentProject();
+    au::project::IMixoProjectPtr prj = globalContext()->currentProject();
     return prj ? prj->viewState() : nullptr;
 }
 

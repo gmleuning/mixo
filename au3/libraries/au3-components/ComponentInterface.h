@@ -1,6 +1,6 @@
 /**********************************************************************
 
-   Audacity: A Digital Audio Editor
+   mixo: A Digital Audio Editor
 
    ComponentInterface.h
 
@@ -39,8 +39,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_COMPONENT_INTERFACE_H__
-#define __AUDACITY_COMPONENT_INTERFACE_H__
+#ifndef __MIXO_COMPONENT_INTERFACE_H__
+#define __MIXO_COMPONENT_INTERFACE_H__
 
 #include "au3-strings/Identifier.h"
 #include "au3-strings/Internat.h"
@@ -65,7 +65,7 @@ public:
     virtual PluginPath GetPath() const = 0;
 
     // The internal string persists in configuration files
-    // So config compatibility will break if it is changed across Audacity versions
+    // So config compatibility will break if it is changed across mixo versions
     virtual ComponentInterfaceSymbol GetSymbol() const = 0;
 
     virtual VendorSymbol GetVendor() const = 0;
@@ -80,4 +80,4 @@ public:
     TranslatableString GetName() const;
 };
 
-#endif // __AUDACITY_IDENTINTERFACE_H__
+#endif // __MIXO_IDENTINTERFACE_H__

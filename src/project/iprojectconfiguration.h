@@ -6,7 +6,7 @@
 #include "global/io/path.h"
 #include "global/async/channel.h"
 
-#include "iaudacityproject.h"
+#include "imixoproject.h"
 
 namespace au::project {
 class IProjectConfiguration : MODULE_GLOBAL_INTERFACE
@@ -34,7 +34,7 @@ public:
     virtual muse::io::path_t lastSavedProjectsPath() const = 0;
     virtual void setLastSavedProjectsPath(const muse::io::path_t& path) = 0;
 
-    virtual muse::io::path_t defaultSavingFilePath(IAudacityProjectPtr project, const std::string& filenameAddition = "",
+    virtual muse::io::path_t defaultSavingFilePath(IMixoProjectPtr project, const std::string& filenameAddition = "",
                                                    const std::string& suffix = "") const = 0;
 
     virtual SaveLocationType lastUsedSaveLocationType() const = 0;

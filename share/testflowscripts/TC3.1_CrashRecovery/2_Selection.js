@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  *
  * TC3.1 step 2: the recovery dialog lists the three projects, all selected.
  * Discarding and recovering need a selection; the "Select" header inverts it.

@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #ifndef AU_PROJECTSCENE_PROJECTSCENEMODULE_H
 #define AU_PROJECTSCENE_PROJECTSCENEMODULE_H

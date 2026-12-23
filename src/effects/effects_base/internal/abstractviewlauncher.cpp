@@ -7,7 +7,7 @@
 namespace au::effects {
 namespace {
 constexpr const char16_t* REALTIME_VIEWER_URI
-    = u"audacity://effects/realtime_viewer?instanceId=%1&effectState=%2&sync=false&modal=false&floating=true";
+    = u"mixo://effects/realtime_viewer?instanceId=%1&effectState=%2&sync=false&modal=false&floating=true";
 }
 
 muse::Ret AbstractViewLauncher::doShowEffect(int instanceId, EffectFamily family) const

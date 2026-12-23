@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  *
  * Helpers to drive the automatic crash recovery dialog through navigation.
  */

@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ImportFLAC.cpp
 
@@ -261,7 +261,7 @@ TranslatableString FLACImportPlugin::GetPluginFormatDescription()
 }
 
 std::unique_ptr<ImportFileHandle> FLACImportPlugin::Open(
-    const FilePath& filename, AudacityProject*)
+    const FilePath& filename, MixoProject*)
 {
     // First check if it really is a FLAC file
 

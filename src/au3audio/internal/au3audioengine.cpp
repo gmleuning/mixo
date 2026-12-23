@@ -66,7 +66,7 @@ int varispeedDeviceCallback(const void* input, void* output, unsigned long numFr
 
 static ProjectAudioIO::DefaultOptions::Scope s_defaultOptionsScope { &Au3AudioEngine::defaultTransportOptions };
 
-AudioIOStartTransportOptions Au3AudioEngine::defaultTransportOptions(AudacityProject& project, const bool newDefault)
+AudioIOStartTransportOptions Au3AudioEngine::defaultTransportOptions(MixoProject& project, const bool newDefault)
 {
     auto options = ProjectAudioIO::DefaultOptionsFactory(project, newDefault);
     options.listener = s_audioIOListener;
@@ -145,7 +145,7 @@ bool Au3AudioEngine::isCapturing() const
     return AudioIO::Get()->IsCapturing();
 }
 
-bool Au3AudioEngine::isStreamActive(AudacityProject& project) const
+bool Au3AudioEngine::isStreamActive(MixoProject& project) const
 {
     const int token = ProjectAudioIO::Get(project).GetAudioIOToken();
     return AudioIO::Get()->IsStreamActive(token);
@@ -197,7 +197,7 @@ std::optional<au::audio::AudioStreamDescriptor> Au3AudioEngine::currentStream() 
 
 int Au3AudioEngine::startTransport(const TransportSequences& sequences, const double startTime, const double endTime,
                                    const double mixerEndTime,
-                                   AudacityProject& project, const StartTransportOptions& options)
+                                   MixoProject& project, const StartTransportOptions& options)
 {
     AudioIOStartTransportOptions au3Options = ProjectAudioIO::GetDefaultOptions(project, options.isDefaultPolicy);
     au3Options.inputMonitoring = recordConfiguration()->isInputMonitoringOn();
@@ -233,19 +233,19 @@ void Au3AudioEngine::stopTransport()
     AudioIO::Get()->WaitWhileBusy();
 }
 
-std::shared_ptr<RealtimeEffectState> Au3AudioEngine::addRealtimeEffectState(AudacityProject& project, ChannelGroup* group,
+std::shared_ptr<RealtimeEffectState> Au3AudioEngine::addRealtimeEffectState(MixoProject& project, ChannelGroup* group,
                                                                             const std::string& effectId)
 {
     return AudioIO::Get()->AddState(project, group, au::au3::wxFromStdString(effectId));
 }
 
-void Au3AudioEngine::removeRealtimeEffectState(AudacityProject& project, ChannelGroup* group,
+void Au3AudioEngine::removeRealtimeEffectState(MixoProject& project, ChannelGroup* group,
                                                const std::shared_ptr<RealtimeEffectState>& state)
 {
     AudioIO::Get()->RemoveState(project, group, state);
 }
 
-std::shared_ptr<RealtimeEffectState> Au3AudioEngine::replaceRealtimeEffectState(AudacityProject& project, ChannelGroup* group,
+std::shared_ptr<RealtimeEffectState> Au3AudioEngine::replaceRealtimeEffectState(MixoProject& project, ChannelGroup* group,
                                                                                 size_t effectListIndex, const std::string& newEffectId)
 {
     return AudioIO::Get()->ReplaceState(project, group, effectListIndex, au::au3::wxFromStdString(newEffectId));
@@ -261,7 +261,7 @@ void Au3AudioEngine::seek(double time)
     AudioIO::Get()->SeekTo(time);
 }
 
-void Au3AudioEngine::startMonitoring(AudacityProject& project)
+void Au3AudioEngine::startMonitoring(MixoProject& project)
 {
     AudioIOStartTransportOptions options = ProjectAudioIO::GetDefaultOptions(project);
     options.inputMonitoring = recordConfiguration()->isInputMonitoringOn();
@@ -330,7 +330,7 @@ float Au3AudioEngine::getPlaybackVolume() const
     return playbackVolume;
 }
 
-bool Au3AudioEngine::canStopTransport(AudacityProject& project) const
+bool Au3AudioEngine::canStopTransport(MixoProject& project) const
 {
     return !AudioIO::Get()->IsStreamActive()
            || AudioIO::Get()->IsMonitoring()

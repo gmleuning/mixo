@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ExportPluginHelpers.h
 
@@ -31,7 +31,7 @@ class IMPORT_EXPORT_API ExportPluginHelpers final
 {
 public:
     static std::unique_ptr<Mixer> CreateMixer(
-        const AudacityProject& project, bool selectionOnly, double startTime, double stopTime, unsigned numOutChannels,
+        const MixoProject& project, bool selectionOnly, double startTime, double stopTime, unsigned numOutChannels,
         size_t outBufferSize, bool outInterleaved, double outRate, sampleFormat outFormat, MixerOptions::Downmix* mixerSpec);
 
     ///\brief Sends progress update to delegate and retrieves state update from it.

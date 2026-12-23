@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -86,6 +86,6 @@ struct BinaryXml {
 
 muse::RetVal<XmlDocument> decodeBinaryXml(const BinaryXml& binary);
 
-//! Gives a document that decodes to the same tree; the name ids can differ from the ones Audacity wrote
+//! Gives a document that decodes to the same tree; the name ids can differ from the ones mixo wrote
 BinaryXml encodeBinaryXml(const XmlDocument& document);
 }

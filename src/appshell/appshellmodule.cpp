@@ -74,15 +74,15 @@ void AppShellModule::resolveImports()
 {
     auto ir = globalIoc()->resolve<muse::interactive::IInteractiveUriRegister>(mname);
     if (ir) {
-        ir->registerPageUri(muse::Uri("audacity://home"));
-        ir->registerPageUri(muse::Uri("audacity://project"));
-        ir->registerPageUri(muse::Uri("audacity://publish"));
-        ir->registerPageUri(muse::Uri("audacity://devtools"));
+        ir->registerPageUri(muse::Uri("mixo://home"));
+        ir->registerPageUri(muse::Uri("mixo://project"));
+        ir->registerPageUri(muse::Uri("mixo://publish"));
+        ir->registerPageUri(muse::Uri("mixo://devtools"));
 
-        ir->registerQmlUri(muse::Uri("audacity://about/audacity"), "Audacity.AppShell", "AboutDialog");
-        ir->registerQmlUri(muse::Uri("audacity://autorecovery"), "Audacity.AppShell", "AutoRecoveryDialog");
-        ir->registerQmlUri(muse::Uri("audacity://genericprogress"), "Audacity.AppShell", "GenericProgressDialog");
-        ir->registerQmlUri(muse::Uri("audacity://signin/audiocom"), "Audacity.AppShell", "SigninAudiocomDialog");
+        ir->registerQmlUri(muse::Uri("mixo://about/mixo"), "Mixo.AppShell", "AboutDialog");
+        ir->registerQmlUri(muse::Uri("mixo://autorecovery"), "Mixo.AppShell", "AutoRecoveryDialog");
+        ir->registerQmlUri(muse::Uri("mixo://genericprogress"), "Mixo.AppShell", "GenericProgressDialog");
+        ir->registerQmlUri(muse::Uri("mixo://signin/audiocom"), "Mixo.AppShell", "SigninAudiocomDialog");
     }
 
     auto cr = globalIoc()->resolve<muse::rcommand::ICommandsRegister>(mname);

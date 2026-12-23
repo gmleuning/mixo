@@ -11,8 +11,6 @@ $copyright (_ "GNU General Public License v2.0 or later")
 ;; License: GPL v2+
 ;; http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 ;;
-;; For information about writing and modifying Nyquist plug-ins:
-;; https://wiki.audacityteam.org/wiki/Nyquist_Plug-ins_Reference
 
 
 ;i18n-hint: "Browse…" is text on a button that launches a file browser.
@@ -25,12 +23,12 @@ $control FILES (_ "Select file(s) to install") file (_ "Browse…") "~/Desktop/"
 $control OVERWRITE (_ "Allow overwriting") choice ((_ "Disallow") (_ "Allow")) 0
 
 
-(defun audacity-version-ok (min-version)
-  ;; No longer required as this plug-in is shipped with Audacity.
+(defun mixo-version-ok (min-version)
+  ;; No longer required as this plug-in is shipped with mixo.
   ;; Left in for illustration purposes.
-  ;; min-version is a list of three numbers (the minimum Audacity version number).
-  ;; Example, if the minimum version required is Audacity 2.4.0, then
-  ;; call (audacity-version-ok '(2 4 0))
+  ;; min-version is a list of three numbers (the minimum mixo version number).
+  ;; Example, if the minimum version required is version 2.4.0, then
+  ;; call (mixo-version-ok '(2 4 0))
   ;; Returns t if plug-in is running on 2.4.0 or later, otherwise nil.
   (cond
     ((get '*audacity* 'version)
@@ -154,7 +152,6 @@ $control OVERWRITE (_ "Allow overwriting") choice ((_ "Disallow") (_ "Allow")) 0
 
 
 (defun get-file-list (file-string)
-  ;; See https://wiki.audacityteam.org/wiki/Nyquist_File-Button_Tutorial#Open_Multiple_Files
   (let ((path-string (format nil "(list ~s )" (string-trim "\"" file-string))))
     (eval-string path-string)))
 

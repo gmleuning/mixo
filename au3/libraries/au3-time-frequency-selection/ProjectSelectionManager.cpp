@@ -1,6 +1,6 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 ProjectSelectionManager.cpp
 
@@ -18,27 +18,27 @@ Paul Licameli split from ProjectManager.cpp
 #include "au3-snapping/Snap.h"
 #include "ViewInfo.h"
 
-static AudacityProject::AttachedObjects::RegisteredFactory
+static MixoProject::AttachedObjects::RegisteredFactory
     sProjectSelectionManagerKey {
-    []( AudacityProject& project ) {
+    []( MixoProject& project ) {
         return std::make_shared< ProjectSelectionManager >(project);
     }
 };
 
 ProjectSelectionManager& ProjectSelectionManager::Get(
-    AudacityProject& project)
+    MixoProject& project)
 {
     return project.AttachedObjects::Get< ProjectSelectionManager >(
         sProjectSelectionManagerKey);
 }
 
 const ProjectSelectionManager& ProjectSelectionManager::Get(
-    const AudacityProject& project)
+    const MixoProject& project)
 {
-    return Get(const_cast< AudacityProject& >(project));
+    return Get(const_cast< MixoProject& >(project));
 }
 
-ProjectSelectionManager::ProjectSelectionManager(AudacityProject& project)
+ProjectSelectionManager::ProjectSelectionManager(MixoProject& project)
     : mProject{project}
     , mSnappingChangedSubscription{ProjectSnap::Get(project).Subscribe(
                                        [this](auto&)

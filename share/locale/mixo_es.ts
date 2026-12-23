@@ -2,12 +2,12 @@
 <context>
     <name>Playback</name>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="72"/>
+        <location filename="../../src/playback/qml/Mixo/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="72"/>
         <source>Meter style</source>
         <translation>Estilo del medidor</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="108"/>
+        <location filename="../../src/playback/qml/Mixo/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="108"/>
         <source>Meter type</source>
         <translation>Tipo de medidor</translation>
     </message>
@@ -15,12 +15,12 @@
 <context>
     <name>PluginManagerTableView</name>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PluginManagerTableView.qml" line="48"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/PluginManagerTableView.qml" line="48"/>
         <source>Enabled</source>
         <translation>Habilitado</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PluginManagerTableView.qml" line="48"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/PluginManagerTableView.qml" line="48"/>
         <source>Disabled</source>
         <translation>Deshabilitado</translation>
     </message>
@@ -36,36 +36,36 @@
 <context>
     <name>action</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="197"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="197"/>
         <location filename="../../src/projectscene/view/toolbars/undoredotoolbarmodel.cpp" line="58"/>
         <source>Undo</source>
         <translation>Deshacer</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="203"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="203"/>
         <location filename="../../src/projectscene/view/toolbars/undoredotoolbarmodel.cpp" line="66"/>
         <source>Redo</source>
         <translation>Rehacer</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="198"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="198"/>
         <location filename="../../src/projectscene/view/toolbars/undoredotoolbarmodel.cpp" line="59"/>
         <source>Undo ‘%1’</source>
         <translation>Deshacer ‘%1’</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="204"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="204"/>
         <location filename="../../src/projectscene/view/toolbars/undoredotoolbarmodel.cpp" line="67"/>
         <source>Redo ‘%1’</source>
         <translation>Rehacer ‘%1’</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="230"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="230"/>
         <source>Repeat %1</source>
         <translation>Repetir %1</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="301"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="301"/>
         <source>Silence audio</source>
         <translation>Silenciar audio</translation>
     </message>
@@ -75,12 +75,12 @@
         <translation>Abrir</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="589"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="589"/>
         <source>Manage labels</source>
         <translation>Administrar etiquetas</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="303"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="303"/>
         <source>Metadata editor</source>
         <translation>Editor de metadatos</translation>
     </message>
@@ -119,97 +119,97 @@
 <context>
     <name>appshell</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/HomePage/AccountPage.qml" line="63"/>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/HomePage/HomeMenu.qml" line="64"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/HomePage/AccountPage.qml" line="63"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/HomePage/HomeMenu.qml" line="64"/>
         <source>Cloud account</source>
         <translation>Cuenta en la nube</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/HomePage/HomeMenu.qml" line="54"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/HomePage/HomeMenu.qml" line="54"/>
         <source>Home menu</source>
         <translation>Menú de inicio</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/HomePage/HomeMenu.qml" line="94"/>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/maintoolbarmodel.cpp" line="95"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/HomePage/HomeMenu.qml" line="94"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/maintoolbarmodel.cpp" line="95"/>
         <source>Project</source>
         <translation>Proyecto</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/HomePage/PluginsPage.qml" line="73"/>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/HomePage/PluginsPage.qml" line="97"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/HomePage/PluginsPage.qml" line="73"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/HomePage/PluginsPage.qml" line="97"/>
         <source>Plugins</source>
         <translation>Complementos</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/HomePage/PluginsPage.qml" line="110"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/HomePage/PluginsPage.qml" line="110"/>
         <source>Plugins search</source>
         <translation>Buscar complementos</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/HomePage/PluginsPage.qml" line="129"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/HomePage/PluginsPage.qml" line="129"/>
         <source>Category:</source>
         <translation>Categoría:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/HomePage/PluginsPage.qml" line="138"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/HomePage/PluginsPage.qml" line="138"/>
         <source>All</source>
         <extracomment>The title of an option to display the plugins from all categories.</extracomment>
         <translation>Todo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/MainToolBar.qml" line="64"/>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/WindowContent.qml" line="61"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/MainToolBar.qml" line="64"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/WindowContent.qml" line="61"/>
         <source>Main toolbar</source>
         <translation>Barra de herramientas principal</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/platform/AppMenuBar.qml" line="59"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/platform/AppMenuBar.qml" line="59"/>
         <source>Application menu</source>
         <translation>Menú de aplicación</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/ProjectPage/ProjectPage.qml" line="77"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/ProjectPage/ProjectPage.qml" line="77"/>
         <source>Real-time effects panel</source>
         <translation>Panel de efectos en tiempo real</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/ProjectPage/ProjectPage.qml" line="172"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/ProjectPage/ProjectPage.qml" line="172"/>
         <source>Project toolbar</source>
         <translation>Barra de herramientas de proyecto</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/ProjectPage/ProjectPage.qml" line="195"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/ProjectPage/ProjectPage.qml" line="195"/>
         <source>Workspaces toolbar</source>
         <translation>Barra de herramientas de espacios de trabajo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/ProjectPage/ProjectPage.qml" line="218"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/ProjectPage/ProjectPage.qml" line="218"/>
         <source>Undo/redo toolbar</source>
         <translation>Barra de herramientas de deshacer/rehacer</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/ProjectPage/ProjectPage.qml" line="240"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/ProjectPage/ProjectPage.qml" line="240"/>
         <source>Play toolbar</source>
         <translation>Barra de herramientas de reproducción</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/ProjectPage/ProjectPage.qml" line="306"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/ProjectPage/ProjectPage.qml" line="306"/>
         <source>Tracks</source>
         <translation>Pistas</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/ProjectPage/ProjectPage.qml" line="407"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/ProjectPage/ProjectPage.qml" line="407"/>
         <source>Playback meter</source>
         <translation>Medidor de reproducción</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/ProjectPage/ProjectPage.qml" line="434"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/ProjectPage/ProjectPage.qml" line="434"/>
         <source>Macro manager</source>
         <translation>Gestor de macros</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/ProjectPage/ProjectPage.qml" line="476"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/ProjectPage/ProjectPage.qml" line="476"/>
         <source>History</source>
         <translation>Historial</translation>
     </message>
@@ -308,34 +308,34 @@ Esta operación no eliminará ningún proyecto existente.</translation>
         <translation>Validación de complemento de audio</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/maintoolbarmodel.cpp" line="94"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/maintoolbarmodel.cpp" line="94"/>
         <source>Home</source>
         <translation>Inicio</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/maintoolbarmodel.cpp" line="99"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/maintoolbarmodel.cpp" line="99"/>
         <source>DevTools</source>
         <translation>Herramientas de desarrollo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/Main.wasm.qml" line="36"/>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/platform/win/AppTitleBar.qml" line="96"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/Main.wasm.qml" line="36"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/platform/win/AppTitleBar.qml" line="96"/>
         <source>mixo</source>
         <translation>mixo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/mainwindowtitleprovider.cpp" line="123"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/mainwindowtitleprovider.cpp" line="123"/>
         <source>%1 %2 - %3</source>
         <extracomment>%1 is the project title, %2 is the modified marker (&quot;*&quot;) shown when there are unsaved changes, %3 is the app name</extracomment>
         <translation>%1 %2 - %3</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/mainwindowtitleprovider.cpp" line="123"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/mainwindowtitleprovider.cpp" line="123"/>
         <source>*</source>
         <translation>*</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/ProjectPage/ProjectStatusBar.qml" line="44"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/ProjectPage/ProjectStatusBar.qml" line="44"/>
         <source>Selection status</source>
         <translation>Estado de selección</translation>
     </message>
@@ -345,7 +345,7 @@ Esta operación no eliminará ningún proyecto existente.</translation>
         <translation>Cuentas</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/GenericProgressDialog.qml" line="136"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/GenericProgressDialog.qml" line="136"/>
         <source>Elapsed time: %1</source>
         <translation>Tiempo transcurrido: %1</translation>
     </message>
@@ -353,7 +353,7 @@ Esta operación no eliminará ningún proyecto existente.</translation>
 <context>
     <name>appshell-menu-analyze</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="410"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="410"/>
         <source>&amp;Analyze</source>
         <translation>&amp;Analizar</translation>
     </message>
@@ -361,12 +361,12 @@ Esta operación no eliminará ningún proyecto existente.</translation>
 <context>
     <name>appshell-menu-clip</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="299"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="299"/>
         <source>Clip</source>
         <translation>Clip</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="559"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="559"/>
         <source>Rename clip</source>
         <translation>Renombrar clip</translation>
     </message>
@@ -374,27 +374,27 @@ Esta operación no eliminará ningún proyecto existente.</translation>
 <context>
     <name>appshell-menu-diagnostics</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="490"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="490"/>
         <source>&amp;System</source>
         <translation>&amp;Sistema</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="512"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="512"/>
         <source>A&amp;ctions</source>
         <translation>A&amp;cciones</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="513"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="513"/>
         <source>&amp;Accessibility</source>
         <translation>&amp;Accesibilidad</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="514"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="514"/>
         <source>E&amp;xtensions</source>
         <translation>E&amp;xtensiones</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="520"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="520"/>
         <source>&amp;Diagnostics</source>
         <translation>&amp;Diagnósticos</translation>
     </message>
@@ -402,7 +402,7 @@ Esta operación no eliminará ningún proyecto existente.</translation>
 <context>
     <name>appshell-menu-edit</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="310"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="310"/>
         <source>&amp;Edit</source>
         <translation>&amp;Editar</translation>
     </message>
@@ -410,12 +410,12 @@ Esta operación no eliminará ningún proyecto existente.</translation>
 <context>
     <name>appshell-menu-effect</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="405"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="405"/>
         <source>&amp;Effect</source>
         <translation>&amp;Efectos</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="675"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="675"/>
         <source>Add track effects</source>
         <translation>Añadir pista de efectos</translation>
     </message>
@@ -423,12 +423,12 @@ Esta operación no eliminará ningún proyecto existente.</translation>
 <context>
     <name>appshell-menu-file</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="252"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="252"/>
         <source>Open &amp;recent</source>
         <translation>Abrir &amp;reciente</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="277"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="277"/>
         <source>&amp;File</source>
         <translation>&amp;Archivo</translation>
     </message>
@@ -436,7 +436,7 @@ Esta operación no eliminará ningún proyecto existente.</translation>
 <context>
     <name>appshell-menu-generate</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="400"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="400"/>
         <source>&amp;Generate</source>
         <translation>&amp;Generar</translation>
     </message>
@@ -444,7 +444,7 @@ Esta operación no eliminará ningún proyecto existente.</translation>
 <context>
     <name>appshell-menu-help</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="477"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="477"/>
         <source>&amp;Help</source>
         <translation>&amp;Ayuda</translation>
     </message>
@@ -452,12 +452,12 @@ Esta operación no eliminará ningún proyecto existente.</translation>
 <context>
     <name>appshell-menu-label</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="300"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="300"/>
         <source>Label</source>
         <translation>Etiqueta</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="581"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="581"/>
         <source>Rename label</source>
         <translation>Renombrar etiqueta</translation>
     </message>
@@ -465,12 +465,12 @@ Esta operación no eliminará ningún proyecto existente.</translation>
 <context>
     <name>appshell-menu-mix</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="392"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="392"/>
         <source>Mix</source>
         <translation>Mezclar</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="656"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="656"/>
         <source>Mix and render to new track</source>
         <translation>Mezclar y generar en una nueva pista</translation>
     </message>
@@ -478,7 +478,7 @@ Esta operación no eliminará ningún proyecto existente.</translation>
 <context>
     <name>appshell-menu-record</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="379"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="379"/>
         <source>&amp;Record</source>
         <translation>G&amp;rabar</translation>
     </message>
@@ -486,17 +486,17 @@ Esta operación no eliminará ningún proyecto existente.</translation>
 <context>
     <name>appshell-menu-select</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="322"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="322"/>
         <source>Region</source>
         <translation>Región</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="324"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="324"/>
         <source>Looping</source>
         <translation>Bucle</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="328"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="328"/>
         <source>&amp;Select</source>
         <translation>&amp;Seleccionar</translation>
     </message>
@@ -504,7 +504,7 @@ Esta operación no eliminará ningún proyecto existente.</translation>
 <context>
     <name>appshell-menu-tools</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="415"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="415"/>
         <source>&amp;Tools</source>
         <translation>Herramien&amp;tas</translation>
     </message>
@@ -512,7 +512,7 @@ Esta operación no eliminará ningún proyecto existente.</translation>
 <context>
     <name>appshell-menu-tracks</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="395"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="395"/>
         <source>&amp;Tracks</source>
         <translation>&amp;Pistas</translation>
     </message>
@@ -520,12 +520,12 @@ Esta operación no eliminará ningún proyecto existente.</translation>
 <context>
     <name>appshell-menu-view</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="350"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="350"/>
         <source>W&amp;orkspaces</source>
         <translation>Espacios de trabaj&amp;o</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="364"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="364"/>
         <source>&amp;View</source>
         <translation>&amp;Ver</translation>
     </message>
@@ -533,12 +533,12 @@ Esta operación no eliminará ningún proyecto existente.</translation>
 <context>
     <name>appshell-menu-window</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="452"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="452"/>
         <source>&amp;Minimize</source>
         <translation>&amp;Minimizar</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="453"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="453"/>
         <source>&amp;Zoom</source>
         <translation>&amp;Ampliar</translation>
     </message>
@@ -546,7 +546,7 @@ Esta operación no eliminará ningún proyecto existente.</translation>
 <context>
     <name>appshell-menu-zoom</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/appmenumodel.cpp" line="336"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/appmenumodel.cpp" line="336"/>
         <source>Zoom</source>
         <translation>Ampliar</translation>
     </message>
@@ -554,117 +554,117 @@ Esta operación no eliminará ningún proyecto existente.</translation>
 <context>
     <name>appshell/about</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AlphaWelcomePopup.qml" line="14"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/AlphaWelcomePopup.qml" line="14"/>
         <source>mixo</source>
         <translation>mixo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/aboutmodel.cpp" line="273"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/aboutmodel.cpp" line="273"/>
         <source>Unstable prerelease for %1</source>
         <translation>Versión previa inestable de %1</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/aboutmodel.cpp" line="329"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/aboutmodel.cpp" line="329"/>
         <source>mixo Team Members</source>
         <translation>Miembros del equipo de mixo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/aboutmodel.cpp" line="330"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/aboutmodel.cpp" line="330"/>
         <source>Emeritus</source>
         <translation>Eméritos</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/aboutmodel.cpp" line="331"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/aboutmodel.cpp" line="331"/>
         <source>Distinguished mixo Team members, not currently active</source>
         <translation>Miembros destacados del equipo de mixo que actualmente no están en activo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/aboutmodel.cpp" line="333"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/aboutmodel.cpp" line="333"/>
         <source>Contributors</source>
         <translation>Colaboradores</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/aboutmodel.cpp" line="334"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/aboutmodel.cpp" line="334"/>
         <source>Website and Graphics</source>
         <translation>Sitio web y diseño gráfico</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/aboutmodel.cpp" line="341"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/aboutmodel.cpp" line="341"/>
         <source>translator_credits</source>
         <translation>Traducción al Español por Antonio Paniagua Navarro y otros traductores.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/aboutmodel.cpp" line="343"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/aboutmodel.cpp" line="343"/>
         <source>Translators</source>
         <translation>Traductores</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/aboutmodel.cpp" line="346"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/aboutmodel.cpp" line="346"/>
         <source>Libraries</source>
         <translation>Bibliotecas</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/aboutmodel.cpp" line="347"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/aboutmodel.cpp" line="347"/>
         <source>mixo includes code from the following projects:</source>
         <translation>mixo incluye código fuente de los siguientes proyectos:</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/aboutmodel.cpp" line="349"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/aboutmodel.cpp" line="349"/>
         <source>Special Thanks</source>
         <translation>Agradecimientos especiales</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AboutDialog.qml" line="15"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/AboutDialog.qml" line="15"/>
         <source>About mixo</source>
         <translation>Acerca de mixo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AboutDialog.qml" line="43"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/AboutDialog.qml" line="43"/>
         <source>mixo</source>
         <translation>mixo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AboutDialog.qml" line="47"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/AboutDialog.qml" line="47"/>
         <source>Legal</source>
         <translation>Información legal</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AboutDialogAudacityTab.qml" line="28"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/AboutDialogMixoTab.qml" line="28"/>
         <source>mixo the free, open source, cross-platform software for recording and editing sounds.</source>
         <translation>mixo, el software libre, de código abierto y multiplataforma para grabación y edición de sonido.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AboutDialogAudacityTab.qml" line="109"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/AboutDialogMixoTab.qml" line="109"/>
         <source>Credits</source>
         <translation>Créditos</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AboutDialogAudacityTab.qml" line="197"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/AboutDialogMixoTab.qml" line="197"/>
         <source>mixo website: %1</source>
         <translation>Web de mixo: %1</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AboutDialogAudacityTab.qml" line="207"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/AboutDialogMixoTab.qml" line="207"/>
         <source>&lt;b&gt;mixo&lt;/b&gt; software is copyright © 1999-%1 mixo Team.</source>
         <translation>&lt;b&gt;mixo&lt;/b&gt; copyright © 1999-%1 El equipo de mixo.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AboutDialogAudacityTab.qml" line="212"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/AboutDialogMixoTab.qml" line="212"/>
         <source>The name &lt;b&gt;mixo&lt;/b&gt; is a registered trademark.</source>
         <translation>El nombre &lt;b&gt;mixo&lt;/b&gt; es una marca registrada.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AboutDialogPrivacyTab.qml" line="27"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/AboutDialogPrivacyTab.qml" line="27"/>
         <source>Privacy</source>
         <translation>Política de privacidad</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AboutDialogPrivacyTab.qml" line="28"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/AboutDialogPrivacyTab.qml" line="28"/>
         <source>App update checking and error reporting require network access. These features are optional.&lt;br&gt;See our %1 for more info.</source>
         <translation>La comprobación de actualizaciones de la aplicación y el envío de informes de errores requieren acceso a la red. Estas funciones son opcionales. &lt;br&gt; Consulte nuestro %1 para obtener más información.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AboutDialogPrivacyTab.qml" line="54"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/AboutDialogPrivacyTab.qml" line="54"/>
         <source>privacy policy</source>
         <translation>política de privacidad</translation>
     </message>
@@ -672,13 +672,13 @@ Esta operación no eliminará ningún proyecto existente.</translation>
 <context>
     <name>appshell/autorecovery</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="17"/>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/autorecoverymodel.cpp" line="168"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/AutoRecoveryDialog.qml" line="17"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/autorecoverymodel.cpp" line="168"/>
         <source>Automatic crash recovery</source>
         <translation>Recuperación automática tras fallos</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="62"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/AutoRecoveryDialog.qml" line="62"/>
         <source>The following projects were not saved properly the last time mixo was run and can be automatically recovered.
 
 After recovery, save the projects to ensure changes are written to disk.</source>
@@ -687,54 +687,54 @@ After recovery, save the projects to ensure changes are written to disk.</source
 Tras la recuperación, guarde los proyectos para asegurar que los cambios quedan almacenados.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="109"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/AutoRecoveryDialog.qml" line="109"/>
         <source>Selected</source>
         <translation>Seleccionado</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="109"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/AutoRecoveryDialog.qml" line="109"/>
         <source>Not selected</source>
         <translation>No seleccionado</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="157"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/AutoRecoveryDialog.qml" line="157"/>
         <source>Quit mixo</source>
         <translation>Salir de mixo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="176"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/AutoRecoveryDialog.qml" line="176"/>
         <source>Skip</source>
         <translation>Saltar</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="192"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/AutoRecoveryDialog.qml" line="192"/>
         <source>Discard selected</source>
         <translation>Descartar seleccionados</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AutoRecoveryDialog.qml" line="209"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/AutoRecoveryDialog.qml" line="209"/>
         <source>Recover selected</source>
         <translation>Recuperar seleccionados</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/autorecoverymodel.cpp" line="30"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/autorecoverymodel.cpp" line="30"/>
         <source>Select</source>
         <extracomment>Column header of the automatic crash recovery dialog. Here &quot;Select&quot; is a verb.</extracomment>
         <translation>Seleccionar</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/autorecoverymodel.cpp" line="32"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/autorecoverymodel.cpp" line="32"/>
         <source>Name</source>
         <extracomment>Column header of the automatic crash recovery dialog. Here &quot;Name&quot; is a noun.</extracomment>
         <translation>Nombre</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/autorecoverymodel.cpp" line="164"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/autorecoverymodel.cpp" line="164"/>
         <source>Are you sure you want to discard the selected projects?</source>
         <translation>¿Está seguro de que quiere descartar los proyectos seleccionados?</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/autorecoverymodel.cpp" line="165"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/autorecoverymodel.cpp" line="165"/>
         <source>Choosing “Yes” permanently deletes the selected projects immediately.</source>
         <translation>Si elige &quot;Sí&quot;, los proyectos seleccionados se eliminarán de forma inmediata y permanente.</translation>
     </message>
@@ -760,67 +760,67 @@ Tras la recuperación, guarde los proyectos para asegurar que los cambios quedan
 <context>
     <name>appshell/gettingstarted</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="42"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="42"/>
         <source>mixo notifies you in-app when a new version is available to download.</source>
-        <extracomment>This message describes an update notification inside Audacity in the Getting Started dialog.</extracomment>
+        <extracomment>This message describes an update notification inside mixo in the Getting Started dialog.</extracomment>
         <translation>mixo le avisará cuando una nueva versión esté disponible para descargar.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="44"/>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="51"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="44"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="51"/>
         <source>You can turn this off anytime in %1.</source>
         <extracomment>%1 links to Preferences &gt; General. &quot;This&quot; refers to update notifications or crash reports in the Getting Started dialog.</extracomment>
         <translation>Se puede desactivar en cualquier momento en %1.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="36"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="36"/>
         <source>Preferences &gt; General</source>
         <extracomment>Link to the General page in Preferences in the Getting Started dialog.</extracomment>
         <translation>Preferencias &gt; General</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="40"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="40"/>
         <source>App updates</source>
-        <extracomment>Heading for notifications about new versions of Audacity in the Getting Started dialog.</extracomment>
+        <extracomment>Heading for notifications about new versions of mixo in the Getting Started dialog.</extracomment>
         <translation>Comprobación de actualizaciones</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="47"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="47"/>
         <source>Crash reports</source>
         <extracomment>Heading for automatic crash reporting in the Getting Started dialog.</extracomment>
         <translation>Informes de fallos</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="49"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="49"/>
         <source>mixo automatically sends crash reports to help us improve product quality.</source>
-        <extracomment>This message explains why Audacity sends a report after a crash in the Getting Started dialog.</extracomment>
+        <extracomment>This message explains why mixo sends a report after a crash in the Getting Started dialog.</extracomment>
         <translation>mixo envia informes de fallos automáticamente para ayudarnos a mejorar la calidad.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="54"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="54"/>
         <source>Usage info</source>
-        <extracomment>Heading for the choice to share anonymous information about how often people use Audacity in the Getting Started dialog.</extracomment>
+        <extracomment>Heading for the choice to share anonymous information about how often people use mixo in the Getting Started dialog.</extracomment>
         <translation>información de uso</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="57"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="57"/>
         <source>Don’t turn on</source>
         <extracomment>This button completes setup without sharing anonymous usage information in the Getting Started dialog.</extracomment>
         <translation>No activar</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="90"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/AppUpdatesAndUsageInfoPage.qml" line="90"/>
         <source>UpdatesUsage. %1</source>
         <extracomment>Screen readers announce the updates and usage information page. %1 is the active button label in the Getting Started dialog.</extracomment>
         <translation>Uso de actualizaciones. %1</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/DoublePage.qml" line="48"/>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/Page.qml" line="71"/>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="132"/>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="139"/>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="176"/>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="183"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/DoublePage.qml" line="48"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/Page.qml" line="71"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="132"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="139"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="176"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="183"/>
         <source>%1. %2</source>
         <extracomment>%1 is the page title, %2 is the active button title (e.g. &quot;Next&quot; or &quot;Done&quot;)
 ----------
@@ -834,410 +834,410 @@ Tras la recuperación, guarde los proyectos para asegurar que los cambios quedan
         <translation>%1. %2</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/PlaybackPage.qml" line="31"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/PlaybackPage.qml" line="31"/>
         <source>Playback</source>
         <translation>Reproducción</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/PlaybackPage.qml" line="36"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/PlaybackPage.qml" line="36"/>
         <source>Watch video</source>
         <translation>Ver tutorial</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="16"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="16"/>
         <source>Connect to your audio.com account</source>
         <translation>Conectar con su cuenta de audio.com</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="29"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="29"/>
         <source>Continue with Google</source>
         <translation>Continuar con Google</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="30"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="30"/>
         <source>Or use email and password</source>
         <translation>O utilice su correo y contraseña</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="36"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="36"/>
         <source>Email</source>
         <translation>Correo electrónico</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="37"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="37"/>
         <source>Password</source>
         <translation>Contraseña</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="38"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="38"/>
         <source>&lt;a href=&quot;%1&quot;&gt;Forgot your password?&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;%1&quot;&gt;Contraseña olvidada&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="40"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="40"/>
         <source>Don’t have an account?</source>
         <translation>No tengo cuenta</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="41"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="41"/>
         <source>Create new account</source>
         <translation>Crear una cuenta nueva</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="42"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="42"/>
         <source>Already have an account?</source>
         <translation>Ya tengo una cuenta</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="43"/>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="47"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="43"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="47"/>
         <source>Sign in</source>
         <translation>Iniciar sesión</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="46"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="46"/>
         <source>Loading…</source>
         <translation>Cargando...</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="48"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="48"/>
         <source>Create account</source>
         <translation>Crear cuenta</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="99"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="99"/>
         <source>Social sign-in options</source>
         <translation>Inicio de sesión con redes sociales</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="164"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="164"/>
         <source>Email field</source>
         <translation>Campo de correo electrónico</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="224"/>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="231"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="224"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="231"/>
         <source>Forgot password</source>
         <translation>Contraseña olvidada</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="266"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="266"/>
         <source>Password field</source>
         <translation> Campo de contraseña</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="311"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="311"/>
         <source>Form action</source>
         <translation>Acción de formulario</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="355"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="355"/>
         <source>Sign in link</source>
         <translation>Vincular inicio de sesión</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="355"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/SigninAudiocomPage.qml" line="355"/>
         <source>Create account link</source>
         <translation>Creación de cuenta vinculada</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/TutorialsPage.qml" line="31"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/TutorialsPage.qml" line="31"/>
         <source>Video tutorials</source>
         <translation>Videotutoriales</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/TutorialsPage.qml" line="32"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/TutorialsPage.qml" line="32"/>
         <source>Behind this dialog is the ‘Learn’ section, where you’ll find tutorials to get you started
 (Video tutorials require an internet connection)</source>
         <translation>Tras este cuadro de diálogo se encuentra la sección «Aprendizaje», con tutoriales para a dar los primeros pasos
 (Los tutoriales en vídeo requieren conexión a Internet)</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/UnderConstructionPage.qml" line="12"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/UnderConstructionPage.qml" line="12"/>
         <source>Pre-alpha build</source>
         <translation>Compilación pre-alpha</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/UnderConstructionPage.qml" line="13"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/UnderConstructionPage.qml" line="13"/>
         <source>Many features are currently unavailable, but our team is actively developing and implementing them for future releases.</source>
         <translation>Algunas características no están disponibles actualmente, pero nuestro equipo está trabajando activamente para implementarlas en las próximas versiones.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/shared/ThemeSamplesList.qml" line="91"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/shared/ThemeSamplesList.qml" line="91"/>
         <source>%1 theme</source>
         <extracomment>%1 is the theme name (e.g. &quot;Light&quot;, &quot;Dark&quot;)</extracomment>
         <translation>Tema %1</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/shared/ThemeSamplesList.qml" line="94"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/shared/ThemeSamplesList.qml" line="94"/>
         <source>Select %1 theme</source>
         <extracomment>%1 is the theme name (e.g. &quot;Light&quot;, &quot;Dark&quot;)</extracomment>
         <translation>Seleccionar el tema %1</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/shared/ThemeSamplesList.qml" line="97"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/shared/ThemeSamplesList.qml" line="97"/>
         <source>%1. Currently selected</source>
         <extracomment>%1 is the base description with theme selection</extracomment>
         <translation>%1. Seleccionado actualmente</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="26"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="26"/>
         <source>Colorful</source>
         <translation>Colorido</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="27"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="27"/>
         <source>Each track gets a new color</source>
         <translation>A cada pista se le asigna un color</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="34"/>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="45"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="34"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="45"/>
         <source>Classic</source>
         <translation>Clásico</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="35"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="35"/>
         <source>The clips you know and love</source>
         <translation>Los clips que conoce y le gustan</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="85"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="85"/>
         <source>Clip visualization</source>
         <translation>Visualización de clip</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="90"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="90"/>
         <source>Clip visualization options</source>
         <translation>Opciones de visualización de clip</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="95"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="95"/>
         <source>Choose how audio clips are displayed in the timeline</source>
         <translation>Elija cómo se muestran los clips de audio en la línea de tiempo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="100"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="100"/>
         <source>Select your preferred clip visualization style. Preview is shown on the right.</source>
         <translation>Seleccione el estilo de visualización de clips. Se muestra la vista previa a la derecha.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="105"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="105"/>
         <source>Clip visualization preview</source>
         <translation>Vista previa de visualización de clip</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="110"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="110"/>
         <source>Preview of how audio clips will appear with the selected visualization style</source>
         <translation>Vista previa de cómo se mostrarán los clips de audio con el estilo de visualización seleccionado</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="115"/>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="139"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="115"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="139"/>
         <source>Currently selected</source>
         <translation>Seleccionado actualmente</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="120"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="120"/>
         <source>Click to select this style</source>
         <translation>Haga clic para selecciona este estilo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="125"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/clipvisualizationpagemodel.cpp" line="125"/>
         <source>Available option</source>
         <translation>Opción disponible</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="126"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="126"/>
         <source>Getting started</source>
-        <extracomment>Title of the setup dialog that opens when Audacity starts for the first time.</extracomment>
+        <extracomment>Title of the setup dialog that opens when mixo starts for the first time.</extracomment>
         <translation>Primeros pasos</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="148"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="148"/>
         <source>Turn on</source>
         <extracomment>This button enables sharing of anonymous usage information and completes setup.</extracomment>
         <translation>Activar</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="153"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="153"/>
         <source>Accept &amp; continue</source>
         <extracomment>This button accepts the selected settings and completes setup.</extracomment>
         <translation>Aceptar y continuar</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="163"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="163"/>
         <source>%1 of %2</source>
         <extracomment>%1 is the current setup page number. %2 is the total number of setup pages.</extracomment>
         <translation>%1 de %2</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="164"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="164"/>
         <source>Select a theme</source>
         <translation>Seleccionar un tema</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="169"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="169"/>
         <source>Choose your preferred theme, follow system theme option, and accent color</source>
         <translation>Elija el tema preferido, la opción de tema del sistema y el color destacado</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="174"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="174"/>
         <source>Theme options</source>
         <translation>Opciones de tema</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="179"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="179"/>
         <source>Additional theme configuration options</source>
         <translation>Opciones adicionales de configuración de tema</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="184"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="184"/>
         <source>Theme selection</source>
         <translation>Selección de tema</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="189"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="189"/>
         <source>Choose between light, dark, or system theme</source>
         <translation>Elija entre claro, oscuro o tema del sistema</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="194"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="194"/>
         <source>Follow system theme</source>
         <translation>Usar el tema del sistema</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="199"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="199"/>
         <source>When enabled, the theme will automatically match your system’s theme setting</source>
         <translation>Cuando se habilita, el tema coincidirá automáticamente con la configuración del sistema.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="204"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="204"/>
         <source>Enable high-contrast</source>
         <translation>Habilitar alto contraste</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="210"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="210"/>
         <source>Enable high contrast mode for better visibility. %1</source>
         <extracomment>here %1 represent the written text for the high contrast preferences hint &quot;Further options for high contrast mode can be found in Preferences&quot;</extracomment>
         <translation>Habilitar el modo de alto contraste para obtener una mejor visibilidad. %1</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="220"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="220"/>
         <source>Choose an accent color for the interface</source>
         <translation>Elija un color destacado para el interfaz</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="225"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="225"/>
         <source>Further options for high contrast mode can be found in Preferences</source>
         <translation>En Preferencias encontrará más opciones para el modo de alto contraste</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="230"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="230"/>
         <source>Theme configuration</source>
         <translation>Configuración de tema</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="237"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="237"/>
         <source>Light</source>
         <translation>Claro</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="239"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="239"/>
         <source>Dark</source>
         <translation>Oscuro</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="241"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="241"/>
         <source>System</source>
         <translation>Sistema</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="245"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="245"/>
         <source>Current theme: %1</source>
         <extracomment>%1 is the current theme name (Light, Dark, or System)</extracomment>
         <translation>Tema actual: %1</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="249"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="249"/>
         <source>%1. Following system theme</source>
         <extracomment>%1 is the base description with current theme</extracomment>
         <translation>%1. Usando el tema del sistema</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="254"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="254"/>
         <source>%1. High contrast enabled</source>
         <extracomment>%1 is the base description with current theme and system theme status</extracomment>
         <translation>%1. Alto contraste habilitado</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="257"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="257"/>
         <source>%1. Accent color selected</source>
         <extracomment>%1 is the base description with current theme and system theme status</extracomment>
         <translation>%1. Color destacado seleccionado</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="34"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="34"/>
         <source>Modern</source>
         <translation>Moderno</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="35"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="35"/>
         <source>A clearer interface. Ideal for new users</source>
         <translation>Un interfaz de usuario limpio. Adecuado para usuarios noveles</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="46"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="46"/>
         <source>Closely matches the layout of mixo 3</source>
         <translation>Se asemeja con la disposición de interface de mixo 3</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="99"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="99"/>
         <source>What UI layout (workspace) do you want?</source>
         <translation>¿Qué disposición de interfaz de usuario (espacio de trabajo) desea?</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="124"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="124"/>
         <source>Workspace layout options</source>
         <translation>opciones de disposición de espacio de trabajo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="129"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="129"/>
         <source>Choose your preferred workspace layout for the mixo interface</source>
         <translation>Elija la disposición del espacio de trabajo preferida para el interfaz de mixo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="134"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="134"/>
         <source>Select a workspace layout that suits your workflow. You can change this later.</source>
         <translation>Seleccione una disposición del espacio de trabajo que coincida con su flujo de trabajo. Se puede cambiar más tarde.</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="144"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="144"/>
         <source>Click to select this workspace</source>
         <translation>Haga clic para seleccionar este espacio de trabajo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="149"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="149"/>
         <source>Available workspace</source>
         <translation>Espacio de trabajo disponible</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="154"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="154"/>
         <source>You can change between these layouts at any time using our new ‘workspaces’ feature.</source>
         <translation>Puede cambiar entre estas disposiciones en cualquier momento con la nueva opción de &apos;Espacios de trabajo&apos;</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="159"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="159"/>
         <source>Additional information</source>
         <translation>Información adicional</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="164"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="164"/>
         <source>Workspace layout preview</source>
         <translation>Vista previa de la disposición del espacio de trabajo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="169"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/workspacelayoutpagemodel.cpp" line="169"/>
         <source>Preview of the selected workspace layout showing the arrangement of interface elements</source>
         <translation>Vista previa de la disposición del espacio de trabajo seleccionado mostrando la distribución de los elementos de la interfaz</translation>
     </message>
@@ -1301,315 +1301,315 @@ Tras la recuperación, guarde los proyectos para asegurar que los cambios quedan
         <translation>VBL</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AudioEngineSection.qml" line="33"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AudioEngineSection.qml" line="33"/>
         <source>Audio engine</source>
         <translation>Motor de audio</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AudioEngineSection.qml" line="36"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AudioEngineSection.qml" line="36"/>
         <source>Restart audio and MIDI devices</source>
         <translation>Reinciar audio y dispositivos MIDI</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AutomaticUpdateSection.qml" line="32"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AutomaticUpdateSection.qml" line="32"/>
         <source>Automatic update check</source>
         <translation>Comprobaciones de actualizaciones automática</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AutomaticUpdateSection.qml" line="44"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AutomaticUpdateSection.qml" line="44"/>
         <source>Check to see if a new version of mixo is available</source>
         <translation>Comprobar si hay una nueva versión de mixo</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AutomaticUpdateSection.qml" line="60"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AutomaticUpdateSection.qml" line="60"/>
         <source>Update checking requires network access. In order to protect your privacy, mixo does not store any personal information. See our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt; for more info.</source>
         <translation>La comprobación de actualizaciones requiere acceso a la red. Para proteger la privacidad, mixo no almacena ningún dato personal. Consulte nuestra &lt;a href=&quot;%1&quot;&gt;política de privacidad&lt;/a&gt; para obtener más información.</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AutoSaveSection.qml" line="32"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AutoSaveSection.qml" line="32"/>
         <source>Auto save</source>
         <translation>Guardado automático</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AutoSaveSection.qml" line="51"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AutoSaveSection.qml" line="51"/>
         <source>Auto save every</source>
         <translation>Guardar automáticamente cada</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AutoSaveSection.qml" line="78"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AutoSaveSection.qml" line="78"/>
         <source>Auto save every %1 %2</source>
         <translation>Guardar automáticamente cada %1 %2</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/CharsetsSection.qml" line="31"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/CharsetsSection.qml" line="31"/>
         <source>Character set used when importing binary files</source>
         <translation>Juego de caracteres empleado al importar los archivos binarios</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/CharsetsSection.qml" line="39"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/CharsetsSection.qml" line="39"/>
         <source>Overture import character set:</source>
         <translation>Juego de caracteres de importación de Overture:</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ColorAndWallpaperSection.qml" line="64"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ColorAndWallpaperSection.qml" line="64"/>
         <source>Color:</source>
         <translation>Color:</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ColorAndWallpaperSection.qml" line="97"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ColorAndWallpaperSection.qml" line="97"/>
         <source>Wallpaper:</source>
         <translation>Fondo de pantalla:</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/DefaultFilesSection.qml" line="33"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/DefaultFilesSection.qml" line="33"/>
         <source>Default files</source>
         <translation>Archivos predeterminados</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/FoldersSection.qml" line="33"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/FoldersSection.qml" line="33"/>
         <source>Folders</source>
         <translation>Carpetas</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/FoldersSection.qml" line="65"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/FoldersSection.qml" line="65"/>
         <source>Choose %1 folder</source>
         <translation>Elija la carpeta %1</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/KeyboardLayoutsSection.qml" line="33"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/KeyboardLayoutsSection.qml" line="33"/>
         <source>Keyboard layout</source>
         <translation>Disposición de teclado</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/KeyboardLayoutsSection.qml" line="49"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/KeyboardLayoutsSection.qml" line="49"/>
         <source>Keyboard layout %1</source>
         <translation>Disposición de teclado %1</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MeiSection.qml" line="32"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/MeiSection.qml" line="32"/>
         <source>MEI</source>
         <extracomment>MEI refers to a file format that can be imported and exported in MuseScore. It stands for Music Encoding Initiative.</extracomment>
         <translation>MEI</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MeiSection.qml" line="42"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/MeiSection.qml" line="42"/>
         <source>Import MEI layout</source>
         <translation>Importar disposición MEI</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MiscellaneousSection.qml" line="32"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/MiscellaneousSection.qml" line="32"/>
         <source>Miscellaneous</source>
         <translation>Varios</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MiscellaneousSection.qml" line="41"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/MiscellaneousSection.qml" line="41"/>
         <source>Proximity for selecting elements:</source>
         <translation>Proximidad para seleccionar elementos:</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MixerSection.qml" line="34"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/MixerSection.qml" line="34"/>
         <source>Mixer</source>
         <translation>Mezclador</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MixerSection.qml" line="45"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/MixerSection.qml" line="45"/>
         <source>Toggle track mute by showing/hiding instruments in the Instruments panel</source>
         <translation>Activar/desactivar el silencio de pista mostrando/ocultando instrumentos en el panel de Instrumentos</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PreferencesButtonsPanel.qml" line="50"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/PreferencesButtonsPanel.qml" line="50"/>
         <source>Reset preferences</source>
         <translation>Restablecer preferencias</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ProgramStartSection.qml" line="32"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ProgramStartSection.qml" line="32"/>
         <source>Program start</source>
         <translation>Inicio del programa</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ProgramStartSection.qml" line="80"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ProgramStartSection.qml" line="80"/>
         <source>Choose starting project</source>
         <translation>Elija el proyecto inicial</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/RemoteControlSection.qml" line="33"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/RemoteControlSection.qml" line="33"/>
         <source>OSC remote control</source>
         <translation>Control remoto OSC</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/RemoteControlSection.qml" line="52"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/RemoteControlSection.qml" line="52"/>
         <source>Port number:</source>
         <translation>Numero de puerto:</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SaveToCloudSection.qml" line="33"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/SaveToCloudSection.qml" line="33"/>
         <source>Save to cloud</source>
         <translation>Guardar en la nube</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SaveToCloudSection.qml" line="43"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/SaveToCloudSection.qml" line="43"/>
         <source>Generate MP3 audio for private cloud projects</source>
         <translation>Generar audio MP3 para proyectos de nube privada</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ScrollPagesSection.qml" line="32"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ScrollPagesSection.qml" line="32"/>
         <source>Scroll pages</source>
         <translation>Desplazamiento de páginas</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ScrollPagesSection.qml" line="51"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ScrollPagesSection.qml" line="51"/>
         <source>Horizontal</source>
         <translation>Horizontal</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ScrollPagesSection.qml" line="55"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ScrollPagesSection.qml" line="55"/>
         <source>Vertical</source>
         <translation>Vertical</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ScrollPagesSection.qml" line="88"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ScrollPagesSection.qml" line="88"/>
         <source>Limit scroll area to page borders</source>
         <translation>Limitar el área de desplazamiento a los límites de la página</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ZoomSection.qml" line="32"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ZoomSection.qml" line="32"/>
         <source>Zoom</source>
         <translation>Ampliar</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ZoomSection.qml" line="50"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ZoomSection.qml" line="50"/>
         <source>Default zoom:</source>
         <translation>Ampliación predeterminada:</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ZoomSection.qml" line="96"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ZoomSection.qml" line="96"/>
         <source>Mouse zoom precision:</source>
         <translation>Precisión de ampliación del ratón:</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AccentColorsSection.qml" line="64"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AccentColorsSection.qml" line="64"/>
         <source>Accent color</source>
         <translation>Color destacado</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/UsageInfoSection.qml" line="16"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/UsageInfoSection.qml" line="16"/>
         <source>Usage info</source>
         <extracomment>Heading for anonymous usage information in Preferences &gt; General.</extracomment>
         <translation>información de uso</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/UsageInfoSection.qml" line="28"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/UsageInfoSection.qml" line="28"/>
         <source>Send anonymous usage info</source>
-        <extracomment>This checkbox controls whether Audacity sends anonymous usage information.</extracomment>
+        <extracomment>This checkbox controls whether mixo sends anonymous usage information.</extracomment>
         <translation>Enviar información anónima de uso</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ZoomToggleSection.qml" line="14"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ZoomToggleSection.qml" line="14"/>
         <source>Zoom toggle (magnifying glass)</source>
         <translation>Activar/Desactivar ampliación (lupa)</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ZoomToggleSection.qml" line="26"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ZoomToggleSection.qml" line="26"/>
         <source>A special tool in the top bar that toggles between two different zoom states.</source>
         <translation>Una herramienta especial en la barra superior que alterna entre dos estados de ampliación diferentes.</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ZoomToggleSection.qml" line="34"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ZoomToggleSection.qml" line="34"/>
         <source>Zoom state 1:</source>
         <translation>Estado de ampliación 1:</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ZoomToggleSection.qml" line="55"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ZoomToggleSection.qml" line="55"/>
         <source>Zoom state 2:</source>
         <translation>Estado de ampliación 2:</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="246"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/editpreferencesmodel.cpp" line="246"/>
         <source>Fit to Width</source>
         <translation>Ajustar a anchura</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="247"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/editpreferencesmodel.cpp" line="247"/>
         <source>Zoom to Selection</source>
         <translation>Ampliar a la selección</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="248"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/editpreferencesmodel.cpp" line="248"/>
         <source>Zoom Default</source>
         <translation>Ampliación predeterminada</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="249"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/editpreferencesmodel.cpp" line="249"/>
         <source>Minutes</source>
         <translation>Minutos</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="250"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/editpreferencesmodel.cpp" line="250"/>
         <source>Seconds</source>
         <translation>Segundos</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="251"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/editpreferencesmodel.cpp" line="251"/>
         <source>5ths of Seconds</source>
         <translation>5º de segundos</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="252"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/editpreferencesmodel.cpp" line="252"/>
         <source>10ths of Seconds</source>
         <translation>10º de segundos</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="253"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/editpreferencesmodel.cpp" line="253"/>
         <source>20ths of Seconds</source>
         <translation>20º de segundos</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="254"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/editpreferencesmodel.cpp" line="254"/>
         <source>50ths of Seconds</source>
         <translation>50º de segundos</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="255"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/editpreferencesmodel.cpp" line="255"/>
         <source>100ths of Seconds</source>
         <translation>100º de segundos</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="256"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/editpreferencesmodel.cpp" line="256"/>
         <source>500ths of Seconds</source>
         <translation>500º de segundos</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="257"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/editpreferencesmodel.cpp" line="257"/>
         <source>MilliSeconds</source>
         <translation>Milisegundos</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="258"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/editpreferencesmodel.cpp" line="258"/>
         <source>Samples</source>
         <translation>Muestras</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="259"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/editpreferencesmodel.cpp" line="259"/>
         <source>4 Pixels per Sample</source>
         <translation>4 píxeles por muestra</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/editpreferencesmodel.cpp" line="260"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/editpreferencesmodel.cpp" line="260"/>
         <source>Max Zoom</source>
         <translation>Ampliación máxima</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/CrashReportsSection.qml" line="14"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/CrashReportsSection.qml" line="14"/>
         <source>Automatic crash reports</source>
         <translation>Informes automáticos de fallos</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/CrashReportsSection.qml" line="25"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/CrashReportsSection.qml" line="25"/>
         <source>Send crash reports</source>
         <translation>Enviar informes de fallos</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/CrashReportsSection.qml" line="39"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/CrashReportsSection.qml" line="39"/>
         <source>Crash reports require network access. When mixo crashes, it sends a report that helps us find and fix the cause. These reports don’t contain your audio or personal information. See our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt; for more info.</source>
         <translation>La opción de informes de fallos requiere acceso a Internet. Cuando se produce un fallo en mixo se envía un informe que nos ayuda a encontrar el problema y resolverlo. Esos informes no contienen audio ni información personal. Consulte nuestra &lt;a href=&quot;%1&quot;&gt;política de privacidad&lt;/a&gt; para más información.</translation>
     </message>
@@ -1617,22 +1617,22 @@ Tras la recuperación, guarde los proyectos para asegurar que los cambios quedan
 <context>
     <name>appshell/preferences/spectrogram</name>
     <message>
-        <location filename="../../src/spectrogram/qml/Audacity/Spectrogram/TrackSpectrogramAlgorithmSection.qml" line="14"/>
+        <location filename="../../src/spectrogram/qml/Mixo/Spectrogram/TrackSpectrogramAlgorithmSection.qml" line="14"/>
         <source>Algorithm</source>
         <translation>Algoritmo</translation>
     </message>
     <message>
-        <location filename="../../src/spectrogram/qml/Audacity/Spectrogram/TrackSpectrogramColorsSection.qml" line="14"/>
+        <location filename="../../src/spectrogram/qml/Mixo/Spectrogram/TrackSpectrogramColorsSection.qml" line="14"/>
         <source>Colors</source>
         <translation>Colores</translation>
     </message>
     <message>
-        <location filename="../../src/spectrogram/qml/Audacity/Spectrogram/TrackSpectrogramScaleSection.qml" line="14"/>
+        <location filename="../../src/spectrogram/qml/Mixo/Spectrogram/TrackSpectrogramScaleSection.qml" line="14"/>
         <source>Scale</source>
         <translation>Escala</translation>
     </message>
     <message>
-        <location filename="../../src/spectrogram/qml/Audacity/Spectrogram/TrackSpectrogramSelectionSection.qml" line="21"/>
+        <location filename="../../src/spectrogram/qml/Mixo/Spectrogram/TrackSpectrogramSelectionSection.qml" line="21"/>
         <source>Use global settings</source>
         <translation>Usar configuración global</translation>
     </message>
@@ -1640,7 +1640,7 @@ Tras la recuperación, guarde los proyectos para asegurar que los cambios quedan
 <context>
     <name>appshell/usageinfo</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/shared/UsageInfoDescription.qml" line="16"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/shared/UsageInfoDescription.qml" line="16"/>
         <source>To help us understand how often people use mixo, we generate a random ID (UUID) for each installation. This UUID does not contain any personally identifiable information. If you’ve enabled this in an earlier version of mixo, we’ll use the same ID instead of creating a new one. Want to know more? Check out our &lt;a href=&quot;%1&quot;&gt;privacy policy&lt;/a&gt;.</source>
         <extracomment>UUID means universally unique identifier. %1 is the privacy policy URL. Keep the HTML link around the translated link text.</extracomment>
         <translation>Para saber con qué frecuencia se usa mixo, se genera un identificador aleatorio (UUID) para cada instalación. Este UUID no contiene ningún dato que permita identificarle personalmente. Si ya lo había activado en una versión anterior de mixo, usaremos el mismo identificador en lugar de crear uno nuevo. Para saber más consulte nuestra &lt;a href=&quot;%1&quot;&gt;política de privacidad&lt;/a&gt;.</translation>
@@ -1649,72 +1649,72 @@ Tras la recuperación, guarde los proyectos para asegurar que los cambios quedan
 <context>
     <name>appshell/welcome</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/WelcomeDialog.qml" line="34"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/WelcomeDialog.qml" line="34"/>
         <source>Welcome</source>
         <translation>Bienvenido</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/WelcomeDialog.qml" line="115"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/WelcomeDialog.qml" line="115"/>
         <source>Previous item</source>
         <translation>Elemento anterior</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/WelcomeDialog.qml" line="165"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/WelcomeDialog.qml" line="165"/>
         <source>Next item</source>
         <translation>Elemento siguiente</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/WelcomeDialog.qml" line="276"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/WelcomeDialog.qml" line="276"/>
         <source>Don’t show welcome dialog on startup</source>
         <translation>No mostrar el cuadro de diálogo de bienvenida al iniciar</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/welcomedialogmodel.cpp" line="49"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/welcomedialogmodel.cpp" line="49"/>
         <source>Video: find out what’s new in mixo</source>
         <translation>Vídeo: novedades de mixo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/welcomedialogmodel.cpp" line="52"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/welcomedialogmodel.cpp" line="52"/>
         <source>Watch video</source>
         <translation>Ver vídeo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/welcomedialogmodel.cpp" line="58"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/welcomedialogmodel.cpp" line="58"/>
         <source>Complete your mixo cloud setup with Audio.com</source>
         <translation>Complete la configuración de mixo en la nube con Audio.com</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/welcomedialogmodel.cpp" line="83"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/welcomedialogmodel.cpp" line="83"/>
         <source>Help us decide the future of mixo</source>
         <translation>Ayúdenos a definir el futuro de mixo</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/welcomedialogmodel.cpp" line="86"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/welcomedialogmodel.cpp" line="86"/>
         <source>Take part in survey</source>
         <translation>Participe en la encuesta</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/welcomedialogmodel.cpp" line="92"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/welcomedialogmodel.cpp" line="92"/>
         <source>Soap Voice Cleaner: studio-quality voice-over sound</source>
         <translation>Soap Voice Cleaner: sonido de locución con calidad de estudio</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/welcomedialogmodel.cpp" line="95"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/welcomedialogmodel.cpp" line="95"/>
         <source>Get it on MuseHub</source>
         <translation>Obtener en MuseHub</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/welcomedialogmodel.cpp" line="61"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/welcomedialogmodel.cpp" line="61"/>
         <source>Continue</source>
         <translation>Continuar</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/welcomedialogmodel.cpp" line="71"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/welcomedialogmodel.cpp" line="71"/>
         <source>Explore free plugins for sculpting your audio</source>
         <translation>Explore la lista de complementos para dar forma a su audio</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/welcomedialogmodel.cpp" line="74"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/welcomedialogmodel.cpp" line="74"/>
         <source>View free plugins</source>
         <translation>Mostrar complementos gratuitos</translation>
     </message>
@@ -1722,49 +1722,49 @@ Tras la recuperación, guarde los proyectos para asegurar que los cambios quedan
 <context>
     <name>au/uicomponents</name>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/BPM.qml" line="47"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/components/BPM.qml" line="47"/>
         <source>Increase BPM</source>
         <translation>Aumentar BPM</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/BPM.qml" line="66"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/components/BPM.qml" line="66"/>
         <source>Decrease BPM</source>
         <translation>Disminuir BPM</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/TimeSignature.qml" line="26"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/components/TimeSignature.qml" line="26"/>
         <source>Time Signature: %1/%2</source>
         <translation>Compás: %1%2</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="70"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/components/PlaybackSpeed.qml" line="70"/>
         <source>Playback speed options</source>
         <translation>Opciones de la velocidad de reproducción</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="78"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/components/PlaybackSpeed.qml" line="78"/>
         <source>Speed</source>
         <translation>Velocidad</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="152"/>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="257"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/components/PlaybackSpeed.qml" line="152"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/components/PlaybackSpeed.qml" line="257"/>
         <source>Playback speed</source>
         <translation>Velocidad de reproducción</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="185"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/components/PlaybackSpeed.qml" line="185"/>
         <source>Increase playback speed</source>
         <translation>Incrementar velocidad de reproducción</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/PlaybackSpeed.qml" line="204"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/components/PlaybackSpeed.qml" line="204"/>
         <source>Decrease playback speed</source>
         <translation>Disminuir velocidad de reproducción</translation>
     </message>
 </context>
 <context>
-    <name>audacity</name>
+    <name>mixo</name>
     <message>
         <location filename="../../src/record/internal/au3/au3record.cpp" line="549"/>
         <source>%1 #%2</source>
@@ -2930,12 +2930,12 @@ Intente restablecer cualquier clip estirado o mezcle y genere las pistas antes d
 <context>
     <name>clips</name>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipItem.qml" line="1372"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/ClipItem.qml" line="1372"/>
         <source>Select</source>
         <translation>Seleccionar</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipItem.qml" line="1372"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/ClipItem.qml" line="1372"/>
         <source>Deselect</source>
         <translation>Deseleccionar</translation>
     </message>
@@ -2943,62 +2943,62 @@ Intente restablecer cualquier clip estirado o mezcle y genere las pistas antes d
 <context>
     <name>cloud</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/HomePage/AccountPage.qml" line="18"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/HomePage/AccountPage.qml" line="18"/>
         <source>Audio.com</source>
         <translation>Audio.com</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/HomePage/CloudItem.qml" line="51"/>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/HomePage/CloudItem.qml" line="106"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/HomePage/CloudItem.qml" line="51"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/HomePage/CloudItem.qml" line="106"/>
         <location filename="../../muse/framework/cloud/qml/Muse/Cloud/internal/CloudItem.qml" line="73"/>
         <location filename="../../muse/framework/cloud/qml/Muse/Cloud/internal/CloudItem.qml" line="129"/>
         <source>Not signed in</source>
         <translation>Sesión no iniciada</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/HomePage/CloudItem.qml" line="136"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/HomePage/CloudItem.qml" line="136"/>
         <location filename="../../muse/framework/cloud/qml/Muse/Cloud/internal/CloudItem.qml" line="159"/>
         <source>My profile</source>
         <translation>Mi perfil</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/HomePage/CloudItem.qml" line="136"/>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="544"/>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudProjectsView.qml" line="258"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/HomePage/CloudItem.qml" line="136"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="544"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudProjectsView.qml" line="258"/>
         <location filename="../../muse/framework/cloud/qml/Muse/Cloud/internal/CloudItem.qml" line="159"/>
         <source>Sign in</source>
         <translation>Iniciar sesión</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/HomePage/CloudItem.qml" line="164"/>
-        <location filename="../../src/project/qml/Audacity/Project/SaveToCloudDialog.qml" line="29"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/HomePage/CloudItem.qml" line="164"/>
+        <location filename="../../src/project/qml/Mixo/Project/SaveToCloudDialog.qml" line="29"/>
         <location filename="../../muse/framework/cloud/qml/Muse/Cloud/internal/CloudItem.qml" line="187"/>
         <source>Sign out</source>
         <translation>Cerrar sesión</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/HomePage/CloudItem.qml" line="164"/>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="554"/>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudProjectsView.qml" line="268"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/HomePage/CloudItem.qml" line="164"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="554"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudProjectsView.qml" line="268"/>
         <location filename="../../muse/framework/cloud/qml/Muse/Cloud/internal/CloudItem.qml" line="187"/>
         <location filename="../../muse/framework/cloud/qml/Muse/Cloud/RequireAuthorizationDialog.qml" line="75"/>
         <source>Create account</source>
         <translation>Crear cuenta</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/SaveToCloudDialog.qml" line="21"/>
+        <location filename="../../src/project/qml/Mixo/Project/SaveToCloudDialog.qml" line="21"/>
         <source>Project name</source>
         <translation>Nombre del proyecto</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/SaveToCloudDialog.qml" line="22"/>
+        <location filename="../../src/project/qml/Mixo/Project/SaveToCloudDialog.qml" line="22"/>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="592"/>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="726"/>
         <source>Save</source>
         <translation>Guardar</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/SaveToCloudDialog.qml" line="36"/>
+        <location filename="../../src/project/qml/Mixo/Project/SaveToCloudDialog.qml" line="36"/>
         <location filename="../../muse/framework/cloud/qml/Muse/Cloud/RequireAuthorizationDialog.qml" line="69"/>
         <source>You are not signed in</source>
         <translation>No se ha iniciado sesión</translation>
@@ -3193,18 +3193,18 @@ Intente restablecer cualquier clip estirado o mezcle y genere las pistas antes d
         <translation>Abrir audio desde la nube</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/SigninAudiocomDialog.qml" line="16"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/SigninAudiocomDialog.qml" line="16"/>
         <source>Create an account on audio.com</source>
         <translation>Crear una cuenta en audio.com</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/SigninAudiocomDialog.qml" line="16"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/SigninAudiocomDialog.qml" line="16"/>
         <source>Sign in to audio.com</source>
         <translation>Iniciar sesión en audio.com</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="537"/>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudProjectsView.qml" line="251"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="537"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudProjectsView.qml" line="251"/>
         <source>Sign in buttons</source>
         <translation>Botones de inicio de sesión</translation>
     </message>
@@ -3271,7 +3271,7 @@ Intente restablecer cualquier clip estirado o mezcle y genere las pistas antes d
 <context>
     <name>cloud/save</name>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/SaveToCloudDialog.qml" line="16"/>
+        <location filename="../../src/project/qml/Mixo/Project/SaveToCloudDialog.qml" line="16"/>
         <source>Save to audio.com</source>
         <translation>Guardar en audio.com</translation>
     </message>
@@ -3468,7 +3468,7 @@ Intente restablecer cualquier clip estirado o mezcle y genere las pistas antes d
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/cloudcommandsregister.cpp" line="62"/>
-        <source>Open audacity URL</source>
+        <source>Open mixo URL</source>
         <extracomment>Command title: shown as a menu item or a button label; keep it short</extracomment>
         <translation>Abrir URL de mixo</translation>
     </message>
@@ -5257,9 +5257,9 @@ Intente restablecer cualquier clip estirado o mezcle y genere las pistas antes d
     </message>
     <message>
         <location filename="../../src/au3cloud/internal/cloudcommandsregister.cpp" line="64"/>
-        <source>Handle an audacity:// URL</source>
+        <source>Handle an mixo:// URL</source>
         <extracomment>Command description: shown as a tooltip; can be a full sentence</extracomment>
-        <translation>Gestionar una URL audacity://</translation>
+        <translation>Gestionar una URL mixo://</translation>
     </message>
     <message>
         <location filename="../../src/project/internal/projectcommandsregister.cpp" line="48"/>
@@ -7288,56 +7288,56 @@ Intente restablecer cualquier clip estirado o mezcle y genere las pistas antes d
         <translation>Chirp</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/DestructiveEffectsViewerDialog.qml" line="320"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/DestructiveEffectsViewerDialog.qml" line="320"/>
         <source>Stop preview</source>
         <extracomment>Shown on a button that stops effect preview</extracomment>
         <translation>Detener vista previa</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/DestructiveEffectsViewerDialog.qml" line="322"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/DestructiveEffectsViewerDialog.qml" line="322"/>
         <source>Preview</source>
         <extracomment>Shown on a button that starts effect preview</extracomment>
         <translation>Vista previa</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/EffectPresetsBar.qml" line="89"/>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/EffectPresetsBar.qml" line="102"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/EffectPresetsBar.qml" line="89"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/EffectPresetsBar.qml" line="102"/>
         <source>Select preset</source>
         <translation>Seleccionar valor predefinido</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/EffectPresetsBar.qml" line="180"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/EffectPresetsBar.qml" line="180"/>
         <source>Reset preset</source>
         <extracomment>Tooltip of a button in the effect presets bar</extracomment>
         <translation>Restablecer valor predefinido</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/EffectPresetsBar.qml" line="218"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/EffectPresetsBar.qml" line="218"/>
         <source>Preset options</source>
         <extracomment>Tooltip of a button in the effect presets bar</extracomment>
         <translation>Opciones de valor predefinido</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/ParameterControl.qml" line="465"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/ParameterControl.qml" line="465"/>
         <source>Unknown parameter type: %1</source>
         <translation>Tipo de parámetro desconocido: %1</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/EffectPresetsBar.qml" line="163"/>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PresetNameDialog.qml" line="13"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/EffectPresetsBar.qml" line="163"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/PresetNameDialog.qml" line="13"/>
         <location filename="../../src/effects/effects_base/internal/effectpresetsscenario.cpp" line="48"/>
         <source>Save preset</source>
         <extracomment>Tooltip of a button in the effect presets bar</extracomment>
         <translation>Guardar valor predefinido</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PresetNameDialog.qml" line="24"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/PresetNameDialog.qml" line="24"/>
         <source>Preset name cannot contain %1 or %2</source>
         <extracomment>%1 is a forward slash, %2 is a backslash; neither character is allowed in a preset name.</extracomment>
         <translation>El nombre del valor predefinido no puede contener %1 o %2</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PresetNameDialog.qml" line="69"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/PresetNameDialog.qml" line="69"/>
         <source>Preset name</source>
         <extracomment>Placeholder text of the preset name input field</extracomment>
         <translation>Nombre del valor predefinido</translation>
@@ -7477,7 +7477,7 @@ Intente restablecer cualquier clip estirado o mezcle y genere las pistas antes d
         <translation>El valor predefinido “%1” ya existe, ¿desea reemplazarlo?</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/EffectPresetsBar.qml" line="199"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/EffectPresetsBar.qml" line="199"/>
         <location filename="../../src/effects/effects_base/internal/effectpresetsscenario.cpp" line="89"/>
         <source>Delete preset</source>
         <extracomment>Tooltip of a button in the effect presets bar</extracomment>
@@ -7675,87 +7675,87 @@ Intente restablecer cualquier clip estirado o mezcle y genere las pistas antes d
         <translation>No se ha generado salida de depuración</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PluginManagerDialog.qml" line="15"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/PluginManagerDialog.qml" line="15"/>
         <source>Manage plugins</source>
         <translation>Gestionar complementos</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PluginManagerDialog.qml" line="91"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/PluginManagerDialog.qml" line="91"/>
         <source>Rescan plugins</source>
         <translation>Volver a detectar los complementos</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PluginManagerDialog.qml" line="107"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/PluginManagerDialog.qml" line="107"/>
         <source>Include plugins with errors</source>
         <translation>Incluir complementos con errores</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/MissingPluginsDialog.qml" line="13"/>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/MissingPluginsDialog.qml" line="95"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/MissingPluginsDialog.qml" line="13"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/MissingPluginsDialog.qml" line="95"/>
         <source>Missing plugins</source>
         <translation>Complementos no encontrados</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/MissingPluginsDialog.qml" line="103"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/MissingPluginsDialog.qml" line="103"/>
         <source>Some plugins used in this project were not found. Double-click an entry to see its location.</source>
         <translation>No se han encontrado algunos complementos utilizados en este proyecto. Haga doble clic en una entrada para ver su ubicación.</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/MissingPluginsDialog.qml" line="146"/>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PluginManagerDialog.qml" line="130"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/MissingPluginsDialog.qml" line="146"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/PluginManagerDialog.qml" line="130"/>
         <location filename="../../src/effects/effects_base/view/pluginmanagertableviewmodel.cpp" line="54"/>
         <source>OK</source>
         <translation>Aceptar</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/MissingPluginsDialog.qml" line="157"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/MissingPluginsDialog.qml" line="157"/>
         <source>Plugin details</source>
         <translation>Detalles del complemento</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/MissingPluginsDialog.qml" line="199"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/MissingPluginsDialog.qml" line="199"/>
         <source>Vendor:</source>
         <translation>Proveedor:</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/MissingPluginsDialog.qml" line="205"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/MissingPluginsDialog.qml" line="205"/>
         <location filename="../../src/effects/effects_base/internal/effectsutils.cpp" line="384"/>
         <source>Unknown</source>
         <translation>Desconocido</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/MissingPluginsDialog.qml" line="211"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/MissingPluginsDialog.qml" line="211"/>
         <source>Path:</source>
         <translation>Ruta:</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/MissingPluginsDialog.qml" line="242"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/MissingPluginsDialog.qml" line="242"/>
         <source>Close</source>
         <extracomment>Label of the button that closes the dialog</extracomment>
         <translation>Cerrar</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PluginManagerDialog.qml" line="148"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/PluginManagerDialog.qml" line="148"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PluginManagerTopPanel.qml" line="58"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/PluginManagerTopPanel.qml" line="58"/>
         <source>Show:</source>
         <translation>Mostrar:</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PluginManagerTopPanel.qml" line="64"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/PluginManagerTopPanel.qml" line="64"/>
         <source>Type:</source>
         <translation>Tipo:</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PluginManagerTopPanel.qml" line="70"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/PluginManagerTopPanel.qml" line="70"/>
         <source>Category:</source>
         <translation>Categoría:</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PluginManagerTopPanel.qml" line="76"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/PluginManagerTopPanel.qml" line="76"/>
         <source>Status:</source>
         <translation>Estado:</translation>
     </message>
@@ -7801,7 +7801,7 @@ Intente restablecer cualquier clip estirado o mezcle y genere las pistas antes d
         <translation>Estado</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/MissingPluginsDialog.qml" line="119"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/MissingPluginsDialog.qml" line="119"/>
         <location filename="../../src/effects/effects_base/view/pluginmanagertableviewmodel.cpp" line="310"/>
         <source>Name</source>
         <translation>Nombre</translation>
@@ -7812,7 +7812,7 @@ Intente restablecer cualquier clip estirado o mezcle y genere las pistas antes d
         <translation>Proveedor</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/MissingPluginsDialog.qml" line="122"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/MissingPluginsDialog.qml" line="122"/>
         <location filename="../../src/effects/effects_base/view/pluginmanagertableviewmodel.cpp" line="316"/>
         <source>Path</source>
         <translation>Ruta</translation>
@@ -7851,7 +7851,7 @@ Intente restablecer cualquier clip estirado o mezcle y genere las pistas antes d
     <message>
         <location filename="../../au3/libraries/au3-effects/EffectBase.h" line="148"/>
         <source>Nyquist</source>
-        <extracomment>&quot;Nyquist&quot; is an embedded interpreted programming language in Audacity, named in honor of the Swedish-American Harry Nyquist (or Nyqvist). In the translations of this and other strings, you may transliterate the name into another alphabet.</extracomment>
+        <extracomment>&quot;Nyquist&quot; is an embedded interpreted programming language in mixo, named in honor of the Swedish-American Harry Nyquist (or Nyqvist). In the translations of this and other strings, you may transliterate the name into another alphabet.</extracomment>
         <translation>Nyquist</translation>
     </message>
     <message>
@@ -7885,8 +7885,8 @@ Intente restablecer cualquier clip estirado o mezcle y genere las pistas antes d
         <translation>Mezcla y generación de pistas</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/BypassEffectButton.qml" line="19"/>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/RealtimeEffectViewerDialog.qml" line="188"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/BypassEffectButton.qml" line="19"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/RealtimeEffectViewerDialog.qml" line="188"/>
         <source>Bypass effect</source>
         <extracomment>Tooltip of the effect power button</extracomment>
         <translation>Omitir effecto</translation>
@@ -11254,7 +11254,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
 <context>
     <name>effects/lv2</name>
     <message>
-        <location filename="../../src/effects/lv2/qml/Audacity/Lv2/Lv2Viewer.qml" line="97"/>
+        <location filename="../../src/effects/lv2/qml/Mixo/Lv2/Lv2Viewer.qml" line="97"/>
         <source>No available UI:
 %1</source>
         <translation>No hay disponible una interfaz de usuario:
@@ -11863,7 +11863,7 @@ Accessible name of the Distortion effect dropdown that selects the kind of disto
 <context>
     <name>exceptions</name>
     <message>
-        <location filename="../../au3/libraries/au3-exceptions/AudacityException.h" line="98"/>
+        <location filename="../../au3/libraries/au3-exceptions/MixoException.h" line="98"/>
         <source>Message</source>
         <translation>Mensaje</translation>
     </message>
@@ -12301,12 +12301,12 @@ Recomendado - 192000</translation>
         <translation>Se han incluido pistas de etiqueta</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/FFmpegLibrarySection.qml" line="60"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/FFmpegLibrarySection.qml" line="60"/>
         <source>Download FFmpeg</source>
         <translation>Descargar FFmpeg</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/FFmpegLibrarySection.qml" line="73"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/FFmpegLibrarySection.qml" line="73"/>
         <source>Locate existing installation</source>
         <translation>Localizar una instalación existente</translation>
     </message>
@@ -12590,7 +12590,7 @@ Los efectos de máster se reactivarán tras la exportación.</translation>
 <context>
     <name>extensions</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/HomePage/PluginsPage.qml" line="168"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/HomePage/PluginsPage.qml" line="168"/>
         <source>Reload plugins</source>
         <translation>Recargar complementos</translation>
     </message>
@@ -12847,7 +12847,7 @@ Tal vez nose pueda escribir en %1 o el disco esté lleno.</translation>
     <message>
         <location filename="../../au3/libraries/au3-files/FileNames.cpp" line="56"/>
         <source>AUP3 project files</source>
-        <extracomment>an Audacity project is the state of the program, stored as files that can be reopened to resume the session later</extracomment>
+        <extracomment>an mixo project is the state of the program, stored as files that can be reopened to resume the session later</extracomment>
         <translation>Archivos de proyecto AUP3</translation>
     </message>
     <message>
@@ -12930,13 +12930,13 @@ Haga clic en el botón de ayuda para obtener recomendaciones sobre unidades apro
 <context>
     <name>global</name>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AlphaWelcomePopup.qml" line="146"/>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/WelcomeDialog.qml" line="299"/>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PresetNameDialog.qml" line="116"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/AlphaWelcomePopup.qml" line="146"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/WelcomeDialog.qml" line="299"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/PresetNameDialog.qml" line="116"/>
         <location filename="../../src/importexport/export/qml/Export/CustomFFmpegDialog.qml" line="167"/>
         <location filename="../../src/importexport/export/qml/Export/ExportAudioStepDialog.qml" line="210"/>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml" line="100"/>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="385"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml" line="100"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/SelectStepDialog.qml" line="385"/>
         <location filename="../../muse/framework/interactive/internal/interactive.cpp" line="122"/>
         <source>OK</source>
         <extracomment>Label of a dialog button</extracomment>
@@ -12947,7 +12947,7 @@ Haga clic en el botón de ayuda para obtener recomendaciones sobre unidades apro
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="78"/>
         <location filename="../../src/effects/builtin_collection/noisereduction/NoiseReductionView.qml" line="162"/>
         <location filename="../../src/effects/builtin_collection/normalize/NormalizeView.qml" line="79"/>
-        <location filename="../../src/record/qml/Audacity/Record/SoundActivationLevelControl.qml" line="167"/>
+        <location filename="../../src/record/qml/Mixo/Record/SoundActivationLevelControl.qml" line="167"/>
         <location filename="../../src/effects/builtin_collection/amplify/amplifyviewmodel.cpp" line="64"/>
         <location filename="../../src/effects/builtin_collection/amplify/amplifyviewmodel.cpp" line="112"/>
         <location filename="../../src/effects/builtin_collection/basstreble/basstrebleviewmodel.cpp" line="71"/>
@@ -12963,35 +12963,35 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <location filename="../../src/effects/builtin_collection/tonegen/ChirpView.qml" line="180"/>
         <location filename="../../src/effects/builtin_collection/tonegen/ChirpView.qml" line="201"/>
         <location filename="../../src/effects/builtin_collection/tonegen/ToneView.qml" line="84"/>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SampleRateSection.qml" line="96"/>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/CustomRateDialog.qml" line="22"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/SampleRateSection.qml" line="96"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/CustomRateDialog.qml" line="22"/>
         <source>Hz</source>
         <extracomment>Abbreviation of hertz, used as a unit suffix</extracomment>
         <translation>Hz</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/GenericProgressDialog.qml" line="145"/>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/DestructiveEffectsViewerDialog.qml" line="349"/>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/PresetNameDialog.qml" line="105"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/GenericProgressDialog.qml" line="145"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/DestructiveEffectsViewerDialog.qml" line="349"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/PresetNameDialog.qml" line="105"/>
         <location filename="../../src/importexport/export/qml/Export/CustomFFmpegDialog.qml" line="155"/>
         <location filename="../../src/importexport/export/qml/Export/CustomMappingDialog.qml" line="97"/>
         <location filename="../../src/importexport/export/qml/Export/ExportAudioStepDialog.qml" line="197"/>
         <location filename="../../src/importexport/export/qml/Export/ExportDialog.qml" line="734"/>
         <location filename="../../src/importexport/labels/qml/Export/ExportLabelsDialog.qml" line="240"/>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/CommandParamsDialog.qml" line="155"/>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/MacroNameDialog.qml" line="140"/>
-        <location filename="../../src/playback/qml/Audacity/Playback/dialogs/LoopRegionInOut.qml" line="176"/>
-        <location filename="../../src/project/qml/Audacity/Project/NewProjectDialog.qml" line="115"/>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="321"/>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="120"/>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/labeleditor/AddNewLabelTrackDialog.qml" line="101"/>
-        <location filename="../../src/record/qml/Audacity/Record/SoundActivationLevelDialog.qml" line="62"/>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="550"/>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingProgressDialog.qml" line="116"/>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="372"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/CommandParamsDialog.qml" line="155"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/MacroNameDialog.qml" line="140"/>
+        <location filename="../../src/playback/qml/Mixo/Playback/dialogs/LoopRegionInOut.qml" line="176"/>
+        <location filename="../../src/project/qml/Mixo/Project/NewProjectDialog.qml" line="115"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="321"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="120"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/labeleditor/AddNewLabelTrackDialog.qml" line="101"/>
+        <location filename="../../src/record/qml/Mixo/Record/SoundActivationLevelDialog.qml" line="62"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingDialog.qml" line="550"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingProgressDialog.qml" line="116"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/SelectStepDialog.qml" line="372"/>
         <location filename="../../muse/framework/cloud/qml/Muse/Cloud/RequireAuthorizationDialog.qml" line="72"/>
         <location filename="../../muse/framework/interactive/qml/Muse/Interactive/ProgressDialog.qml" line="98"/>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="90"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/macroactions.cpp" line="90"/>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="508"/>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="530"/>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="646"/>
@@ -13003,13 +13003,13 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/DestructiveEffectsViewerDialog.qml" line="370"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/DestructiveEffectsViewerDialog.qml" line="370"/>
         <location filename="../../src/importexport/export/qml/Export/CustomMappingDialog.qml" line="108"/>
         <location filename="../../src/importexport/export/qml/Export/MetadataDialog.qml" line="127"/>
-        <location filename="../../src/playback/qml/Audacity/Playback/dialogs/LoopRegionInOut.qml" line="188"/>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="131"/>
-        <location filename="../../src/record/qml/Audacity/Record/SoundActivationLevelDialog.qml" line="73"/>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/DeleteBehaviorOnboardingDialog.qml" line="93"/>
+        <location filename="../../src/playback/qml/Mixo/Playback/dialogs/LoopRegionInOut.qml" line="188"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="131"/>
+        <location filename="../../src/record/qml/Mixo/Record/SoundActivationLevelDialog.qml" line="73"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/DeleteBehaviorOnboardingDialog.qml" line="93"/>
         <location filename="../../muse/framework/interactive/internal/interactive.cpp" line="138"/>
         <source>Apply</source>
         <extracomment>Label of the dialog button that applies the effect</extracomment>
@@ -13022,11 +13022,11 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <translation>Exportar</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/AboutDialog.qml" line="81"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/AboutDialog.qml" line="81"/>
         <location filename="../../src/importexport/export/qml/Export/MetadataDialog.qml" line="115"/>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/RunOnFilesDialog.qml" line="117"/>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectUploadedDialog.qml" line="258"/>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="331"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/RunOnFilesDialog.qml" line="117"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectUploadedDialog.qml" line="258"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="331"/>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/PopupPanel.qml" line="160"/>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1378"/>
         <location filename="../../muse/framework/interactive/internal/interactive.cpp" line="134"/>
@@ -13048,105 +13048,105 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <translation>Limpiar</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AutoSaveSection.qml" line="75"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AutoSaveSection.qml" line="75"/>
         <source>min</source>
         <comment>abbreviation of minutes</comment>
         <translation>min</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/BufferAndLatencySection.qml" line="53"/>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/BufferAndLatencySection.qml" line="90"/>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/LeadInRecordingSection.qml" line="60"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/BufferAndLatencySection.qml" line="53"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/BufferAndLatencySection.qml" line="90"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/LeadInRecordingSection.qml" line="60"/>
         <source>ms</source>
         <extracomment>Abbreviation of &quot;milliseconds&quot;</extracomment>
         <translation>ms</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/CursorSection.qml" line="31"/>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/CursorSection.qml" line="51"/>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/LeadInRecordingSection.qml" line="35"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/CursorSection.qml" line="31"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/CursorSection.qml" line="51"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/LeadInRecordingSection.qml" line="35"/>
         <source>seconds</source>
         <translation>segundos</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/UiFontSection.qml" line="67"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/UiFontSection.qml" line="67"/>
         <source>pt</source>
         <extracomment>Abbreviation of &quot;points&quot;, used to specify a font size</extracomment>
         <translation>pt</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/AskLocationTypeDialog.qml" line="138"/>
+        <location filename="../../src/project/qml/Mixo/Project/AskLocationTypeDialog.qml" line="138"/>
         <source>Don’t show again</source>
         <translation>No mostrar de nuevo</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/TitleListView.qml" line="124"/>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/ProjectGridItem.qml" line="297"/>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectsGridView.qml" line="233"/>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectsListView.qml" line="385"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/NewProject/TitleListView.qml" line="124"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/ProjectGridItem.qml" line="297"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectsGridView.qml" line="233"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectsListView.qml" line="385"/>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/filteredflyoutmodel.cpp" line="130"/>
         <source>No results found</source>
         <extracomment>Message shown when a search returns nothing</extracomment>
         <translation>No se han encontrado resultados</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="316"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="316"/>
         <source>Duration</source>
         <comment>file duration</comment>
         <translation>Duración</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="334"/>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="371"/>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/DefaultProjectListView.qml" line="299"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="334"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="371"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/DefaultProjectListView.qml" line="299"/>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/filteredflyoutmodel.cpp" line="63"/>
         <source>Unknown</source>
         <translation>Desconocido</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="353"/>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/DefaultProjectListView.qml" line="281"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="353"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/DefaultProjectListView.qml" line="281"/>
         <source>Size</source>
         <comment>file size</comment>
         <translation>Tamaño</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="478"/>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudProjectsView.qml" line="192"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="478"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudProjectsView.qml" line="192"/>
         <location filename="../../muse/framework/learn/qml/Muse/Learn/internal/Playlist.qml" line="154"/>
         <source>Please check your internet connection or try again later.</source>
         <translation>Compruebe la conexión a internet o inténtelo de nuevo más tarde.</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/NewProjectDialog.qml" line="125"/>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="311"/>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="132"/>
+        <location filename="../../src/project/qml/Mixo/Project/NewProjectDialog.qml" line="125"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="311"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="132"/>
         <source>Back</source>
         <extracomment>This button returns to the previous setup page.</extracomment>
         <translation>Atrás</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/NewProjectDialog.qml" line="136"/>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="341"/>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="157"/>
+        <location filename="../../src/project/qml/Mixo/Project/NewProjectDialog.qml" line="136"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="341"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="157"/>
         <source>Next</source>
         <extracomment>This button opens the next setup page.</extracomment>
         <translation>Siguiente</translation>
     </message>
     <message>
         <location filename="../../src/importexport/export/qml/Export/ExportDialog.qml" line="752"/>
-        <location filename="../../src/project/qml/Audacity/Project/NewProjectDialog.qml" line="148"/>
+        <location filename="../../src/project/qml/Mixo/Project/NewProjectDialog.qml" line="148"/>
         <source>Done</source>
         <extracomment>Label of the button that starts the export</extracomment>
         <translation>Hecho</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectUploadedDialog.qml" line="104"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectUploadedDialog.qml" line="104"/>
         <source>Success!</source>
         <translation>Operación completada</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="143"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="143"/>
         <source>Skip</source>
         <extracomment>This button continues setup without signing in to audio.com.</extracomment>
         <translation>Saltar</translation>
@@ -13171,7 +13171,7 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
         <translation>Descartar</translation>
     </message>
     <message>
-        <location filename="../../src/effects/effects_base/qml/Audacity/Effects/DestructiveEffectsViewerDialog.qml" line="368"/>
+        <location filename="../../src/effects/effects_base/qml/Mixo/Effects/DestructiveEffectsViewerDialog.qml" line="368"/>
         <location filename="../../src/projectscene/view/tracksitemsview/labeleditor/labelstableviewmodel.cpp" line="608"/>
         <location filename="../../muse/framework/interactive/internal/interactive.cpp" line="123"/>
         <source>Save</source>
@@ -13188,14 +13188,14 @@ Abbreviation of decibels, used as a unit suffix</extracomment>
     <message>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckGraph.qml" line="63"/>
         <location filename="../../src/effects/builtin_collection/autoduck/AutoDuckView.qml" line="76"/>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/FadeSection.qml" line="92"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/clipfades/FadeSection.qml" line="92"/>
         <location filename="../../src/effects/builtin_collection/paulstretch/paulstretchviewmodel.cpp" line="112"/>
         <source>s</source>
         <extracomment>Abbreviation of &quot;seconds&quot;, used as a unit suffix</extracomment>
         <translation>s</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/CloudProjectSyncDialog.qml" line="75"/>
+        <location filename="../../src/project/qml/Mixo/Project/CloudProjectSyncDialog.qml" line="75"/>
         <source>Stop</source>
         <translation>Detener</translation>
     </message>
@@ -15662,7 +15662,7 @@ Estado: %1</translation>
         <location filename="../../au3/modules/import-export/mod-mp3/ExportMP3.cpp" line="995"/>
         <source>You are linking to lame_enc.dll v%1.%2. This version is not compatible with mixo %3.%4.%5.
 Please download the latest version of ‘LAME for mixo’.</source>
-        <extracomment>%1.%2 is the lame_enc.dll version, %3.%4.%5 is the Audacity version</extracomment>
+        <extracomment>%1.%2 is the lame_enc.dll version, %3.%4.%5 is the mixo version</extracomment>
         <translation>Está enlazando con un lame_enc.dll v%1.%2. Esta versión no es compatible con mixo %3.%4.%5.
 Descargue la última versión disponible de la biblioteca &apos;LAME para mixo&apos;.</translation>
     </message>
@@ -16476,232 +16476,232 @@ Además, Mastering MuseScore cuenta con una comunidad de músicos que te apoyan,
 <context>
     <name>macromanager</name>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/CommandParamsDialog.qml" line="168"/>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/MacroNameDialog.qml" line="153"/>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="91"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/CommandParamsDialog.qml" line="168"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/MacroNameDialog.qml" line="153"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/macroactions.cpp" line="91"/>
         <source>Confirm</source>
         <translation>Confirmar</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/EditMacroDialog.qml" line="21"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/EditMacroDialog.qml" line="21"/>
         <source>Edit macro</source>
         <translation>Editar macro</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/EditMacroDialog.qml" line="105"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/EditMacroDialog.qml" line="105"/>
         <source>Search commands</source>
         <translation>Buscar comandos</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/EditMacroDialog.qml" line="261"/>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="97"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/EditMacroDialog.qml" line="261"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroItem.qml" line="97"/>
         <source>Run</source>
         <translation>Ejecutar</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/EditMacroDialog.qml" line="275"/>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="150"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/EditMacroDialog.qml" line="275"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroItem.qml" line="150"/>
         <source>Run on files…</source>
         <translation>Ejecutar en archivos...</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/EditMacroDialog.qml" line="293"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/EditMacroDialog.qml" line="293"/>
         <source>Done</source>
         <translation>Hecho</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/AvailableCommandsList.qml" line="34"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/AvailableCommandsList.qml" line="34"/>
         <source>Available commands</source>
         <translation>Comandos disponibles</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="166"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroCommandItem.qml" line="166"/>
         <source>Moving %1. Use the up and down arrows to move it. Press Escape to stop.</source>
         <translation>Moviendo %1. Use las flechas arriba y abajo para moverlo. Pulse Escape para terminar.</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="166"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroCommandItem.qml" line="166"/>
         <source>Move %1</source>
         <translation>Mover %1</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="248"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroCommandItem.qml" line="248"/>
         <source>Step %1</source>
         <translation>Paso %1</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="354"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroCommandItem.qml" line="354"/>
         <source>Actions for %1</source>
         <translation>Acciones para %1</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="396"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroCommandItem.qml" line="396"/>
         <source>Edit command</source>
         <translation>Editar comando</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="412"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroCommandItem.qml" line="412"/>
         <source>Move up</source>
         <translation>Mover hacia arriba</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="417"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroCommandItem.qml" line="417"/>
         <source>Move down</source>
         <translation>Mover hacia abajo</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="423"/>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="159"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroCommandItem.qml" line="423"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroItem.qml" line="159"/>
         <source>Delete</source>
         <translation>Eliminar</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandItem.qml" line="430"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroCommandItem.qml" line="430"/>
         <source>Command menu</source>
         <translation>Menú de comandos</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandsTable.qml" line="27"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroCommandsTable.qml" line="27"/>
         <source>Macro commands</source>
         <translation>Comandos macro</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandsTable.qml" line="96"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroCommandsTable.qml" line="96"/>
         <source>Step</source>
         <translation>Paso</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandsTable.qml" line="128"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroCommandsTable.qml" line="128"/>
         <source>Command</source>
         <translation>Comando</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandsTable.qml" line="160"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroCommandsTable.qml" line="160"/>
         <source>Actions</source>
         <translation>Acciones</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroCommandsTable.qml" line="258"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroCommandsTable.qml" line="258"/>
         <source>Double-click a command, or drag it, to add it to your macro</source>
         <translation>Haga doble clic en un comando, o arrástrelo, para añadirlo a la macro</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="107"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroItem.qml" line="107"/>
         <source>Run macro “%1”</source>
         <translation>Ejecutar macro &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="142"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroItem.qml" line="142"/>
         <source>Edit</source>
         <translation>Edición</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="146"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroItem.qml" line="146"/>
         <source>Rename</source>
         <translation>Renombrar</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="154"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroItem.qml" line="154"/>
         <source>Export…</source>
         <translation>Exportar...</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroItem.qml" line="167"/>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroTitleBar.qml" line="89"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroItem.qml" line="167"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroTitleBar.qml" line="89"/>
         <source>Macro menu</source>
         <translation>Menú de macros</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroManagerHeader.qml" line="46"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroManagerHeader.qml" line="46"/>
         <source>Macros</source>
         <translation>Macros</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroManagerHeader.qml" line="64"/>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/MacroNameDialog.qml" line="18"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroManagerHeader.qml" line="64"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/MacroNameDialog.qml" line="18"/>
         <source>New macro</source>
         <translation>Nueva macro</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroTitleBar.qml" line="69"/>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="29"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroTitleBar.qml" line="69"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/macroactions.cpp" line="29"/>
         <source>Rename macro</source>
         <translation>Renombrar macro</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroTitleBar.qml" line="73"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroTitleBar.qml" line="73"/>
         <source>Export macro…</source>
         <translation>Exportar macro...</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroTitleBar.qml" line="78"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroTitleBar.qml" line="78"/>
         <source>Remove all steps</source>
         <translation>Eliminar todos los pasos</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroTitleBar.qml" line="82"/>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="88"/>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="94"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroTitleBar.qml" line="82"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/macroactions.cpp" line="88"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/macroactions.cpp" line="94"/>
         <source>Delete macro</source>
         <translation>Eliminar macro</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/RunOnFilesItem.qml" line="26"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/RunOnFilesItem.qml" line="26"/>
         <source>Queued</source>
         <translation>En cola</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/RunOnFilesItem.qml" line="28"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/RunOnFilesItem.qml" line="28"/>
         <source>Processing</source>
         <translation>Procesando</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/RunOnFilesItem.qml" line="30"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/RunOnFilesItem.qml" line="30"/>
         <source>Complete</source>
         <translation>Completado</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/RunOnFilesItem.qml" line="32"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/RunOnFilesItem.qml" line="32"/>
         <source>Failed</source>
         <translation>Fallido</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/RunOnFilesItem.qml" line="34"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/RunOnFilesItem.qml" line="34"/>
         <source>Stopped</source>
         <translation>Detenido</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/RunOnFilesTable.qml" line="43"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/RunOnFilesTable.qml" line="43"/>
         <source>File path</source>
         <translation>Ruta del archivo</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/RunOnFilesTable.qml" line="55"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/RunOnFilesTable.qml" line="55"/>
         <source>Status</source>
         <translation>Estado</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/MacroManagerPanel.qml" line="89"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/MacroManagerPanel.qml" line="89"/>
         <source>You don’t have any macros yet</source>
         <translation>Todavía no tiene ninguna macro</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/MacroNameDialog.qml" line="76"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/MacroNameDialog.qml" line="76"/>
         <source>Macro name</source>
         <translation>Nombre de la macro</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/MacroNameDialog.qml" line="124"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/MacroNameDialog.qml" line="124"/>
         <source>A macro with this name already exists</source>
         <translation>Ya existe una macro con este nombre</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/RunOnFilesDialog.qml" line="22"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/RunOnFilesDialog.qml" line="22"/>
         <source>Run on files</source>
         <translation>Ejecutar en archivos</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/RunOnFilesDialog.qml" line="103"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/RunOnFilesDialog.qml" line="103"/>
         <source>Stop</source>
         <translation>Detener</translation>
     </message>
@@ -16754,7 +16754,7 @@ Además, Mastering MuseScore cuenta con una comunidad de músicos que te apoyan,
     </message>
     <message>
         <location filename="../../src/macromanager/internal/macrorunner.cpp" line="393"/>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/runonfileslauncher.cpp" line="17"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/runonfileslauncher.cpp" line="17"/>
         <source>The macro could not be completed</source>
         <translation>No se ha podido completar la macro</translation>
     </message>
@@ -16794,85 +16794,85 @@ Además, Mastering MuseScore cuenta con una comunidad de músicos que te apoyan,
         <translation>Archivo de macro no válido</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="41"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/macroactions.cpp" line="41"/>
         <source>The macro could not be renamed</source>
         <translation>No se ha podido renombrar la macro</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="83"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/macroactions.cpp" line="83"/>
         <source>“%1” will be deleted</source>
         <translation>Se eliminará &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="84"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/macroactions.cpp" line="84"/>
         <source>“%1” is used by other macros. Deleting it will also remove it from: %2</source>
         <translation>&quot;%1&quot; se usa en otras macros. Si lo elimina, también se quitará de: %2</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="104"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/macroactions.cpp" line="104"/>
         <source>The macro could not be deleted</source>
         <translation>No se ha podido eliminar la macro</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="114"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/macroactions.cpp" line="114"/>
         <source>Export macro</source>
         <translation>Exportar macro</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="121"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/macroactions.cpp" line="121"/>
         <source>The macro could not be exported</source>
         <translation>No se ha podido exportar macro</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroManagerHeader.qml" line="104"/>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/MacroManagerHeader.qml" line="109"/>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="127"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroManagerHeader.qml" line="104"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/MacroManagerHeader.qml" line="109"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/macroactions.cpp" line="127"/>
         <source>Import macro</source>
         <translation>Importar macro</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/macroactions.cpp" line="155"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/macroactions.cpp" line="155"/>
         <source>Macro files</source>
         <translation>Archivos de macro</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/macrocommandsmodel.cpp" line="413"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/macrocommandsmodel.cpp" line="413"/>
         <source>The macro could not be saved</source>
         <translation>No se ha podido guardar la macro</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/macromanagermodel.cpp" line="131"/>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/macromanagermodel.cpp" line="145"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/macromanagermodel.cpp" line="131"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/macromanagermodel.cpp" line="145"/>
         <source>The macro could not be imported</source>
         <translation>No se ha podido importar la macro</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/macromanagermodel.cpp" line="195"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/macromanagermodel.cpp" line="195"/>
         <source>Some commands of this macro are not available</source>
         <translation>Algunos comandos de esta macro no están disponibles</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/macromanagermodel.cpp" line="196"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/macromanagermodel.cpp" line="196"/>
         <source>The macro can be imported, but it will fail at these steps:</source>
         <translation>La macro se puede importar, pero fallará en estos pasos:</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/macromanagermodel.cpp" line="206"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/macromanagermodel.cpp" line="206"/>
         <source>Replace macro?</source>
         <translation>¿Reemplazar la macro?</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/macromanagermodel.cpp" line="207"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/macromanagermodel.cpp" line="207"/>
         <source>A macro named “%1” already exists. Do you want to replace it?</source>
         <translation>Ya existe una macro llamada &quot;%1&quot;. ¿Quiere reemplazarla?</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/runonfileslauncher.cpp" line="48"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/runonfileslauncher.cpp" line="48"/>
         <source>Audio files</source>
         <translation>Archivos de audio</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/runonfileslauncher.cpp" line="56"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/runonfileslauncher.cpp" line="56"/>
         <source>Select files</source>
         <translation>Seleccionar archivos</translation>
     </message>
@@ -17245,7 +17245,7 @@ No se puede cargar.</translation>
         <source>The module “%1” is matched with mixo version “%2”.
 
 It will not be loaded.</source>
-        <extracomment>%1 is the module name, %2 is the Audacity version string the module targets</extracomment>
+        <extracomment>%1 is the module name, %2 is the mixo version string the module targets</extracomment>
         <translation>El módulo &quot;%1&quot; está vinculado a la versión &quot;%2&quot; de mixo.
 No se puede cargar.</translation>
     </message>
@@ -17966,97 +17966,97 @@ No se puede cargar.</translation>
 <context>
     <name>playback</name>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="34"/>
+        <location filename="../../src/playback/qml/Mixo/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="34"/>
         <source>Position</source>
         <translation>Posición</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="47"/>
+        <location filename="../../src/playback/qml/Mixo/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="47"/>
         <source>Top bar (horizontal)</source>
         <translation>Barra superior (horizontal)</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="51"/>
+        <location filename="../../src/playback/qml/Mixo/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="51"/>
         <source>Side bar (vertical)</source>
         <translation>Barra lateral (vertical)</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="85"/>
+        <location filename="../../src/playback/qml/Mixo/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="85"/>
         <source>Default</source>
         <translation>Valores predeterminados</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="89"/>
+        <location filename="../../src/playback/qml/Mixo/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="89"/>
         <source>RMS</source>
         <translation>RMS</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="93"/>
+        <location filename="../../src/playback/qml/Mixo/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="93"/>
         <source>Gradient</source>
         <translation>Degradado</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="121"/>
+        <location filename="../../src/playback/qml/Mixo/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="121"/>
         <source>Logarithmic (dB)</source>
         <translation>Logarítmico (dB)</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="125"/>
+        <location filename="../../src/playback/qml/Mixo/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="125"/>
         <source>Linear (dB)</source>
         <translation>Lineal (dB)</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="129"/>
+        <location filename="../../src/playback/qml/Mixo/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="129"/>
         <source>Linear (amp)</source>
         <translation>Lineal (amp)</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="162"/>
+        <location filename="../../src/playback/qml/Mixo/Playback/toolbars/PlaybackMeterCustomisePopup.qml" line="162"/>
         <source>dB range</source>
         <translation>rango dB</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlaybackPerformanceSection.qml" line="19"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/PlaybackPerformanceSection.qml" line="19"/>
         <source>Low quality</source>
         <translation>Calidad baja</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlaybackPerformanceSection.qml" line="19"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/PlaybackPerformanceSection.qml" line="19"/>
         <source>Medium quality</source>
         <translation>Calidad media</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlaybackPerformanceSection.qml" line="19"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/PlaybackPerformanceSection.qml" line="19"/>
         <source>High quality</source>
         <translation>Calidad alta</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlaybackPerformanceSection.qml" line="19"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/PlaybackPerformanceSection.qml" line="19"/>
         <source>Best quality</source>
         <translation>La mejor calidad</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlaybackPerformanceSection.qml" line="21"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/PlaybackPerformanceSection.qml" line="21"/>
         <source>None</source>
         <translation>Ninguno</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlaybackPerformanceSection.qml" line="21"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/PlaybackPerformanceSection.qml" line="21"/>
         <source>Rectangle</source>
         <translation>Rectángulo</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlaybackPerformanceSection.qml" line="21"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/PlaybackPerformanceSection.qml" line="21"/>
         <source>Triangle</source>
         <translation>Triángulo</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlaybackPerformanceSection.qml" line="21"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/PlaybackPerformanceSection.qml" line="21"/>
         <source>Shaped</source>
         <translation>Perfilado</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/internal/TimeSignaturePopup.qml" line="44"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/components/internal/TimeSignaturePopup.qml" line="44"/>
         <source>Time signature</source>
         <translation>Compás</translation>
     </message>
@@ -18066,7 +18066,7 @@ No se puede cargar.</translation>
         <translation>Se ha desplazado el control de volumen</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/components/VolumeSlider.qml" line="89"/>
+        <location filename="../../src/playback/qml/Mixo/Playback/components/VolumeSlider.qml" line="89"/>
         <location filename="../../src/playback/internal/au3/au3trackplaybackcontrol.cpp" line="40"/>
         <source>Volume</source>
         <translation>Volumen</translation>
@@ -18083,19 +18083,19 @@ No se puede cargar.</translation>
         <translation>Panorámica</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/components/VerticalVolumeSlider.qml" line="79"/>
-        <location filename="../../src/playback/qml/Audacity/Playback/toolbars/PlaybackLevel.qml" line="137"/>
+        <location filename="../../src/playback/qml/Mixo/Playback/components/VerticalVolumeSlider.qml" line="79"/>
+        <location filename="../../src/playback/qml/Mixo/Playback/toolbars/PlaybackLevel.qml" line="137"/>
         <source>Playback volume</source>
         <translation>Volumen de reproducción</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/panels/PlaybackMeterPanel.qml" line="27"/>
+        <location filename="../../src/playback/qml/Mixo/Playback/panels/PlaybackMeterPanel.qml" line="27"/>
         <source>Playback meter</source>
         <translation>Medidor de reproducción</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/panels/PlaybackMeterPanel.qml" line="63"/>
-        <location filename="../../src/playback/qml/Audacity/Playback/toolbars/PlaybackLevel.qml" line="61"/>
+        <location filename="../../src/playback/qml/Mixo/Playback/panels/PlaybackMeterPanel.qml" line="63"/>
+        <location filename="../../src/playback/qml/Mixo/Playback/toolbars/PlaybackLevel.qml" line="61"/>
         <source>Playback meter settings</source>
         <extracomment>Tooltip of the playback meter settings button</extracomment>
         <translation>Configuración de medidor de reproducción</translation>
@@ -18237,12 +18237,12 @@ No se puede cargar.</translation>
 <context>
     <name>playback/loop</name>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/dialogs/LoopRegionInOut.qml" line="86"/>
+        <location filename="../../src/playback/qml/Mixo/Playback/dialogs/LoopRegionInOut.qml" line="86"/>
         <source>Loop in</source>
         <translation>Entrada de bucle</translation>
     </message>
     <message>
-        <location filename="../../src/playback/qml/Audacity/Playback/dialogs/LoopRegionInOut.qml" line="129"/>
+        <location filename="../../src/playback/qml/Mixo/Playback/dialogs/LoopRegionInOut.qml" line="129"/>
         <source>Loop out</source>
         <translation>Salida de bucle</translation>
     </message>
@@ -18250,389 +18250,389 @@ No se puede cargar.</translation>
 <context>
     <name>preferences</name>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/AdvancedPreferencesPage.qml" line="72"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/AdvancedPreferencesPage.qml" line="72"/>
         <source>Preference</source>
         <translation>Preferencia</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/AdvancedPreferencesPage.qml" line="74"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/AdvancedPreferencesPage.qml" line="74"/>
         <source>Value</source>
         <translation>Valor</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AdvancedTopSection.qml" line="46"/>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ThemeAdditionalOptionsSection.qml" line="52"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AdvancedTopSection.qml" line="46"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ThemeAdditionalOptionsSection.qml" line="52"/>
         <source>Reset to default</source>
         <translation>Restablecer a los valores predeterminados</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AdvancedTopSection.qml" line="69"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AdvancedTopSection.qml" line="69"/>
         <source>Search advanced</source>
         <extracomment>Search advanced preferences</extracomment>
         <translation>Búsqueda avanzada</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AsymmetricStereoHeightsSection.qml" line="16"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AsymmetricStereoHeightsSection.qml" line="16"/>
         <source>Asymmetric stereo heights</source>
         <translation>Alturas estéreo asimétricas</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AsymmetricStereoHeightsSection.qml" line="55"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AsymmetricStereoHeightsSection.qml" line="55"/>
         <source>Dragging on the center line may adjust the height of the channel:</source>
         <translation>Al arrastrar por la línea central se puede ajustar la altura del canal:</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AsymmetricStereoHeightsSection.qml" line="73"/>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/MusicPreferencesPage.qml" line="61"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AsymmetricStereoHeightsSection.qml" line="73"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/MusicPreferencesPage.qml" line="61"/>
         <source>Always</source>
         <translation>Siempre</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AsymmetricStereoHeightsSection.qml" line="88"/>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/MusicPreferencesPage.qml" line="76"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AsymmetricStereoHeightsSection.qml" line="88"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/MusicPreferencesPage.qml" line="76"/>
         <source>Depending on workspace</source>
         <translation>Dependiendo del espacio de trabajo</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AsymmetricStereoHeightsSection.qml" line="114"/>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/MusicPreferencesPage.qml" line="102"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AsymmetricStereoHeightsSection.qml" line="114"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/MusicPreferencesPage.qml" line="102"/>
         <source>Never</source>
         <translation>Nunca</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AudioApiSection.qml" line="31"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AudioApiSection.qml" line="31"/>
         <source>Inputs and outputs</source>
         <translation>Entradas y salidas</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AudioApiSection.qml" line="49"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AudioApiSection.qml" line="49"/>
         <source>Host</source>
         <translation>Servidor</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/BufferAndLatencySection.qml" line="32"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/BufferAndLatencySection.qml" line="32"/>
         <source>Buffer and latency</source>
         <translation>Búfer y latencia</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/BufferAndLatencySection.qml" line="45"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/BufferAndLatencySection.qml" line="45"/>
         <source>Buffer length</source>
         <translation>Duración del búfer</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/BufferAndLatencySection.qml" line="71"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/BufferAndLatencySection.qml" line="71"/>
         <source>Latency compensation</source>
         <translation>Compensación de latencia</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/BufferAndLatencySection.qml" line="105"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/BufferAndLatencySection.qml" line="105"/>
         <source>Automatic</source>
         <translation>Automática</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ClipStyleSection.qml" line="38"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ClipStyleSection.qml" line="38"/>
         <source>Clip style</source>
         <translation>Estilo de clip</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ClipStyleSection.qml" line="69"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ClipStyleSection.qml" line="69"/>
         <source>Colorful</source>
         <translation>Colorido</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ClipStyleSection.qml" line="100"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ClipStyleSection.qml" line="100"/>
         <source>Classic</source>
         <translation>Clásico</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AudioApiSection.qml" line="88"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AudioApiSection.qml" line="88"/>
         <source>Playback device</source>
         <translation>Dispositivo de reproducción</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AudioApiSection.qml" line="66"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AudioApiSection.qml" line="66"/>
         <source>Recording device</source>
         <translation>Dispositivo de grabación</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AudioApiSection.qml" line="105"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AudioApiSection.qml" line="105"/>
         <source>Recording channels</source>
         <translation>Canales de grabación</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/CursorSection.qml" line="15"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/CursorSection.qml" line="15"/>
         <source>Move cursor along the timeline during playback</source>
         <translation>Desplazar el cursor por la línea de tiempo durante la reproducción</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/CursorSection.qml" line="23"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/CursorSection.qml" line="23"/>
         <source>Short skip</source>
         <translation>Salto corto</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/CursorSection.qml" line="43"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/CursorSection.qml" line="43"/>
         <source>Long skip</source>
         <translation>Salto largo</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/EffectBehaviorSection.qml" line="14"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/EffectBehaviorSection.qml" line="14"/>
         <source>Effect behavior</source>
         <translation>Comportamiento del efecto</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/EffectBehaviorSection.qml" line="29"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/EffectBehaviorSection.qml" line="29"/>
         <source>Apply effects to all audio when no selection is made</source>
         <translation>Aplicar efectos a todo el audio cuando no se haya seleccionado nada</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/EffectOptionsSection.qml" line="14"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/EffectOptionsSection.qml" line="14"/>
         <source>Effect menu organization</source>
         <translation>Organización del menú Efectos</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/EffectOptionsSection.qml" line="34"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/EffectOptionsSection.qml" line="34"/>
         <source>Group effects</source>
         <translation>Agrupar efectos</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/EffectOptionsSection.qml" line="47"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/EffectOptionsSection.qml" line="47"/>
         <source>Display effects in one flat list</source>
         <translation>Mostrar los efectos en una única lista plana</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/FFmpegLibrarySection.qml" line="26"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/FFmpegLibrarySection.qml" line="26"/>
         <source>FFmpeg library version:</source>
         <translation>Versión de la biblioteca FFmpeg</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/FFmpegLibrarySection.qml" line="42"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/FFmpegLibrarySection.qml" line="42"/>
         <source>FFmpeg library not found</source>
         <translation>No se ha encontrado la biblioteca FFmpeg</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/FFmpegLibrarySection.qml" line="44"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/FFmpegLibrarySection.qml" line="44"/>
         <source>FFmpeg library path</source>
         <translation>Ruta de la biblioteca FFmpeg</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/FreeSpaceSection.qml" line="40"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/FreeSpaceSection.qml" line="40"/>
         <source>Free space</source>
         <translation>Espacio disponible</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/LanguagesSection.qml" line="52"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/LanguagesSection.qml" line="52"/>
         <source>Language</source>
         <translation>Idioma</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/LanguagesSection.qml" line="67"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/LanguagesSection.qml" line="67"/>
         <source>Language %1</source>
         <translation>Idioma %1</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/LanguagesSection.qml" line="80"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/LanguagesSection.qml" line="80"/>
         <source>Restart required</source>
         <translation>Se requiere reiniciar</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MeterDbRangeSection.qml" line="15"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/MeterDbRangeSection.qml" line="15"/>
         <source>Meter dB range</source>
         <translation>Rango de medición de dB</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MeterDbRangeSection.qml" line="27"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/MeterDbRangeSection.qml" line="27"/>
         <source>dB range</source>
         <translation>rango dB</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MonoStereoConversionSection.qml" line="11"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/MonoStereoConversionSection.qml" line="11"/>
         <source>Mono &amp; stereo conversion</source>
         <translation>Conversión mono y estéreo</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/MonoStereoConversionSection.qml" line="26"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/MonoStereoConversionSection.qml" line="26"/>
         <source>Always convert to mono without prompt</source>
         <translation>Convertir siempre a mono sin preguntar</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/NumberFormatSection.qml" line="44"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/NumberFormatSection.qml" line="44"/>
         <source>Number format</source>
         <translation>Formato de número</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/NumberFormatSection.qml" line="58"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/NumberFormatSection.qml" line="58"/>
         <source>Number format %1</source>
         <translation>Formato de número %1</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/NumberFormatSection.qml" line="70"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/NumberFormatSection.qml" line="70"/>
         <source>Example: 1,000,000.99</source>
         <translation>Ejemplo: 1,000,000.99</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PasteBehaviorSection.qml" line="58"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/PasteBehaviorSection.qml" line="58"/>
         <source>Always paste audio as a new clip</source>
         <translation>Siempre pegar el audio como un nuevo clip</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlaybackPerformanceSection.qml" line="14"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/PlaybackPerformanceSection.qml" line="14"/>
         <source>Playback performance</source>
         <translation>Rendimiento de la reproducción</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlaybackPerformanceSection.qml" line="24"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/PlaybackPerformanceSection.qml" line="24"/>
         <source>Playback quality</source>
         <translation>Calidad de la reproducción</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlaybackPerformanceSection.qml" line="40"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/PlaybackPerformanceSection.qml" line="40"/>
         <source>Dithering</source>
         <translation>Dithering</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/RecordingBehaviorSection.qml" line="14"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/RecordingBehaviorSection.qml" line="14"/>
         <source>Recording behavior</source>
         <translation>Comportamiento de grabación</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/RecordingBehaviorSection.qml" line="27"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/RecordingBehaviorSection.qml" line="27"/>
         <source>Hear other tracks while recording (overdub)</source>
         <translation>Escuchar otras pistas durante la grabación (sobregrabación)</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/RecordingBehaviorSection.qml" line="45"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/RecordingBehaviorSection.qml" line="45"/>
         <source>Turn on input monitoring (hear yourself while recording)</source>
         <translation>Activar la monitorización de entrada (para escuchar mientras se graba)</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/RecordingBehaviorSection.qml" line="63"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/RecordingBehaviorSection.qml" line="63"/>
         <source>Record on a new track</source>
         <translation>Grabar en una pista nueva</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/RecordingBehaviorSection.qml" line="82"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/RecordingBehaviorSection.qml" line="82"/>
         <source>Detect dropouts</source>
         <extracomment>A dropout is a loss of a short sequence of audio sample data from the recording</extracomment>
         <translation>Detectar pérdidas</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/RecordingBehaviorSection.qml" line="100"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/RecordingBehaviorSection.qml" line="100"/>
         <source>Show mic metering when not recording</source>
         <translation>Mostrar el indicador de nivel del micrófono cuando no se está grabando</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SampleRateSection.qml" line="32"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/SampleRateSection.qml" line="32"/>
         <source>Sample rate</source>
         <translation>Frecuencia de muestreo</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SampleRateSection.qml" line="46"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/SampleRateSection.qml" line="46"/>
         <source>Default sample rate</source>
         <translation>Frecuencia de muestra predeterminada</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SampleRateSection.qml" line="66"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/SampleRateSection.qml" line="66"/>
         <source>Default sample format</source>
         <translation>Formato de muestra predeterminado</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SampleRateSection.qml" line="89"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/SampleRateSection.qml" line="89"/>
         <source>Custom sample rate</source>
         <translation>Frecuencia de muestreo personalizada</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SampleRateSection.qml" line="110"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/SampleRateSection.qml" line="110"/>
         <source>Default sample rates and formats apply to newly created tracks only. Recording into existing tracks will use the track’s sample rate and format instead.</source>
         <translation>Las frecuencias de muestreo y formatos predeterminados se aplican solo a las pistas recién creadas. Al grabar en pistas existentes se usará la frecuencia de muestreo y el formato de la pista en su lugar.</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SpectrogramSelectionSection.qml" line="17"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/SpectrogramSelectionSection.qml" line="17"/>
         <source>Selection</source>
         <translation>Selección</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/TemporaryFilesSection.qml" line="46"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/TemporaryFilesSection.qml" line="46"/>
         <source>Temporary files location</source>
         <translation>Ubicación de archivos temporales</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/TemporaryFilesSection.qml" line="57"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/TemporaryFilesSection.qml" line="57"/>
         <source>Choose temporary files location</source>
         <translation>Elija la ubicación de archivos temporales</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/TemporaryFilesSection.qml" line="73"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/TemporaryFilesSection.qml" line="73"/>
         <source>Folder in which unsaved projects and other data are kept</source>
         <translation>Carpeta en la que se almacenan los proyectos sin guardar y otros datos</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ThemeAdditionalOptionsSection.qml" line="40"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ThemeAdditionalOptionsSection.qml" line="40"/>
         <source>Invert project</source>
         <translation>Invertir proyecto</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ThemesSection.qml" line="34"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ThemesSection.qml" line="34"/>
         <source>High-contrast theme</source>
         <translation>Tema de alto contraste</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ThemesSection.qml" line="34"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ThemesSection.qml" line="34"/>
         <source>Theme</source>
         <translation>Tema</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ThemesSection.qml" line="80"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ThemesSection.qml" line="80"/>
         <source>Follow system theme</source>
         <translation>Seguir tema del sistema</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ThemesSection.qml" line="95"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ThemesSection.qml" line="95"/>
         <source>Enable high-contrast</source>
         <translation>Habilitar alto contraste</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/UiColorsSection.qml" line="34"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/UiColorsSection.qml" line="34"/>
         <source>UI colors</source>
         <translation>Colores del interfaz de usuario</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/UiColorsSection.qml" line="50"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/UiColorsSection.qml" line="50"/>
         <source>Accent color</source>
         <translation>Color destacado</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/UiColorsSection.qml" line="55"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/UiColorsSection.qml" line="55"/>
         <source>Text and icons</source>
         <translation>Texto e iconos</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/UiColorsSection.qml" line="60"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/UiColorsSection.qml" line="60"/>
         <source>Disabled text</source>
         <translation>Texto deshabilitado</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/UiColorsSection.qml" line="65"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/UiColorsSection.qml" line="65"/>
         <source>Border color</source>
         <translation>Color del borde</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/UiFontSection.qml" line="31"/>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="199"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/UiFontSection.qml" line="31"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/preferencesmodel.cpp" line="199"/>
         <source>Appearance</source>
         <translation>Apariencia</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/UiFontSection.qml" line="44"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/UiFontSection.qml" line="44"/>
         <source>Font face</source>
         <translation>Tipografía</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/UiFontSection.qml" line="59"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/UiFontSection.qml" line="59"/>
         <source>Body text size</source>
         <translation>Tamaño del texto</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/PreferencesDialog.qml" line="31"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/PreferencesDialog.qml" line="31"/>
         <source>Preferences</source>
         <translation>Preferencias</translation>
     </message>
@@ -18696,381 +18696,381 @@ No se puede cargar.</translation>
         <translation>Ubicar %1</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="44"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/commonaudioapiconfigurationmodel.cpp" line="44"/>
         <source>%1 (Mono) Recording channel</source>
         <extracomment>%1 is the recording channel number</extracomment>
         <translation>%1 canal de grabación (Mono)</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="47"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/commonaudioapiconfigurationmodel.cpp" line="47"/>
         <source>%1 (Stereo) Recording channels</source>
         <extracomment>%1 is the recording channel number</extracomment>
         <translation>%1 canales de grabación (Estéreo)</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="55"/>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="39"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/commonaudioapiconfigurationmodel.cpp" line="55"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/preferencesmodel.cpp" line="39"/>
         <source>Audio settings are already being changed.</source>
         <translation>La configuración de audio ya ha sido modificada.</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="57"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/commonaudioapiconfigurationmodel.cpp" line="57"/>
         <source>The selected audio settings are invalid.</source>
         <translation>La configuración de audio seleccionada es incorrecta.</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="59"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/commonaudioapiconfigurationmodel.cpp" line="59"/>
         <source>The selected audio routing is invalid.</source>
         <translation>La ruta del audio seleccionado es incorrecta.</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="61"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/commonaudioapiconfigurationmodel.cpp" line="61"/>
         <source>No usable audio API is available.</source>
         <translation>No hay disponible una API de audio que se pueda utilizar.</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="63"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/commonaudioapiconfigurationmodel.cpp" line="63"/>
         <source>No ASIO device is available.</source>
         <translation> No hay disponible un dispositivo ASIO</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="65"/>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="43"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/commonaudioapiconfigurationmodel.cpp" line="65"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/preferencesmodel.cpp" line="43"/>
         <source>The active audio stream could not be stopped.</source>
         <translation>No se ha podido detener el flujo de audio activo.</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="67"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/commonaudioapiconfigurationmodel.cpp" line="67"/>
         <source>An internal error occurred while changing the audio settings.</source>
         <translation>Se ha producido un error al modificar la configuración de audio.</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="93"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/commonaudioapiconfigurationmodel.cpp" line="93"/>
         <source>System default: %1</source>
         <translation>Valores predeterminados del sistema: %1</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="161"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/commonaudioapiconfigurationmodel.cpp" line="161"/>
         <source>The audio stream could not be restored after changing the audio settings.</source>
         <translation>No se ha podido restablecer el flujo de audio tras cambiar la configuración de audio.</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="173"/>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="274"/>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="256"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/commonaudioapiconfigurationmodel.cpp" line="173"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/commonaudioapiconfigurationmodel.cpp" line="274"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/preferencesmodel.cpp" line="256"/>
         <source>The previous audio state could not be restored.</source>
         <translation>No se ha podido restaurar el estado anterior del audio.</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="174"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/commonaudioapiconfigurationmodel.cpp" line="174"/>
         <source>Unable to apply audio settings</source>
         <translation>No se puede aplicar la configuración de audio</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="265"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/commonaudioapiconfigurationmodel.cpp" line="265"/>
         <source>The audio stream could not be restored after closing the ASIO settings.</source>
         <translation>No se ha podido restaurar el fluo de audio tras cerrar la configuración de ASIO.</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="275"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/commonaudioapiconfigurationmodel.cpp" line="275"/>
         <source>Unable to open ASIO settings</source>
         <translation>No se puede abrir la configuración de ASIO</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="522"/>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="535"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/commonaudioapiconfigurationmodel.cpp" line="522"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/commonaudioapiconfigurationmodel.cpp" line="535"/>
         <source>Other</source>
         <translation>Otro</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/generalpreferencesmodel.cpp" line="68"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/generalpreferencesmodel.cpp" line="68"/>
         <source>Your version of “%1” is up to date.</source>
         <extracomment>%1 is the name of the language whose translation files are up to date</extracomment>
         <translation>La versión de &quot;%1&quot; está actualizada.</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="91"/>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/generalpreferencesmodel.cpp" line="101"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/commonaudioapiconfigurationmodel.cpp" line="91"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/generalpreferencesmodel.cpp" line="101"/>
         <source>System default</source>
         <translation>Valores predeterminados del sistema</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/generalpreferencesmodel.cpp" line="184"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/generalpreferencesmodel.cpp" line="184"/>
         <source>%1 GB</source>
         <translation>%1 GB</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/generalpreferencesmodel.cpp" line="204"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/generalpreferencesmodel.cpp" line="204"/>
         <source>Temp directory update</source>
         <translation>Actualizar el directorio temporal</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/generalpreferencesmodel.cpp" line="205"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/generalpreferencesmodel.cpp" line="205"/>
         <source>Changes to temporary directory will not take effect until mixo is restarted</source>
         <translation>Los cambios de la carpeta temporal no tendrán efecto hasta que se reinicie mixo</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="196"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/preferencesmodel.cpp" line="196"/>
         <source>General</source>
         <translation>General</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="164"/>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp" line="267"/>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="202"/>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="270"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/commonaudioapiconfigurationmodel.cpp" line="164"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/commonaudioapiconfigurationmodel.cpp" line="267"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/preferencesmodel.cpp" line="202"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/preferencesmodel.cpp" line="270"/>
         <source>Audio settings</source>
         <extracomment>Used as the title of the Audio settings preferences page and of related warning dialogs</extracomment>
         <translation>Configuración de audio</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="41"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/preferencesmodel.cpp" line="41"/>
         <source>The default audio settings are invalid.</source>
         <translation>La configuración de audio predeterminada es incorrecta.</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="48"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/preferencesmodel.cpp" line="48"/>
         <source>An internal error occurred while resetting the audio settings.</source>
         <translation>Se ha producido un error interno al restablecer la configuración de audio.</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="205"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/preferencesmodel.cpp" line="205"/>
         <source>Audio editing</source>
         <translation>Edición de audio</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="208"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/preferencesmodel.cpp" line="208"/>
         <source>Tracks</source>
         <translation>Pistas</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="211"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/preferencesmodel.cpp" line="211"/>
         <source>Playback/Recording</source>
         <translation>Reproducción/Grabación</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="215"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/preferencesmodel.cpp" line="215"/>
         <source>Spectral display</source>
         <translation>Visualización espectral</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="219"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/preferencesmodel.cpp" line="219"/>
         <source>Music</source>
         <translation>Música</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="223"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/preferencesmodel.cpp" line="223"/>
         <source>Export</source>
         <translation>Exportar</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="229"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/preferencesmodel.cpp" line="229"/>
         <source>Shortcuts</source>
         <translation>Atajos de teclado</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="232"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/preferencesmodel.cpp" line="232"/>
         <source>Plugins</source>
         <translation>Complementos</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="258"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/preferencesmodel.cpp" line="258"/>
         <source>Unable to reset audio settings</source>
         <translation>No se puede restablecer la configuración de audio</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/preferencesmodel.cpp" line="265"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/preferencesmodel.cpp" line="265"/>
         <source>The audio stream could not be restored after resetting the audio settings.</source>
         <translation>No se ha podido restaurar el flujo de audio tras restablecer la configuración de audio.</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/LeadInRecordingSection.qml" line="14"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/LeadInRecordingSection.qml" line="14"/>
         <source>Recording lead-in time</source>
         <translation>Margen previo de grabación</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/LeadInRecordingSection.qml" line="22"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/LeadInRecordingSection.qml" line="22"/>
         <source>Lead-in time before recording starts</source>
         <translation>Margen previo antes de que comience la grabación</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/LeadInRecordingSection.qml" line="47"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/LeadInRecordingSection.qml" line="47"/>
         <source>Crossfade</source>
         <translation>Fundido cruzado</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/MusicPreferencesPage.qml" line="29"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/MusicPreferencesPage.qml" line="29"/>
         <source>Music imports</source>
         <translation>Importaciones de música</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/MusicPreferencesPage.qml" line="45"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/MusicPreferencesPage.qml" line="45"/>
         <source>Detect tempo in imported files:</source>
         <translation>Detectar tempo en archivos importados:</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/MusicPreferencesPage.qml" line="121"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/MusicPreferencesPage.qml" line="121"/>
         <source>When mixo detects music in imported file</source>
         <translation>Cuando mixo detecta música en el archivo importado</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/MusicPreferencesPage.qml" line="135"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/MusicPreferencesPage.qml" line="135"/>
         <source>Ask me each time</source>
         <translation>Preguntarme cada vez</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PluginLocationsSection.qml" line="16"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/PluginLocationsSection.qml" line="16"/>
         <source>Choose plugin location</source>
         <translation>Elija la ubicación para los complementos</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PluginLocationsSection.qml" line="77"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/PluginLocationsSection.qml" line="77"/>
         <source>Remove</source>
         <translation>Eliminar</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PluginLocationsSection.qml" line="80"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/PluginLocationsSection.qml" line="80"/>
         <source>Remove location</source>
         <translation>Eliminar ubicación</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PluginLocationsSection.qml" line="100"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/PluginLocationsSection.qml" line="100"/>
         <source>The directory does not exist</source>
         <translation>No existe el directorio</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PluginLocationsSection.qml" line="111"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/PluginLocationsSection.qml" line="111"/>
         <source>Add new location</source>
         <translation>Añadir nueva ubicación</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/PluginPreferencesPage.qml" line="52"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/PluginPreferencesPage.qml" line="52"/>
         <source>Custom LV2 plugins location</source>
         <translation>Ubcación de complementos personalizados LV2</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/PluginPreferencesPage.qml" line="53"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/PluginPreferencesPage.qml" line="53"/>
         <source>Choose custom LV2 plugins location</source>
         <translation>Elija la ubicación para los complementos personalizados LV2</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/PluginPreferencesPage.qml" line="87"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/PluginPreferencesPage.qml" line="87"/>
         <source>Custom VST3 plugins location</source>
         <translation>Ubcación de complementos personalizados VST3</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/PluginPreferencesPage.qml" line="88"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/PluginPreferencesPage.qml" line="88"/>
         <source>Choose custom VST3 plugins location</source>
         <translation>Elija la ubicación para los complementos personalizados VST3</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AsioSection.qml" line="27"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AsioSection.qml" line="27"/>
         <source>Use device sample rate</source>
         <translation>Usar la frecuencia de muestreo del dispositivo</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/AsioSection.qml" line="42"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/AsioSection.qml" line="42"/>
         <source>Driver settings</source>
         <translation>Configuración del controlador</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ExportBehaviorSection.qml" line="14"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ExportBehaviorSection.qml" line="14"/>
         <source>Export behavior</source>
         <translation>Comportamiento de exportación</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/ExportBehaviorSection.qml" line="25"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/ExportBehaviorSection.qml" line="25"/>
         <source>Show ‘How would you like to export?’ dialog</source>
         <translation>Mostra el cuadro de diálogo &quot;¿Cómo le gustaría exportar?&quot;</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SaveBehaviorSection.qml" line="15"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/SaveBehaviorSection.qml" line="15"/>
         <source>Save behavior</source>
         <translation>Guardar comportamiento</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SaveBehaviorSection.qml" line="29"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/SaveBehaviorSection.qml" line="29"/>
         <source>Always ask</source>
         <translation>Preguntar siempre</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SaveBehaviorSection.qml" line="42"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/SaveBehaviorSection.qml" line="42"/>
         <source>Always save to cloud</source>
         <translation>Guardar siempre en la nube</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SaveBehaviorSection.qml" line="55"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/SaveBehaviorSection.qml" line="55"/>
         <source>Always save to computer</source>
         <translation>Guardar siempre en el ordenador</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SoundActivatedRecordingSection.qml" line="15"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/SoundActivatedRecordingSection.qml" line="15"/>
         <source>Sound activated recording</source>
         <translation>Grabación por activación de sonido</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SoundActivatedRecordingSection.qml" line="22"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/SoundActivatedRecordingSection.qml" line="22"/>
         <source>Turn on sound activated recording</source>
         <translation>Activar la grabación por activación de sonido</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/TrackDisplaySection.qml" line="14"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/TrackDisplaySection.qml" line="14"/>
         <source>Display</source>
         <translation>Visualización</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/TrackDisplaySection.qml" line="33"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/TrackDisplaySection.qml" line="33"/>
         <source>Default track visualization</source>
         <translation>Visualización de pista predeterminada</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/TrackDisplaySection.qml" line="56"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/TrackDisplaySection.qml" line="56"/>
         <source>Default ruler format</source>
         <translation>Formato de regla predeterminado</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/TrackDisplaySection.qml" line="85"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/TrackDisplaySection.qml" line="85"/>
         <source>Default audio track name</source>
         <translation>Nombre predeterminado de las pistas de audio</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/trackspreferencesmodel.cpp" line="65"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/trackspreferencesmodel.cpp" line="65"/>
         <source>Waveform</source>
         <translation>Forma de onda</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/trackspreferencesmodel.cpp" line="66"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/trackspreferencesmodel.cpp" line="66"/>
         <source>Spectrogram</source>
         <translation>Espectrograma</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/trackspreferencesmodel.cpp" line="67"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/trackspreferencesmodel.cpp" line="67"/>
         <source>Multi-view</source>
         <translation>Vista múltiple</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/trackspreferencesmodel.cpp" line="75"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/trackspreferencesmodel.cpp" line="75"/>
         <source>Linear (amp)</source>
         <translation>Lineal (amp)</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/trackspreferencesmodel.cpp" line="76"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/trackspreferencesmodel.cpp" line="76"/>
         <source>Logarithmic (dB)</source>
         <translation>Logarítmico (dB)</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/trackspreferencesmodel.cpp" line="77"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/trackspreferencesmodel.cpp" line="77"/>
         <source>Linear (dB)</source>
         <translation>Lineal (dB)</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlayAtSpeedSection.qml" line="14"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/PlayAtSpeedSection.qml" line="14"/>
         <source>Play-at-speed</source>
         <translation>Reproducir a velocidad</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/PlayAtSpeedSection.qml" line="21"/>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/internal/PlaybackSpeedPopup.qml" line="32"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/PlayAtSpeedSection.qml" line="21"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/components/internal/PlaybackSpeedPopup.qml" line="32"/>
         <source>Preserve pitch when playing at speed</source>
         <translation>Mantener el tono al reproducir a otra velocidad</translation>
     </message>
@@ -19078,22 +19078,22 @@ No se puede cargar.</translation>
 <context>
     <name>preferences/spectrogram</name>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SpectrogramAlgorithmSection.qml" line="15"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/SpectrogramAlgorithmSection.qml" line="15"/>
         <source>Algorithm</source>
         <translation>Algoritmo</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SpectrogramColorsSection.qml" line="15"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/SpectrogramColorsSection.qml" line="15"/>
         <source>Colors</source>
         <translation>Colores</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SpectrogramScaleSection.qml" line="15"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/SpectrogramScaleSection.qml" line="15"/>
         <source>Scale</source>
         <translation>Escala</translation>
     </message>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SpectrogramSelectionSection.qml" line="22"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/SpectrogramSelectionSection.qml" line="22"/>
         <source>Enable spectral selection</source>
         <translation>Habilitar selección espectral</translation>
     </message>
@@ -19101,7 +19101,7 @@ No se puede cargar.</translation>
 <context>
     <name>preferences/spectrogram/settings</name>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SpectrogramScaleSection.qml" line="26"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/SpectrogramScaleSection.qml" line="26"/>
         <source>Scale</source>
         <translation>Escala</translation>
     </message>
@@ -19109,279 +19109,279 @@ No se puede cargar.</translation>
 <context>
     <name>project</name>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/GeneralInfoView.qml" line="68"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/NewProject/GeneralInfoView.qml" line="68"/>
         <source>Title</source>
         <translation>Título</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/GeneralInfoView.qml" line="70"/>
-        <location filename="../../src/project/internal/audacityproject.cpp" line="17"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/NewProject/GeneralInfoView.qml" line="70"/>
+        <location filename="../../src/project/internal/mixoproject.cpp" line="17"/>
         <source>Untitled project</source>
         <translation>Proyectco sin título</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/GeneralInfoView.qml" line="82"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/NewProject/GeneralInfoView.qml" line="82"/>
         <source>Composer</source>
         <translation>Compositor</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/GeneralInfoView.qml" line="84"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/NewProject/GeneralInfoView.qml" line="84"/>
         <source>Composer / arranger</source>
         <translation>Compositor / arreglista</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/GeneralInfoView.qml" line="108"/>
-        <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/GeneralInfoView.qml" line="110"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/NewProject/GeneralInfoView.qml" line="108"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/NewProject/GeneralInfoView.qml" line="110"/>
         <source>Subtitle</source>
         <translation>Subtítulo</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/GeneralInfoView.qml" line="123"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/NewProject/GeneralInfoView.qml" line="123"/>
         <source>Lyricist</source>
         <translation>Letrista</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/GeneralInfoView.qml" line="137"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/NewProject/GeneralInfoView.qml" line="137"/>
         <source>Copyright</source>
         <extracomment>The caption of a field to specify copyright information</extracomment>
         <translation>Copyright</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="172"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="172"/>
         <source>Cloud audio files grid</source>
         <translation>Cuadrícula de archivos de audio en la nube</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="279"/>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/DefaultProjectListView.qml" line="244"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="279"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/DefaultProjectListView.qml" line="244"/>
         <source>Modified</source>
         <translation>Modificado</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="441"/>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/DefaultProjectListView.qml" line="369"/>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/ProjectGridItem.qml" line="217"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="441"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/DefaultProjectListView.qml" line="369"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/ProjectGridItem.qml" line="217"/>
         <source>Project item menu</source>
         <translation>Menú de elementos del proyecto</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="477"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="477"/>
         <source>Unable to load online files</source>
         <translation>No se puede cargar los archivos en línea</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="497"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="497"/>
         <source>You don’t have any online files yet</source>
         <translation>Aún no tiene ningún archivo en línea</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="498"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="498"/>
         <source>Files will appear here when you save a file to the cloud, or publish a project</source>
         <translation>Los archivos aparecerán aquí cuando se guarde un archivo en la nube o se publique un proyecto</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="522"/>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudProjectsView.qml" line="236"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="522"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudProjectsView.qml" line="236"/>
         <source>You are not signed in</source>
         <translation>No se ha iniciado sesión</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="523"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="523"/>
         <source>Please sign in to view your online files</source>
         <translation>Inicie sesión para ver los archivos en línea</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudProjectIndicatorButton.qml" line="44"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudProjectIndicatorButton.qml" line="44"/>
         <source>Stop download</source>
         <translation>Detener descarga</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudProjectIndicatorButton.qml" line="44"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudProjectIndicatorButton.qml" line="44"/>
         <source>Download project</source>
         <translation>Descargar proyecto</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudProjectsView.qml" line="168"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudProjectsView.qml" line="168"/>
         <source>Cloud projects grid</source>
         <translation>Cuadrícula de proyectos en la nube</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudProjectsView.qml" line="169"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudProjectsView.qml" line="169"/>
         <source>Cloud projects list</source>
         <translation>Lista de proyectos en la nube</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudProjectsView.qml" line="191"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudProjectsView.qml" line="191"/>
         <source>Unable to load online projects</source>
         <translation>No se puede cargar proyectos en línea</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudProjectsView.qml" line="211"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudProjectsView.qml" line="211"/>
         <source>You don’t have any online projects yet</source>
         <translation>Aún no tienen ningún proyecto en línea</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudProjectsView.qml" line="212"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudProjectsView.qml" line="212"/>
         <source>Projects will appear here when you publish a project</source>
         <translation>Aquí aparecerán los proyectos cuando se publiquen</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudProjectsView.qml" line="237"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudProjectsView.qml" line="237"/>
         <source>Please sign in to view your online projects</source>
         <translation>Inicie sesión para ver los proyectos en línea</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/RecentProjectsView.qml" line="41"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/RecentProjectsView.qml" line="41"/>
         <source>Recent projects grid</source>
         <translation>Cuadrícula de proyectos recientes</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/RecentProjectsView.qml" line="42"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/RecentProjectsView.qml" line="42"/>
         <source>Recent projects list</source>
         <translation>Lista de proyectos recientes</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/NewProjectDialog.qml" line="34"/>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectsListView.qml" line="168"/>
+        <location filename="../../src/project/qml/Mixo/Project/NewProjectDialog.qml" line="34"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectsListView.qml" line="168"/>
         <location filename="../../src/project/view/recentprojectsmodel.cpp" line="78"/>
         <source>New project</source>
         <translation>Nuevo proyecto</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectPropertiesDialog.qml" line="112"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectPropertiesDialog.qml" line="112"/>
         <source>New property</source>
         <translation>Nueva propiedad</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectsGridView.qml" line="87"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectsGridView.qml" line="87"/>
         <source>Projects grid</source>
         <translation>Cuadrícula de proyectos</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectsListView.qml" line="100"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectsListView.qml" line="100"/>
         <source>Projects list</source>
         <translation>Lista de proyectos</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="219"/>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/DefaultProjectListView.qml" line="135"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/CloudAudioFilesView.qml" line="219"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/DefaultProjectListView.qml" line="135"/>
         <source>Name</source>
         <translation>Nombre</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectsPage.qml" line="88"/>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectsPage.qml" line="95"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectsPage.qml" line="88"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectsPage.qml" line="95"/>
         <source>Projects</source>
         <translation>Proyectos</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectsPage.qml" line="108"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectsPage.qml" line="108"/>
         <source>Search recent projects</source>
         <translation>Buscar proyectos recientes</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectsPage.qml" line="143"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectsPage.qml" line="143"/>
         <source>Projects tab bar</source>
         <translation>Barra de pestaña de proyectos</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectsPage.qml" line="154"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectsPage.qml" line="154"/>
         <source>New &amp; recent</source>
         <translation>Nuevo y reciente</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectsPage.qml" line="162"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectsPage.qml" line="162"/>
         <source>Cloud projects</source>
         <translation>Proyectos en la nube</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectsPage.qml" line="171"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectsPage.qml" line="171"/>
         <source>Cloud audio files</source>
         <translation>Archivos de audio en la nube</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectsPage.qml" line="197"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectsPage.qml" line="197"/>
         <source>View buttons</source>
         <translation>Botones de vista</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectsPage.qml" line="209"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectsPage.qml" line="209"/>
         <source>Refresh</source>
         <translation>Actualizar</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectsPage.qml" line="223"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectsPage.qml" line="223"/>
         <source>Grid view</source>
         <translation>Vista de cuadrícula</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectsPage.qml" line="228"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectsPage.qml" line="228"/>
         <source>List view</source>
         <translation>Vista de lista</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectsPage.qml" line="401"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectsPage.qml" line="401"/>
         <source>Projects actions</source>
         <extracomment>accessibility name for the panel at the bottom of the &quot;Projects&quot; page</extracomment>
         <translation>Acciones de proyecto</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectsPage.qml" line="416"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectsPage.qml" line="416"/>
         <source>Project manager (online)</source>
         <translation>Gestor de proyectos (en línea)</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectsPage.qml" line="435"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectsPage.qml" line="435"/>
         <source>New</source>
         <translation>Nuevo</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectsPage.qml" line="447"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectsPage.qml" line="447"/>
         <source>Open other…</source>
         <translation>Abrir otro...</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectUploadedDialog.qml" line="116"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectUploadedDialog.qml" line="116"/>
         <source>All saved changes will now update to the cloud</source>
         <translation>Se actualizarán en la nube todos los cambios guardados</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectUploadedDialog.qml" line="158"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectUploadedDialog.qml" line="158"/>
         <source>Publish your finished projects on Audio.com</source>
         <translation>Publicar los proyectos terminados en Audio.com</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectUploadedDialog.qml" line="182"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectUploadedDialog.qml" line="182"/>
         <source>Create a portfolio to showcase your music</source>
         <translation>Crear un catálogo para mostrar su música</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectUploadedDialog.qml" line="182"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectUploadedDialog.qml" line="182"/>
         <source>Gain followers and receive project comments and ratings</source>
         <translation>Consiga seguidores y reciba comentarios y valoraciones sobre sus proyectos</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectUploadedDialog.qml" line="182"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectUploadedDialog.qml" line="182"/>
         <source>Share your projects and collaborate with other musicians</source>
         <translation>Comparta sus proyectos y colabore con otros músicos</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectUploadedDialog.qml" line="215"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectUploadedDialog.qml" line="215"/>
         <source>Watch video</source>
         <translation>Ver tutorial</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectUploadedDialog.qml" line="243"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectUploadedDialog.qml" line="243"/>
         <source>View project online</source>
         <translation>Ver proyectos en línea</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/UploadProgressDialog.qml" line="48"/>
+        <location filename="../../src/project/qml/Mixo/Project/UploadProgressDialog.qml" line="48"/>
         <source>Saving online…</source>
         <translation>Guardando en línea...</translation>
     </message>
     <message>
-        <location filename="../../src/appshell/qml/Audacity/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="215"/>
+        <location filename="../../src/appshell/qml/Mixo/AppShell/FirstLaunchSetup/themespagemodel.cpp" line="215"/>
         <source>Accent color</source>
         <translation>Color destacado</translation>
     </message>
@@ -19398,23 +19398,23 @@ No se puede cargar.</translation>
         <translation>Todos los archivos compatibles</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/audacityproject.cpp" line="72"/>
-        <location filename="../../src/project/internal/audacityproject.cpp" line="112"/>
+        <location filename="../../src/project/internal/mixoproject.cpp" line="72"/>
+        <location filename="../../src/project/internal/mixoproject.cpp" line="112"/>
         <source>Imported file “%1”?</source>
         <translation>¿Archivo “%1” importado?</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/audacityproject.cpp" line="78"/>
-        <location filename="../../src/project/internal/audacityproject.cpp" line="104"/>
-        <location filename="../../src/project/internal/audacityproject.cpp" line="117"/>
-        <location filename="../../src/project/internal/audacityproject.cpp" line="136"/>
+        <location filename="../../src/project/internal/mixoproject.cpp" line="78"/>
+        <location filename="../../src/project/internal/mixoproject.cpp" line="104"/>
+        <location filename="../../src/project/internal/mixoproject.cpp" line="117"/>
+        <location filename="../../src/project/internal/mixoproject.cpp" line="136"/>
         <source>Import</source>
         <extracomment>Name of the undo history entry created by importing files</extracomment>
         <translation>Importar</translation>
     </message>
     <message>
-        <location filename="../../src/project/internal/audacityproject.cpp" line="104"/>
-        <location filename="../../src/project/internal/audacityproject.cpp" line="136"/>
+        <location filename="../../src/project/internal/mixoproject.cpp" line="104"/>
+        <location filename="../../src/project/internal/mixoproject.cpp" line="136"/>
         <source>Imported multiple files</source>
         <translation>Varios archivos importados</translation>
     </message>
@@ -19455,7 +19455,7 @@ No se puede cargar.</translation>
     <message>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="191"/>
         <location filename="../../src/project/internal/projectactionscontroller.cpp" line="799"/>
-        <location filename="../../src/record/qml/Audacity/Record/timedrecordingsetupmodel.cpp" line="181"/>
+        <location filename="../../src/record/qml/Mixo/Record/timedrecordingsetupmodel.cpp" line="181"/>
         <source>AUP4 files</source>
         <translation>Archivos de AUP4</translation>
     </message>
@@ -19718,7 +19718,7 @@ Elimine la protección contra escritura comprobando las propiedades del archivo,
         <translation>&quot;%1&quot; contiene audio, pero no un documento de proyecto.</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/ProjectsPage/DefaultProjectListView.qml" line="226"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/ProjectsPage/DefaultProjectListView.qml" line="226"/>
         <source>Cloud project indicator</source>
         <translation>Indicador de proyectos en la nube</translation>
     </message>
@@ -20027,7 +20027,7 @@ Haga clic en el botón de ayuda para recomendaciones sobre liberación de espaci
         <location filename="../../au3/libraries/au3-project-file-io/ProjectFileIO.cpp" line="1762"/>
         <source>This file was saved using mixo %1.
 You are using mixo %2. You may need to upgrade to a newer version to open this file.</source>
-        <extracomment>%1 is the Audacity version that saved the file, %2 is the running version.</extracomment>
+        <extracomment>%1 is the mixo version that saved the file, %2 is the running version.</extracomment>
         <translation>Este archivo fue guardado usando mixo %1.
 Está usando mixo %2. Debe actualizar a una versión más moderna para poder abrir este archivo.</translation>
     </message>
@@ -20165,32 +20165,32 @@ You need to run that version to recover the project.</source>
 <context>
     <name>project/cloud</name>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/AlsoShareAudioComDialog.qml" line="117"/>
+        <location filename="../../src/project/qml/Mixo/Project/AlsoShareAudioComDialog.qml" line="117"/>
         <source>Would you also like to share your music on Audio.com?</source>
         <translation>¿Quere compartir su música también en Audio.com?</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/AlsoShareAudioComDialog.qml" line="126"/>
+        <location filename="../../src/project/qml/Mixo/Project/AlsoShareAudioComDialog.qml" line="126"/>
         <source>Share your project’s audio with millions of listeners on this free streaming platform</source>
         <translation>Comparta el audio del proyecto con millones de oyentes en esta plataforma de streaming gratuita</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/AlsoShareAudioComDialog.qml" line="145"/>
+        <location filename="../../src/project/qml/Mixo/Project/AlsoShareAudioComDialog.qml" line="145"/>
         <source>You can change this setting in Preferences at any time.</source>
         <translation>Se puede cambiar esta configuración en Preferencias en cualquier momento.</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/AlsoShareAudioComDialog.qml" line="165"/>
+        <location filename="../../src/project/qml/Mixo/Project/AlsoShareAudioComDialog.qml" line="165"/>
         <source>Remember my choice</source>
         <translation>Recordar mi elección</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/CloudProjectSyncDialog.qml" line="11"/>
+        <location filename="../../src/project/qml/Mixo/Project/CloudProjectSyncDialog.qml" line="11"/>
         <source>Syncing with audio.com</source>
         <translation>Sincronizando con audio.com</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/CloudProjectSyncDialog.qml" line="57"/>
+        <location filename="../../src/project/qml/Mixo/Project/CloudProjectSyncDialog.qml" line="57"/>
         <source>Project is syncing with audio.com. Do you want to stop the sync process?</source>
         <translation>El proyecto se está sincronizando con audio.com. ¿Quiere detener el proceso?</translation>
     </message>
@@ -20198,33 +20198,33 @@ You need to run that version to recover the project.</source>
 <context>
     <name>project/export</name>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/AskLocationTypeDialog.qml" line="34"/>
+        <location filename="../../src/project/qml/Mixo/Project/AskLocationTypeDialog.qml" line="34"/>
         <source>Export audio</source>
         <translation>Exportar audio</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/AskLocationTypeDialog.qml" line="69"/>
+        <location filename="../../src/project/qml/Mixo/Project/AskLocationTypeDialog.qml" line="69"/>
         <source>How would you like to export?</source>
         <translation>¿Cómo le gustaría exportar?</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/AskLocationTypeDialog.qml" line="87"/>
-        <location filename="../../src/project/qml/Audacity/Project/AskLocationTypeDialog.qml" line="89"/>
+        <location filename="../../src/project/qml/Mixo/Project/AskLocationTypeDialog.qml" line="87"/>
+        <location filename="../../src/project/qml/Mixo/Project/AskLocationTypeDialog.qml" line="89"/>
         <source>Share to audio.com</source>
         <translation>Compartir en audio.com</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/AskLocationTypeDialog.qml" line="88"/>
+        <location filename="../../src/project/qml/Mixo/Project/AskLocationTypeDialog.qml" line="88"/>
         <source>Uploads an uncompressed audio file and generates a shareable link. This link allows others to download the file in either .wav or .mp3 format.</source>
         <translation>Sube un audio sin comprimir y genera un enlace para compartir. Este enlace está disponible para que otros puedan descargar el archivo en formato .wav o .mp3.</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/AskLocationTypeDialog.qml" line="105"/>
+        <location filename="../../src/project/qml/Mixo/Project/AskLocationTypeDialog.qml" line="105"/>
         <source>Export MP3s, WAVs, FLACs and other formats to your computer.</source>
         <translation>Exportar MP3s, WAVs, FLACs y otros formatos desde su ordenador.</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/AskLocationTypeDialog.qml" line="106"/>
+        <location filename="../../src/project/qml/Mixo/Project/AskLocationTypeDialog.qml" line="106"/>
         <source>Export to computer</source>
         <translation>Exportar al ordenador</translation>
     </message>
@@ -20240,12 +20240,12 @@ You need to run that version to recover the project.</source>
 <context>
     <name>project/newscore</name>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/GeneralInfoView.qml" line="48"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/NewProject/GeneralInfoView.qml" line="48"/>
         <source>General project info</source>
         <translation>Información general del proyecto</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/NewProject/ProjectInfoPage.qml" line="67"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/NewProject/ProjectInfoPage.qml" line="67"/>
         <source>Additional project information</source>
         <translation>Información adicional del proyecto</translation>
     </message>
@@ -20311,38 +20311,38 @@ You need to run that version to recover the project.</source>
 <context>
     <name>project/properties</name>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml" line="51"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml" line="51"/>
         <source>File path:</source>
         <translation>Ruta del archivo:</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml" line="81"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml" line="81"/>
         <source>mixo version:</source>
         <translation>Versión de mixo:</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml" line="90"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml" line="90"/>
         <source>Revision:</source>
         <translation>Revisión:</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml" line="104"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml" line="104"/>
         <source>API-Level:</source>
         <translation>Nivel de API:</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/Properties/PropertyItem.qml" line="68"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/Properties/PropertyItem.qml" line="68"/>
         <source>Property</source>
         <extracomment>Placeholder text of an empty project property field</extracomment>
         <translation>Propiedad</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/internal/Properties/PropertyItem.qml" line="88"/>
+        <location filename="../../src/project/qml/Mixo/Project/internal/Properties/PropertyItem.qml" line="88"/>
         <source>Value</source>
         <translation>Valor</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/ProjectPropertiesDialog.qml" line="34"/>
+        <location filename="../../src/project/qml/Mixo/Project/ProjectPropertiesDialog.qml" line="34"/>
         <source>Project properties</source>
         <translation>Propiedades del proyecto</translation>
     </message>
@@ -20350,44 +20350,44 @@ You need to run that version to recover the project.</source>
 <context>
     <name>project/save</name>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/AskLocationTypeDialog.qml" line="69"/>
+        <location filename="../../src/project/qml/Mixo/Project/AskLocationTypeDialog.qml" line="69"/>
         <source>How would you like to save?</source>
         <translation>¿Cómo le gustaría guardar?</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/AskLocationTypeDialog.qml" line="88"/>
+        <location filename="../../src/project/qml/Mixo/Project/AskLocationTypeDialog.qml" line="88"/>
         <source>Your project is backed up privately on audio.com. You can access your work from any device and collaborate on your project with others. Cloud saving is free for a limited number of projects.</source>
         <translation>Se realiza una copia privada en audio.com. Se puede acceder a ella desde cualquier dispositivo y colaborar en el proyecto con otras personas. El guardado en la nube es gratuito para un número limitado de proyectos.</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/AskLocationTypeDialog.qml" line="89"/>
+        <location filename="../../src/project/qml/Mixo/Project/AskLocationTypeDialog.qml" line="89"/>
         <source>Save to cloud</source>
         <translation>Guardar en la nube</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/AskLocationTypeDialog.qml" line="87"/>
+        <location filename="../../src/project/qml/Mixo/Project/AskLocationTypeDialog.qml" line="87"/>
         <source>Save to the cloud (free)</source>
         <translation>Guardar en la nube (gratuito)</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/AskLocationTypeDialog.qml" line="104"/>
+        <location filename="../../src/project/qml/Mixo/Project/AskLocationTypeDialog.qml" line="104"/>
         <source>On your computer</source>
         <translation>En su ordenador</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/AskLocationTypeDialog.qml" line="105"/>
+        <location filename="../../src/project/qml/Mixo/Project/AskLocationTypeDialog.qml" line="105"/>
         <source>If you prefer to save your files on your computer, you can do that here.</source>
         <translation>Si prefiere guardar los archivos en el ordenador, puede hacerlo aquí.</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/AskLocationTypeDialog.qml" line="106"/>
+        <location filename="../../src/project/qml/Mixo/Project/AskLocationTypeDialog.qml" line="106"/>
         <location filename="../../muse/framework/cloud/qml/Muse/Cloud/RequireAuthorizationDialog.qml" line="75"/>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="531"/>
         <source>Save to computer</source>
         <translation>Guardar en el ordenador</translation>
     </message>
     <message>
-        <location filename="../../src/project/qml/Audacity/Project/AskLocationTypeDialog.qml" line="34"/>
+        <location filename="../../src/project/qml/Mixo/Project/AskLocationTypeDialog.qml" line="34"/>
         <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="177"/>
         <source>Save project</source>
         <translation>Guardar proyecto</translation>
@@ -20545,397 +20545,397 @@ Inténtelo de nuevo y escoja un nombre diferente.</translation>
 <context>
     <name>projectrecovery</name>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="15"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="15"/>
         <source>Project recovery</source>
         <translation>Recuperación de proyecto</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="55"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="55"/>
         <source>Another program changed the project at the same time</source>
         <translation>Otro programa ha modificado el proyecto al mismo tiempo</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="57"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="57"/>
         <source>There is not enough free disk space or no write permission</source>
         <translation>No hay suficiente espacio libre en el disco o no hay permiso de escritura</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="59"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="59"/>
         <source>A newer version of mixo saved this project</source>
         <translation>El proyecto se guardó con una versión más reciente de mixo</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="61"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="61"/>
         <source>This file is not a readable mixo project</source>
         <translation>El archivo no es un proyecto de mixo legible</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="63"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="63"/>
         <source>This tool cannot repair this damage yet</source>
         <translation>Esta herramienta todavía no puede reparar este daño</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="65"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="65"/>
         <source>The recovered project failed its final check and was deleted</source>
         <translation>El proyecto recuperado no ha superado la comprobación final y se ha eliminado</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="67"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="67"/>
         <source>An internal error stopped the recovery tool</source>
         <translation>Un error interno ha detenido la herramienta de recuperación</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="74"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="74"/>
         <source>1. Lossless recovery</source>
         <translation>1. Recuperación sin pérdidas</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="75"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="75"/>
         <source>Best case, restores the full project with no quality loss</source>
         <translation>En el mejor de los casos, restaura el proyecto completo sin pérdida de calidad</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="79"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="79"/>
         <source>2. Lossy recovery</source>
         <translation>2. Recuperación con pérdidas</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="80"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="80"/>
         <source>Replaces missing audio with silence of the same length</source>
         <translation>Sustituye el audio que falta por silencio de la misma duración</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="84"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="84"/>
         <source>3. Database recovery</source>
         <translation>3. Recuperación de la base de datos</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="85"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="85"/>
         <source>Last resort for severely corrupted files</source>
         <translation>Último recurso para archivos muy dañados</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="92"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="92"/>
         <source>Lossless recovery</source>
         <translation>Recuperación sin pérdidas</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="94"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="94"/>
         <source>Lossy recovery</source>
         <translation>Recuperación con pérdidas</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="96"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="96"/>
         <source>Database recovery</source>
         <translation>Recuperación de la base de datos</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="104"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="104"/>
         <source>PASSED</source>
         <translation>SUPERADA</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="106"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="106"/>
         <source>FAILED</source>
         <translation>FALLIDA</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="108"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="108"/>
         <source>NOT CHECKED</source>
         <translation>SIN COMPROBAR</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="178"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="178"/>
         <source>Your original file was not changed</source>
         <translation>El archivo original no se ha modificado</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="186"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="186"/>
         <source>Hide details</source>
         <translation>Ocultar detalles</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="186"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="186"/>
         <source>Show details</source>
         <translation>Mostrar detalles</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="212"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="212"/>
         <source>Copy</source>
         <translation>Copiar</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="239"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="239"/>
         <source>“%1”, clip “%2”: %3 s to %4 s</source>
         <extracomment>A missing piece of audio: the track name, the clip name, then its start and end in seconds</extracomment>
         <translation>&quot;%1&quot;, clip &quot;%2&quot;: de %3 s a %4 s</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="302"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="302"/>
         <source>Send diagnostics report</source>
         <translation>Enviar informe de diagnóstico</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="353"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="353"/>
         <source>Run lossy recovery</source>
         <translation>Ejecutar recuperación con pérdidas</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="363"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="363"/>
         <source>Open project</source>
         <translation>Abrir proyecto</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="394"/>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="413"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="394"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="413"/>
         <source>Select a project to recover</source>
         <translation>Seleccione un proyecto para recuperar</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="395"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="395"/>
         <source>Choose a mixo project file (.aup4) and we’ll analyze it to help you understand what recovery options are available.</source>
         <translation>Seleccione un archivo de proyecto de mixo (.aup4) y lo analizaremos para ver las opciones de recuperación disponibles.</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="401"/>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="412"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="401"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="412"/>
         <source>Project file path</source>
         <translation>Ruta del archivo de proyecto</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="411"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="411"/>
         <source>Browse</source>
         <translation>Explorar</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="414"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="414"/>
         <source>mixo projects</source>
         <translation>Proyectos de mixo</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="427"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="427"/>
         <source>This project is open in mixo. Close it, then try again.</source>
         <translation>Este proyecto está abierto en mixo. Ciérrelo e inténtelo de nuevo.</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="458"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="458"/>
         <source>Running project recovery</source>
         <translation>Ejecutando la recuperación del proyecto</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="458"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="458"/>
         <source>Analyzing your project</source>
         <translation>Analizando el proyecto</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="466"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="466"/>
         <source>Replacing %n missing block(s) with silence…</source>
         <translation><numerusform>Sustituyendo %n bloque que falta por silencio...</numerusform><numerusform>Sustituyendo %n bloques que faltan por silencio...</numerusform><numerusform>Sustituyendo %n bloques que faltan por silencio...</numerusform></translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="466"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="466"/>
         <source>Checking database integrity and scanning blocks…</source>
         <translation>Comprobando la integridad de la base de datos y analizando bloques...</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="496"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="496"/>
         <source>Analysis complete</source>
         <translation>Análisis completado</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="496"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="496"/>
         <source>Analysis failed</source>
         <translation>No se ha podido realizar el análisis</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="497"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="497"/>
         <source>Your project has been analyzed. Review the issues below and proceed to recovery.</source>
         <translation>Se ha analizado el proyecto. Revise los problemas indicados a continuación y continúe con la recuperación.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="540"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="540"/>
         <source>%n Track(s)</source>
         <translation><numerusform>%n pista</numerusform><numerusform>%n pistas</numerusform><numerusform>%n pistas</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="541"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="541"/>
         <source>%n Clip(s)</source>
         <translation><numerusform>%n clip</numerusform><numerusform>%n clips</numerusform><numerusform>%n clips</numerusform></translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="543"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="543"/>
         <source>%1 MB</source>
         <translation>%1 MB</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="545"/>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="629"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="545"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="629"/>
         <source>%1 Hz</source>
         <translation>%1 Hz</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="558"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="558"/>
         <source>Hide advanced details</source>
         <translation>Ocultar detalles avanzados</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="558"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="558"/>
         <source>Show advanced details</source>
         <translation>Mostrar detalles avanzados</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="580"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="580"/>
         <source>Summary</source>
         <translation>Resumen</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="584"/>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="834"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="584"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="834"/>
         <source>Missing blocks</source>
         <translation>Bloques que faltan</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="597"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="597"/>
         <source>Database status</source>
         <translation>Estado de la base de datos</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="600"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="600"/>
         <source>Integrity check:</source>
         <translation>Comprobación de integridad:</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="604"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="604"/>
         <source>Project state</source>
         <translation>Estado del proyecto</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="607"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="607"/>
         <source>Autosave data:</source>
         <translation>Datos de autoguardado:</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="608"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="608"/>
         <source>Present</source>
         <translation>Presentes</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="608"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="608"/>
         <source>None</source>
         <translation>Ninguno</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="611"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="611"/>
         <source>Missing blocks:</source>
         <translation>Bloques que faltan:</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="615"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="615"/>
         <source>Orphan blocks:</source>
         <translation>Bloques huérfanos:</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="619"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="619"/>
         <source>Statistics</source>
         <translation>Estadísticas</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="624"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="624"/>
         <source>Project version:</source>
         <translation>Versión del proyecto:</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="628"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="628"/>
         <source>Sample rate:</source>
         <translation>Frecuencia de muestreo:</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="632"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="632"/>
         <source>Tracks:</source>
         <translation>Pistas:</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="636"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="636"/>
         <source>Clips:</source>
         <translation>Clips:</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="641"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="641"/>
         <source>Sample blocks:</source>
         <translation>Bloques de muestras:</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="669"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="669"/>
         <source>Advanced tools</source>
         <translation>Herramientas avanzadas</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="694"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="694"/>
         <source>Choose a recovery method</source>
         <translation>Elija un método de recuperación</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="695"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="695"/>
         <source>These may not always work, they’re things you can try. Start with the first method, and if it doesn’t fully recover your project, return here and try the next.</source>
         <translation>Puede que no siempre funcionen, pero son opciones para probar. Empiece por el primer método y, si no recupera el proyecto por completo, vuelva aquí y pruebe el siguiente.</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="701"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="701"/>
         <source>Recovery writes a new file. Your original file remains untouched, so it’s safe to try different methods.</source>
         <translation>La recuperación crea un archivo nuevo. El archivo original no se modifica, así que puede probar distintos métodos sin riesgo.</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="804"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="804"/>
         <source>Missing audio is replaced with silence of the same length. All other audio stays as it is.</source>
         <translation>El audio que falta se sustituye por silencio de la misma duración. El resto del audio se mantiene igual.</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="822"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="822"/>
         <source>What we found in your project</source>
         <translation>Lo que hemos encontrado en el proyecto</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="830"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="830"/>
         <source>Sample blocks</source>
         <translation>Bloques de muestras</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="838"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="838"/>
         <source>Orphan blocks</source>
         <translation>Bloques huérfanos</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="890"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="890"/>
         <source>Recovery failed</source>
         <translation>No se ha podido realizar la recuperación</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="890"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="890"/>
         <source>Recovery attempt finished</source>
         <translation>Intento de recuperación finalizado</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="897"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="897"/>
         <source>The recovery process has run. Open your project to check if it worked.</source>
         <translation>Se ha completado el proceso de recuperación. Abra el proyecto para comprobar si ha funcionado.</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="923"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="923"/>
         <source>Method used</source>
         <translation>Método utilizado</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="938"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="938"/>
         <source>Recovered file</source>
         <translation>Archivo recuperado</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/ProjectRecoveryDialog.qml" line="958"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/ProjectRecoveryDialog.qml" line="958"/>
         <source>Open the project to check what’s missing. If important content didn’t come back, you can try another method.</source>
         <translation>Abra el proyecto para comprobar qué falta. Si no se ha recuperado contenido importante, puede probar otro método.</translation>
     </message>
     <message>
-        <location filename="../../src/projectrecovery/qml/Audacity/ProjectRecovery/projectrecoverywizardmodel.cpp" line="390"/>
+        <location filename="../../src/projectrecovery/qml/Mixo/ProjectRecovery/projectrecoverywizardmodel.cpp" line="390"/>
         <source>Recovered</source>
         <translation>Recuperado</translation>
     </message>
@@ -20943,299 +20943,294 @@ Inténtelo de nuevo y escoja un nombre diferente.</translation>
 <context>
     <name>projectscene</name>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/statusbar/SelectionStatus.qml" line="38"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/statusbar/SelectionStatus.qml" line="38"/>
         <source>Selection</source>
         <translation>Selección</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/statusbar/SelectionStatus.qml" line="61"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/statusbar/SelectionStatus.qml" line="61"/>
         <source>Selection start</source>
         <translation>Inicio de selección</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/statusbar/SelectionStatus.qml" line="62"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/statusbar/SelectionStatus.qml" line="62"/>
         <source>Selection end</source>
         <translation>Fin de selección</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/statusbar/SelectionStatus.qml" line="82"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/statusbar/SelectionStatus.qml" line="82"/>
         <source>Duration</source>
         <translation>Duración</translation>
     </message>
     <message>
-        <location filename="../../src/musehub/qml/Audacity/MuseHub/internal/EffectCard.qml" line="134"/>
+        <location filename="../../src/musehub/qml/Mixo/MuseHub/internal/EffectCard.qml" line="134"/>
         <source>Get it on MuseHub</source>
         <translation>Obtener en MuseHub</translation>
     </message>
     <message>
-        <location filename="../../src/musehub/qml/Audacity/MuseHub/GetEffectsDialog.qml" line="15"/>
+        <location filename="../../src/musehub/qml/Mixo/MuseHub/GetEffectsDialog.qml" line="15"/>
         <source>Get effects</source>
         <translation>Obtener efectos</translation>
     </message>
     <message>
-        <location filename="../../src/musehub/qml/Audacity/MuseHub/internal/GetEffectsContent.qml" line="52"/>
+        <location filename="../../src/musehub/qml/Mixo/MuseHub/internal/GetEffectsContent.qml" line="52"/>
         <source>Please wait…</source>
         <translation>Espere...</translation>
     </message>
     <message>
-        <location filename="../../src/musehub/qml/Audacity/MuseHub/internal/GetEffectsContent.qml" line="68"/>
+        <location filename="../../src/musehub/qml/Mixo/MuseHub/internal/GetEffectsContent.qml" line="68"/>
         <source>Connection error</source>
         <translation>Error de conexión</translation>
     </message>
     <message>
-        <location filename="../../src/musehub/qml/Audacity/MuseHub/internal/GetEffectsContent.qml" line="76"/>
+        <location filename="../../src/musehub/qml/Mixo/MuseHub/internal/GetEffectsContent.qml" line="76"/>
         <source>mixo is unable to connect to MuseHub.com. Please check your connection and try again.</source>
         <translation>mixo no puede conectar con MuseHub.com. Por favor, compruebe su conexión e inténtelo de nuevo.</translation>
     </message>
     <message>
-        <location filename="../../src/musehub/qml/Audacity/MuseHub/internal/GetEffectsContent.qml" line="83"/>
+        <location filename="../../src/musehub/qml/Mixo/MuseHub/internal/GetEffectsContent.qml" line="83"/>
         <source>Try again</source>
         <translation>Intentar de nuevo</translation>
     </message>
     <message>
-        <location filename="../../src/musehub/qml/Audacity/MuseHub/GetEffectsDialog.qml" line="122"/>
+        <location filename="../../src/musehub/qml/Mixo/MuseHub/GetEffectsDialog.qml" line="122"/>
         <source>Become a partner</source>
         <translation>Convertirse en socio</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/toolbars/internal/PlaybackToolBarCustomisePopup.qml" line="43"/>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/toolbars/PlaybackToolBar.qml" line="397"/>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/toolbars/PlaybackToolBar.qml" line="404"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/toolbars/internal/PlaybackToolBarCustomisePopup.qml" line="43"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/toolbars/PlaybackToolBar.qml" line="397"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/toolbars/PlaybackToolBar.qml" line="404"/>
         <source>Customize toolbar</source>
         <extracomment>Tooltip of the toolbar customization button</extracomment>
         <translation>Personalizar barra de herramientas</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/toolbars/PlaybackToolBar.qml" line="44"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/toolbars/PlaybackToolBar.qml" line="44"/>
         <source>Playback toolbar</source>
         <translation>Barra de herramientas de reproducción</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/toolbars/PlaybackToolBar.qml" line="168"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/toolbars/PlaybackToolBar.qml" line="168"/>
         <source>Playback position:</source>
         <translation>Posición de reproducción:</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/toolbars/PlaybackToolBar.qml" line="361"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/toolbars/PlaybackToolBar.qml" line="361"/>
         <source>Snap</source>
         <extracomment>Noun: label of the snapping control in the playback toolbar</extracomment>
         <translation>Ajustar</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/toolbars/PlaybackToolBar.qml" line="362"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/toolbars/PlaybackToolBar.qml" line="362"/>
         <source>Snapping</source>
         <translation>Ajuste</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/toolbars/PlaybackToolBar.qml" line="363"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/toolbars/PlaybackToolBar.qml" line="363"/>
         <source>Snap to</source>
         <translation>Ajustar a</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/toolbars/PlaybackToolBar.qml" line="398"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/toolbars/PlaybackToolBar.qml" line="398"/>
         <source>Show/hide toolbar buttons</source>
         <translation>Mostrar/ocultar botones de la barra de herramientas</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/toolbars/WorkspacesToolBar.qml" line="21"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/toolbars/WorkspacesToolBar.qml" line="21"/>
         <source>Workspace selection</source>
         <translation>Selección de espacio de trabajo</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/toolbars/WorkspacesToolBar.qml" line="60"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/toolbars/WorkspacesToolBar.qml" line="60"/>
         <source>Workspace</source>
         <translation>Espacio de trabajo</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/labeleditor/AddNewLabelTrackDialog.qml" line="15"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/labeleditor/AddNewLabelTrackDialog.qml" line="15"/>
         <location filename="../../src/projectscene/view/tracksitemsview/labeleditor/labelstableviewmodel.cpp" line="433"/>
         <source>New label track</source>
         <translation>Nueva pista de etiquetas</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/labeleditor/AddNewLabelTrackDialog.qml" line="66"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/labeleditor/AddNewLabelTrackDialog.qml" line="66"/>
         <source>Label track name</source>
         <translation>Nombre de la pista de etiquetas</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/labeleditor/AddNewLabelTrackDialog.qml" line="112"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/labeleditor/AddNewLabelTrackDialog.qml" line="112"/>
         <source>Confirm</source>
         <translation>Confirmar</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/labeleditor/LabelEditorDialog.qml" line="15"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/labeleditor/LabelEditorDialog.qml" line="15"/>
         <source>Label editor</source>
         <translation>Editor de etiquetas</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/labeleditor/LabelEditorTopPanel.qml" line="58"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/labeleditor/LabelEditorTopPanel.qml" line="58"/>
         <source>Labels</source>
         <translation>Etiquetas</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/labeleditor/LabelEditorTopPanel.qml" line="72"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/labeleditor/LabelEditorTopPanel.qml" line="72"/>
         <source>Import</source>
         <extracomment>Label of the button that imports labels from a file</extracomment>
         <translation>Importar</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/labeleditor/LabelEditorTopPanel.qml" line="90"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/labeleditor/LabelEditorTopPanel.qml" line="90"/>
         <source>Export</source>
         <extracomment>Label of the button that exports labels to a file</extracomment>
         <translation>Exportar</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/labeleditor/LabelEditorTopPanel.qml" line="110"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/labeleditor/LabelEditorTopPanel.qml" line="110"/>
         <source>Delete</source>
         <extracomment>Label of the button that deletes the selected labels</extracomment>
         <translation>Eliminar</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/labeleditor/LabelEditorTopPanel.qml" line="127"/>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/LabelTrackItem.qml" line="20"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/labeleditor/LabelEditorTopPanel.qml" line="127"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/LabelTrackItem.qml" line="20"/>
         <source>Add label</source>
         <translation>Añadir etiqueta</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/pitchandspeed/GeneralSection.qml" line="33"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/pitchandspeed/GeneralSection.qml" line="33"/>
         <source>General</source>
         <translation>General</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/pitchandspeed/GeneralSection.qml" line="41"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/pitchandspeed/GeneralSection.qml" line="41"/>
         <source>Optimize for voice</source>
         <translation>Optimizar para voz</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/pitchandspeed/PitchAndSpeedChangeDialog.qml" line="17"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/pitchandspeed/PitchAndSpeedChangeDialog.qml" line="17"/>
         <source>Pitch and speed</source>
         <translation>Tono y velocidad</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/pitchandspeed/PitchSection.qml" line="46"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/pitchandspeed/PitchSection.qml" line="46"/>
         <source>Clip pitch</source>
         <translation>Tono de clip</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/pitchandspeed/PitchSection.qml" line="61"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/pitchandspeed/PitchSection.qml" line="61"/>
         <source>Semitones</source>
         <translation>Semitonos</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/pitchandspeed/PitchSection.qml" line="109"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/pitchandspeed/PitchSection.qml" line="109"/>
         <source>Cents</source>
         <translation>Cents</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/pitchandspeed/SpeedSection.qml" line="38"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/pitchandspeed/SpeedSection.qml" line="38"/>
         <source>Clip speed</source>
         <translation>Velocidad del clip</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/pitchandspeed/SpeedSection.qml" line="48"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/pitchandspeed/SpeedSection.qml" line="48"/>
         <source>Speed</source>
         <translation>Velocidad</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/AddNewTrackPopup.qml" line="45"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/AddNewTrackPopup.qml" line="45"/>
         <source>Mono</source>
         <translation>Mono</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/AddNewTrackPopup.qml" line="51"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/AddNewTrackPopup.qml" line="51"/>
         <source>Stereo</source>
         <translation>Estéreo</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/AddNewTrackPopup.qml" line="57"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/AddNewTrackPopup.qml" line="57"/>
         <source>Label</source>
         <translation>Etiqueta</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TrackEffectsSection.qml" line="65"/>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TrackEffectsSection.qml" line="66"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/TrackEffectsSection.qml" line="65"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/TrackEffectsSection.qml" line="66"/>
         <source>Toggle all master effects</source>
         <translation>Activar/desactivar todos los efectos de máster</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TrackEffectsSection.qml" line="65"/>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TrackEffectsSection.qml" line="66"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/TrackEffectsSection.qml" line="65"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/TrackEffectsSection.qml" line="66"/>
         <source>Toggle all effects</source>
         <translation>Activar/desactivar todos los efectos</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TrackEffectsSection.qml" line="134"/>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TrackEffectsSection.qml" line="136"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/TrackEffectsSection.qml" line="134"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/TrackEffectsSection.qml" line="136"/>
         <source>Add effect</source>
         <translation>Añadir efecto</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TrackEffectsSection.qml" line="134"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/TrackEffectsSection.qml" line="134"/>
         <source>Add master effect</source>
         <translation>Añadir efecto de máster</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TrackEffectsSection.qml" line="162"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/TrackEffectsSection.qml" line="162"/>
         <source>Realtime effects are non-destructive and can be changed at any time.</source>
         <translation>Los efectos en tiempo real no son destructivos, por lo que pueden ser modificados en cualquier momento.</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TrackEffectsSection.qml" line="163"/>
-        <source>&lt;a href=&quot;https://www.audacityteam.org/realtime-video&quot;&gt;Watch video&lt;/a&gt;</source>
-        <translation>&lt;a href=&quot;https://www.audacityteam.org/realtime-video&quot;&gt;Ver vídeo&lt;/a&gt;</translation>
-    </message>
-    <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TracksTitleBar.qml" line="63"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/TracksTitleBar.qml" line="63"/>
         <source>Realtime effects</source>
         <translation>Efectos en tiempo real</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TracksTitleBar.qml" line="91"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/TracksTitleBar.qml" line="91"/>
         <source>Close real-time effects panel</source>
         <extracomment>Tooltip of the button that closes the panel</extracomment>
         <translation>Cerrar el panel de efectos en tiempo real</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TracksTitleBar.qml" line="121"/>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TracksTitleBar.qml" line="149"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/TracksTitleBar.qml" line="121"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/TracksTitleBar.qml" line="149"/>
         <source>Add track</source>
         <translation>Añadir pista</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TracksTitleBar.qml" line="129"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/TracksTitleBar.qml" line="129"/>
         <source>Tracks</source>
         <translation>Pistas</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/WaveTrackItem.qml" line="63"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/WaveTrackItem.qml" line="63"/>
         <source>Pan</source>
         <extracomment>Noun: accessibility name of the pan knob</extracomment>
         <translation>Panorámica</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/WaveTrackItem.qml" line="80"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/WaveTrackItem.qml" line="80"/>
         <source>Track volume</source>
         <translation>Volúmen de pista</translation>
     </message>
     <message>
-        <location filename="../../src/musehub/qml/Audacity/MuseHub/internal/GetEffectsContent.qml" line="17"/>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/WaveTrackItem.qml" line="104"/>
+        <location filename="../../src/musehub/qml/Mixo/MuseHub/internal/GetEffectsContent.qml" line="17"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/WaveTrackItem.qml" line="104"/>
         <source>Effects</source>
         <translation>Efectos</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/WaveTrackItem.qml" line="105"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/WaveTrackItem.qml" line="105"/>
         <source>Opens effects panel</source>
         <translation>Abre el panel de efectos</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/WaveTrackItem.qml" line="251"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/WaveTrackItem.qml" line="251"/>
         <source>Mute</source>
         <extracomment>Accessibility name of the mute button</extracomment>
         <translation>Silencio</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/WaveTrackItem.qml" line="273"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/WaveTrackItem.qml" line="273"/>
         <source>Solo</source>
         <extracomment>Accessibility name of the solo button</extracomment>
         <translation>Solo</translation>
@@ -21391,92 +21386,92 @@ Inténtelo de nuevo y escoja un nombre diferente.</translation>
         <translation>Eliminar efecto</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/toolbars/ProjectToolBar.qml" line="16"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/toolbars/ProjectToolBar.qml" line="16"/>
         <source>Audio setup and sharing</source>
         <translation>Configuración de audio y compartir</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/toolbars/UndoRedoToolBar.qml" line="14"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/toolbars/UndoRedoToolBar.qml" line="14"/>
         <source>Undo and redo</source>
         <translation>Deshacer y rehacer</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipItem.qml" line="234"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/ClipItem.qml" line="234"/>
         <source>Clip: %1</source>
         <translation>Clip: %1</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipItem.qml" line="902"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/ClipItem.qml" line="902"/>
         <source>Clip name: %1</source>
         <translation>Nombre de clip: %1</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipItem.qml" line="1061"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/ClipItem.qml" line="1061"/>
         <source>Clip menu</source>
         <translation>Menú de clip</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/LabelItem.qml" line="125"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/LabelItem.qml" line="125"/>
         <source>Label: %1</source>
         <translation>Etiqueta: %1</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/EditableLabel.qml" line="30"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/EditableLabel.qml" line="30"/>
         <source>Track name: %1</source>
         <translation>Nombre de pista: %1</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/RealtimeEffectListItem.qml" line="253"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/RealtimeEffectListItem.qml" line="253"/>
         <source>Reorder effect</source>
         <extracomment>Tooltip of the drag handle used to reorder effects</extracomment>
         <translation>Reordenar efecto</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/RealtimeEffectListItem.qml" line="303"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/RealtimeEffectListItem.qml" line="303"/>
         <source>Bypass %1</source>
         <extracomment>Tooltip of the effect power button; %1 is an effect name</extracomment>
         <translation>Omitir %1</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/RealtimeEffectListItem.qml" line="323"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/RealtimeEffectListItem.qml" line="323"/>
         <source>Open %1</source>
         <extracomment>Tooltip of the button that opens the effect dialog; %1 is an effect name</extracomment>
         <translation>Abrir %1</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/RealtimeEffectListItem.qml" line="365"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/RealtimeEffectListItem.qml" line="365"/>
         <source>Replace %1</source>
         <extracomment>Tooltip of the button that replaces the effect; %1 is an effect name</extracomment>
         <translation>Reemplazar %1</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TrackItem.qml" line="212"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/TrackItem.qml" line="212"/>
         <source>Track menu</source>
         <translation>Menú de pista</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TracksPanel.qml" line="225"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/TracksPanel.qml" line="225"/>
         <source>Track %1: %2, audio track, selected</source>
         <translation>Pista %1: %2, pista de audio, seleccionada</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TracksPanel.qml" line="225"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/TracksPanel.qml" line="225"/>
         <source>Track %1: %2, audio track</source>
         <translation>Pista %1: %2, pista de audio</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TracksPanel.qml" line="226"/>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TracksPanel.qml" line="293"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/TracksPanel.qml" line="226"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/TracksPanel.qml" line="293"/>
         <source>Press Enter to select or deselect</source>
         <translation>Pulse Enter para seleccionar o deseleccionar</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TracksPanel.qml" line="292"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/TracksPanel.qml" line="292"/>
         <source>Track %1: %2, label track, selected</source>
         <translation>Pista %1: %2, pista de etiquetas, seleccionada</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/TracksPanel.qml" line="292"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/TracksPanel.qml" line="292"/>
         <source>Track %1: %2, label track</source>
         <translation>Pista %1: %2, pista de etiquetas</translation>
     </message>
@@ -21536,103 +21531,103 @@ Inténtelo de nuevo y escoja un nombre diferente.</translation>
         <translation>Cian</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/Timeline.qml" line="55"/>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/Timeline.qml" line="66"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/Timeline.qml" line="55"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/Timeline.qml" line="66"/>
         <source>Timeline</source>
         <translation>Línea de tiempo</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/VerticalRulersPanel.qml" line="93"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/VerticalRulersPanel.qml" line="93"/>
         <source>Track %1: %2, vertical ruler</source>
         <translation>Pista %1: %2, regla vertical</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackspanel/audio/PanKnob.qml" line="29"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackspanel/audio/PanKnob.qml" line="29"/>
         <source>Pan: %1</source>
         <translation>Panorámica: %1</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipFadeHandle.qml" line="51"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/ClipFadeHandle.qml" line="51"/>
         <source>Edit fade-in length…</source>
         <translation>Editar duración de la aparición progresiva...</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipFadeHandle.qml" line="51"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/ClipFadeHandle.qml" line="51"/>
         <source>Edit fade-out length…</source>
         <translation>Editar duración del desvanecimiento progresivo...</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipFadeHandle.qml" line="55"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/ClipFadeHandle.qml" line="55"/>
         <source>Remove fade-in</source>
         <translation>Eliminar aparición progresiva</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/ClipFadeHandle.qml" line="55"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/ClipFadeHandle.qml" line="55"/>
         <source>Remove fade-out</source>
         <translation>Eliminar desvanecimiento progresivo</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="17"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="17"/>
         <source>Edit fades - %1</source>
         <translation>Editar fundidos - %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="17"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="17"/>
         <source>%n clips</source>
         <translation><numerusform>%n clip</numerusform><numerusform>%n clips</numerusform><numerusform>%n clips</numerusform></translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="72"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="72"/>
         <source>Fade-in</source>
         <translation>Aparición progresiva</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="93"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/clipfades/ClipFadesEditDialog.qml" line="93"/>
         <source>Fade-out</source>
         <translation>Desvanecimiento progresivo</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/FadeSection.qml" line="55"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/clipfades/FadeSection.qml" line="55"/>
         <source>Mixed</source>
         <translation>Mixto</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/FadeSection.qml" line="79"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/clipfades/FadeSection.qml" line="79"/>
         <source>Length</source>
         <translation>Duración</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/clipfades/FadeSection.qml" line="131"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/clipfades/FadeSection.qml" line="131"/>
         <source>Shape</source>
         <translation>Forma</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="14"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="14"/>
         <source>S-curve</source>
         <translation>Curva en S</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="18"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="18"/>
         <source>Linear</source>
         <translation>Lineal</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="22"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="22"/>
         <source>Exponential</source>
         <translation>Exponencial</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="26"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="26"/>
         <source>Logarithmic</source>
         <translation>Logarítmico</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="30"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="30"/>
         <source>Square root</source>
         <translation>Raíz cuadrada</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="34"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/tracksitemsview/FadeTypeOptions.qml" line="34"/>
         <source>Equal power</source>
         <translation>Potencia constante</translation>
     </message>
@@ -21674,27 +21669,27 @@ Inténtelo de nuevo y escoja un nombre diferente.</translation>
 <context>
     <name>record</name>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/internal/RecordLevelPopup.qml" line="85"/>
+        <location filename="../../src/record/qml/Mixo/Record/internal/RecordLevelPopup.qml" line="85"/>
         <source>Microphone level</source>
         <translation>Nivel del micrófono</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/internal/RecordLevelPopup.qml" line="156"/>
+        <location filename="../../src/record/qml/Mixo/Record/internal/RecordLevelPopup.qml" line="156"/>
         <source>Recording level</source>
         <translation>Nivel de grabación</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/internal/RecordLevelPopup.qml" line="185"/>
+        <location filename="../../src/record/qml/Mixo/Record/internal/RecordLevelPopup.qml" line="185"/>
         <source>Note: this control is tied to your computer’s main mic volume</source>
         <translation>Nota: este control está vinculado al volumen principal del micrófono de su computadora</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/internal/RecordLevelPopup.qml" line="213"/>
+        <location filename="../../src/record/qml/Mixo/Record/internal/RecordLevelPopup.qml" line="213"/>
         <source>Turn on input monitoring (hear yourself while recording)</source>
         <translation>Activar la monitorización de entrada (para escuchar mientras se graba)</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/internal/RecordLevelPopup.qml" line="230"/>
+        <location filename="../../src/record/qml/Mixo/Record/internal/RecordLevelPopup.qml" line="230"/>
         <source>Show mic metering when not recording</source>
         <translation>Mostrar medidor de micrófono cuando no se graba</translation>
     </message>
@@ -21797,97 +21792,97 @@ Please connect an input device and rescan.</source>
         <translation>Por favor selecciona una pista para la grabación del margen previo.</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/SoundActivationLevelControl.qml" line="70"/>
+        <location filename="../../src/record/qml/Mixo/Record/SoundActivationLevelControl.qml" line="70"/>
         <source>Activation level</source>
         <translation>Nivel de activación</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/SoundActivationLevelDialog.qml" line="15"/>
+        <location filename="../../src/record/qml/Mixo/Record/SoundActivationLevelDialog.qml" line="15"/>
         <source>Set sound activation level</source>
         <translation>Establecer nivel de activación por sonido</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="16"/>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingProgressDialog.qml" line="15"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingDialog.qml" line="16"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingProgressDialog.qml" line="15"/>
         <source>Timed recording</source>
         <translation>Grabación programada</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="33"/>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="417"/>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="430"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingDialog.qml" line="33"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingDialog.qml" line="417"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingDialog.qml" line="430"/>
         <source>Duration</source>
         <translation>Duración</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="170"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingDialog.qml" line="170"/>
         <source>Date</source>
         <translation>Fecha</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="187"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingDialog.qml" line="187"/>
         <source>Time</source>
         <translation>Hora</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="318"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingDialog.qml" line="318"/>
         <source>Start recording</source>
         <translation>Iniciar grabación</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="325"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingDialog.qml" line="325"/>
         <source>Now</source>
         <translation>Ahora</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="337"/>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="396"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingDialog.qml" line="337"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingDialog.qml" line="396"/>
         <source>At a time</source>
         <translation>A una hora determinada</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="377"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingDialog.qml" line="377"/>
         <source>End recording</source>
         <translation>Finalizar grabación</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="384"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingDialog.qml" line="384"/>
         <source>For a duration</source>
         <translation>Durante un tiempo determinado</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="474"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingDialog.qml" line="474"/>
         <source>When recording is done</source>
         <translation>Al terminar la grabación</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="480"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingDialog.qml" line="480"/>
         <source>Save project</source>
         <translation>Guardar proyecto</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="501"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingDialog.qml" line="501"/>
         <source>Export audio</source>
         <translation>Exportar audio</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="506"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingDialog.qml" line="506"/>
         <source>Settings</source>
         <extracomment>Button that opens the export settings: where the audio is exported to and in what format</extracomment>
         <translation>Configuración</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="524"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingDialog.qml" line="524"/>
         <source>Quit mixo</source>
         <translation>Salir de mixo</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="563"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingDialog.qml" line="563"/>
         <source>Start timed recording</source>
         <translation>Iniciar grabación programada</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingProgressDialog.qml" line="116"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingProgressDialog.qml" line="116"/>
         <source>Stop</source>
         <translation>Detener</translation>
     </message>
@@ -21987,43 +21982,43 @@ Please connect an input device and rescan.</source>
         <translation>Audio exportado</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/timedrecordingprogressmodel.cpp" line="95"/>
+        <location filename="../../src/record/qml/Mixo/Record/timedrecordingprogressmodel.cpp" line="95"/>
         <source>mixo will quit in %1</source>
-        <extracomment>%1 is the time left until Audacity quits, e.g. &quot;59s&quot;</extracomment>
+        <extracomment>%1 is the time left until mixo quits, e.g. &quot;59s&quot;</extracomment>
         <translation>mixo se cerrará dentro de %1</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/timedrecordingprogressmodel.cpp" line="99"/>
+        <location filename="../../src/record/qml/Mixo/Record/timedrecordingprogressmodel.cpp" line="99"/>
         <source>Recording ends in %1</source>
         <extracomment>%1 is the time left until the timed recording ends, e.g. &quot;59m 50s&quot;</extracomment>
         <translation>La grabación terminará dentro de %1</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/timedrecordingprogressmodel.cpp" line="102"/>
+        <location filename="../../src/record/qml/Mixo/Record/timedrecordingprogressmodel.cpp" line="102"/>
         <source>Started: %1</source>
         <extracomment>%1 is a date and a time, e.g. &quot;Sat 24 Oct 2026 at 12:23:30&quot;</extracomment>
         <translation>Iniciada: %1</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/timedrecordingprogressmodel.cpp" line="106"/>
+        <location filename="../../src/record/qml/Mixo/Record/timedrecordingprogressmodel.cpp" line="106"/>
         <source>Recording starts in %1</source>
         <extracomment>%1 is the time left until the timed recording starts, e.g. &quot;5m&quot;</extracomment>
         <translation>La grabación comenzará dentro de %1</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/timedrecordingprogressmodel.cpp" line="109"/>
+        <location filename="../../src/record/qml/Mixo/Record/timedrecordingprogressmodel.cpp" line="109"/>
         <source>Starts: %1</source>
         <extracomment>%1 is a date and a time, e.g. &quot;Sat 24 Oct 2026 at 12:23:30&quot;</extracomment>
         <translation>Inicio: %1</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/timedrecordingprogressmodel.cpp" line="112"/>
+        <location filename="../../src/record/qml/Mixo/Record/timedrecordingprogressmodel.cpp" line="112"/>
         <source>Ends: %1</source>
         <extracomment>%1 is a date and a time, e.g. &quot;Sat 24 Oct 2026 at 13:23:30&quot;</extracomment>
         <translation>Fin: %1</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/timedrecordingsetupmodel.cpp" line="159"/>
+        <location filename="../../src/record/qml/Mixo/Record/timedrecordingsetupmodel.cpp" line="159"/>
         <source>This file already exists:
 %1
 
@@ -22034,7 +22029,7 @@ Do you want to overwrite it?</source>
 ¿Quiere sobrescribirlo?</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/timedrecordingsetupmodel.cpp" line="161"/>
+        <location filename="../../src/record/qml/Mixo/Record/timedrecordingsetupmodel.cpp" line="161"/>
         <source>These files already exist:
 %1
 
@@ -22045,76 +22040,76 @@ Do you want to overwrite them?</source>
 ¿Quiere sobrescribirlos?</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/timedrecordingsetupmodel.cpp" line="166"/>
+        <location filename="../../src/record/qml/Mixo/Record/timedrecordingsetupmodel.cpp" line="166"/>
         <source>Overwrite</source>
         <translation>Sobrescribir</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/timedrecordingsetupmodel.cpp" line="182"/>
+        <location filename="../../src/record/qml/Mixo/Record/timedrecordingsetupmodel.cpp" line="182"/>
         <source>Save project as</source>
         <translation>Guardar proyecto como</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="46"/>
+        <location filename="../../src/record/qml/Mixo/Record/timedrecordingviewformatter.cpp" line="46"/>
         <source>%1 at %2</source>
         <extracomment>A date and a time, e.g. &quot;Sat 24 Oct 2026 at 12:23:30&quot;</extracomment>
         <translation>%1 a las %2</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="58"/>
+        <location filename="../../src/record/qml/Mixo/Record/timedrecordingviewformatter.cpp" line="58"/>
         <source>Starts when you press Start timed recording and ends %1 (%2).</source>
         <extracomment>%1 is when the recording ends, e.g. &quot;today at 16:28:20&quot;, and %2 its duration, e.g. &quot;1h&quot;</extracomment>
         <translation>Comienza al pulsar Iniciar grabación programada y termina %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="63"/>
+        <location filename="../../src/record/qml/Mixo/Record/timedrecordingviewformatter.cpp" line="63"/>
         <source>Starts when you press Start timed recording and records for %1.</source>
         <extracomment>%1 is the duration of the recording, e.g. &quot;1h 30m&quot;</extracomment>
         <translation>Comienza al pulsar Iniciar grabación programada y graba durante %1.</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="67"/>
+        <location filename="../../src/record/qml/Mixo/Record/timedrecordingviewformatter.cpp" line="67"/>
         <source>Starts %1 and records for %2.</source>
         <extracomment>%1 is when the recording starts, e.g. &quot;today at 12:23:30&quot; or &quot;in 43m 30s&quot;, and %2 its duration, e.g. &quot;1h 30m&quot;</extracomment>
         <translation>Comienza %1 y graba durante %2.</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="73"/>
+        <location filename="../../src/record/qml/Mixo/Record/timedrecordingviewformatter.cpp" line="73"/>
         <source>Start time has passed. Choose a time after %1.</source>
         <extracomment>%1 is the current time of day, e.g. &quot;12:25:14&quot;</extracomment>
         <translation>La hora de inicio ya ha pasado. Elija una hora posterior a %1.</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="79"/>
+        <location filename="../../src/record/qml/Mixo/Record/timedrecordingviewformatter.cpp" line="79"/>
         <source>End time has passed. Choose a time after %1.</source>
         <extracomment>%1 is the current time of day, e.g. &quot;12:25:14&quot;</extracomment>
         <translation>La hora de finalización ya ha pasado. Elija una hora posterior a %1.</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="84"/>
+        <location filename="../../src/record/qml/Mixo/Record/timedrecordingviewformatter.cpp" line="84"/>
         <source>End time must be after the start time.</source>
         <translation>La hora de finalización debe ser posterior a la de inicio.</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="102"/>
+        <location filename="../../src/record/qml/Mixo/Record/timedrecordingviewformatter.cpp" line="102"/>
         <source>in %1</source>
         <extracomment>%1 is how long until the recording starts, e.g. &quot;43m 30s&quot;</extracomment>
         <translation>dentro de %1</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="113"/>
+        <location filename="../../src/record/qml/Mixo/Record/timedrecordingviewformatter.cpp" line="113"/>
         <source>today at %1</source>
         <extracomment>%1 is a time of day, e.g. &quot;16:28:20&quot;</extracomment>
         <translation>hoy a las %1</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="118"/>
+        <location filename="../../src/record/qml/Mixo/Record/timedrecordingviewformatter.cpp" line="118"/>
         <source>tomorrow at %1</source>
         <extracomment>%1 is a time of day, e.g. &quot;16:28:20&quot;</extracomment>
         <translation>mañana a las %1</translation>
     </message>
     <message>
-        <location filename="../../src/record/qml/Audacity/Record/timedrecordingviewformatter.cpp" line="122"/>
+        <location filename="../../src/record/qml/Mixo/Record/timedrecordingviewformatter.cpp" line="122"/>
         <source>on %1</source>
         <extracomment>%1 is a date and a time, e.g. &quot;Sun 25 Oct 2026 at 16:28:20&quot;</extracomment>
         <translation>el %1</translation>
@@ -22550,17 +22545,17 @@ Do you want to overwrite them?</source>
 <context>
     <name>spectrogram</name>
     <message>
-        <location filename="../../src/spectrogram/qml/Audacity/Spectrogram/SpectrogramRulerCustomizePopup.qml" line="108"/>
+        <location filename="../../src/spectrogram/qml/Mixo/Spectrogram/SpectrogramRulerCustomizePopup.qml" line="108"/>
         <source>Reset</source>
         <translation>Restablecer</translation>
     </message>
     <message>
-        <location filename="../../src/spectrogram/qml/Audacity/Spectrogram/SpectrogramRulerCustomizePopup.qml" line="124"/>
+        <location filename="../../src/spectrogram/qml/Mixo/Spectrogram/SpectrogramRulerCustomizePopup.qml" line="124"/>
         <source>Scale</source>
         <translation>Escala</translation>
     </message>
     <message>
-        <location filename="../../src/spectrogram/qml/Audacity/Spectrogram/SpectrogramRulerCustomizePopup.qml" line="157"/>
+        <location filename="../../src/spectrogram/qml/Mixo/Spectrogram/SpectrogramRulerCustomizePopup.qml" line="157"/>
         <source>Frequency range</source>
         <translation>Rango de frecuencia</translation>
     </message>
@@ -22763,12 +22758,12 @@ Do you want to overwrite them?</source>
 <context>
     <name>spectrogram/prefs</name>
     <message>
-        <location filename="../../src/spectrogram/qml/Audacity/Spectrogram/TrackSpectrogramSettingsDialog.qml" line="113"/>
+        <location filename="../../src/spectrogram/qml/Mixo/Spectrogram/TrackSpectrogramSettingsDialog.qml" line="113"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../../src/spectrogram/qml/Audacity/Spectrogram/TrackSpectrogramSettingsDialog.qml" line="132"/>
+        <location filename="../../src/spectrogram/qml/Mixo/Spectrogram/TrackSpectrogramSettingsDialog.qml" line="132"/>
         <source>OK</source>
         <translation>Aceptar</translation>
     </message>
@@ -22776,13 +22771,13 @@ Do you want to overwrite them?</source>
 <context>
     <name>spectrogram/settings</name>
     <message>
-        <location filename="../../src/preferences/qml/Audacity/Preferences/internal/SpectrogramColorsSection.qml" line="62"/>
-        <location filename="../../src/spectrogram/qml/Audacity/Spectrogram/TrackSpectrogramColorsSection.qml" line="72"/>
+        <location filename="../../src/preferences/qml/Mixo/Preferences/internal/SpectrogramColorsSection.qml" line="62"/>
+        <location filename="../../src/spectrogram/qml/Mixo/Spectrogram/TrackSpectrogramColorsSection.qml" line="72"/>
         <source>Scheme</source>
         <translation>Esquema</translation>
     </message>
     <message>
-        <location filename="../../src/spectrogram/qml/Audacity/Spectrogram/TrackSpectrogramScaleSection.qml" line="25"/>
+        <location filename="../../src/spectrogram/qml/Mixo/Spectrogram/TrackSpectrogramScaleSection.qml" line="25"/>
         <source>Scale</source>
         <translation>Escala</translation>
     </message>
@@ -23065,7 +23060,7 @@ Do you want to overwrite them?</source>
 <context>
     <name>test</name>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/tests/commandparamsmodel_tests.cpp" line="159"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/tests/commandparamsmodel_tests.cpp" line="159"/>
         <source>Start (seconds)</source>
         <translation>Inicio (segundos)</translation>
     </message>
@@ -24035,53 +24030,53 @@ Esto hace que se apliquen los efectos a la forma de onda y que se eliminen los d
         <translation>Remuestreando...</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="162"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/SelectStepDialog.qml" line="162"/>
         <source>offset</source>
         <translation>desplazamiento</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="216"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/SelectStepDialog.qml" line="216"/>
         <source>Time</source>
         <translation>Hora</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="225"/>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="287"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/SelectStepDialog.qml" line="225"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/SelectStepDialog.qml" line="287"/>
         <source>Select</source>
         <translation>Seleccionar</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="239"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/SelectStepDialog.qml" line="239"/>
         <source>From</source>
         <translation>Desde</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="257"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/SelectStepDialog.qml" line="257"/>
         <source>To</source>
         <translation>Hasta</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="280"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/SelectStepDialog.qml" line="280"/>
         <source>Tracks</source>
         <translation>Pistas</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="301"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/SelectStepDialog.qml" line="301"/>
         <source>First track</source>
         <translation>Primera pista</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="314"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/SelectStepDialog.qml" line="314"/>
         <source>Track count</source>
         <translation>Número de pistas</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="327"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/SelectStepDialog.qml" line="327"/>
         <source>Mode</source>
         <translation>Modo</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/SelectStepDialog.qml" line="346"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/SelectStepDialog.qml" line="346"/>
         <source>Result</source>
         <translation>Resultado</translation>
     </message>
@@ -24192,62 +24187,62 @@ Esto hace que se apliquen los efectos a la forma de onda y que se eliminen los d
 <context>
     <name>trackedit/preferences</name>
     <message>
-        <location filename="../../src/spectrogram/qml/Audacity/Spectrogram/TrackSpectrogramSettingsDialog.qml" line="19"/>
+        <location filename="../../src/spectrogram/qml/Mixo/Spectrogram/TrackSpectrogramSettingsDialog.qml" line="19"/>
         <source>Spectrogram settings</source>
         <translation>Configuración de espectrograma</translation>
     </message>
     <message>
-        <location filename="../../src/spectrogram/qml/Audacity/Spectrogram/TrackSpectrogramSettingsDialog.qml" line="21"/>
+        <location filename="../../src/spectrogram/qml/Mixo/Spectrogram/TrackSpectrogramSettingsDialog.qml" line="21"/>
         <source>Spectrogram settings - %1</source>
         <translation>Configuración de espectrograma - %1</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml" line="23"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml" line="23"/>
         <source>Delete preference</source>
         <translation>Eliminar preferencia</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml" line="45"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml" line="45"/>
         <source>Your delete behavior has been set</source>
         <translation>Se ha establecido el comportamiento de eliminación</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml" line="57"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml" line="57"/>
         <source>Preferences</source>
         <translation>Preferencias</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml" line="58"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml" line="58"/>
         <source>You can change this at any time in %1.</source>
         <translation>Se puede cambiar en cualquier momento en %1.</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml" line="60"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml" line="60"/>
         <source>Shortcuts</source>
         <translation>Atajos de teclado</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml" line="61"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/DeleteBehaviorOnboardingFollowupDialog.qml" line="61"/>
         <source>There are also a variety of new shortcuts that let you quickly access different delete behaviors. Go to %2 to learn more.</source>
         <translation>Hay una serie de atajos de teclado nuevos que permiten acceder rápidamente a diferentes opciones de eliminación. Más información en %2.</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/DeleteBehaviorPanel.qml" line="15"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/DeleteBehaviorPanel.qml" line="15"/>
         <source>Choose behavior when deleting a portion of a clip</source>
         <translation>Elegir el comportamiento al eliminar una parte de un clip</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/DeleteBehaviorPanel.qml" line="82"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/DeleteBehaviorPanel.qml" line="82"/>
         <source>When closing the gap, do the following</source>
         <translation>Al cerrar un espacio vacío, hacer lo siguiente</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/PasteBehaviorPanel.qml" line="15"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/PasteBehaviorPanel.qml" line="15"/>
         <source>Choose behavior when pasting audio</source>
         <translation>Elija el comportamiento al pegar audio</translation>
     </message>
     <message>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/PasteBehaviorPanel.qml" line="82"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/PasteBehaviorPanel.qml" line="82"/>
         <source>When making room for pasted audio, do the following</source>
         <translation>Al hacer espacio para el audio pegado, hacer lo siguiente</translation>
     </message>
@@ -24300,7 +24295,7 @@ Esto hace que se apliquen los efectos a la forma de onda y que se eliminen los d
 <context>
     <name>trackedit/rate</name>
     <message>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/CustomRateDialog.qml" line="54"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/CustomRateDialog.qml" line="54"/>
         <source>New sample rate (Hz):</source>
         <translation>Nueva frecuencia de muestreo (Hz):</translation>
     </message>
@@ -24308,7 +24303,7 @@ Esto hace que se apliquen los efectos a la forma de onda y que se eliminen los d
 <context>
     <name>trackedit/time</name>
     <message>
-        <location filename="../../src/trackedit/qml/Audacity/TrackEdit/CustomTimeDialog.qml" line="49"/>
+        <location filename="../../src/trackedit/qml/Mixo/TrackEdit/CustomTimeDialog.qml" line="49"/>
         <source>Position:</source>
         <translation>Posición:</translation>
     </message>
@@ -24316,32 +24311,32 @@ Esto hace que se apliquen los efectos a la forma de onda y que se eliminen los d
 <context>
     <name>trackruler</name>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackruler/TrackRulerCustomizePopup.qml" line="70"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackruler/TrackRulerCustomizePopup.qml" line="70"/>
         <source>Zoom</source>
         <translation>Ampliar</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackruler/TrackRulerCustomizePopup.qml" line="88"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackruler/TrackRulerCustomizePopup.qml" line="88"/>
         <source>Zoom in</source>
         <translation>Acercar</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackruler/TrackRulerCustomizePopup.qml" line="110"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackruler/TrackRulerCustomizePopup.qml" line="110"/>
         <source>Zoom out</source>
         <translation>Alejar</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackruler/TrackRulerCustomizePopup.qml" line="129"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackruler/TrackRulerCustomizePopup.qml" line="129"/>
         <source>Reset</source>
         <translation>Restablecer</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackruler/TrackRulerCustomizePopup.qml" line="147"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackruler/TrackRulerCustomizePopup.qml" line="147"/>
         <source>Ruler format</source>
         <translation>Formato de regla</translation>
     </message>
     <message>
-        <location filename="../../src/projectscene/qml/Audacity/ProjectScene/trackruler/TrackRulerCustomizePopup.qml" line="180"/>
+        <location filename="../../src/projectscene/qml/Mixo/ProjectScene/trackruler/TrackRulerCustomizePopup.qml" line="180"/>
         <source>Half wave</source>
         <translation>Semionda</translation>
     </message>
@@ -24392,7 +24387,7 @@ Esto hace que se apliquen los efectos a la forma de onda y que se eliminen los d
     <message>
         <location filename="../../src/importexport/export/qml/Export/ExportDialog.qml" line="294"/>
         <location filename="../../src/importexport/export/qml/Export/internal/ExportStepFileSection.qml" line="112"/>
-        <location filename="../../src/record/qml/Audacity/Record/TimedRecordingDialog.qml" line="208"/>
+        <location filename="../../src/record/qml/Mixo/Record/TimedRecordingDialog.qml" line="208"/>
         <location filename="../../muse/framework/uicomponents/qml/Muse/UiComponents/FilePicker.qml" line="46"/>
         <source>Browse</source>
         <translation>Explorar</translation>
@@ -24605,118 +24600,118 @@ Esto hace que se apliquen los efectos a la forma de onda y que se eliminen los d
 <context>
     <name>uicomponents</name>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/frequencymodel.cpp" line="17"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/frequencymodel.cpp" line="17"/>
         <source>Hz</source>
         <translation>Hz</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/frequencymodel.cpp" line="19"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/frequencymodel.cpp" line="19"/>
         <source>kHz</source>
         <translation>kHz</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/beatsformatter.cpp" line="44"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/beatsformatter.cpp" line="44"/>
         <source>bar</source>
         <translation>compás</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/beatsformatter.cpp" line="49"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/beatsformatter.cpp" line="49"/>
         <source>beat</source>
         <translation>compás</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="18"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/timecodemodel.cpp" line="18"/>
         <source>seconds</source>
         <translation>segundos</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="20"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/timecodemodel.cpp" line="20"/>
         <source>seconds + milliseconds</source>
         <translation>segundos + milisegundos</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="23"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/timecodemodel.cpp" line="23"/>
         <source>hh:mm:ss</source>
         <translation>hh:mm:ss</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="25"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/timecodemodel.cpp" line="25"/>
         <source>dd:hh:mm:ss</source>
         <translation>dd:hh:mm:ss</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="28"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/timecodemodel.cpp" line="28"/>
         <source>hh:mm:ss + hundredths</source>
         <translation>hh:mm:ss + centésimas</translation>
     </message>
     <message>
-        <location filename="../../src/macromanager/qml/Audacity/MacroManager/internal/CommandParamControl.qml" line="159"/>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="31"/>
+        <location filename="../../src/macromanager/qml/Mixo/MacroManager/internal/CommandParamControl.qml" line="159"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/timecodemodel.cpp" line="31"/>
         <source>hh:mm:ss + milliseconds</source>
         <translation>hh:mm:ss + milisegundos</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="35"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/timecodemodel.cpp" line="35"/>
         <source>hh:mm:ss + samples</source>
         <translation>hh:mm:ss + muestras</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="38"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/timecodemodel.cpp" line="38"/>
         <source>samples</source>
         <translation>muestras</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="41"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/timecodemodel.cpp" line="41"/>
         <source>hh:mm:ss + film frames (24 fps)</source>
         <translation>hh:mm:ss + fotogramas de película (24 fps)</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="44"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/timecodemodel.cpp" line="44"/>
         <source>Film frames (24 fps)</source>
         <translation>Fotogramas de película (24 fps)</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="48"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/timecodemodel.cpp" line="48"/>
         <source>hh:mm:ss + NTSC drop frames</source>
         <translation>hh:mm:ss + fotogramas NTSC con pérdida</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="51"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/timecodemodel.cpp" line="51"/>
         <source>hh:mm:ss + NTSC non-drop frames</source>
         <translation>hh:mm:ss + fotogramas NTSC sin pérdida</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="54"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/timecodemodel.cpp" line="54"/>
         <source>NTSC frames</source>
         <translation>Fotogramas NTSC</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="57"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/timecodemodel.cpp" line="57"/>
         <source>hh:mm:ss + PAL frames (25 fps)</source>
         <translation>hh:mm:ss + fotogramas PAL (25 fps)</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="60"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/timecodemodel.cpp" line="60"/>
         <source>PAL frames (25 fps)</source>
         <translation>Fotogramas PAL (25 fps)</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="64"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/timecodemodel.cpp" line="64"/>
         <source>hh:mm:ss + CDDA frames (25 fps)</source>
         <translation>hh:mm:ss + fotogramas CDDA (25 fps)</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="67"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/timecodemodel.cpp" line="67"/>
         <source>CDDA frames (75 fps)</source>
         <translation>Fotogramas CDDA (75 fps)</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="71"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/timecodemodel.cpp" line="71"/>
         <source>bar:beat</source>
         <translation>compás:tiempo</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/timecodemodel.cpp" line="74"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/timecodemodel.cpp" line="74"/>
         <source>bar:beat:tick</source>
         <translation>compás:tiempo:semicorchea</translation>
     </message>
@@ -24851,7 +24846,7 @@ Esto hace que se apliquen los efectos a la forma de onda y que se eliminen los d
         <translation>Hecho</translation>
     </message>
     <message>
-        <location filename="../../src/uicomponents/qml/Audacity/UiComponents/components/StepIndicator.qml" line="18"/>
+        <location filename="../../src/uicomponents/qml/Mixo/UiComponents/components/StepIndicator.qml" line="18"/>
         <source>Step %1 of %2</source>
         <translation>Paso %1 de %2</translation>
     </message>

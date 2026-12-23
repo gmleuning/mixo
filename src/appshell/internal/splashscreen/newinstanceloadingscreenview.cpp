@@ -47,7 +47,7 @@ NewInstanceLoadingScreenView::NewInstanceLoadingScreenView(bool forNewProject, c
     } else {
         // When a new instance is being opened because a project has to be opened, of which the name is not known
         // This is the case when opening a project from the file manager on non-macOS systems,
-        // because then a new instance is launched by the OS, which doesn't tell Audacity about the name of the project.
+        // because then a new instance is launched by the OS, which doesn't tell mixo about the name of the project.
         m_message = qtrc("appshell", "Loading project…\u200e");
         m_dialogSize = QSize(288, 80);
     }

@@ -28,14 +28,14 @@ void RegisterId()
 {
     FFmpegAPIResolver::Get().AddAVCodecIDResolver(62, {
             &GetAVCodeID,
-            &GetAudacityCodecID
+            &GetMixoCodecID
         });
 }
 
 const bool registered = ([]() {
     FFmpegAPIResolver::Get().AddAVCodecIDResolver(62, {
             &GetAVCodeID,
-            &GetAudacityCodecID
+            &GetMixoCodecID
         });
 
     return true;

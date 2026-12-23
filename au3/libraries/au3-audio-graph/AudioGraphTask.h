@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file AudioGraphTask.h
 
@@ -11,8 +11,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_AUDIO_GRAPH_TASK__
-#define __AUDACITY_AUDIO_GRAPH_TASK__
+#ifndef __MIXO_AUDIO_GRAPH_TASK__
+#define __MIXO_AUDIO_GRAPH_TASK__
 
 namespace AudioGraph {
 class Buffers;

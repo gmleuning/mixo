@@ -1,10 +1,10 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 ProjectFileIO.cpp
 
-Paul Licameli split from AudacityProject.cpp
+Paul Licameli split from MixoProject.cpp
 
 **********************************************************************/
 
@@ -68,7 +68,7 @@ Paul Licameli split from AudacityProject.cpp
 // Identifies the XML format version embedded in the project blob.
 // Update this only when making irrevocable changes to the XML schema.
 // For db schema changes, bump PRAGMA user_version / ProjectSchemaVersion instead.
-#define AUDACITY_FILE_FORMAT_VERSION "2.0.0"
+#define MIXO_FILE_FORMAT_VERSION "2.0.0"
 
 #undef NO_SHM
 #if !defined(__WXMSW__)
@@ -83,19 +83,19 @@ Paul Licameli split from AudacityProject.cpp
 #define PACK(b1, b2, b3, b4) ((b1 << 24) | (b2 << 16) | (b3 << 8) | b4)
 
 // The ProjectFileID is stored in the SQLite database header to identify the file
-// as an Audacity project file. It can be used by applications that identify file
+// as an mixo project file. It can be used by applications that identify file
 // types, such as the Linux "file" command.
 static const int ProjectFileID = PACK('A', 'U', 'D', 'Y');
 
-// The "ProjectFileVersion" represents the version of Audacity at which a specific
+// The "ProjectFileVersion" represents the version of mixo at which a specific
 // database schema was used. It is assumed that any changes to the database schema
-// will require a new Audacity version so if schema changes are required set this
+// will require a new mixo version so if schema changes are required set this
 // to the new release being produced.
 //
 // This version is checked before accessing any tables in the database since there's
 // no guarantee what tables exist. If it's found that the database is newer than the
-// currently running Audacity, an error dialog will be displayed informing the user
-// that they need a newer version of Audacity.
+// currently running mixo, an error dialog will be displayed informing the user
+// that they need a newer version of mixo.
 //
 // Note that this is NOT the "schema_version" that SQLite maintains. The value
 // specified here is stored in the "user_version" field of the SQLite database
@@ -409,11 +409,11 @@ constexpr std::array<const char*, 2> BufferedProjectBlobStream::Columns;
 
 bool ProjectFileIO::InitializeSQL()
 {
-    if (audacity::sqlite::Initialize().IsError()) {
+    if (mixo::sqlite::Initialize().IsError()) {
         return false;
     }
 
-    audacity::sqlite::SetLogCallback(
+    mixo::sqlite::SetLogCallback(
         [](int code, std::string_view message) {
         // message is forwarded from SQLite, so it is null-terminated
         wxLogMessage("SQLite error (%d): %s", code, message.data());
@@ -422,25 +422,25 @@ bool ProjectFileIO::InitializeSQL()
     return true;
 }
 
-static const AudacityProject::AttachedObjects::RegisteredFactory sFileIOKey{
-    []( AudacityProject& parent ){
+static const MixoProject::AttachedObjects::RegisteredFactory sFileIOKey{
+    []( MixoProject& parent ){
         auto result = std::make_shared< ProjectFileIO >(parent);
         return result;
     }
 };
 
-ProjectFileIO& ProjectFileIO::Get(AudacityProject& project)
+ProjectFileIO& ProjectFileIO::Get(MixoProject& project)
 {
     auto& result = project.AttachedObjects::Get< ProjectFileIO >(sFileIOKey);
     return result;
 }
 
-const ProjectFileIO& ProjectFileIO::Get(const AudacityProject& project)
+const ProjectFileIO& ProjectFileIO::Get(const MixoProject& project)
 {
-    return Get(const_cast< AudacityProject& >(project));
+    return Get(const_cast< MixoProject& >(project));
 }
 
-ProjectFileIO::ProjectFileIO(AudacityProject& project)
+ProjectFileIO::ProjectFileIO(MixoProject& project)
     : mProject{project}
     , mpErrors{std::make_shared<DBConnectionErrors>()}
 {
@@ -984,7 +984,7 @@ bool ProjectFileIO::CopyTo(const FilePath& destpath,
 
             // And detach the outbound DB in case (if it's attached). Don't check for
             // errors since it may not be attached. But, if it is and the DETACH fails,
-            // subsequent CopyTo() actions will fail until Audacity is relaunched.
+            // subsequent CopyTo() actions will fail until mixo is relaunched.
             sqlite3_exec(db, "DETACH DATABASE outbound;", nullptr, nullptr, nullptr);
 
             // RemoveProject not necessary to clean up attached database
@@ -1631,7 +1631,7 @@ void ProjectFileIO::SetProjectTitle(int number)
                                                         "<untitled>") : TranslatableString::untranslatable((const char*)name))
               .Translation();
     }
-    // If we are not showing numbers, then <untitled> shows as 'Audacity'.
+    // If we are not showing numbers, then <untitled> shows as 'mixo'.
     else if (name.empty()) {
         name = _TS("mixo");
     }
@@ -1695,7 +1695,7 @@ bool ProjectFileIO::HandleXMLTag(const std::string_view& tag, const AttributesLi
     auto& project = mProject;
 
     wxString fileVersion;
-    wxString audacityVersion;
+    wxString mixoVersion;
     int requiredTags = 0;
 
     // loop through attrs, which is a null-terminated list of
@@ -1711,7 +1711,7 @@ bool ProjectFileIO::HandleXMLTag(const std::string_view& tag, const AttributesLi
             fileVersion = value.ToWString();
             requiredTags++;
         } else if (attr == "audacityversion") {
-            audacityVersion = value.ToWString();
+            mixoVersion = value.ToWString();
             requiredTags++;
         }
     } // while
@@ -1728,20 +1728,20 @@ bool ProjectFileIO::HandleXMLTag(const std::string_view& tag, const AttributesLi
         return false;
     }
 
-    // Parse the file version Audacity was build with
+    // Parse the file version mixo was build with
     int cver;
     int crel;
     int crev;
-    wxSscanf(wxT(AUDACITY_FILE_FORMAT_VERSION), wxT("%i.%i.%i"), &cver, &crel, &crev);
+    wxSscanf(wxT(MIXO_FILE_FORMAT_VERSION), wxT("%i.%i.%i"), &cver, &crel, &crev);
 
     int fileVer = ((fver * 100) + frel) * 100 + frev;
     int codeVer = ((cver * 100) + crel) * 100 + crev;
 
     if (codeVer < fileVer) {
-        /*: %1 is the Audacity version that saved the file, %2 is the running version.*/
+        /*: %1 is the mixo version that saved the file, %2 is the running version.*/
         auto msg = TranslatableString("project-file-io",
                                       "This file was saved using mixo %1.\nYou are using mixo %2. You may need to upgrade to a newer version to open this file.")
-                   .Format(audacityVersion, AUDACITY_VERSION_STRING);
+                   .Format(mixoVersion, MIXO_VERSION_STRING);
 
         ShowError(*ProjectFramePlacement(&project),
                   TranslatableString("project-file-io", "Can’t open project file"),
@@ -1798,13 +1798,13 @@ void ProjectFileIO::WriteXML(XMLWriter& xmlFile,
     auto& proj = mProject;
     auto& tracklist = tracks ? *tracks : TrackList::Get(proj);
 
-    //TIMER_START( "AudacityProject::WriteXML", xml_writer_timer );
+    //TIMER_START( "MixoProject::WriteXML", xml_writer_timer );
 
     xmlFile.StartTag(wxT("project"));
     xmlFile.WriteAttr(wxT("xmlns"), wxT("http://audacity.sourceforge.net/xml/"));
 
-    xmlFile.WriteAttr(wxT("version"), wxT(AUDACITY_FILE_FORMAT_VERSION));
-    xmlFile.WriteAttr(wxT("audacityversion"), AUDACITY_VERSION_STRING);
+    xmlFile.WriteAttr(wxT("version"), wxT(MIXO_FILE_FORMAT_VERSION));
+    xmlFile.WriteAttr(wxT("audacityversion"), MIXO_VERSION_STRING);
 
     ProjectFileIORegistry::Get().CallWriters(proj, xmlFile);
 
@@ -2534,7 +2534,7 @@ void ProjectFileIO::ShowError(const BasicUI::WindowPlacement& placement,
                               const TranslatableString& message,
                               const wxString& helpPage)
 {
-    using namespace audacity;
+    using namespace mixo;
     using namespace BasicUI;
     ShowErrorDialog(placement, dlogTitle, message, helpPage,
                     ErrorDialogOptions { ErrorDialogType::ModalErrorReport }
@@ -2693,7 +2693,7 @@ FROM sampleblocks WHERE blockid = ?1;)";
 }
 
 InvisibleTemporaryProject::InvisibleTemporaryProject()
-    : mpProject{AudacityProject::Create()}
+    : mpProject{MixoProject::Create()}
 {
 }
 
@@ -2719,13 +2719,13 @@ InvisibleTemporaryProject::~InvisibleTemporaryProject()
 }
 
 static UndoManager::StateHash::Scope stateHashScope {
-    [](AudacityProject& project) -> std::optional<uint64_t> {
+    [](MixoProject& project) -> std::optional<uint64_t> {
         return ProjectFileIO::Get(project).HistoryStateHash();
     } };
 
 //! Install the callback from undo manager
 static ProjectHistory::AutoSave::Scope scope {
-    [](AudacityProject& project) {
+    [](MixoProject& project) {
         auto& projectFileIO = ProjectFileIO::Get(project);
         if (!projectFileIO.AutoSave()) {
             throw SimpleMessageBoxException{

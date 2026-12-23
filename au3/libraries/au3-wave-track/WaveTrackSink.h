@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file WaveTrackSink.h
   @brief Adapter of WaveTrack to the interface AudioGraph::Sink
@@ -12,8 +12,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_WAVE_TRACK_SINK__
-#define __AUDACITY_WAVE_TRACK_SINK__
+#ifndef __MIXO_WAVE_TRACK_SINK__
+#define __MIXO_WAVE_TRACK_SINK__
 
 #include "au3-audio-graph/AudioGraphSink.h" // to inherit
 #include "au3-math/SampleCount.h"

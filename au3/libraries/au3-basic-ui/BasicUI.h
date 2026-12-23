@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 @file BasicUI.h
 @brief Toolkit-neutral facade for basic user interface services
@@ -8,8 +8,8 @@ Audacity: A Digital Audio Editor
 Paul Licameli
 
 **********************************************************************/
-#ifndef __AUDACITY_BASIC_UI__
-#define __AUDACITY_BASIC_UI__
+#ifndef __MIXO_BASIC_UI__
+#define __MIXO_BASIC_UI__
 
 #include <functional>
 #include <memory>

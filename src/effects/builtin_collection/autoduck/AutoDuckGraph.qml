@@ -1,7 +1,7 @@
 import QtQuick
 import Muse.Ui
 import Muse.UiComponents
-import Audacity.UiComponents
+import Mixo.UiComponents
 
 GridPlot {
     id: root

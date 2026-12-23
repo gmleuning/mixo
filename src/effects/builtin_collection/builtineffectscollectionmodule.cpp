@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "builtineffectscollectionmodule.h"
 
@@ -40,7 +40,7 @@ void BuiltinEffectsCollectionModule::registerResources()
 
 void BuiltinEffectsCollectionModule::registerUiTypes()
 {
-    qmlRegisterType<ValueWarper>("Audacity.BuiltinEffects", 1, 0, "ValueWarper");
+    qmlRegisterType<ValueWarper>("Mixo.BuiltinEffects", 1, 0, "ValueWarper");
 }
 
 void BuiltinEffectsCollectionModule::onPreInit(const muse::IApplication::RunMode&)

@@ -1,0 +1,98 @@
+/*
+* mixo: A Digital Audio Editor
+*/
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import QtQuick.Layouts
+
+import Muse.Ui
+import Muse.UiComponents
+
+Rectangle {
+    id: root
+
+    property NavigationPanel navigationPanel: null
+    property int navigationOrderStart: 0
+
+    signal newMacroRequested
+    signal importMacroRequested
+
+    implicitHeight: prv.height
+
+    color: ui.theme.backgroundPrimaryColor
+
+    QtObject {
+        id: prv
+
+        readonly property int height: 44
+        readonly property int sideMargin: 8
+        readonly property int buttonsSpacing: 4
+        readonly property int buttonVerticalMargin: 8
+        readonly property int newMacroButtonMargins: 8
+    }
+
+    RowLayout {
+        anchors.fill: parent
+        anchors.leftMargin: prv.sideMargin
+        anchors.rightMargin: prv.sideMargin
+
+        spacing: 0
+
+        StyledTextLabel {
+            Layout.fillWidth: true
+
+            text: qsTrc("macromanager", "Macros")
+            font: ui.theme.bodyBoldFont
+            horizontalAlignment: Qt.AlignLeft
+        }
+
+        RowLayout {
+            Layout.fillHeight: true
+            Layout.topMargin: prv.buttonVerticalMargin
+            Layout.bottomMargin: prv.buttonVerticalMargin
+
+            spacing: prv.buttonsSpacing
+
+            FlatButton {
+                id: newMacroButton
+
+                Layout.fillHeight: true
+
+                icon: IconCode.PLUS
+                text: qsTrc("macromanager", "New macro")
+                orientation: Qt.Horizontal
+
+                buttonType: FlatButton.Horizontal
+                margins: prv.newMacroButtonMargins
+
+                navigation.panel: root.navigationPanel
+                navigation.order: root.navigationOrderStart
+                navigation.name: "NewMacro"
+
+                onClicked: {
+                    root.newMacroRequested()
+                }
+            }
+
+            FlatButton {
+                id: importMacroButton
+
+                Layout.preferredWidth: newMacroButton.height
+                Layout.preferredHeight: newMacroButton.height
+
+                icon: IconCode.IMPORT
+                toolTipTitle: qsTrc("macromanager", "Import macro")
+
+                navigation.panel: root.navigationPanel
+                navigation.order: root.navigationOrderStart + 1
+                navigation.name: "ImportMacro"
+                navigation.accessible.name: qsTrc("macromanager", "Import macro")
+
+                onClicked: {
+                    root.importMacroRequested()
+                }
+            }
+        }
+    }
+}

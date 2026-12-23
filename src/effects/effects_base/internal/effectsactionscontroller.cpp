@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "effectsactionscontroller.h"
 
@@ -17,7 +17,7 @@ using namespace muse;
 using namespace muse::rcommand;
 using namespace au::effects;
 
-static const muse::Uri PLUGIN_MANAGER_URI("audacity://effects/plugin_manager");
+static const muse::Uri PLUGIN_MANAGER_URI("mixo://effects/plugin_manager");
 
 void EffectsActionsController::init()
 {

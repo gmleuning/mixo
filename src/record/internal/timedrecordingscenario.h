@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -16,7 +16,7 @@
 #include "context/iglobalcontext.h"
 #include "importexport/export/iexportconfiguration.h"
 #include "importexport/export/iexporter.h"
-#include "project/iaudacityproject.h"
+#include "project/imixoproject.h"
 #include "project/iprojectfilescontroller.h"
 #include "record/irecord.h"
 #include "record/irecordconfiguration.h"
@@ -61,7 +61,7 @@ private:
         muse::io::path_t saveProjectPath;
         muse::io::path_t exportAudioPath;
         std::string exportFormat;
-        bool quitAudacity = false;
+        bool quitMixo = false;
     };
 
     enum class Outcome {
@@ -80,10 +80,10 @@ private:
     void confirmStop();
     void finish(Outcome outcome);
     void scheduleCompletionActions();
-    void runCompletionActions(const project::IAudacityProjectPtr& project, const CompletionActions& actions);
-    bool exportAudio(const project::IAudacityProjectPtr& project, const muse::io::path_t& path, const std::string& format);
+    void runCompletionActions(const project::IMixoProjectPtr& project, const CompletionActions& actions);
+    bool exportAudio(const project::IMixoProjectPtr& project, const muse::io::path_t& path, const std::string& format);
     void beginQuitCountdown();
-    void quitAudacity();
+    void quitMixo();
     void cancelQuit();
     void setState(State state);
 
@@ -92,7 +92,7 @@ private:
 
     TimedRecordingSchedule m_schedule;
     CompletionActions m_completionActions;
-    std::weak_ptr<project::IAudacityProject> m_project;
+    std::weak_ptr<project::IMixoProject> m_project;
     bool m_completionActionsPending = false;
     TimedRecordingSchedule::TimePoint m_startTime;
     TimedRecordingSchedule::TimePoint m_endTime;

@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  *
  * TC3.1 step 8: with every project discarded, startup offers no recovery.
  *

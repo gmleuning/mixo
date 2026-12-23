@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "playbackcontroller.h"
 
@@ -224,7 +224,7 @@ bool PlaybackController::isStopped() const
 
 bool PlaybackController::isLoopRegionActive() const
 {
-    au::project::IAudacityProjectPtr prj = globalContext()->currentProject();
+    au::project::IMixoProjectPtr prj = globalContext()->currentProject();
 
     return prj ? player()->isLoopRegionActive() : false;
 }
@@ -301,7 +301,7 @@ muse::async::Channel<au::playback::TrackId> PlaybackController::trackRemoved() c
 
 void PlaybackController::onProjectChanged()
 {
-    au::project::IAudacityProjectPtr prj = globalContext()->currentProject();
+    au::project::IMixoProjectPtr prj = globalContext()->currentProject();
     if (prj) {
         prj->aboutCloseBegin().onNotify(this, [this]() {
             stopAndSeekToLastSeekTime();
@@ -560,7 +560,7 @@ muse::Ret PlaybackController::playTracksAction(const Params&)
 
 muse::Ret PlaybackController::rewindToStartAction()
 {
-    //! NOTE: In Audacity 3 we can't rewind while playing
+    //! NOTE: In version 3 we can't rewind while playing
     stopAndSeekToLastSeekTime();
 
     doSeek(0.0, false);
@@ -571,7 +571,7 @@ muse::Ret PlaybackController::rewindToStartAction()
 
 muse::Ret PlaybackController::rewindToEndAction()
 {
-    //! NOTE: In Audacity 3 we can't rewind while playing
+    //! NOTE: In version 3 we can't rewind while playing
     setLastPlaybackSeekTime(totalPlayTime());
     stopAndSeekToLastSeekTime();
 
@@ -784,7 +784,7 @@ AudioStreamRestorer PlaybackController::suspendForAudioConfiguration(AudioStream
         if (!project) {
             return {};
         }
-        auto au3Project = reinterpret_cast<AudacityProject*>(project->au3ProjectPtr());
+        auto au3Project = reinterpret_cast<MixoProject*>(project->au3ProjectPtr());
         audioEngine()->stopMonitoring();
         if (!ensurePhysicalStreamStopped()) {
             return {};
@@ -1095,7 +1095,7 @@ muse::Ret PlaybackController::setLoopRegionInOut()
 {
     PlaybackRegion region = player()->loopRegion();
 
-    muse::UriQuery loopRegionInOutUri("audacity://playback/loop_region_in_out");
+    muse::UriQuery loopRegionInOutUri("mixo://playback/loop_region_in_out");
     loopRegionInOutUri.addParam("title", muse::Val(muse::trc("trackedit", "Set looping region in/out")));
     loopRegionInOutUri.addParam("start", muse::Val(static_cast<double>(region.start)));
     loopRegionInOutUri.addParam("end", muse::Val(static_cast<double>(region.end)));
@@ -1350,7 +1350,7 @@ muse::secs_t PlaybackController::playbackPosition() const
 
 muse::secs_t PlaybackController::totalPlayTime() const
 {
-    project::IAudacityProjectPtr project = globalContext()->currentProject();
+    project::IMixoProjectPtr project = globalContext()->currentProject();
     if (!project) {
         return 0;
     }

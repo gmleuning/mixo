@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -8,14 +8,14 @@
 
 #include "framework/global/async/notification.h"
 
-class AudacityProject;
+class MixoProject;
 
 namespace au::au3 {
 class ViewInfo : public ClientData::Base
 {
 public:
-    static ViewInfo& Get(AudacityProject& project);
-    static const ViewInfo& Get(const AudacityProject& project);
+    static ViewInfo& Get(MixoProject& project);
+    static const ViewInfo& Get(const MixoProject& project);
 
     ViewInfo();
     ~ViewInfo();
@@ -42,5 +42,5 @@ private:
     double m_hpos{ 0.0 };
 };
 
-void setViewStateRestorerNotification(AudacityProject&, muse::async::Notification);
+void setViewStateRestorerNotification(MixoProject&, muse::async::Notification);
 }

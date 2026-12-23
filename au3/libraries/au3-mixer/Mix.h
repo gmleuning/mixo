@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   Mix.h
 
@@ -9,8 +9,8 @@
 
 ***********************************************************************/
 
-#ifndef __AUDACITY_MIX__
-#define __AUDACITY_MIX__
+#ifndef __MIXO_MIX__
+#define __MIXO_MIX__
 
 #include "au3-audio-graph/AudioGraphBuffers.h"
 #include "au3-audio-graph/AudioGraphSource.h"

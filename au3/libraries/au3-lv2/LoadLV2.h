@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file LoadLV2.h
   @brief Defines the module to handle the LV2 effect protocol

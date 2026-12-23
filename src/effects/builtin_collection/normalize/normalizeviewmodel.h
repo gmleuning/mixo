@@ -1,9 +1,9 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
-#include "effects/builtin/qml/Audacity/BuiltinEffects/builtineffectmodel.h"
+#include "effects/builtin/qml/Mixo/BuiltinEffects/builtineffectmodel.h"
 #include "../common/params.h"
 
 namespace au::effects {

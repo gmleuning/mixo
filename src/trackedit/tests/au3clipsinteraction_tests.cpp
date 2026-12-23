@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include <gtest/gtest.h>
 #include "global/defer.h"
@@ -65,7 +65,7 @@ public:
         ON_CALL(*m_globalContext, currentTrackeditProject())
         .WillByDefault(Return(m_trackEditProject));
 
-        m_currentProject = std::make_shared<NiceMock<project::AudacityProjectMock> >();
+        m_currentProject = std::make_shared<NiceMock<project::MixoProjectMock> >();
         ON_CALL(*m_globalContext, currentProject())
         .WillByDefault(Return(m_currentProject));
         ON_CALL(*m_globalContext, playbackState())
@@ -1641,7 +1641,7 @@ TEST_F(Au3ClipsInteractionTests, ClipLandingWithinAFadeInLeavesNoFadeInAfterIt)
     const TrackId trackId = factory.addTrackToProject(track);
     const ClipKey shortClipKey { trackId, track->GetClip(1)->GetId() };
 
-    //! [WHEN] The short clip is moved within the fade-in, as when recording there (https://github.com/audacity/audacity/issues/12783)
+    //! [WHEN] The short clip is moved within the fade-in, as when recording there (upstream issue 12783)
     constexpr double landingStart = fadeIn / 2;
     static_assert(landingStart + shortClipDuration < fadeIn);
     ASSERT_TRUE(m_clipsInteraction->changeClipStartTime(shortClipKey, landingStart, true));

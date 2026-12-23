@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 #include "labelsmodule.h"
@@ -46,14 +46,14 @@ void LabelsModule::registerResources()
 
 void LabelsModule::registerUiTypes()
 {
-    qmlRegisterType<ExportLabelsModel>("Audacity.Export", 1, 0, "ExportLabelsModel");
+    qmlRegisterType<ExportLabelsModel>("Mixo.Export", 1, 0, "ExportLabelsModel");
 }
 
 void LabelsModule::resolveImports()
 {
     auto ir = globalIoc()->resolve<muse::interactive::IInteractiveUriRegister>(mname);
     if (ir) {
-        ir->registerQmlUri(muse::Uri("audacity://project/export/labels"), "Export/ExportLabelsDialog.qml");
+        ir->registerQmlUri(muse::Uri("mixo://project/export/labels"), "Export/ExportLabelsDialog.qml");
     }
 }
 

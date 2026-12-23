@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   TestWaveTrackMaker.cpp
 
@@ -15,7 +15,7 @@
 
 MockedPrefs prefs;
 MockedAudio audio;
-const auto project = AudacityProject::Create();
+const auto project = MixoProject::Create();
 const auto tracks = TrackList::Create(project.get());
 
 TestWaveTrackMaker::TestWaveTrackMaker(

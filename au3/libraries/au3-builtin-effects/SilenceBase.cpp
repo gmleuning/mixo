@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   SilenceBase.cpp
 
@@ -20,7 +20,7 @@ const ComponentInterfaceSymbol SilenceBase::Symbol
 { TranslatableString("builtin-effects", "Silence", "generator") };
 
 namespace {
-// According to https://manual.audacityteam.org/man/silence.html,
+// According to the manual,
 // generating silence with an audio selection should behave like
 // the "Silence Audio" command, which doesn't affect track clip
 // boundaries.

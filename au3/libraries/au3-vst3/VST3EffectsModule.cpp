@@ -1,12 +1,12 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file VST3EffectsModule.cpp
 
   @author Vitaly Sverchinsky
 
-  @brief Part of Audacity VST3 module
+  @brief Part of mixo VST3 module
 
 **********************************************************************/
 
@@ -22,7 +22,7 @@
 
 #include "au3-basic-ui/BasicUI.h"
 
-#include "AudacityVst3HostApplication.h"
+#include "MixoVst3HostApplication.h"
 #include "au3-module-manager/ModuleManager.h"
 
 #include "au3-strings/wxArrayStringEx.h"
@@ -34,7 +34,7 @@
 #include "VST3Utils.h"
 #include "VST3Wrapper.h"
 
-DECLARE_PROVIDER_ENTRY(AudacityModule)
+DECLARE_PROVIDER_ENTRY(MixoModule)
 {
     // Create our effects module and register
     // Trust the module manager not to leak this
@@ -146,7 +146,7 @@ std::shared_ptr<VST3::Hosting::Module> VST3EffectsModule::GetModule(const wxStri
         throw std::runtime_error(moduleCreateError.c_str());
     }
 
-    module->getFactory().setHostContext(&AudacityVst3HostApplication::Get());
+    module->getFactory().setHostContext(&MixoVst3HostApplication::Get());
 
     mModules[path] = module;
     return module;
@@ -169,7 +169,7 @@ VendorSymbol VST3EffectsModule::GetVendor() const
 
 wxString VST3EffectsModule::GetVersion() const
 {
-    return AUDACITY_VERSION_STRING;
+    return MIXO_VERSION_STRING;
 }
 
 TranslatableString VST3EffectsModule::GetDescription() const

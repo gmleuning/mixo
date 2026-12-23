@@ -1,14 +1,14 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   EffectOutputTracks.h
 
   Paul Licameli split from EffectBase.h
 
 **********************************************************************/
-#ifndef __AUDACITY_EFFECT_OUTPUT_TRACKS__
-#define __AUDACITY_EFFECT_OUTPUT_TRACKS__
+#ifndef __MIXO_EFFECT_OUTPUT_TRACKS__
+#define __MIXO_EFFECT_OUTPUT_TRACKS__
 
 class Track;
 class TrackList;

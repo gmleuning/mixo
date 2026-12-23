@@ -37,7 +37,7 @@ public:
     muse::io::path_t lastSavedProjectsPath() const override;
     void setLastSavedProjectsPath(const muse::io::path_t& path) override;
 
-    muse::io::path_t defaultSavingFilePath(IAudacityProjectPtr project, const std::string& filenameAddition = "",
+    muse::io::path_t defaultSavingFilePath(IMixoProjectPtr project, const std::string& filenameAddition = "",
                                            const std::string& suffix = "") const override;
 
     SaveLocationType lastUsedSaveLocationType() const override;

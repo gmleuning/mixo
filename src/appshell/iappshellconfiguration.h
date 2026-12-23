@@ -52,7 +52,7 @@ public:
     virtual std::string forumUrl() const = 0;
     virtual std::string contributionUrl() const = 0;
 
-    virtual std::string audacityVersion() const = 0;
+    virtual std::string mixoVersion() const = 0;
     virtual std::string appRevision() const = 0;
 
     virtual bool needShowSplashScreen() const = 0;

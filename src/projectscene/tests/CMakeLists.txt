@@ -1,5 +1,5 @@
 #
-# Audacity: A Digital Audio Editor
+# mixo: A Digital Audio Editor
 #
 
 set(MODULE_TEST projectscene_tests)
@@ -29,7 +29,7 @@ set(MODULE_TEST_SRC
 
     ${CMAKE_CURRENT_LIST_DIR}/snaptestaccess.h
     ${CMAKE_CURRENT_LIST_DIR}/mocks/globalcontextmock.h
-    ${CMAKE_CURRENT_LIST_DIR}/mocks/audacity4projectmock.h
+    ${CMAKE_CURRENT_LIST_DIR}/mocks/mixo4projectmock.h
     ${CMAKE_CURRENT_LIST_DIR}/mocks/projectsceneconfigurationmock.h
     ${CMAKE_CURRENT_LIST_DIR}/mocks/audiooutputmock.h
     ${CMAKE_CURRENT_LIST_DIR}/mocks/projectviewstatemock.h

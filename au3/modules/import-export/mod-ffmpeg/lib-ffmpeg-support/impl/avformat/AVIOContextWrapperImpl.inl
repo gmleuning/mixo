@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   AVIOContextWrapperImpl.inl
 
@@ -142,13 +142,13 @@ public:
    int Read(uint8_t* buf, int size) override
    {
       if (mpFile == nullptr)
-         return AUDACITY_AVERROR(EINVAL);
+         return MIXO_AVERROR(EINVAL);
 
 #if LIBAVFORMAT_VERSION_MAJOR >= 58
       // At least starting from avformat 58 FFmpeg expects EOF to be returned here
       // instead of 0. This is critical for some codecs
       if (mpFile->Eof())
-         return AUDACITY_AVERROR_EOF;
+         return MIXO_AVERROR_EOF;
 #endif
       return static_cast<int>(mpFile->Read(buf, size));
    }

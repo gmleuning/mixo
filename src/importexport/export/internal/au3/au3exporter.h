@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -34,7 +34,7 @@ public:
 
     void init() override;
     muse::Ret exportData(const muse::io::path_t& path, const Options& options = {}, muse::ProgressPtr progress = nullptr,
-                         au::project::IAudacityProjectPtr project = nullptr) override;
+                         au::project::IMixoProjectPtr project = nullptr) override;
 
     muse::Ret prepareSeparateFiles(const Options& options = {}) override;
     std::vector<std::string> separateFileNames() const override;

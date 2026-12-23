@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 #pragma once
@@ -29,7 +29,7 @@ public:
     MOCK_METHOD(muse::io::path_t, lastSavedProjectsPath, (), (const, override));
     MOCK_METHOD(void, setLastSavedProjectsPath, (const muse::io::path_t& path), (override));
 
-    MOCK_METHOD(muse::io::path_t, defaultSavingFilePath, (IAudacityProjectPtr project, const std::string& filenameAddition,
+    MOCK_METHOD(muse::io::path_t, defaultSavingFilePath, (IMixoProjectPtr project, const std::string& filenameAddition,
                                                           const std::string& suffix), (const, override));
     MOCK_METHOD(SaveLocationType, lastUsedSaveLocationType, (), (const, override));
     MOCK_METHOD(void, setLastUsedSaveLocationType, (SaveLocationType type), (override));

@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ImportMP3_MPG123.cpp
 
@@ -87,7 +87,7 @@ namespace {
 // "(" followed by a number from the genres list (appendix A) and ended
 // with a ")" character. This is optionally followed by a refinement,
 // e.g. "(21)" or "(4)Eurodisco". Several references can be made in the
-// same frame, e.g. "(51)(39)". However, Audacity only supports one
+// same frame, e.g. "(51)(39)". However, mixo only supports one
 // genre, so we just skip ( a parse the number afterwards.
 wxString GetId3v2Genre(Tags& tags, const char* genre)
 {
@@ -98,7 +98,7 @@ wxString GetId3v2Genre(Tags& tags, const char* genre)
     // It was observed, however, that Genre can use a different format
     if (genre[0] != '(') {
         // We consider the string to be a genre name
-        return audacity::ToWXString(genre);
+        return mixo::ToWXString(genre);
     }
 
     auto it = genre;
@@ -136,10 +136,10 @@ wxString GetId3v2Genre(Tags& tags, const char* genre)
     }
 
     if (it != end) {
-        return audacity::ToWXString(it);
+        return mixo::ToWXString(it);
     }
 
-    return audacity::ToWXString(genre);
+    return mixo::ToWXString(genre);
 }
 }
 
@@ -165,7 +165,7 @@ TranslatableString MP3ImportPlugin::GetPluginFormatDescription()
 }
 
 std::unique_ptr<ImportFileHandle> MP3ImportPlugin::Open(
-    const FilePath& Filename, AudacityProject*)
+    const FilePath& Filename, MixoProject*)
 {
     auto handle = std::make_unique<MP3ImportFileHandle>(Filename);
 
@@ -402,27 +402,27 @@ void MP3ImportFileHandle::ReadTags(Tags* tags)
 
     if (meta & MPG123_ID3 && mpg123_id3(mHandle, &v1, &v2) == MPG123_OK) {
         if (v2 != nullptr && v2->title != nullptr && v2->title->fill > 0) {
-            tags->SetTag(TAG_TITLE, audacity::ToWXString(v2->title->p));
+            tags->SetTag(TAG_TITLE, mixo::ToWXString(v2->title->p));
         } else if (v1 != nullptr && v1->title[0] != '\0') {
-            tags->SetTag(TAG_TITLE, audacity::ToWXString(v1->title));
+            tags->SetTag(TAG_TITLE, mixo::ToWXString(v1->title));
         }
 
         if (v2 != nullptr && v2->artist != nullptr && v2->artist->fill > 0) {
-            tags->SetTag(TAG_ARTIST, audacity::ToWXString(v2->artist->p));
+            tags->SetTag(TAG_ARTIST, mixo::ToWXString(v2->artist->p));
         } else if (v1 != nullptr && v1->artist[0] != '\0') {
-            tags->SetTag(TAG_ARTIST, audacity::ToWXString(v1->artist));
+            tags->SetTag(TAG_ARTIST, mixo::ToWXString(v1->artist));
         }
 
         if (v2 != nullptr && v2->album != nullptr && v2->album->fill > 0) {
-            tags->SetTag(TAG_ALBUM, audacity::ToWXString(v2->album->p));
+            tags->SetTag(TAG_ALBUM, mixo::ToWXString(v2->album->p));
         } else if (v1 != nullptr && v1->album[0] != '\0') {
-            tags->SetTag(TAG_ALBUM, audacity::ToWXString(v1->album));
+            tags->SetTag(TAG_ALBUM, mixo::ToWXString(v1->album));
         }
 
         if (v2 != nullptr && v2->year != nullptr && v2->year->fill > 0) {
-            tags->SetTag(TAG_YEAR, audacity::ToWXString(v2->year->p));
+            tags->SetTag(TAG_YEAR, mixo::ToWXString(v2->year->p));
         } else if (v1 != nullptr && v1->year[0] != '\0') {
-            tags->SetTag(TAG_YEAR, audacity::ToWXString(std::string(v1->year, 4)));
+            tags->SetTag(TAG_YEAR, mixo::ToWXString(std::string(v1->year, 4)));
         }
 
         if (v2 != nullptr && v2->genre != nullptr && v2->genre->fill > 0) {
@@ -432,9 +432,9 @@ void MP3ImportFileHandle::ReadTags(Tags* tags)
         }
 
         if (v2 != nullptr && v2->comment != nullptr && v2->comment->fill > 0) {
-            tags->SetTag(TAG_COMMENTS, audacity::ToWXString(v2->comment->p));
+            tags->SetTag(TAG_COMMENTS, mixo::ToWXString(v2->comment->p));
         } else if (v1 != nullptr && v1->comment[0] != '\0') {
-            tags->SetTag(TAG_COMMENTS, audacity::ToWXString(v1->comment));
+            tags->SetTag(TAG_COMMENTS, mixo::ToWXString(v1->comment));
         }
 
         if (v2 != nullptr) {
@@ -444,8 +444,8 @@ void MP3ImportFileHandle::ReadTags(Tags* tags)
                 }
 
                 tags->SetTag(
-                    audacity::ToWXString(std::string(v2->comment_list[i].id, 4)),
-                    audacity::ToWXString(v2->comment_list[i].text.p));
+                    mixo::ToWXString(std::string(v2->comment_list[i].id, 4)),
+                    mixo::ToWXString(v2->comment_list[i].text.p));
             }
 
             for (size_t i = 0; i < v2->extras; ++i) {
@@ -454,15 +454,15 @@ void MP3ImportFileHandle::ReadTags(Tags* tags)
                 }
 
                 tags->SetTag(
-                    audacity::ToWXString(std::string(v2->extra[i].id, 4)),
-                    audacity::ToWXString(v2->extra[i].text.p));
+                    mixo::ToWXString(std::string(v2->extra[i].id, 4)),
+                    mixo::ToWXString(v2->extra[i].text.p));
             }
 
             // libmpg123 does not parse TRCK tag, we have to do it ourselves
             for (size_t i = 0; i < v2->texts; ++i) {
                 if (memcmp(v2->text[i].id, "TRCK", 4) == 0) {
                     tags->SetTag(
-                        TAG_TRACK, audacity::ToWXString(v2->text[i].text.p));
+                        TAG_TRACK, mixo::ToWXString(v2->text[i].text.p));
                 }
             }
         }

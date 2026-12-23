@@ -1,10 +1,10 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include <gtest/gtest.h>
 
 #include "context/tests/mocks/globalcontextmock.h"
-#include "project/tests/mocks/audacityprojectmock.h"
+#include "project/tests/mocks/mixoprojectmock.h"
 #include "mocks/trackeditprojectmock.h"
 
 #include "au3wrap/internal/au3project.h"
@@ -42,7 +42,7 @@ public:
         ON_CALL(*m_globalContext, currentTrackeditProject())
         .WillByDefault(Return(m_trackEditProject));
 
-        m_currentProject = std::make_shared<project::AudacityProjectMock>();
+        m_currentProject = std::make_shared<project::MixoProjectMock>();
         ON_CALL(*m_globalContext, currentProject())
         .WillByDefault(Return(m_currentProject));
 
@@ -127,7 +127,7 @@ public:
     std::shared_ptr<ClipboardData> m_clipboardData;
 
     std::shared_ptr<au::context::GlobalContextMock> m_globalContext;
-    std::shared_ptr<project::AudacityProjectMock> m_currentProject;
+    std::shared_ptr<project::MixoProjectMock> m_currentProject;
     std::shared_ptr<TrackeditProjectMock> m_trackEditProject;
 
     std::shared_ptr<au3::Au3ProjectAccessor> m_au3ProjectAccessor;

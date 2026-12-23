@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  *
  * TC3.2 step 3: a project whose files no longer exist is not offered.
  *

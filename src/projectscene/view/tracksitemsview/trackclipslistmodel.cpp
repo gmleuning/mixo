@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "trackclipslistmodel.h"
 
@@ -21,8 +21,8 @@ using namespace au::trackedit;
 
 constexpr double MIN_CLIP_WIDTH = 3.0;
 
-static const muse::Uri EDIT_PITCH_AND_SPEED_URI("audacity://projectscene/editpitchandspeed");
-static const muse::Uri EDIT_CLIP_FADES_URI("audacity://projectscene/editclipfades");
+static const muse::Uri EDIT_PITCH_AND_SPEED_URI("mixo://projectscene/editpitchandspeed");
+static const muse::Uri EDIT_CLIP_FADES_URI("mixo://projectscene/editclipfades");
 
 TrackClipsListModel::TrackClipsListModel(QObject* parent)
     : TrackItemsListModel(parent)
@@ -758,7 +758,7 @@ void TrackClipsListModel::openClipFadesEdit(const ClipKey& key, ClipSides::Side 
 
 bool TrackClipsListModel::isKeyboardTriggered() const
 {
-    project::IAudacityProjectPtr prj = globalContext()->currentProject();
+    project::IMixoProjectPtr prj = globalContext()->currentProject();
     if (!prj) {
         return 0;
     }

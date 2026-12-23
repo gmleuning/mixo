@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   StatefulEffectBase.h
 
@@ -11,8 +11,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_STATEFUL_EFFECT_BASE__
-#define __AUDACITY_STATEFUL_EFFECT_BASE__
+#ifndef __MIXO_STATEFUL_EFFECT_BASE__
+#define __MIXO_STATEFUL_EFFECT_BASE__
 
 #include "EffectPlugin.h"
 

@@ -37,7 +37,7 @@ class ImportProgress final : public ImportProgressListener
 {
 public:
 
-    ImportProgress(AudacityProject& project)
+    ImportProgress(MixoProject& project)
     {
         //! TODO: AU4
         UNUSED(project);

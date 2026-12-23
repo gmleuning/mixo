@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "pluginregistrationapp.h"
 
@@ -15,7 +15,7 @@
 using namespace muse;
 using namespace au::app;
 
-PluginRegistrationApp::PluginRegistrationApp(const std::shared_ptr<AudacityCmdOptions>& options)
+PluginRegistrationApp::PluginRegistrationApp(const std::shared_ptr<MixoCmdOptions>& options)
     : muse::BaseApplication(options)
 {
     makeProcessBackground();
@@ -27,18 +27,18 @@ void PluginRegistrationApp::applyCommandLineOptions(const std::shared_ptr<muse::
 
     diagnosticsConfiguration()->setSystemCrashReporterForwardingEnabled(false);
 
-    const auto audacityOptions = std::dynamic_pointer_cast<AudacityCmdOptions>(options);
-    IF_ASSERT_FAILED(audacityOptions) {
+    const auto mixoOptions = std::dynamic_pointer_cast<MixoCmdOptions>(options);
+    IF_ASSERT_FAILED(mixoOptions) {
         return;
     }
 
-    if (!audacityOptions->diagnostics.crashDumpConfig) {
+    if (!mixoOptions->diagnostics.crashDumpConfig) {
         return;
     }
 
-    diagnosticsConfiguration()->setCrashDumpConfig(*audacityOptions->diagnostics.crashDumpConfig);
+    diagnosticsConfiguration()->setCrashDumpConfig(*mixoOptions->diagnostics.crashDumpConfig);
 
-    const muse::io::path_t& pluginPath = audacityOptions->audioPluginRegistration.pluginPath;
+    const muse::io::path_t& pluginPath = mixoOptions->audioPluginRegistration.pluginPath;
     if (!pluginPath.empty()) {
         diagnosticsConfiguration()->setCrashReportTags({ { muse::String { "plugin-validation" },
                                                            io::filename(pluginPath).toString() } });
@@ -47,7 +47,7 @@ void PluginRegistrationApp::applyCommandLineOptions(const std::shared_ptr<muse::
 
 void PluginRegistrationApp::startupScenario(const muse::modularity::ContextPtr& ctxId)
 {
-    std::shared_ptr<AudacityCmdOptions> options = std::dynamic_pointer_cast<AudacityCmdOptions>(m_appOptions);
+    std::shared_ptr<MixoCmdOptions> options = std::dynamic_pointer_cast<MixoCmdOptions>(m_appOptions);
     IF_ASSERT_FAILED(options) {
         qApp->exit(1);
         return;
@@ -80,7 +80,7 @@ int PluginRegistrationApp::runSelfTest(const muse::modularity::ContextPtr& ctxId
 
 int PluginRegistrationApp::processAudioPluginRegistration(const muse::modularity::ContextPtr& ctxId)
 {
-    std::shared_ptr<AudacityCmdOptions> options = std::dynamic_pointer_cast<AudacityCmdOptions>(m_appOptions);
+    std::shared_ptr<MixoCmdOptions> options = std::dynamic_pointer_cast<MixoCmdOptions>(m_appOptions);
     IF_ASSERT_FAILED(options) {
         return 1;
     }

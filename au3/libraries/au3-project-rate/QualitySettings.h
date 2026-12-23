@@ -1,6 +1,6 @@
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  QualitySettings.h
 
@@ -8,8 +8,8 @@
 
  **********************************************************************/
 
-#ifndef __AUDACITY_QUALITY_SETTINGS__
-#define __AUDACITY_QUALITY_SETTINGS__
+#ifndef __MIXO_QUALITY_SETTINGS__
+#define __MIXO_QUALITY_SETTINGS__
 
 #include "au3-preferences/Prefs.h" // for EnumSetting
 #include "au3-math/SampleFormat.h"

@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file LV2InstanceFeaturesList.h
 
@@ -11,8 +11,8 @@
 
 *********************************************************************/
 
-#ifndef __AUDACITY_LV2_INSTANCE_FEATURES_LIST__
-#define __AUDACITY_LV2_INSTANCE_FEATURES_LIST__
+#ifndef __MIXO_LV2_INSTANCE_FEATURES_LIST__
+#define __MIXO_LV2_INSTANCE_FEATURES_LIST__
 
 #include "LV2FeaturesList.h"
 #include "au3-utility/Callable.h"

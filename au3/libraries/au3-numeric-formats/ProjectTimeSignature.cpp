@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file ProjectTimeSignature.cpp
 
@@ -17,19 +17,19 @@
 
 static const AttachedProjectObjects::RegisteredFactory key
 {
-    [](AudacityProject& project)
+    [](MixoProject& project)
     { return std::make_shared<ProjectTimeSignature>(); }
 };
 
-ProjectTimeSignature& ProjectTimeSignature::Get(AudacityProject& project)
+ProjectTimeSignature& ProjectTimeSignature::Get(MixoProject& project)
 {
     return project.AttachedObjects::Get<ProjectTimeSignature&>(key);
 }
 
 const ProjectTimeSignature&
-ProjectTimeSignature::Get(const AudacityProject& project)
+ProjectTimeSignature::Get(const MixoProject& project)
 {
-    return Get(const_cast<AudacityProject&>(project));
+    return Get(const_cast<MixoProject&>(project));
 }
 
 ProjectTimeSignature::ProjectTimeSignature()
@@ -113,7 +113,7 @@ void ProjectTimeSignature::PublishSignatureChange()
 }
 
 static ProjectFileIORegistry::AttributeWriterEntry entry {
-    [](const AudacityProject& project, XMLWriter& xmlFile){
+    [](const MixoProject& project, XMLWriter& xmlFile){
         auto& formats = ProjectTimeSignature::Get(project);
         xmlFile.WriteAttr(wxT("time_signature_tempo"), formats.GetTempo());
         xmlFile.WriteAttr(wxT("time_signature_upper"), formats.GetUpperTimeSignature());
@@ -123,7 +123,7 @@ static ProjectFileIORegistry::AttributeWriterEntry entry {
 
 static ProjectFileIORegistry::AttributeReaderEntries entries {
     // Just a pointer to function, but needing overload resolution as non-const:
-    (ProjectTimeSignature & (*)(AudacityProject&)) & ProjectTimeSignature::Get,
+    (ProjectTimeSignature & (*)(MixoProject&)) & ProjectTimeSignature::Get,
     {
         { "time_signature_tempo", [](auto& signature, auto value)
             { signature.SetTempo(value.Get(BeatsPerMinute.Read())); } },

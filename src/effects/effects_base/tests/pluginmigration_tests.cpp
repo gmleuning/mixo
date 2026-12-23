@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
@@ -22,7 +22,7 @@ using namespace au::effects;
 using ::testing::NiceMock;
 using ::testing::Return;
 
-// Covers the Audacity v2 -> v3 migration installed by KnownAudioPluginsConfigurator:
+// Covers the mixo v2 -> v3 migration installed by KnownAudioPluginsConfigurator:
 // legacy "NativeEffect" entries are renamed to the current builtin type.
 class EffectsBase_PluginMigrationTests : public ::testing::Test
 {
@@ -62,7 +62,7 @@ protected:
         JsonObject meta;
         meta.set("id", id);
         meta.set("type", type);
-        meta.set("vendor", std::string("Audacity"));
+        meta.set("vendor", std::string("mixo"));
         meta.set("attributes", attrs);
 
         JsonObject obj;
@@ -86,7 +86,7 @@ TEST_F(EffectsBase_PluginMigrationTests, V2ToV3_RenamesLegacyNativeEffectToBuilt
 
     // [GIVEN] a cache holding a legacy "NativeEffect" builtin entry
     JsonArray plugins;
-    plugins << makeEntry("NativeEffect", "Effect_Audacity_Audacity_Amplify_Built-in Effect: Amplify",
+    plugins << makeEntry("NativeEffect", "Effect_mixo_mixo_Amplify_Built-in Effect: Amplify",
                          "Built-in Effect: Amplify");
 
     // [WHEN] migrating from v2 to v3
@@ -126,7 +126,7 @@ TEST_F(EffectsBase_PluginMigrationTests, V2ToV3_PreservesSurroundingFields)
     EXPECT_EQ(obj.value("path").toStdString(), "the-path");
     EXPECT_EQ(obj.value("state").toStdString(), "Validated");
     EXPECT_EQ(meta.value("id").toStdString(), "the-id");
-    EXPECT_EQ(meta.value("vendor").toStdString(), "Audacity");
+    EXPECT_EQ(meta.value("vendor").toStdString(), "mixo");
     EXPECT_EQ(meta.value("attributes").toObject().value("title").toStdString(), "Amplify");
 }
 
@@ -136,7 +136,7 @@ TEST_F(EffectsBase_PluginMigrationTests, FullChain_LegacyBareArrayCacheReachesV3
 
     // [GIVEN] a v0-shaped entry (carries "enabled" and the legacy "NativeEffect" type)
     JsonObject meta;
-    meta.set("id", std::string("Effect_Audacity_Audacity_Amplify_Built-in Effect: Amplify"));
+    meta.set("id", std::string("Effect_mixo_mixo_Amplify_Built-in Effect: Amplify"));
     meta.set("type", std::string("NativeEffect"));
 
     JsonObject obj;

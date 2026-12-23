@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "projectinspector.h"
 
@@ -60,7 +60,7 @@ std::vector<BlockReference> collectReferences(const ProjectDocument& project)
 bool hasVersions(const ProjectDocument& project)
 {
     int major = 0;
-    return !project.audacityVersion.empty() && std::sscanf(project.version.c_str(), "%i", &major) == 1;
+    return !project.mixoVersion.empty() && std::sscanf(project.version.c_str(), "%i", &major) == 1;
 }
 
 void readDocuments(Database& database, std::vector<StoredDocument>& documents)
@@ -78,7 +78,7 @@ void readDocuments(Database& database, std::vector<StoredDocument>& documents)
             = database.query(std::string("SELECT dict, doc FROM ") + table + " WHERE id = 1;", {}, [&](const DatabaseRow& row) {
             documents.push_back({ table, { row.blob(0), row.blob(1) }, std::nullopt, {} });
         });
-        // skip documents that could not loaded in Audacity
+        // skip documents that could not loaded in mixo
         if (!ret) {
             documents.push_back({ table, {}, std::nullopt, ret.text() });
         }
@@ -130,7 +130,7 @@ DocumentInfo summarize(StoredDocument& document, const std::set<int64_t>& blockI
         if (!document.project) {
             summary.error = "the document has no project element";
         } else if (!hasVersions(*document.project)) {
-            summary.error = "the project element has no version or audacityversion attribute that mixo reads";
+            summary.error = "the project element has no version or audacityversion attribute";
             document.project.reset();
         }
     } else {
@@ -142,7 +142,7 @@ DocumentInfo summarize(StoredDocument& document, const std::set<int64_t>& blockI
     }
 
     const ProjectDocument& project = *document.project;
-    summary.audacityVersion = project.audacityVersion;
+    summary.mixoVersion = project.mixoVersion;
     summary.rate = project.rate;
     summary.waveTracks = project.waveTracks.size();
     for (const WaveTrack& track : project.waveTracks) {
@@ -232,8 +232,8 @@ muse::RetVal<InspectedProject> ProjectInspector::inspectProject(const muse::io::
         *field = value.val;
     }
     // Refuse opening unknown project types or newer versions
-    if (info.applicationId != AUDACITY_APPLICATION_ID) {
-        inspection.problems.push_back(Problem::NotAudacityProject);
+    if (info.applicationId != MIXO_APPLICATION_ID) {
+        inspection.problems.push_back(Problem::NotMixoProject);
     }
     const ProjectFormatVersion fileVersion = ProjectFormatVersion::FromPacked(static_cast<uint32_t>(info.userVersion));
     if (ProjectSchemaVersion < fileVersion) {

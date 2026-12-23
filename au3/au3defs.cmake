@@ -1,6 +1,6 @@
 # **********************************************************************
 #
-#  Audacity: A Digital Audio Editor
+#  mixo: A Digital Audio Editor
 #
 #  au3defs.cmake
 #
@@ -54,23 +54,23 @@ function( apply_wxbase_restrictions target )
    target_compile_definitions( ${target} PRIVATE ${WXBASE_RESTRICTIONS} )
 endfunction()
 
-# Audacity version information
+# mixo version information
 # Shared by all AU3 libraries and au3wrap module to avoid duplication
 # Uses MUSE_APP_VERSION_* variables from version.cmake
-set( AUDACITY_VERSION_DEFS
-    -DAUDACITY_VERSION=${MUSE_APP_VERSION_MAJOR}
-    -DAUDACITY_RELEASE=${MUSE_APP_VERSION_MINOR}
-    -DAUDACITY_REVISION=${MUSE_APP_VERSION_PATCH}
-    -DAUDACITY_MODLEVEL=0
+set( MIXO_VERSION_DEFS
+    -DMIXO_VERSION=${MUSE_APP_VERSION_MAJOR}
+    -DMIXO_RELEASE=${MUSE_APP_VERSION_MINOR}
+    -DMIXO_REVISION=${MUSE_APP_VERSION_PATCH}
+    -DMIXO_MODLEVEL=0
 
     # Pre-release label from version.cmake; empty for dev and final releases
-    -DAUDACITY_VERSION_LABEL="${MUSE_APP_VERSION_LABEL}"
+    -DMIXO_VERSION_LABEL="${MUSE_APP_VERSION_LABEL}"
 
     # Version string for visual display
-    -DAUDACITY_VERSION_STRING=L"${MUSE_APP_VERSION_MAJOR}.${MUSE_APP_VERSION_MINOR}.${MUSE_APP_VERSION_PATCH}${AUDACITY_SUFFIX}"
+    -DMIXO_VERSION_STRING=L"${MUSE_APP_VERSION_MAJOR}.${MUSE_APP_VERSION_MINOR}.${MUSE_APP_VERSION_PATCH}${MIXO_SUFFIX}"
 
     # This value is used in the resource compiler for Windows
-    -DAUDACITY_FILE_VERSION=L"${MUSE_APP_VERSION_MAJOR},${MUSE_APP_VERSION_MINOR},${MUSE_APP_VERSION_PATCH},${AUDACITY_MODLEVEL}"
+    -DMIXO_FILE_VERSION=L"${MUSE_APP_VERSION_MAJOR},${MUSE_APP_VERSION_MINOR},${MUSE_APP_VERSION_PATCH},${MIXO_MODLEVEL}"
 )
 
 # Platform-specific wxWidgets definitions
@@ -95,8 +95,8 @@ function(import_export_symbol var module_name)
 endfunction()
 
 # Macro to define an AU3 library
-# Usage: audacity_library(NAME SOURCES IMPORT_TARGETS ADDITIONAL_DEFINES ADDITIONAL_LIBRARIES)
-# This matches the signature from AU3's AudacityFunctions.cmake
+# Usage: mixo_library(NAME SOURCES IMPORT_TARGETS ADDITIONAL_DEFINES ADDITIONAL_LIBRARIES)
+# This matches the signature of the engine's libraries
 #
 # Parameters:
 #   NAME - Name of the library target (e.g., "au3-math")
@@ -105,7 +105,7 @@ endfunction()
 #   ADDITIONAL_DEFINES - Additional compile definitions (usually empty)
 #   ADDITIONAL_LIBRARIES - Additional libraries to link (usually empty)
 #
-macro(audacity_library NAME SOURCES IMPORT_TARGETS ADDITIONAL_DEFINES ADDITIONAL_LIBRARIES)
+macro(mixo_library NAME SOURCES IMPORT_TARGETS ADDITIONAL_DEFINES ADDITIONAL_LIBRARIES)
     # Use the NAME directly as the target name (already in au3-* format)
     set(au3_target_name "${NAME}")
 
@@ -207,8 +207,8 @@ macro(audacity_library NAME SOURCES IMPORT_TARGETS ADDITIONAL_DEFINES ADDITIONAL
 
     set(_private_defs "")
 
-    # Audacity version information (shared variable defined at top of file)
-    list(APPEND _private_defs ${AUDACITY_VERSION_DEFS})
+    # mixo version information (shared variable defined at top of file)
+    list(APPEND _private_defs ${MIXO_VERSION_DEFS})
 
     # Plugin directory paths (needed by LV2 and other plugin loaders)
     # PKGLIBDIR and LIBDIR are defined at the top of this file
@@ -239,7 +239,7 @@ endmacro()
 
 # A special macro for header only libraries
 
-macro( audacity_header_only_library NAME SOURCES IMPORT_TARGETS
+macro( mixo_header_only_library NAME SOURCES IMPORT_TARGETS
         ADDITIONAL_DEFINES )
     # ditto comment in the previous macro
     add_library( ${NAME} INTERFACE )

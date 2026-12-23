@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   Import.cpp
 
@@ -482,13 +482,13 @@ std::unique_ptr<ExtImportItem> Importer::CreateDefaultImportItem()
 
 // returns number of tracks imported
 bool Importer::Import(
-    AudacityProject& project, const FilePath& fName,
+    MixoProject& project, const FilePath& fName,
     ImportProgressListener* importProgressListener,
     WaveTrackFactory* trackFactory, TrackHolders& tracks, Tags* tags,
     std::optional<LibFileFormats::AcidizerTags>& outAcidTags,
     TranslatableString& errorMessage)
 {
-    AudacityProject* pProj = &project;
+    MixoProject* pProj = &project;
     auto cleanup = valueRestorer(pProj->mbBusyImporting, true);
 
     const FileExtension extension{ fName.AfterLast(wxT('.')) };
@@ -677,7 +677,7 @@ bool Importer::Import(
     wxLogError(wxT("Importer::Import: Opening failed."));
 
     // None of our plugins can handle this file.  It might be that
-    // Audacity supports this format, but support was not compiled in.
+    // mixo supports this format, but support was not compiled in.
     // If so, notify the user of this fact
     for (const auto& unusableImportPlugin : sUnusableImportPluginList()) {
         if (unusableImportPlugin->SupportsExtension(extension)) {

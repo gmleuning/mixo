@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 #include <gtest/gtest.h>
@@ -8,7 +8,7 @@
 #include "../internal/au3/au3audioinput.h"
 
 #include "context/tests/mocks/globalcontextmock.h"
-#include "project/tests/mocks/audacityprojectmock.h"
+#include "project/tests/mocks/mixoprojectmock.h"
 #include "project/tests/testtools.h"
 #include "trackedit/tests/mocks/selectioncontrollermock.h"
 #include "trackedit/tests/mocks/trackeditprojectmock.h"
@@ -48,7 +48,7 @@ public:
         m_context = std::make_shared<muse::modularity::Context>(301);
 
         m_globalContext = std::make_shared<NiceMock<context::GlobalContextMock> >();
-        m_currentProject = std::make_shared<NiceMock<project::AudacityProjectMock> >();
+        m_currentProject = std::make_shared<NiceMock<project::MixoProjectMock> >();
         m_trackeditProject = std::make_shared<NiceMock<trackedit::TrackeditProjectMock> >();
         m_playbackController = std::make_shared<NiceMock<playback::PlaybackControllerMock> >();
         m_recordController = std::make_shared<NiceMock<RecordControllerMock> >();
@@ -164,7 +164,7 @@ public:
 
     muse::modularity::ContextPtr m_context;
     std::shared_ptr<context::GlobalContextMock> m_globalContext;
-    std::shared_ptr<project::AudacityProjectMock> m_currentProject;
+    std::shared_ptr<project::MixoProjectMock> m_currentProject;
     std::shared_ptr<trackedit::TrackeditProjectMock> m_trackeditProject;
     std::shared_ptr<playback::PlaybackControllerMock> m_playbackController;
     std::shared_ptr<RecordControllerMock> m_recordController;

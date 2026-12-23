@@ -1,12 +1,12 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
 #include "audio/tests/mocks/audiodrivercontrollermock.h"
 
-#include "../qml/Audacity/Preferences/commonaudioapiconfigurationmodel.h"
+#include "../qml/Mixo/Preferences/commonaudioapiconfigurationmodel.h"
 
 using ::testing::_;
 using ::testing::NiceMock;

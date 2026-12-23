@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   LoadNyquist.h
 
@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_LOAD_NYQUIST__
-#define __AUDACITY_LOAD_NYQUIST__
+#ifndef __MIXO_LOAD_NYQUIST__
+#define __MIXO_LOAD_NYQUIST__
 
 #include "au3-utility/Callable.h"
 #include "au3-utility/GlobalVariable.h"
@@ -64,4 +64,4 @@ public:
     LoadPlugin(const PluginPath& path) override;
 };
 
-#endif // __AUDACITY_LOAD_NYQUIST__
+#endif // __MIXO_LOAD_NYQUIST__

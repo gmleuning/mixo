@@ -1,6 +1,6 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 Viewport.h
 
@@ -8,13 +8,13 @@ Paul Licameli split from ProjectWindow.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_VIEWPORT__
-#define __AUDACITY_VIEWPORT__
+#ifndef __MIXO_VIEWPORT__
+#define __MIXO_VIEWPORT__
 
 #include "au3-registries/ClientData.h"
 #include "au3-utility/Observer.h"
 
-class AudacityProject;
+class MixoProject;
 class Track;
 class TrackList;
 
@@ -61,10 +61,10 @@ class VIEWPORT_API Viewport final : public Observer::Publisher<ViewportMessage>,
     public std::enable_shared_from_this<Viewport>
 {
 public:
-    static Viewport& Get(AudacityProject& project);
-    static const Viewport& Get(const AudacityProject& project);
+    static Viewport& Get(MixoProject& project);
+    static const Viewport& Get(const MixoProject& project);
 
-    explicit Viewport(AudacityProject& project);
+    explicit Viewport(MixoProject& project);
     void SetCallbacks(std::unique_ptr<ViewportCallbacks> pCallbacks);
 
     double ScrollingLowerBoundTime() const;
@@ -184,7 +184,7 @@ private:
     void OnUndoRedo();
     void OnUndoReset();
 
-    AudacityProject& mProject;
+    MixoProject& mProject;
     std::unique_ptr<ViewportCallbacks> mpCallbacks{};
 
     const Observer::Subscription

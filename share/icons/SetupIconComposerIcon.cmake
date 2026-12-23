@@ -78,7 +78,7 @@ function(target_setup_iconcomposer_icon target icon_path)
         RESOURCE "${icon_resources}"
     )
 
-    # Difference from Musescore: Audacity does ad-hoc signing and this is required
+    # Difference from Musescore: mixo does ad-hoc signing and this is required
     set_property(TARGET ${target} APPEND PROPERTY
         LINK_DEPENDS "${icon_resources}"
     )

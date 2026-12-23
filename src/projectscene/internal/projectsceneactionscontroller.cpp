@@ -1,8 +1,8 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
-#include "project/iaudacityproject.h"
+#include "project/imixoproject.h"
 
 #include "projectsceneactionscontroller.h"
 #include "../projectscenecommands.h"
@@ -11,8 +11,8 @@ using namespace muse;
 using namespace au::projectscene;
 using namespace muse::rcommand;
 
-static const muse::Uri EDIT_PITCH_AND_SPEED_URI("audacity://projectscene/editpitchandspeed");
-static const muse::Uri EDIT_CLIP_FADES_URI("audacity://projectscene/editclipfades");
+static const muse::Uri EDIT_PITCH_AND_SPEED_URI("mixo://projectscene/editpitchandspeed");
+static const muse::Uri EDIT_CLIP_FADES_URI("mixo://projectscene/editclipfades");
 
 void ProjectSceneActionsController::init()
 {
@@ -215,7 +215,7 @@ muse::Ret ProjectSceneActionsController::toggleVerticalRulers()
 
 muse::Ret ProjectSceneActionsController::toggleSnap()
 {
-    const project::IAudacityProjectPtr project = globalContext()->currentProject();
+    const project::IMixoProjectPtr project = globalContext()->currentProject();
     const IProjectViewStatePtr viewState = project ? project->viewState() : nullptr;
     if (!viewState) {
         return make_ret(Ret::Code::NotSupported);
@@ -292,7 +292,7 @@ muse::Ret ProjectSceneActionsController::openClipFadesEdit()
 
 muse::Ret ProjectSceneActionsController::openLabelEditor()
 {
-    interactive()->open("audacity://projectscene/openlabeleditor");
+    interactive()->open("mixo://projectscene/openlabeleditor");
     return make_ok();
 }
 
@@ -305,7 +305,7 @@ muse::Ret ProjectSceneActionsController::togglePlaybackOnRulerClickEnabled()
 
 muse::Ret ProjectSceneActionsController::toggleAutomation()
 {
-    project::IAudacityProjectPtr prj = globalContext()->currentProject();
+    project::IMixoProjectPtr prj = globalContext()->currentProject();
     if (!prj) {
         return make_ret(Ret::Code::NotSupported);
     }
@@ -337,7 +337,7 @@ muse::Ret ProjectSceneActionsController::toggleTrackHalfWave(const Params& param
         return make_ret(Ret::Code::BadArgs);
     }
 
-    project::IAudacityProjectPtr prj = globalContext()->currentProject();
+    project::IMixoProjectPtr prj = globalContext()->currentProject();
     if (!prj) {
         return make_ret(Ret::Code::NotSupported);
     }

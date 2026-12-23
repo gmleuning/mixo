@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   MockSampleBlockFactory.cpp
 
@@ -10,6 +10,6 @@
 **********************************************************************/
 #include "MockSampleBlockFactory.h"
 
-static SampleBlockFactory::Factory::Scope scope { [](AudacityProject&) {
+static SampleBlockFactory::Factory::Scope scope { [](MixoProject&) {
         return std::make_shared<MockSampleBlockFactory>();
     } };

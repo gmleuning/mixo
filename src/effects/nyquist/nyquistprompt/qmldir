@@ -1,2 +1,2 @@
-module Audacity.Nyquist
+module Mixo.Nyquist
 NyquistPromptView 1.0 NyquistPromptView.qml

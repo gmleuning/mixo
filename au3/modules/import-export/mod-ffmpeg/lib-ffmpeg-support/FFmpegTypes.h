@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   FFmpegTypes.h
 
@@ -13,31 +13,31 @@
 #include <cstdint>
 #include <errno.h>
 
-#define AUDACITY_MKTAG(a, b, c, d) ((a) | ((b) << 8) | ((c) << 16) | ((unsigned)(d) << 24))
-#define AUDACITY_FFERRTAG(a, b, c, d) (-(int)AUDACITY_MKTAG(a, b, c, d))
+#define MIXO_MKTAG(a, b, c, d) ((a) | ((b) << 8) | ((c) << 16) | ((unsigned)(d) << 24))
+#define MIXO_FFERRTAG(a, b, c, d) (-(int)MIXO_MKTAG(a, b, c, d))
 
 #if EDOM > 0
-#   define AUDACITY_AVERROR(e) \
+#   define MIXO_AVERROR(e) \
     (-(e))   ///< Returns a negative error code from a POSIX error code, to
              ///< return from library functions.
-#   define AUDACITY_AVUNERROR(e) \
+#   define MIXO_AVUNERROR(e) \
     (-(e))   ///< Returns a POSIX error code from a library function error
              ///< return value.
 #else
 /* Some platforms have E* and errno already negated. */
-#   define AUDACITY_AVERROR(e) (e)
-#   define AUDACITY_AVUNERROR(e) (e)
+#   define MIXO_AVERROR(e) (e)
+#   define MIXO_AVUNERROR(e) (e)
 #endif
 
-#define AUDACITY_AVERROR_EOF AUDACITY_FFERRTAG('E', 'O', 'F', ' ')
+#define MIXO_AVERROR_EOF MIXO_FFERRTAG('E', 'O', 'F', ' ')
 
-#define AUDACITY_AVFMT_NOFILE 0x0001
+#define MIXO_AVFMT_NOFILE 0x0001
 /*
 #define AVFMT_NEEDNUMBER 0x0002
 #define AVFMT_SHOW_IDS 0x0008
 #define AVFMT_RAWPICTURE 0x0020
  */
-#define AUDACITY_AVFMT_GLOBALHEADER 0x0040
+#define MIXO_AVFMT_GLOBALHEADER 0x0040
 /*
 #define AVFMT_NOTIMESTAMPS 0x0080
 #define AVFMT_GENERIC_INDEX 0x0100
@@ -71,21 +71,21 @@
 #define AVFMT_FLAG_KEEP_SIDE_DATA 0x40000
 */
 
-#define AUDACITY_AV_NOPTS_VALUE ((int64_t)UINT64_C(0x8000000000000000))
+#define MIXO_AV_NOPTS_VALUE ((int64_t)UINT64_C(0x8000000000000000))
 
 #ifndef AV_VERSION_INT
 #define AV_VERSION_INT(a, b, c) (a << 16 | b << 8 | c)
 #endif
 
-#define AUDACITY_AV_TIME_BASE (1000 * 1000)
+#define MIXO_AV_TIME_BASE (1000 * 1000)
 
-#define AUDACITY_AV_CODEC_FLAG_QSCALE (1 << 1)
+#define MIXO_AV_CODEC_FLAG_QSCALE (1 << 1)
 
-#define AUDACITY_AV_CODEC_CAP_SMALL_LAST_FRAME    (1 << 6)
+#define MIXO_AV_CODEC_CAP_SMALL_LAST_FRAME    (1 << 6)
 
 //#define FF_LAMBDA_SHIFT 7
 //#define FF_LAMBDA_SCALE (1 << FF_LAMBDA_SHIFT)
-#define AUDACITY_FF_QP2LAMBDA 118
+#define MIXO_FF_QP2LAMBDA 118
 //#define FF_LAMBDA_MAX (256 * 128 - 1)
 
 /*
@@ -94,12 +94,12 @@
 #define FF_COMPLIANCE_NORMAL 0
 #define FF_COMPLIANCE_UNOFFICIAL -1
  */
-#define AUDACITY_FF_COMPLIANCE_EXPERIMENTAL -2
+#define MIXO_FF_COMPLIANCE_EXPERIMENTAL -2
 
 /*
 #define FF_PROFILE_AAC_MAIN 0
  */
-#define AUDACITY_FF_PROFILE_AAC_LOW 1
+#define MIXO_FF_PROFILE_AAC_LOW 1
 /*
 #define FF_PROFILE_AAC_SSR 2
 #define FF_PROFILE_AAC_LTP 3
@@ -111,7 +111,7 @@
 #define FF_PROFILE_MPEG2_AAC_HE 131
  */
 
-#define AUDACITY_AV_CODEC_FLAG_GLOBAL_HEADER (1 << 22)
+#define MIXO_AV_CODEC_FLAG_GLOBAL_HEADER (1 << 22)
 
 typedef struct AVDictionary AVDictionary;
 typedef struct AVFifoBuffer AVFifoBuffer;
@@ -134,34 +134,34 @@ using AVDiscardFwd = int;
 
 // Stable structures and emums
 
-struct AudacityAVRational {
+struct MixoAVRational {
     int num { 0 }; ///< numerator
     int den { 0 }; ///< denominator
 };
 
 //! Simply an overlay of AVDictionaryEntry, but we avoid including that type
-struct AudacityAVDictionaryEntry {
+struct MixoAVDictionaryEntry {
     char* key { nullptr };
     char* value { nullptr };
 };
 
-enum AudacityAVSampleFormat {
-    AUDACITY_AV_SAMPLE_FMT_NONE = -1,
-    AUDACITY_AV_SAMPLE_FMT_U8,          ///< unsigned 8 bits
-    AUDACITY_AV_SAMPLE_FMT_S16,         ///< signed 16 bits
-    AUDACITY_AV_SAMPLE_FMT_S32,         ///< signed 32 bits
-    AUDACITY_AV_SAMPLE_FMT_FLT,         ///< float
-    AUDACITY_AV_SAMPLE_FMT_DBL,         ///< double
+enum MixoAVSampleFormat {
+    MIXO_AV_SAMPLE_FMT_NONE = -1,
+    MIXO_AV_SAMPLE_FMT_U8,          ///< unsigned 8 bits
+    MIXO_AV_SAMPLE_FMT_S16,         ///< signed 16 bits
+    MIXO_AV_SAMPLE_FMT_S32,         ///< signed 32 bits
+    MIXO_AV_SAMPLE_FMT_FLT,         ///< float
+    MIXO_AV_SAMPLE_FMT_DBL,         ///< double
 
-    AUDACITY_AV_SAMPLE_FMT_U8P,         ///< unsigned 8 bits, planar
-    AUDACITY_AV_SAMPLE_FMT_S16P,        ///< signed 16 bits, planar
-    AUDACITY_AV_SAMPLE_FMT_S32P,        ///< signed 32 bits, planar
-    AUDACITY_AV_SAMPLE_FMT_FLTP,        ///< float, planar
-    AUDACITY_AV_SAMPLE_FMT_DBLP,        ///< double, planar
-    AUDACITY_AV_SAMPLE_FMT_S64,
-    AUDACITY_AV_SAMPLE_FMT_S64P,
+    MIXO_AV_SAMPLE_FMT_U8P,         ///< unsigned 8 bits, planar
+    MIXO_AV_SAMPLE_FMT_S16P,        ///< signed 16 bits, planar
+    MIXO_AV_SAMPLE_FMT_S32P,        ///< signed 32 bits, planar
+    MIXO_AV_SAMPLE_FMT_FLTP,        ///< float, planar
+    MIXO_AV_SAMPLE_FMT_DBLP,        ///< double, planar
+    MIXO_AV_SAMPLE_FMT_S64,
+    MIXO_AV_SAMPLE_FMT_S64P,
 
-    AUDACITY_AV_SAMPLE_FMT_NB           ///< Number of sample formats. DO NOT USE if linking dynamically
+    MIXO_AV_SAMPLE_FMT_NB           ///< Number of sample formats. DO NOT USE if linking dynamically
 };
 
 struct FFMPegVersion final
@@ -180,7 +180,7 @@ typedef struct AVBuffer AVBuffer;
 
 typedef struct AVChannelLayout AVChannelLayout;
 
-struct AudacityAVBufferRef
+struct MixoAVBufferRef
 {
     AVBuffer* buffer;
 

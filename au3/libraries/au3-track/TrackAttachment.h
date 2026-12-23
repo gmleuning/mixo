@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 @file TrackAttachment.h
 @brief abstract base class for structures that user interface associates with tracks
@@ -9,8 +9,8 @@ Paul Licameli split from CommonTrackPanelCell.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TRACK_ATTACHMENT__
-#define __AUDACITY_TRACK_ATTACHMENT__
+#ifndef __MIXO_TRACK_ATTACHMENT__
+#define __MIXO_TRACK_ATTACHMENT__
 
 #include <wx/chartype.h>
 #include <memory>

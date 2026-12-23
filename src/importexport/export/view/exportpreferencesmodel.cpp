@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 
 #include "exportpreferencesmodel.h"
@@ -574,7 +574,7 @@ void ExportPreferencesModel::setExportSampleRate(const QString& rateName)
 
 void ExportPreferencesModel::openCustomSampleRateDialog()
 {
-    muse::UriQuery customRateUri("audacity://trackedit/custom_rate");
+    muse::UriQuery customRateUri("mixo://trackedit/custom_rate");
     customRateUri.addParam("title", muse::Val(muse::trc("export", "Set sample rate")));
     customRateUri.addParam("rate", muse::Val(exportConfiguration()->exportSampleRate()));
 

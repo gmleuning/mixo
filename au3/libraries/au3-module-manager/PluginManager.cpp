@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   PluginManager.cpp
 
@@ -95,7 +95,7 @@ const PluginID& PluginManagerInterface::DefaultRegistrationCallback(
     return PluginManager::Get().RegisterPlugin(provider, pInterface);
 }
 
-const PluginID& PluginManagerInterface::AudacityCommandRegistrationCallback(
+const PluginID& PluginManagerInterface::MixoCommandRegistrationCallback(
     PluginProvider* provider, ComponentInterface* pInterface)
 {
     return PluginManager::Get().RegisterPlugin(provider, pInterface);
@@ -174,7 +174,7 @@ const PluginID& PluginManager::RegisterPlugin(PluginProvider* provider)
 const PluginID& PluginManager::RegisterPlugin(
     PluginProvider* provider, ComponentInterface* command)
 {
-    PluginDescriptor& plug = CreatePlugin(GetID(command), command, (PluginType)PluginTypeAudacityCommand);
+    PluginDescriptor& plug = CreatePlugin(GetID(command), command, (PluginType)PluginTypeMixoCommand);
 
     plug.SetProviderID(PluginManager::GetID(provider));
 
@@ -219,7 +219,7 @@ void PluginManager::FindFilesInPathList(const wxString& pattern,
         return;
     }
 
-    // TODO:  We REALLY need to figure out the "Audacity" plug-in path(s)
+    // TODO:  We REALLY need to figure out the "mixo" plug-in path(s)
 
     FilePaths paths;
 
@@ -229,10 +229,10 @@ void PluginManager::FindFilesInPathList(const wxString& pattern,
         paths.push_back(ff.GetFullPath());
     }
 
-    // Add the "Audacity" plug-ins directory
+    // Add the "mixo" plug-ins directory
     wxFileName ff = wxString { PlatformCompatibility::GetExecutablePath() };
 #if defined(__WXMAC__)
-    // Path ends for example in "Audacity.app/Contents/MacOSX"
+    // Path ends for example in "Mixo.app/Contents/MacOSX"
     //ff.RemoveLastDir();
     //ff.RemoveLastDir();
     // just remove the MacOSX part.
@@ -678,7 +678,7 @@ PluginManager::GetByCommandIdentifier(const CommandID& strTarget)
 
     // Effects OR Generic commands...
     for (auto& plug :
-         PluginsOfType(PluginTypeEffect | PluginTypeAudacityCommand)) {
+         PluginsOfType(PluginTypeEffect | PluginTypeMixoCommand)) {
         auto& ID = plug.GetID();
         if (GetCommandIdentifier(ID) == strTarget) {
             return ID;
@@ -790,7 +790,7 @@ PluginID PluginManager::GetID(const PluginProvider* provider)
 PluginID PluginManager::GetID(const ComponentInterface* command)
 {
     return wxString::Format(wxT("%s_%s_%s_%s_%s"),
-                            GetPluginTypeString(PluginTypeAudacityCommand),
+                            GetPluginTypeString(PluginTypeMixoCommand),
                             wxEmptyString,
                             command->GetVendor().Internal(),
                             command->GetSymbol().Internal(),
@@ -813,7 +813,7 @@ Identifier PluginManager::GetEffectNameFromID(const PluginID& ID)
 }
 
 // This string persists in configuration files
-// So config compatibility will break if it is changed across Audacity versions
+// So config compatibility will break if it is changed across mixo versions
 wxString PluginManager::GetPluginTypeString(PluginType type)
 {
     wxString str;
@@ -829,7 +829,7 @@ wxString PluginManager::GetPluginTypeString(PluginType type)
     case PluginTypeEffect:
         str = wxT("Effect");
         break;
-    case PluginTypeAudacityCommand:
+    case PluginTypeMixoCommand:
         str = wxT("Generic");
         break;
     case PluginTypeExporter:
@@ -882,7 +882,7 @@ PluginDescriptor& PluginManager::CreatePlugin(const PluginID& id,
     return plug;
 }
 
-audacity::BasicSettings* PluginManager::GetSettings()
+mixo::BasicSettings* PluginManager::GetSettings()
 {
     if (!mSettings) {
         mSettings = sFactory(FileNames::PluginSettings());
@@ -981,7 +981,7 @@ RegistryPath PluginManager::SettingsPath(
 
     // All the strings reported by PluginDescriptor and used in this function
     // persist in the plugin settings configuration file, so they should not
-    // be changed across Audacity versions, or else compatibility of the
+    // be changed across mixo versions, or else compatibility of the
     // configuration files will break.
 
     PluginType pluginType = PluginTypeNone;

@@ -1,6 +1,6 @@
 /**********************************************************************
 
-   Audacity: A Digital Audio Editor
+   mixo: A Digital Audio Editor
 
    EffectAutomationParameters.h
    (defining CommandParameters)
@@ -40,8 +40,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_COMMAND_PARAMETERS_H__
-#define __AUDACITY_COMMAND_PARAMETERS_H__
+#ifndef __MIXO_COMMAND_PARAMETERS_H__
+#define __MIXO_COMMAND_PARAMETERS_H__
 
 #include <locale.h>
 

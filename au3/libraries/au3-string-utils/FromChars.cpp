@@ -1,6 +1,6 @@
 /*!********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file FromChars.cpp
  @brief Define functions to convert numeric types to string representation.

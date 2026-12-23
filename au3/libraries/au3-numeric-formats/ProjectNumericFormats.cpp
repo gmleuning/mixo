@@ -1,6 +1,6 @@
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file ProjectNumericFormats.cpp
 
@@ -19,24 +19,24 @@
 
 static const AttachedProjectObjects::RegisteredFactory key
 {
-    [](AudacityProject& project)
+    [](MixoProject& project)
     {
         return std::make_shared<ProjectNumericFormats>(project);
     }
 };
 
-ProjectNumericFormats& ProjectNumericFormats::Get(AudacityProject& project)
+ProjectNumericFormats& ProjectNumericFormats::Get(MixoProject& project)
 {
     return project.AttachedObjects::Get<ProjectNumericFormats&>(key);
 }
 
 const ProjectNumericFormats& ProjectNumericFormats::Get(
-    const AudacityProject& project)
+    const MixoProject& project)
 {
-    return Get(const_cast<AudacityProject&>(project));
+    return Get(const_cast<MixoProject&>(project));
 }
 
-ProjectNumericFormats::ProjectNumericFormats(const AudacityProject& project)
+ProjectNumericFormats::ProjectNumericFormats(const MixoProject& project)
     : mProject{project}
     , mSelectionFormat{
                        gPrefs->Read(wxT("/SelectionFormat"), wxT(""))
@@ -134,7 +134,7 @@ NumericFormatID ProjectNumericFormats::GetAudioTimeFormat() const
 }
 
 static ProjectFileIORegistry::AttributeWriterEntry entry {
-    [](const AudacityProject& project, XMLWriter& xmlFile){
+    [](const MixoProject& project, XMLWriter& xmlFile){
         auto& formats = ProjectNumericFormats::Get(project);
         xmlFile.WriteAttr(wxT("selectionformat"),
                           formats.GetSelectionFormat().GET());
@@ -147,7 +147,7 @@ static ProjectFileIORegistry::AttributeWriterEntry entry {
 
 static ProjectFileIORegistry::AttributeReaderEntries entries {
 // Just a pointer to function, but needing overload resolution as non-const:
-    (ProjectNumericFormats & (*)(AudacityProject&)) & ProjectNumericFormats::Get, {
+    (ProjectNumericFormats & (*)(MixoProject&)) & ProjectNumericFormats::Get, {
         // PRL:  The following have persisted as per-project settings for long.
         // Maybe that should be abandoned.  Enough to save changes in the user
         // preference file.

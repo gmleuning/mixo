@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   SnappingTest.cpp
 
@@ -19,7 +19,7 @@
 #include "MockedAudio.h"
 #include "MockedPrefs.h"
 
-void TimeCase(const AudacityProject& project, const char* format, double time, double expected, bool nearest)
+void TimeCase(const MixoProject& project, const char* format, double time, double expected, bool nearest)
 {
     REQUIRE(SnapFunctionsRegistry::Snap(format, project, time, nearest).snapped);
     REQUIRE(
@@ -28,7 +28,7 @@ void TimeCase(const AudacityProject& project, const char* format, double time, d
 }
 
 void BeatsCase(
-    AudacityProject& project, const char* format, double time, double expected,
+    MixoProject& project, const char* format, double time, double expected,
     bool nearest, int upper, int lower)
 {
     auto& timeSignature = ProjectTimeSignature::Get(project);
@@ -46,7 +46,7 @@ void BeatsCase(
 }
 
 void TimeStepCase(
-    const AudacityProject& project, const char* format, double time,
+    const MixoProject& project, const char* format, double time,
     double expected, bool upwards, bool successful)
 {
     REQUIRE(
@@ -59,7 +59,7 @@ void TimeStepCase(
 }
 
 void BarStepCase(
-    AudacityProject& project, const char* format, double time,
+    MixoProject& project, const char* format, double time,
     double expected, bool upwards)
 {
     auto& timeSignature = ProjectTimeSignature::Get(project);
@@ -81,7 +81,7 @@ TEST_CASE("Snapping", "")
     MockedPrefs mockedPrefs;
     MockedAudio mockedAudio;
 
-    auto project = AudacityProject::Create();
+    auto project = MixoProject::Create();
 
     REQUIRE(!SnapFunctionsRegistry::Snap("foo", *project, 1.0, true).snapped);
 

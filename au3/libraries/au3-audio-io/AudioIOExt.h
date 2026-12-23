@@ -1,6 +1,6 @@
 /*!********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file AudioIOExt.h
  @brief Abstract base class for hooks into audio playback procedures
@@ -9,8 +9,8 @@
 
  **********************************************************************/
 
-#ifndef __AUDACITY_AUDIO_IO_EXT__
-#define __AUDACITY_AUDIO_IO_EXT__
+#ifndef __MIXO_AUDIO_IO_EXT__
+#define __MIXO_AUDIO_IO_EXT__
 
 #include <functional>
 #include <memory>

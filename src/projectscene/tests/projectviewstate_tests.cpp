@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "../internal/projectviewstate.h"
 
@@ -15,7 +15,7 @@
 #include "trackedit/tests/mocks/selectioncontrollermock.h"
 #include "trackedit/tests/mocks/projecthistorymock.h"
 #include "trackedit/tests/mocks/trackeditprojectmock.h"
-#include "project/tests/mocks/audacityprojectmock.h"
+#include "project/tests/mocks/mixoprojectmock.h"
 #include "trackedit/trackedittypes.h"
 #include "trackedit/dom/clip.h"
 #include "trackedit/dom/label.h"
@@ -161,8 +161,8 @@ protected:
         = std::make_shared<NiceMock<trackedit::ClipFadesMock> >();
     muse::async::Notification m_draggedFadeChanged;
 
-    const std::shared_ptr<NiceMock<project::AudacityProjectMock> > m_currentProject
-        = std::make_shared<NiceMock<project::AudacityProjectMock> >();
+    const std::shared_ptr<NiceMock<project::MixoProjectMock> > m_currentProject
+        = std::make_shared<NiceMock<project::MixoProjectMock> >();
 
     const std::shared_ptr<NiceMock<trackedit::TrackeditProjectMock> > m_trackeditProjectMock
         = std::make_shared<NiceMock<trackedit::TrackeditProjectMock> >();

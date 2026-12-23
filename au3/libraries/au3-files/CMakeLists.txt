@@ -11,8 +11,8 @@ Also the global logger which can save to a file.
 set( TARGET au3-files )
 
 set( SOURCES
-   AudacityLogger.cpp
-   AudacityLogger.h
+   MixoLogger.cpp
+   MixoLogger.h
    FileException.cpp
    FileException.h
    FileIO.cpp
@@ -41,6 +41,6 @@ PRIVATE
 )
 set(DEFINES
    PRIVATE
-      -DAUDACITY_VERSION=${AUDACITY_VERSION}
+      -DMIXO_VERSION=${MIXO_VERSION}
 )
-audacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}" "${DEFINES}" "")
+mixo_library( ${TARGET} "${SOURCES}" "${LIBRARIES}" "${DEFINES}" "")

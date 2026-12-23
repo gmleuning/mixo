@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file SampleFormat.h
 
@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SAMPLE_FORMAT__
-#define __AUDACITY_SAMPLE_FORMAT__
+#ifndef __MIXO_SAMPLE_FORMAT__
+#define __MIXO_SAMPLE_FORMAT__
 
 #include "au3-utility/MemoryX.h"
 

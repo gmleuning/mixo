@@ -15,7 +15,7 @@
 
 #include "SQLiteUtils.h"
 
-namespace audacity::sqlite {
+namespace mixo::sqlite {
 Result<Connection>
 Connection::Open(std::string_view path, OpenMode mode, ThreadMode threadMode)
 {
@@ -340,4 +340,4 @@ std::string_view Connection::GetPath(const char* dbName) const noexcept
 
     return path;
 }
-} // namespace audacity::sqlite
+} // namespace mixo::sqlite

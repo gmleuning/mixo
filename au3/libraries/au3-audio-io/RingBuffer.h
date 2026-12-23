@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   RingBuffer.h
 
@@ -8,8 +8,8 @@
 
 *******************************************************************/
 
-#ifndef __AUDACITY_RING_BUFFER__
-#define __AUDACITY_RING_BUFFER__
+#ifndef __MIXO_RING_BUFFER__
+#define __MIXO_RING_BUFFER__
 
 #include "au3-math/SampleFormat.h"
 #include <atomic>
@@ -68,4 +68,4 @@ private:
     const SampleBuffer mBuffer;
 };
 
-#endif /*  __AUDACITY_RING_BUFFER__ */
+#endif /*  __MIXO_RING_BUFFER__ */

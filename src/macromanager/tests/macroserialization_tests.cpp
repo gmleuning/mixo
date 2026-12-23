@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include <gtest/gtest.h>
 
@@ -100,7 +100,7 @@ TEST(MacroManager_MacroSerializationTests, KeepsMetadata)
     ASSERT_TRUE(result.val.metadata);
     EXPECT_EQ(result.val.metadata->created, metadata.created);
     EXPECT_EQ(result.val.metadata->edited, metadata.edited);
-    EXPECT_EQ(result.val.metadata->audacityVersion, metadata.audacityVersion);
+    EXPECT_EQ(result.val.metadata->mixoVersion, metadata.mixoVersion);
 }
 
 TEST(MacroManager_MacroSerializationTests, ReadsMacroWithoutMetadata)

@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "spectrogramservice.h"
 
@@ -58,7 +58,7 @@ double SpectrogramService::trackSampleRate(int trackId) const
         return 0.;
     }
 
-    au3::Au3WaveTrack* const waveTrack = au3::DomAccessor::findWaveTrack(*reinterpret_cast<::AudacityProject*>(prj->au3ProjectPtr()),
+    au3::Au3WaveTrack* const waveTrack = au3::DomAccessor::findWaveTrack(*reinterpret_cast<::MixoProject*>(prj->au3ProjectPtr()),
                                                                          ::TrackId { trackId });
     if (!waveTrack) {
         return 0.;

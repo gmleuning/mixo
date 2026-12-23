@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -11,7 +11,7 @@
 #include "framework/interactive/iinteractive.h"
 
 #include "effects/effects_base/iparameterextractorregistry.h"
-#include "effects/builtin/qml/Audacity/BuiltinEffects/builtineffectmodel.h"
+#include "effects/builtin/qml/Mixo/BuiltinEffects/builtineffectmodel.h"
 
 namespace au::effects {
 class NyquistParameterExtractorService;

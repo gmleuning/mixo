@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file ShuttleAutomation.h
 
@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SHUTTLE_AUTOMATION__
-#define __AUDACITY_SHUTTLE_AUTOMATION__
+#ifndef __MIXO_SHUTTLE_AUTOMATION__
+#define __MIXO_SHUTTLE_AUTOMATION__
 
 #include <type_traits>
 #include "au3-components/EffectInterface.h"

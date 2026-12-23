@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   TrackFocus.cpp
 
@@ -128,23 +128,23 @@ std::shared_ptr<Track> TrackFocus::FindTrack(int num) const
     return {};
 }
 
-static const AudacityProject::AttachedObjects::RegisteredFactory key{
-    [](AudacityProject& parent){
+static const MixoProject::AttachedObjects::RegisteredFactory key{
+    [](MixoProject& parent){
         return std::make_shared<TrackFocus>(parent);
     }
 };
 
-TrackFocus& TrackFocus::Get(AudacityProject& project)
+TrackFocus& TrackFocus::Get(MixoProject& project)
 {
     return project.AttachedObjects::Get< TrackFocus >(key);
 }
 
-const TrackFocus& TrackFocus::Get(const AudacityProject& project)
+const TrackFocus& TrackFocus::Get(const MixoProject& project)
 {
-    return Get(const_cast< AudacityProject& >(project));
+    return Get(const_cast< MixoProject& >(project));
 }
 
-TrackFocus::TrackFocus(AudacityProject& project)
+TrackFocus::TrackFocus(MixoProject& project)
     : mProject{project}
 {
 }

@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ExportMP2.cpp
 
@@ -145,8 +145,8 @@ public:
     bool GetValue(ExportOptionID id, ExportValue& value) const override;
     bool SetValue(ExportOptionID id, const ExportValue& value) override;
     SampleRateList GetSampleRateList() const override;
-    void Store(audacity::BasicSettings& config) const override;
-    void Load(const audacity::BasicSettings& config) override;
+    void Store(mixo::BasicSettings& config) const override;
+    void Load(const mixo::BasicSettings& config) override;
     void OnVersionChanged();
 };
 
@@ -173,7 +173,7 @@ public:
 
     ~MP2ExportProcessor() override;
 
-    bool Initialize(AudacityProject& project, const Parameters& parameters, const wxFileNameWrapper& filename, double t0, double t1,
+    bool Initialize(MixoProject& project, const Parameters& parameters, const wxFileNameWrapper& filename, double t0, double t1,
                     bool selectedOnly, double sampleRate, unsigned channels, MixerOptions::Downmix* mixerSpec, const Tags* tags) override;
 
     ExportResult Process(ExportProcessorDelegate& delegate) override;
@@ -255,7 +255,7 @@ MP2ExportOptionsEditor::SampleRateList MP2ExportOptionsEditor::GetSampleRateList
     return { 16000, 22050, 24000 };
 }
 
-void MP2ExportOptionsEditor::Store(audacity::BasicSettings& config) const
+void MP2ExportOptionsEditor::Store(mixo::BasicSettings& config) const
 {
     auto it = mValues.find(MP2OptionIDVersion);
     config.Write(wxT("/FileFormats/MP2Version"), *std::get_if<int>(&it->second));
@@ -265,7 +265,7 @@ void MP2ExportOptionsEditor::Store(audacity::BasicSettings& config) const
     config.Write(wxT("/FileFormats/MP2BitrateMPEG2"), *std::get_if<int>(&it->second));
 }
 
-void MP2ExportOptionsEditor::Load(const audacity::BasicSettings& config)
+void MP2ExportOptionsEditor::Load(const mixo::BasicSettings& config)
 {
     config.Read(wxT("/FileFormats/MP2Version"), std::get_if<int>(&mValues[MP2OptionIDVersion]));
     config.Read(wxT("/FileFormats/MP2BitrateMPEG1"), std::get_if<int>(&mValues[MP2OptionIDBitRateMPEG1]));
@@ -316,7 +316,7 @@ MP2ExportProcessor::~MP2ExportProcessor()
     }
 }
 
-bool MP2ExportProcessor::Initialize(AudacityProject& project,
+bool MP2ExportProcessor::Initialize(MixoProject& project,
                                     const Parameters& parameters,
                                     const wxFileNameWrapper& fName,
                                     double t0, double t1, bool selectionOnly,

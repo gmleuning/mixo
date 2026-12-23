@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   Project.h
 
@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PROJECT__
-#define __AUDACITY_PROJECT__
+#ifndef __MIXO_PROJECT__
+#define __MIXO_PROJECT__
 
 #include "au3-registries/ClientData.h" // to inherit
 #include "au3-utility/GlobalVariable.h"
@@ -20,7 +20,7 @@
 #include <wx/event.h>
 using FilePath = wxString;
 
-class AudacityProject;
+class MixoProject;
 
 //! Like a standard library container of all open projects.
 //! @invariant pointers accessible through the iterators are not null
@@ -35,9 +35,9 @@ during traversal.
 class PROJECT_API AllProjects
 {
     // Use shared_ptr to projects, because elsewhere we need weak_ptr
-    using AProjectHolder = std::shared_ptr< AudacityProject >;
+    using AProjectHolder = std::shared_ptr< MixoProject >;
     using Container = std::vector< AProjectHolder >;
-    static Container gAudacityProjects;
+    static Container gMixoProjects;
 
 public:
     AllProjects() = default;
@@ -57,7 +57,7 @@ public:
 
     // If the project is present, remove it from the global array and return
     // a shared pointer, else return null.  This invalidates any iterators.
-    value_type Remove(AudacityProject& project);
+    value_type Remove(MixoProject& project);
 
     //! This invalidates iterators
     /*!
@@ -73,27 +73,27 @@ public:
 // Container of various objects associated with the project, which is
 // responsible for destroying them
 using AttachedProjectObjects = ClientData::Site<
-    AudacityProject, ClientData::Base, ClientData::SkipCopying, std::shared_ptr
+    MixoProject, ClientData::Base, ClientData::SkipCopying, std::shared_ptr
     >;
 
-///\brief The top-level handle to an Audacity project.  It serves as a source
+///\brief The top-level handle to an mixo project.  It serves as a source
 /// of events that other objects can bind to, and a container of associated
 /// sub-objects that it treats opaquely.  It stores a filename and a status
 /// message and a few other things.
 /// There is very little in this class, most of the intelligence residing in
 /// the cooperating attached objects.
-class PROJECT_API AudacityProject final : public wxEvtHandler, public AttachedProjectObjects,
-    public std::enable_shared_from_this<AudacityProject>
+class PROJECT_API MixoProject final : public wxEvtHandler, public AttachedProjectObjects,
+    public std::enable_shared_from_this<MixoProject>
 {
     struct CreateToken {};
 public:
     using AttachedObjects = ::AttachedProjectObjects;
 
     //! Use this factory function
-    static std::shared_ptr<AudacityProject> Create();
+    static std::shared_ptr<MixoProject> Create();
     //! Don't use this constructor directly
-    AudacityProject(CreateToken);
-    virtual ~AudacityProject();
+    MixoProject(CreateToken);
+    virtual ~MixoProject();
 
     int GetProjectNumber() { return mProjectNo; }
 
@@ -130,8 +130,8 @@ public:
 
 // Generate a registry for serialized data attached to the project
 #include "au3-xml/XMLMethodRegistry.h"
-class AudacityProject;
-using ProjectFileIORegistry = XMLMethodRegistry<AudacityProject>;
+class MixoProject;
+using ProjectFileIORegistry = XMLMethodRegistry<MixoProject>;
 DECLARE_XML_METHOD_REGISTRY(PROJECT_API, ProjectFileIORegistry);
 
 namespace BasicUI {
@@ -139,14 +139,14 @@ class WindowPlacement;
 }
 
 //! Type of function that makes a WindowPlacement for dialogs, with project frame as parent
-using WindowPlacementFactory = GlobalHook< AudacityProject,
+using WindowPlacementFactory = GlobalHook< MixoProject,
                                            std::unique_ptr<const BasicUI::WindowPlacement>(
-                                               AudacityProject& project)
+                                               MixoProject& project)
                                            >;
 
 //! Make a WindowPlacement object suitable for `project` (which may be null)
 /*! @post return value is not null */
 PROJECT_API std::unique_ptr<const BasicUI::WindowPlacement>
-ProjectFramePlacement(AudacityProject* project);
+ProjectFramePlacement(MixoProject* project);
 
 #endif

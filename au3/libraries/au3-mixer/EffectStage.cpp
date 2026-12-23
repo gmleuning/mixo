@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file EffectStage.cpp
 
@@ -12,7 +12,7 @@
 
 **********************************************************************/
 #include "EffectStage.h"
-#include "au3-exceptions/AudacityException.h"
+#include "au3-exceptions/MixoException.h"
 #include "au3-audio-graph/AudioGraphBuffers.h"
 #include <cassert>
 
@@ -347,7 +347,7 @@ bool EffectStage::Process(EffectInstance& instance,
         processed = instance.ProcessBlock(mSettings,
                                           inPositions.data(), advancedOutPositions.data(), curBlockSize);
     }
-    catch (const AudacityException&) {
+    catch (const MixoException&) {
         // PRL: Bug 437:
         // Pass this along to our application-level handler
         throw;

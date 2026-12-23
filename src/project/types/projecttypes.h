@@ -1,8 +1,7 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-only
- * Audacity-CLA-applies
  *
- * Audacity
+ * mixo
  * Music Composition & Notation
  *
  * Copyright (C) 2024 Audacity BVBA and others
@@ -298,32 +297,32 @@ static const std::string AUP3 = "aup3";
 static const std::string AUP4 = "aup4";
 static const std::string AUP4UNSAVED = "aup4unsaved";
 
-inline bool isAudacity3File(const muse::io::path_t& filename)
+inline bool isMixo3File(const muse::io::path_t& filename)
 {
     return muse::io::suffix(filename) == AUP3;
 }
 
-inline bool isAudacity3FileType(const std::string_view ext)
+inline bool isMixo3FileType(const std::string_view ext)
 {
     return ext == AUP3;
 }
 
-inline bool isAudacity4File(const muse::io::path_t& filename)
+inline bool isMixo4File(const muse::io::path_t& filename)
 {
     return muse::io::suffix(filename) == AUP4;
 }
 
-inline bool isAudacity4FileType(const std::string_view ext)
+inline bool isMixo4FileType(const std::string_view ext)
 {
     return ext == AUP4;
 }
 
-inline bool isAudacityUnsavedFile(const muse::io::path_t& filename)
+inline bool isMixoUnsavedFile(const muse::io::path_t& filename)
 {
     return muse::io::suffix(filename) == AUP4UNSAVED;
 }
 
-inline bool isAudacityUnsavedFileType(const std::string_view ext)
+inline bool isMixoUnsavedFileType(const std::string_view ext)
 {
     return ext == AUP4UNSAVED;
 }
@@ -340,14 +339,14 @@ inline bool isSameProjectFile(const muse::io::path_t& lhs, const muse::io::path_
                                        std::filesystem::path(rhs.toQString().toStdU16String()), ec);
 }
 
-inline bool isAudacityFile(const muse::io::path_t& filename)
+inline bool isMixoFile(const muse::io::path_t& filename)
 {
-    return isAudacity3File(filename) || isAudacity4File(filename) || isAudacityUnsavedFile(filename);
+    return isMixo3File(filename) || isMixo4File(filename) || isMixoUnsavedFile(filename);
 }
 
-inline bool isAudacityFileType(const std::string_view ext)
+inline bool isMixoFileType(const std::string_view ext)
 {
-    return isAudacity3FileType(ext) || isAudacity4FileType(ext) || isAudacityUnsavedFileType(ext);
+    return isMixo3FileType(ext) || isMixo4FileType(ext) || isMixoUnsavedFileType(ext);
 }
 }
 

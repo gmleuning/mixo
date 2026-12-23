@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 #include <gtest/gtest.h>
@@ -28,7 +28,7 @@ namespace {
 constexpr int RATE = 44100;
 constexpr int BLOCK_SAMPLES = 4096;
 
-//! Writes the tags it reads, so a document can hold what Audacity itself never saves
+//! Writes the tags it reads, so a document can hold what mixo itself never saves
 class DocumentWriter final : public XMLTagHandler
 {
 public:
@@ -257,8 +257,8 @@ TEST_F(DamagedProjectTests, MissingBlockAfterLoadedAudioLeavesNoTracks)
     const muse::Ret ret = project.load(m_path.toStdString(), false);
 
     //! [THEN] The load fails and drops the tracks it had built, with their blocks locked
-    EXPECT_EQ(ret.code(), int(Err::AudacityExceptionError));
-    EXPECT_TRUE(TrackList::Get(*reinterpret_cast<AudacityProject*>(project.au3ProjectPtr())).empty());
+    EXPECT_EQ(ret.code(), int(Err::MixoExceptionError));
+    EXPECT_TRUE(TrackList::Get(*reinterpret_cast<MixoProject*>(project.au3ProjectPtr())).empty());
 
     //! [THEN] Both rows stay in the file
     EXPECT_EQ(blockRows(), 2);
@@ -273,7 +273,7 @@ TEST_F(DamagedProjectTests, MissingBlockAfterStereoPairKeepsRightChannelRows)
                            + trackXml(storedClipXml({ 999 }))));
 
     //! [THEN] The load fails before the pair is joined, and the rows of both channels stay in the file
-    EXPECT_EQ(load().code(), int(Err::AudacityExceptionError));
+    EXPECT_EQ(load().code(), int(Err::MixoExceptionError));
     EXPECT_EQ(blockRows(), 2);
 }
 

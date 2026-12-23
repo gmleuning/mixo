@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file NumericConverterFormatter.cpp
 
@@ -45,7 +45,7 @@ NumericField::NumericField(size_t _digits, bool zeropad)
 
 NumericField NumericField::ForRange(size_t range, bool zeropad, size_t minDigits)
 {
-    // Previously, Audacity used 5 digits by default (why?)
+    // Previously, mixo used 5 digits by default (why?)
     return NumericField(
         range > 1 ? std::max(minDigits, CalculateDigits(range)) : 5, zeropad);
 }

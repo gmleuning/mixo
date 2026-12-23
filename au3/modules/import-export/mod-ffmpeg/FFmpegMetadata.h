@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -25,6 +25,6 @@ Entries ExportEntries(const Tags& tags);
 using Lookup = std::function<std::optional<wxString>(const std::string& key)>;
 
 //! Reads the tags from FFmpeg's generic keys, falling back to the names older
-//! Audacity versions exported
+//! mixo versions exported
 void ImportTags(const Lookup& lookup, Tags& tags);
 }

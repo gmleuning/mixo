@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "macromanagermodule.h"
 
@@ -52,10 +52,10 @@ void MacroManagerModule::resolveImports()
 {
     auto ir = globalIoc()->resolve<muse::interactive::IInteractiveUriRegister>(mname);
     if (ir) {
-        ir->registerQmlUri(muse::Uri("audacity://macromanager/macroname"), "Audacity.MacroManager", "MacroNameDialog");
-        ir->registerQmlUri(muse::Uri("audacity://macromanager/editmacro"), "Audacity.MacroManager", "EditMacroDialog");
-        ir->registerQmlUri(muse::Uri("audacity://macromanager/commandparams"), "Audacity.MacroManager", "CommandParamsDialog");
-        ir->registerQmlUri(muse::Uri("audacity://macromanager/runonfiles"), "Audacity.MacroManager", "RunOnFilesDialog");
+        ir->registerQmlUri(muse::Uri("mixo://macromanager/macroname"), "Mixo.MacroManager", "MacroNameDialog");
+        ir->registerQmlUri(muse::Uri("mixo://macromanager/editmacro"), "Mixo.MacroManager", "EditMacroDialog");
+        ir->registerQmlUri(muse::Uri("mixo://macromanager/commandparams"), "Mixo.MacroManager", "CommandParamsDialog");
+        ir->registerQmlUri(muse::Uri("mixo://macromanager/runonfiles"), "Mixo.MacroManager", "RunOnFilesDialog");
     }
 
     m_commandsRegister = std::make_shared<MacrosCommandsRegister>();

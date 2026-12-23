@@ -65,7 +65,7 @@ public:
     std::string forumUrl() const override;
     std::string contributionUrl() const override;
 
-    std::string audacityVersion() const override;
+    std::string mixoVersion() const override;
     std::string appRevision() const override;
 
     bool needShowSplashScreen() const override;

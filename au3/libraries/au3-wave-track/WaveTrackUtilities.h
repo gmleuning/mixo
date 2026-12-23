@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   WaveTrackUtilities.h
 
@@ -10,8 +10,8 @@
   @brief Various operations on WaveTrack, needing only its public interface
 
 **********************************************************************/
-#ifndef __AUDACITY_WAVE_TRACK_UTILITIES__
-#define __AUDACITY_WAVE_TRACK_UTILITIES__
+#ifndef __MIXO_WAVE_TRACK_UTILITIES__
+#define __MIXO_WAVE_TRACK_UTILITIES__
 
 #include "au3-utility/IteratorX.h"
 #include "WaveTrack.h"

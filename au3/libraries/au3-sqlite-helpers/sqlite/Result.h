@@ -11,7 +11,7 @@
 
 #include "Error.h"
 
-namespace audacity::sqlite {
+namespace mixo::sqlite {
 //! A class representing a result of an operation
 template<typename T>
 class Result final
@@ -90,4 +90,4 @@ public:
 private:
     std::variant<Error, T> mValue;
 };
-} // namespace audacity::sqlite
+} // namespace mixo::sqlite

@@ -1,6 +1,6 @@
 import QtQuick 2.15
-import Audacity.UiComponents
-import Audacity.BuiltinEffectsCollection
+import Mixo.UiComponents
+import Mixo.BuiltinEffectsCollection
 
 GridPlot {
     id: root

@@ -1,6 +1,6 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 SampleTrack.h
 @brief abstract Track sub-type that maps times to sample values
@@ -9,8 +9,8 @@ Paul Licameli split from WaveTrack.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SAMPLE_TRACK__
-#define __AUDACITY_SAMPLE_TRACK__
+#ifndef __MIXO_SAMPLE_TRACK__
+#define __MIXO_SAMPLE_TRACK__
 
 #include "au3-mixer/AudioIOSequences.h"
 #include "au3-playable-track/PlayableTrack.h"

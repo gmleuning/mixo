@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file MixerOptions.cpp
 
@@ -15,7 +15,7 @@
 
 #include "Envelope.h"
 
-MixerOptions::Warp::Warp(const AudacityProject* pProject)
+MixerOptions::Warp::Warp(const MixoProject* pProject)
     : envelope(DefaultWarp::Call(pProject))
 {
 }

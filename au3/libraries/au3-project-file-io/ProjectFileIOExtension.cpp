@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ProjectFileIOExtension.cpp
 
@@ -29,7 +29,7 @@ ProjectFileIOExtensionRegistry::Extension::Extension(
 }
 
 OnOpenAction ProjectFileIOExtensionRegistry::OnOpen(
-    AudacityProject& project, const std::string& path)
+    MixoProject& project, const std::string& path)
 {
     for (auto& extension : GetExtensions()) {
         if (extension->OnOpen(project, path) == OnOpenAction::Cancel) {
@@ -40,7 +40,7 @@ OnOpenAction ProjectFileIOExtensionRegistry::OnOpen(
     return OnOpenAction::Continue;
 }
 
-void ProjectFileIOExtensionRegistry::OnLoad(AudacityProject& project)
+void ProjectFileIOExtensionRegistry::OnLoad(MixoProject& project)
 {
     for (auto& extension : GetExtensions()) {
         extension->OnLoad(project);
@@ -48,7 +48,7 @@ void ProjectFileIOExtensionRegistry::OnLoad(AudacityProject& project)
 }
 
 OnSaveAction ProjectFileIOExtensionRegistry::OnSave(
-    AudacityProject& project, const ProjectSaveCallback& projectSaveCallback)
+    MixoProject& project, const ProjectSaveCallback& projectSaveCallback)
 {
     for (auto& extension : GetExtensions()) {
         if (auto action = extension->OnSave(project, projectSaveCallback);
@@ -60,7 +60,7 @@ OnSaveAction ProjectFileIOExtensionRegistry::OnSave(
     return OnSaveAction::Continue;
 }
 
-OnCloseAction ProjectFileIOExtensionRegistry::OnClose(AudacityProject& project)
+OnCloseAction ProjectFileIOExtensionRegistry::OnClose(MixoProject& project)
 {
     for (auto& extension : GetExtensions()) {
         if (extension->OnClose(project) == OnCloseAction::Veto) {
@@ -72,7 +72,7 @@ OnCloseAction ProjectFileIOExtensionRegistry::OnClose(AudacityProject& project)
 }
 
 void ProjectFileIOExtensionRegistry::OnUpdateSaved(
-    AudacityProject& project, const ProjectSerializer& serializer)
+    MixoProject& project, const ProjectSerializer& serializer)
 {
     for (auto& extension : GetExtensions()) {
         extension->OnUpdateSaved(project, serializer);

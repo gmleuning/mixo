@@ -20,6 +20,6 @@ set( LIBRARIES
 PUBLIC
    au3-math
 )
-audacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
+mixo_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

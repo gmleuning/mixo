@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   Sequence.h
 
@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SEQUENCE__
-#define __AUDACITY_SEQUENCE__
+#ifndef __MIXO_SEQUENCE__
+#define __MIXO_SEQUENCE__
 
 #include <atomic>
 #include <deque>
@@ -318,4 +318,4 @@ private:
     void AppendBlocksIfConsistent(BlockArray& additionalBlocks, bool replaceLast, sampleCount numSamples, const wxChar* whereStr);
 };
 
-#endif // __AUDACITY_SEQUENCE__
+#endif // __MIXO_SEQUENCE__

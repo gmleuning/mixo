@@ -1,14 +1,14 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 import QtQuick 2.15
 
 import Muse.Ui 1.0
 import Muse.UiComponents
 
-import Audacity.Effects
-import Audacity.BuiltinEffects
-import Audacity.BuiltinEffectsCollection
+import Mixo.Effects
+import Mixo.BuiltinEffects
+import Mixo.BuiltinEffectsCollection
 
 BuiltinEffectBase {
     id: root

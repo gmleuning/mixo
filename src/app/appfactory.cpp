@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "appfactory.h"
 
@@ -94,11 +94,11 @@
 
 #ifdef MUSE_MODULE_EXTENSIONS
 #include "framework/extensions/extensionsmodule.h"
-#include "extensions/audacityextensionsmodule.h"
+#include "extensions/mixoextensionsmodule.h"
 #include "effects/extensions/extensioneffectsmodule.h"
 #else
 #include "framework/stubs/extensions/extensionsstubmodule.h"
-#include "stubs/extensions/audacityextensionsstubmodule.h"
+#include "stubs/extensions/mixoextensionsstubmodule.h"
 #include "stubs/effects_extensions/extensioneffectsstubmodule.h"
 #endif
 
@@ -107,7 +107,7 @@
 using namespace muse;
 using namespace au::app;
 
-std::shared_ptr<muse::IApplication> AppFactory::newApp(const std::shared_ptr<AudacityCmdOptions>& options) const
+std::shared_ptr<muse::IApplication> AppFactory::newApp(const std::shared_ptr<MixoCmdOptions>& options) const
 {
     IF_ASSERT_FAILED(options) {
         return nullptr;
@@ -125,7 +125,7 @@ std::shared_ptr<muse::IApplication> AppFactory::newApp(const std::shared_ptr<Aud
     return newGuiApp(options);
 }
 
-std::shared_ptr<muse::IApplication> AppFactory::newGuiApp(const std::shared_ptr<AudacityCmdOptions>& options) const
+std::shared_ptr<muse::IApplication> AppFactory::newGuiApp(const std::shared_ptr<MixoCmdOptions>& options) const
 {
     std::shared_ptr<GuiApp> app = std::make_shared<GuiApp>(options);
 
@@ -158,12 +158,12 @@ std::shared_ptr<muse::IApplication> AppFactory::newGuiApp(const std::shared_ptr<
     app->addModule(new muse::testflow::TestflowModule());
 #endif
 
-    // Audacity modules
+    // mixo modules
     app->addModule(new au::appshell::AppShellModule());
     app->addModule(new au::usageinfo::UsageInfoModule());
     app->addModule(new au::preferences::PreferencesModule());
     app->addModule(new au::uicomponents::UiComponentsModule());
-    app->addModule(new au::extensions::AudacityExtensionsModule());
+    app->addModule(new au::extensions::MixoExtensionsModule());
     app->addModule(new au::effects::AudioUnitEffectsModule());
     app->addModule(new au::effects::Lv2EffectsModule());
     app->addModule(new au::effects::VstEffectsModule());
@@ -193,7 +193,7 @@ std::shared_ptr<muse::IApplication> AppFactory::newGuiApp(const std::shared_ptr<
     return app;
 }
 
-std::shared_ptr<muse::IApplication> AppFactory::newPluginRegistrationApp(const std::shared_ptr<AudacityCmdOptions>& options) const
+std::shared_ptr<muse::IApplication> AppFactory::newPluginRegistrationApp(const std::shared_ptr<MixoCmdOptions>& options) const
 {
     std::shared_ptr<PluginRegistrationApp> app = std::make_shared<PluginRegistrationApp>(options);
 

@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "exportstepoutput.h"
 
@@ -15,7 +15,7 @@ QString au::importexport::stepDefaultFolder(const io::path_t& exportDir)
     return (exportDir + "/" + MACRO_OUTPUT_DIR).toQString();
 }
 
-QString au::importexport::stepOutputPreview(const io::path_t& exportDir, const project::IAudacityProjectPtr& project,
+QString au::importexport::stepOutputPreview(const io::path_t& exportDir, const project::IMixoProjectPtr& project,
                                             const std::string& folder, const std::string& fileName, std::string_view extension)
 {
     const io::path_t projectPath = project ? project->path() : io::path_t();

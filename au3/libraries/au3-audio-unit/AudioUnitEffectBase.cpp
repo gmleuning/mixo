@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file AudioUnitEffectBase.cpp
 
@@ -31,7 +31,7 @@
 //
 // The advantages of XML format is less chance of failures occurring
 // when exporting.  But, it can take a bit more space per preset int
-// the Audacity settings file.
+// the mixo settings file.
 //
 // Using binary for now.  Use kCFPropertyListXMLFormat_v1_0 if XML
 // format is desired.

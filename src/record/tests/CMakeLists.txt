@@ -1,5 +1,5 @@
 #
-# Audacity: A Digital Audio Editor
+# mixo: A Digital Audio Editor
 #
 
 set(MODULE_TEST record_tests)
@@ -16,8 +16,8 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/mocks/recordmetercontrollermock.h
     ${CMAKE_CURRENT_LIST_DIR}/mocks/recordmock.h
 
-    ${CMAKE_CURRENT_LIST_DIR}/../qml/Audacity/Record/timedrecordingviewformatter.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/../qml/Audacity/Record/timedrecordingviewformatter.h
+    ${CMAKE_CURRENT_LIST_DIR}/../qml/Mixo/Record/timedrecordingviewformatter.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../qml/Mixo/Record/timedrecordingviewformatter.h
 
     ${CMAKE_CURRENT_LIST_DIR}/recordcontroller_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/au3record_tests.cpp

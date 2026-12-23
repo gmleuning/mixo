@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include <gtest/gtest.h>
 
@@ -7,7 +7,7 @@
 #include <QTimeZone>
 
 #include "../internal/timedrecordingformatter.h"
-#include "../qml/Audacity/Record/timedrecordingviewformatter.h"
+#include "../qml/Mixo/Record/timedrecordingviewformatter.h"
 
 namespace au::record {
 namespace {

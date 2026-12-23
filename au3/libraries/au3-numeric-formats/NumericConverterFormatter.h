@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file NumericConverterFormatter.h
 
@@ -17,7 +17,7 @@
 
 #include "au3-utility/Observer.h"
 
-class AudacityProject;
+class MixoProject;
 
 struct NUMERIC_FORMATS_API NumericField final
 {

@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -20,8 +20,8 @@ public:
     {
     }
 
-    void setCurrentProject(const au::project::IAudacityProjectPtr& project) override;
-    au::project::IAudacityProjectPtr currentProject() const override;
+    void setCurrentProject(const au::project::IMixoProjectPtr& project) override;
+    au::project::IMixoProjectPtr currentProject() const override;
     muse::async::Notification currentProjectChanged() const override;
 
     au::trackedit::ITrackeditProjectPtr currentTrackeditProject() const override;
@@ -34,7 +34,7 @@ public:
     muse::async::Notification isRecordingChanged() const override;
 
 private:
-    au::project::IAudacityProjectPtr m_currentProject;
+    au::project::IMixoProjectPtr m_currentProject;
     muse::async::Notification m_currentProjectChanged;
 
     std::shared_ptr<PlaybackState> m_playbackState;

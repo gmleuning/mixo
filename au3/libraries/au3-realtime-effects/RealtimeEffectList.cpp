@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   RealtimeEffectList.cpp
 
@@ -41,19 +41,19 @@ RealtimeEffectList& RealtimeEffectList::operator=(const RealtimeEffectList& othe
 // Access for per-project effect list
 static const AttachedProjectObjects::RegisteredFactory masterEffects
 {
-    [](AudacityProject& project)
+    [](MixoProject& project)
     {
         return std::make_shared<RealtimeEffectList>();
     }
 };
 
-RealtimeEffectList& RealtimeEffectList::Get(AudacityProject& project)
+RealtimeEffectList& RealtimeEffectList::Get(MixoProject& project)
 {
     return project.AttachedObjects::Get<RealtimeEffectList>(masterEffects);
 }
 
 RealtimeEffectList& RealtimeEffectList::Set(
-    AudacityProject& project, const std::shared_ptr<RealtimeEffectList>& list)
+    MixoProject& project, const std::shared_ptr<RealtimeEffectList>& list)
 {
     auto& result = *list;
     project.AttachedObjects::Assign(masterEffects, list);
@@ -61,9 +61,9 @@ RealtimeEffectList& RealtimeEffectList::Set(
 }
 
 const RealtimeEffectList&
-RealtimeEffectList::Get(const AudacityProject& project)
+RealtimeEffectList::Get(const MixoProject& project)
 {
-    return Get(const_cast<AudacityProject&>(project));
+    return Get(const_cast<MixoProject&>(project));
 }
 
 static const ChannelGroup::Attachments::RegisteredFactory

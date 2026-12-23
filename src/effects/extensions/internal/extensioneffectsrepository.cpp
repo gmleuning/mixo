@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "extensioneffectsrepository.h"
 
@@ -91,7 +91,7 @@ bool ExtensionEffectsRepository::reload(const muse::extensions::ManifestList& ma
 {
     std::vector<ExtensionEffectEntry> effects;
     for (const auto& manifest : manifests) {
-        const auto found = manifest.contributes.find("audacity.effects");
+        const auto found = manifest.contributes.find("mixo.effects");
         if (found == manifest.contributes.end()) {
             continue;
         }

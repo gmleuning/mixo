@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   PerTrackEffect.h
 
@@ -11,8 +11,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PER_TRACK_EFFECT__
-#define __AUDACITY_PER_TRACK_EFFECT__
+#ifndef __MIXO_PER_TRACK_EFFECT__
+#define __MIXO_PER_TRACK_EFFECT__
 
 #include "au3-audio-graph/AudioGraphSink.h" // to inherit
 #include "au3-audio-graph/AudioGraphSource.h" // to inherit

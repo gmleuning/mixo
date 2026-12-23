@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   BasicSettings.h
 
@@ -15,7 +15,7 @@
 #include <wx/arrstr.h>
 #include "au3-utility/GlobalVariable.h"
 
-namespace audacity {
+namespace mixo {
 /**
     * @brief Base class for objects that provide facility to store
     * data persistently, and access it with string keys that are formed

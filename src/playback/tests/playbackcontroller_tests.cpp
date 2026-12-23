@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
@@ -12,7 +12,7 @@
 #include "mocks/playbackconfigurationmock.h"
 #include "mocks/playbackmock.h"
 #include "mocks/playermock.h"
-#include "project/tests/mocks/audacityprojectmock.h"
+#include "project/tests/mocks/mixoprojectmock.h"
 #include "record/recordcommands.h"
 #include "record/tests/mocks/recordcontrollermock.h"
 #include "record/tests/mocks/recordmock.h"
@@ -80,7 +80,7 @@ public:
 
         m_trackeditProject = std::make_shared<trackedit::TrackeditProjectMock>();
 
-        m_currentProject = std::make_shared<project::AudacityProjectMock>();
+        m_currentProject = std::make_shared<project::MixoProjectMock>();
 
         m_playback = std::make_shared<PlaybackMock>();
         m_controller->playback.set(m_playback);
@@ -371,7 +371,7 @@ public:
     std::shared_ptr<PlaybackConfigurationMock> m_playbackConfiguration;
     std::shared_ptr<trackedit::SelectionControllerMock> m_selectionController;
     std::shared_ptr<trackedit::TrackeditProjectMock> m_trackeditProject;
-    std::shared_ptr<project::AudacityProjectMock> m_currentProject;
+    std::shared_ptr<project::MixoProjectMock> m_currentProject;
 
     std::shared_ptr<PlaybackMock> m_playback;
     std::shared_ptr<PlayerMock> m_player;

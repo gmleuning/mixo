@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   AVCodecContextWrapper.cpp
 
@@ -128,7 +128,7 @@ AVCodecContextWrapper::DecodeAudioPacket(const AVPacketWrapper* packet)
         while (ret >= 0)
         {
             ret = mFFmpeg.avcodec_receive_frame(mAVCodecContext, frame->GetWrappedValue());
-            if (ret == AUDACITY_AVERROR(EAGAIN) || ret == AUDACITY_AVERROR_EOF) {
+            if (ret == MIXO_AVERROR(EAGAIN) || ret == MIXO_AVERROR_EOF) {
                 // The packet is fully consumed OR more data is needed
                 break;
             } else if (ret < 0) {

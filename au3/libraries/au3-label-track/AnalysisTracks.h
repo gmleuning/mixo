@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   AnalysisTracks.h
 
@@ -10,8 +10,8 @@
   Paul Licameli split from Effect.h
 
 **********************************************************************/
-#ifndef __AUDACITY_ANALYSIS_TRACKS__
-#define __AUDACITY_ANALYSIS_TRACKS__
+#ifndef __MIXO_ANALYSIS_TRACKS__
+#define __MIXO_ANALYSIS_TRACKS__
 
 #include <wx/string.h>
 #include <memory>

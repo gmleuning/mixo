@@ -1,5 +1,5 @@
 #
-# Audacity: A Digital Audio Editor
+# mixo: A Digital Audio Editor
 #
 
 muse_create_module(uicomponents)
@@ -15,7 +15,7 @@ target_link_libraries(uicomponents PRIVATE
     Qt::Quick
 )
 
-add_subdirectory(qml/Audacity/UiComponents)
+add_subdirectory(qml/Mixo/UiComponents)
 
 if (AU_BUILD_UICOMPONENTS_TESTS)
     add_subdirectory(tests)

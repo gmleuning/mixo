@@ -1,6 +1,6 @@
 /**********************************************************************
 
-   Audacity: A Digital Audio Editor
+   mixo: A Digital Audio Editor
 
    ExportFFmpegOptions.cpp
 
@@ -23,321 +23,321 @@
 /// Must end with NULL entry
 CompatibilityEntry ExportFFmpegOptions::CompatibilityList[] =
 {
-    { wxT("adts"), AUDACITY_AV_CODEC_ID_AAC },
+    { wxT("adts"), MIXO_AV_CODEC_ID_AAC },
 
-    { wxT("aiff"), AUDACITY_AV_CODEC_ID_PCM_S16BE },
-    { wxT("aiff"), AUDACITY_AV_CODEC_ID_PCM_S8 },
-    { wxT("aiff"), AUDACITY_AV_CODEC_ID_PCM_S24BE },
-    { wxT("aiff"), AUDACITY_AV_CODEC_ID_PCM_S32BE },
-    { wxT("aiff"), AUDACITY_AV_CODEC_ID_PCM_ALAW },
-    { wxT("aiff"), AUDACITY_AV_CODEC_ID_PCM_MULAW },
-    { wxT("aiff"), AUDACITY_AV_CODEC_ID_MACE3 },
-    { wxT("aiff"), AUDACITY_AV_CODEC_ID_MACE6 },
-    { wxT("aiff"), AUDACITY_AV_CODEC_ID_GSM },
-    { wxT("aiff"), AUDACITY_AV_CODEC_ID_ADPCM_G726 },
-    { wxT("aiff"), AUDACITY_AV_CODEC_ID_PCM_S16LE },
-    { wxT("aiff"), AUDACITY_AV_CODEC_ID_ADPCM_IMA_QT },
-    { wxT("aiff"), AUDACITY_AV_CODEC_ID_QDM2 },
+    { wxT("aiff"), MIXO_AV_CODEC_ID_PCM_S16BE },
+    { wxT("aiff"), MIXO_AV_CODEC_ID_PCM_S8 },
+    { wxT("aiff"), MIXO_AV_CODEC_ID_PCM_S24BE },
+    { wxT("aiff"), MIXO_AV_CODEC_ID_PCM_S32BE },
+    { wxT("aiff"), MIXO_AV_CODEC_ID_PCM_ALAW },
+    { wxT("aiff"), MIXO_AV_CODEC_ID_PCM_MULAW },
+    { wxT("aiff"), MIXO_AV_CODEC_ID_MACE3 },
+    { wxT("aiff"), MIXO_AV_CODEC_ID_MACE6 },
+    { wxT("aiff"), MIXO_AV_CODEC_ID_GSM },
+    { wxT("aiff"), MIXO_AV_CODEC_ID_ADPCM_G726 },
+    { wxT("aiff"), MIXO_AV_CODEC_ID_PCM_S16LE },
+    { wxT("aiff"), MIXO_AV_CODEC_ID_ADPCM_IMA_QT },
+    { wxT("aiff"), MIXO_AV_CODEC_ID_QDM2 },
 
-    { wxT("amr"), AUDACITY_AV_CODEC_ID_AMR_NB },
-    { wxT("amr"), AUDACITY_AV_CODEC_ID_AMR_WB },
+    { wxT("amr"), MIXO_AV_CODEC_ID_AMR_NB },
+    { wxT("amr"), MIXO_AV_CODEC_ID_AMR_WB },
 
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_PCM_S16LE },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_PCM_U8 },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_PCM_S24LE },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_PCM_S32LE },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_ADPCM_MS },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_PCM_ALAW },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_PCM_MULAW },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_WMAVOICE },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_ADPCM_IMA_WAV },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_ADPCM_YAMAHA },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_TRUESPEECH },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_GSM_MS },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_ADPCM_G726 },
-    //{ wxT("asf"), AUDACITY_AV_CODEC_ID_MP2 }, Bug 59
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_MP3 },
+    { wxT("asf"), MIXO_AV_CODEC_ID_PCM_S16LE },
+    { wxT("asf"), MIXO_AV_CODEC_ID_PCM_U8 },
+    { wxT("asf"), MIXO_AV_CODEC_ID_PCM_S24LE },
+    { wxT("asf"), MIXO_AV_CODEC_ID_PCM_S32LE },
+    { wxT("asf"), MIXO_AV_CODEC_ID_ADPCM_MS },
+    { wxT("asf"), MIXO_AV_CODEC_ID_PCM_ALAW },
+    { wxT("asf"), MIXO_AV_CODEC_ID_PCM_MULAW },
+    { wxT("asf"), MIXO_AV_CODEC_ID_WMAVOICE },
+    { wxT("asf"), MIXO_AV_CODEC_ID_ADPCM_IMA_WAV },
+    { wxT("asf"), MIXO_AV_CODEC_ID_ADPCM_YAMAHA },
+    { wxT("asf"), MIXO_AV_CODEC_ID_TRUESPEECH },
+    { wxT("asf"), MIXO_AV_CODEC_ID_GSM_MS },
+    { wxT("asf"), MIXO_AV_CODEC_ID_ADPCM_G726 },
+    //{ wxT("asf"), MIXO_AV_CODEC_ID_MP2 }, Bug 59
+    { wxT("asf"), MIXO_AV_CODEC_ID_MP3 },
 #if LIBAVCODEC_VERSION_MAJOR < 58
     {
-        wxT("asf"), AUDACITY_AV_CODEC_ID_VOXWARE
+        wxT("asf"), MIXO_AV_CODEC_ID_VOXWARE
     },
 #endif
     {
-        wxT("asf"), AUDACITY_AV_CODEC_ID_AAC
+        wxT("asf"), MIXO_AV_CODEC_ID_AAC
     },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_WMAV1 },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_WMAV2 },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_WMAPRO },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_ADPCM_CT },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_ATRAC3 },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_IMC },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_AC3 },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_DTS },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_FLAC },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_ADPCM_SWF },
-    { wxT("asf"), AUDACITY_AV_CODEC_ID_VORBIS },
+    { wxT("asf"), MIXO_AV_CODEC_ID_WMAV1 },
+    { wxT("asf"), MIXO_AV_CODEC_ID_WMAV2 },
+    { wxT("asf"), MIXO_AV_CODEC_ID_WMAPRO },
+    { wxT("asf"), MIXO_AV_CODEC_ID_ADPCM_CT },
+    { wxT("asf"), MIXO_AV_CODEC_ID_ATRAC3 },
+    { wxT("asf"), MIXO_AV_CODEC_ID_IMC },
+    { wxT("asf"), MIXO_AV_CODEC_ID_AC3 },
+    { wxT("asf"), MIXO_AV_CODEC_ID_DTS },
+    { wxT("asf"), MIXO_AV_CODEC_ID_FLAC },
+    { wxT("asf"), MIXO_AV_CODEC_ID_ADPCM_SWF },
+    { wxT("asf"), MIXO_AV_CODEC_ID_VORBIS },
 
-    { wxT("au"), AUDACITY_AV_CODEC_ID_PCM_MULAW },
-    { wxT("au"), AUDACITY_AV_CODEC_ID_PCM_S8 },
-    { wxT("au"), AUDACITY_AV_CODEC_ID_PCM_S16BE },
-    { wxT("au"), AUDACITY_AV_CODEC_ID_PCM_ALAW },
+    { wxT("au"), MIXO_AV_CODEC_ID_PCM_MULAW },
+    { wxT("au"), MIXO_AV_CODEC_ID_PCM_S8 },
+    { wxT("au"), MIXO_AV_CODEC_ID_PCM_S16BE },
+    { wxT("au"), MIXO_AV_CODEC_ID_PCM_ALAW },
 
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_PCM_S16LE },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_PCM_U8 },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_PCM_S24LE },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_PCM_S32LE },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_ADPCM_MS },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_PCM_ALAW },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_PCM_MULAW },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_WMAVOICE },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_ADPCM_IMA_WAV },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_ADPCM_YAMAHA },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_TRUESPEECH },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_GSM_MS },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_ADPCM_G726 },
-    // { wxT("avi"), AUDACITY_AV_CODEC_ID_MP2 }, //Bug 59
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_MP3 },
+    { wxT("avi"), MIXO_AV_CODEC_ID_PCM_S16LE },
+    { wxT("avi"), MIXO_AV_CODEC_ID_PCM_U8 },
+    { wxT("avi"), MIXO_AV_CODEC_ID_PCM_S24LE },
+    { wxT("avi"), MIXO_AV_CODEC_ID_PCM_S32LE },
+    { wxT("avi"), MIXO_AV_CODEC_ID_ADPCM_MS },
+    { wxT("avi"), MIXO_AV_CODEC_ID_PCM_ALAW },
+    { wxT("avi"), MIXO_AV_CODEC_ID_PCM_MULAW },
+    { wxT("avi"), MIXO_AV_CODEC_ID_WMAVOICE },
+    { wxT("avi"), MIXO_AV_CODEC_ID_ADPCM_IMA_WAV },
+    { wxT("avi"), MIXO_AV_CODEC_ID_ADPCM_YAMAHA },
+    { wxT("avi"), MIXO_AV_CODEC_ID_TRUESPEECH },
+    { wxT("avi"), MIXO_AV_CODEC_ID_GSM_MS },
+    { wxT("avi"), MIXO_AV_CODEC_ID_ADPCM_G726 },
+    // { wxT("avi"), MIXO_AV_CODEC_ID_MP2 }, //Bug 59
+    { wxT("avi"), MIXO_AV_CODEC_ID_MP3 },
 #if LIBAVCODEC_VERSION_MAJOR < 58
     {
-        wxT("avi"), AUDACITY_AV_CODEC_ID_VOXWARE
+        wxT("avi"), MIXO_AV_CODEC_ID_VOXWARE
     },
 #endif
     {
-        wxT("avi"), AUDACITY_AV_CODEC_ID_AAC
+        wxT("avi"), MIXO_AV_CODEC_ID_AAC
     },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_WMAV1 },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_WMAV2 },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_WMAPRO },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_ADPCM_CT },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_ATRAC3 },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_IMC },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_AC3 },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_DTS },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_FLAC },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_ADPCM_SWF },
-    { wxT("avi"), AUDACITY_AV_CODEC_ID_VORBIS },
+    { wxT("avi"), MIXO_AV_CODEC_ID_WMAV1 },
+    { wxT("avi"), MIXO_AV_CODEC_ID_WMAV2 },
+    { wxT("avi"), MIXO_AV_CODEC_ID_WMAPRO },
+    { wxT("avi"), MIXO_AV_CODEC_ID_ADPCM_CT },
+    { wxT("avi"), MIXO_AV_CODEC_ID_ATRAC3 },
+    { wxT("avi"), MIXO_AV_CODEC_ID_IMC },
+    { wxT("avi"), MIXO_AV_CODEC_ID_AC3 },
+    { wxT("avi"), MIXO_AV_CODEC_ID_DTS },
+    { wxT("avi"), MIXO_AV_CODEC_ID_FLAC },
+    { wxT("avi"), MIXO_AV_CODEC_ID_ADPCM_SWF },
+    { wxT("avi"), MIXO_AV_CODEC_ID_VORBIS },
 
-    { wxT("crc"), AUDACITY_AV_CODEC_ID_NONE },
+    { wxT("crc"), MIXO_AV_CODEC_ID_NONE },
 
-    { wxT("dv"), AUDACITY_AV_CODEC_ID_PCM_S16LE },
+    { wxT("dv"), MIXO_AV_CODEC_ID_PCM_S16LE },
 
-    { wxT("ffm"), AUDACITY_AV_CODEC_ID_NONE },
+    { wxT("ffm"), MIXO_AV_CODEC_ID_NONE },
 
-    { wxT("flv"), AUDACITY_AV_CODEC_ID_MP3 },
-    { wxT("flv"), AUDACITY_AV_CODEC_ID_PCM_S8 },
-    { wxT("flv"), AUDACITY_AV_CODEC_ID_PCM_S16BE },
-    { wxT("flv"), AUDACITY_AV_CODEC_ID_PCM_S16LE },
-    { wxT("flv"), AUDACITY_AV_CODEC_ID_ADPCM_SWF },
-    { wxT("flv"), AUDACITY_AV_CODEC_ID_AAC },
-    { wxT("flv"), AUDACITY_AV_CODEC_ID_NELLYMOSER },
+    { wxT("flv"), MIXO_AV_CODEC_ID_MP3 },
+    { wxT("flv"), MIXO_AV_CODEC_ID_PCM_S8 },
+    { wxT("flv"), MIXO_AV_CODEC_ID_PCM_S16BE },
+    { wxT("flv"), MIXO_AV_CODEC_ID_PCM_S16LE },
+    { wxT("flv"), MIXO_AV_CODEC_ID_ADPCM_SWF },
+    { wxT("flv"), MIXO_AV_CODEC_ID_AAC },
+    { wxT("flv"), MIXO_AV_CODEC_ID_NELLYMOSER },
 
-    { wxT("framecrc"), AUDACITY_AV_CODEC_ID_NONE },
+    { wxT("framecrc"), MIXO_AV_CODEC_ID_NONE },
 
-    { wxT("gxf"), AUDACITY_AV_CODEC_ID_PCM_S16LE },
+    { wxT("gxf"), MIXO_AV_CODEC_ID_PCM_S16LE },
 
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_PCM_S16LE },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_PCM_U8 },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_PCM_S24LE },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_PCM_S32LE },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_ADPCM_MS },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_PCM_ALAW },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_PCM_MULAW },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_WMAVOICE },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_ADPCM_IMA_WAV },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_ADPCM_YAMAHA },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_TRUESPEECH },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_GSM_MS },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_ADPCM_G726 },
-    // { wxT("matroska"), AUDACITY_AV_CODEC_ID_MP2 }, // Bug 59
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_MP3 },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_PCM_S16LE },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_PCM_U8 },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_PCM_S24LE },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_PCM_S32LE },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_ADPCM_MS },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_PCM_ALAW },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_PCM_MULAW },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_WMAVOICE },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_ADPCM_IMA_WAV },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_ADPCM_YAMAHA },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_TRUESPEECH },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_GSM_MS },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_ADPCM_G726 },
+    // { wxT("matroska"), MIXO_AV_CODEC_ID_MP2 }, // Bug 59
+    { wxT("matroska"), MIXO_AV_CODEC_ID_MP3 },
 #if LIBAVCODEC_VERSION_MAJOR < 58
     {
-        wxT("matroska"), AUDACITY_AV_CODEC_ID_VOXWARE
+        wxT("matroska"), MIXO_AV_CODEC_ID_VOXWARE
     },
 #endif
     {
-        wxT("matroska"), AUDACITY_AV_CODEC_ID_AAC
+        wxT("matroska"), MIXO_AV_CODEC_ID_AAC
     },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_WMAV1 },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_WMAV2 },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_WMAPRO },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_ADPCM_CT },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_ATRAC3 },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_IMC },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_AC3 },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_DTS },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_FLAC },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_ADPCM_SWF },
-    { wxT("matroska"), AUDACITY_AV_CODEC_ID_VORBIS },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_WMAV1 },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_WMAV2 },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_WMAPRO },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_ADPCM_CT },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_ATRAC3 },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_IMC },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_AC3 },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_DTS },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_FLAC },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_ADPCM_SWF },
+    { wxT("matroska"), MIXO_AV_CODEC_ID_VORBIS },
 
-    { wxT("mmf"), AUDACITY_AV_CODEC_ID_ADPCM_YAMAHA },
+    { wxT("mmf"), MIXO_AV_CODEC_ID_ADPCM_YAMAHA },
 
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_PCM_S32BE }, //mov
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_PCM_S32LE },
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_PCM_S24BE },
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_PCM_S24LE },
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_PCM_S16BE },
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_PCM_S16LE },
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_PCM_S8 },
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_PCM_U8 },
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_PCM_MULAW },
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_PCM_ALAW },
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_ADPCM_IMA_QT },
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_MACE3 },
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_MACE6 },
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_MP3 },
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_AAC },
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_AMR_NB },
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_AMR_WB },
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_GSM },
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_ALAC },
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_QCELP },
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_QDM2 },
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_DVAUDIO },
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_WMAV2 },
-    { wxT("mov"), AUDACITY_AV_CODEC_ID_ALAC },
+    { wxT("mov"), MIXO_AV_CODEC_ID_PCM_S32BE }, //mov
+    { wxT("mov"), MIXO_AV_CODEC_ID_PCM_S32LE },
+    { wxT("mov"), MIXO_AV_CODEC_ID_PCM_S24BE },
+    { wxT("mov"), MIXO_AV_CODEC_ID_PCM_S24LE },
+    { wxT("mov"), MIXO_AV_CODEC_ID_PCM_S16BE },
+    { wxT("mov"), MIXO_AV_CODEC_ID_PCM_S16LE },
+    { wxT("mov"), MIXO_AV_CODEC_ID_PCM_S8 },
+    { wxT("mov"), MIXO_AV_CODEC_ID_PCM_U8 },
+    { wxT("mov"), MIXO_AV_CODEC_ID_PCM_MULAW },
+    { wxT("mov"), MIXO_AV_CODEC_ID_PCM_ALAW },
+    { wxT("mov"), MIXO_AV_CODEC_ID_ADPCM_IMA_QT },
+    { wxT("mov"), MIXO_AV_CODEC_ID_MACE3 },
+    { wxT("mov"), MIXO_AV_CODEC_ID_MACE6 },
+    { wxT("mov"), MIXO_AV_CODEC_ID_MP3 },
+    { wxT("mov"), MIXO_AV_CODEC_ID_AAC },
+    { wxT("mov"), MIXO_AV_CODEC_ID_AMR_NB },
+    { wxT("mov"), MIXO_AV_CODEC_ID_AMR_WB },
+    { wxT("mov"), MIXO_AV_CODEC_ID_GSM },
+    { wxT("mov"), MIXO_AV_CODEC_ID_ALAC },
+    { wxT("mov"), MIXO_AV_CODEC_ID_QCELP },
+    { wxT("mov"), MIXO_AV_CODEC_ID_QDM2 },
+    { wxT("mov"), MIXO_AV_CODEC_ID_DVAUDIO },
+    { wxT("mov"), MIXO_AV_CODEC_ID_WMAV2 },
+    { wxT("mov"), MIXO_AV_CODEC_ID_ALAC },
 
-    { wxT("mp4"), AUDACITY_AV_CODEC_ID_AAC },
-    { wxT("mp4"), AUDACITY_AV_CODEC_ID_QCELP },
-    { wxT("mp4"), AUDACITY_AV_CODEC_ID_MP3 },
-    { wxT("mp4"), AUDACITY_AV_CODEC_ID_VORBIS },
+    { wxT("mp4"), MIXO_AV_CODEC_ID_AAC },
+    { wxT("mp4"), MIXO_AV_CODEC_ID_QCELP },
+    { wxT("mp4"), MIXO_AV_CODEC_ID_MP3 },
+    { wxT("mp4"), MIXO_AV_CODEC_ID_VORBIS },
 
-    { wxT("psp"), AUDACITY_AV_CODEC_ID_AAC },
-    { wxT("psp"), AUDACITY_AV_CODEC_ID_QCELP },
-    { wxT("psp"), AUDACITY_AV_CODEC_ID_MP3 },
-    { wxT("psp"), AUDACITY_AV_CODEC_ID_VORBIS },
+    { wxT("psp"), MIXO_AV_CODEC_ID_AAC },
+    { wxT("psp"), MIXO_AV_CODEC_ID_QCELP },
+    { wxT("psp"), MIXO_AV_CODEC_ID_MP3 },
+    { wxT("psp"), MIXO_AV_CODEC_ID_VORBIS },
 
-    { wxT("ipod"), AUDACITY_AV_CODEC_ID_AAC },
-    { wxT("ipod"), AUDACITY_AV_CODEC_ID_QCELP },
-    { wxT("ipod"), AUDACITY_AV_CODEC_ID_MP3 },
-    { wxT("ipod"), AUDACITY_AV_CODEC_ID_VORBIS },
+    { wxT("ipod"), MIXO_AV_CODEC_ID_AAC },
+    { wxT("ipod"), MIXO_AV_CODEC_ID_QCELP },
+    { wxT("ipod"), MIXO_AV_CODEC_ID_MP3 },
+    { wxT("ipod"), MIXO_AV_CODEC_ID_VORBIS },
 
-    { wxT("3gp"), AUDACITY_AV_CODEC_ID_AAC },
-    { wxT("3gp"), AUDACITY_AV_CODEC_ID_AMR_NB },
-    { wxT("3gp"), AUDACITY_AV_CODEC_ID_AMR_WB },
+    { wxT("3gp"), MIXO_AV_CODEC_ID_AAC },
+    { wxT("3gp"), MIXO_AV_CODEC_ID_AMR_NB },
+    { wxT("3gp"), MIXO_AV_CODEC_ID_AMR_WB },
 
-    { wxT("3g2"), AUDACITY_AV_CODEC_ID_AAC },
-    { wxT("3g2"), AUDACITY_AV_CODEC_ID_AMR_NB },
-    { wxT("3g2"), AUDACITY_AV_CODEC_ID_AMR_WB },
+    { wxT("3g2"), MIXO_AV_CODEC_ID_AAC },
+    { wxT("3g2"), MIXO_AV_CODEC_ID_AMR_NB },
+    { wxT("3g2"), MIXO_AV_CODEC_ID_AMR_WB },
 
-    { wxT("mp3"), AUDACITY_AV_CODEC_ID_MP3 },
+    { wxT("mp3"), MIXO_AV_CODEC_ID_MP3 },
 
-    { wxT("mpeg"), AUDACITY_AV_CODEC_ID_AC3 },
-    { wxT("mpeg"), AUDACITY_AV_CODEC_ID_DTS },
-    { wxT("mpeg"), AUDACITY_AV_CODEC_ID_PCM_S16BE },
-    //{ wxT("mpeg"), AUDACITY_AV_CODEC_ID_MP2 },// Bug 59
+    { wxT("mpeg"), MIXO_AV_CODEC_ID_AC3 },
+    { wxT("mpeg"), MIXO_AV_CODEC_ID_DTS },
+    { wxT("mpeg"), MIXO_AV_CODEC_ID_PCM_S16BE },
+    //{ wxT("mpeg"), MIXO_AV_CODEC_ID_MP2 },// Bug 59
 
-    { wxT("vcd"), AUDACITY_AV_CODEC_ID_AC3 },
-    { wxT("vcd"), AUDACITY_AV_CODEC_ID_DTS },
-    { wxT("vcd"), AUDACITY_AV_CODEC_ID_PCM_S16BE },
-    //{ wxT("vcd"), AUDACITY_AV_CODEC_ID_MP2 },// Bug 59
+    { wxT("vcd"), MIXO_AV_CODEC_ID_AC3 },
+    { wxT("vcd"), MIXO_AV_CODEC_ID_DTS },
+    { wxT("vcd"), MIXO_AV_CODEC_ID_PCM_S16BE },
+    //{ wxT("vcd"), MIXO_AV_CODEC_ID_MP2 },// Bug 59
 
-    { wxT("vob"), AUDACITY_AV_CODEC_ID_AC3 },
-    { wxT("vob"), AUDACITY_AV_CODEC_ID_DTS },
-    { wxT("vob"), AUDACITY_AV_CODEC_ID_PCM_S16BE },
-    //{ wxT("vob"), AUDACITY_AV_CODEC_ID_MP2 },// Bug 59
+    { wxT("vob"), MIXO_AV_CODEC_ID_AC3 },
+    { wxT("vob"), MIXO_AV_CODEC_ID_DTS },
+    { wxT("vob"), MIXO_AV_CODEC_ID_PCM_S16BE },
+    //{ wxT("vob"), MIXO_AV_CODEC_ID_MP2 },// Bug 59
 
-    { wxT("svcd"), AUDACITY_AV_CODEC_ID_AC3 },
-    { wxT("svcd"), AUDACITY_AV_CODEC_ID_DTS },
-    { wxT("svcd"), AUDACITY_AV_CODEC_ID_PCM_S16BE },
-    //{ wxT("svcd"), AUDACITY_AV_CODEC_ID_MP2 },// Bug 59
+    { wxT("svcd"), MIXO_AV_CODEC_ID_AC3 },
+    { wxT("svcd"), MIXO_AV_CODEC_ID_DTS },
+    { wxT("svcd"), MIXO_AV_CODEC_ID_PCM_S16BE },
+    //{ wxT("svcd"), MIXO_AV_CODEC_ID_MP2 },// Bug 59
 
-    { wxT("dvd"), AUDACITY_AV_CODEC_ID_AC3 },
-    { wxT("dvd"), AUDACITY_AV_CODEC_ID_DTS },
-    { wxT("dvd"), AUDACITY_AV_CODEC_ID_PCM_S16BE },
-    //{ wxT("dvd"), AUDACITY_AV_CODEC_ID_MP2 },// Bug 59
+    { wxT("dvd"), MIXO_AV_CODEC_ID_AC3 },
+    { wxT("dvd"), MIXO_AV_CODEC_ID_DTS },
+    { wxT("dvd"), MIXO_AV_CODEC_ID_PCM_S16BE },
+    //{ wxT("dvd"), MIXO_AV_CODEC_ID_MP2 },// Bug 59
 
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_PCM_S16LE },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_PCM_U8 },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_PCM_S24LE },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_PCM_S32LE },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_ADPCM_MS },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_PCM_ALAW },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_PCM_MULAW },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_WMAVOICE },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_ADPCM_IMA_WAV },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_ADPCM_YAMAHA },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_TRUESPEECH },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_GSM_MS },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_ADPCM_G726 },
-    //{ wxT("nut"), AUDACITY_AV_CODEC_ID_MP2 },// Bug 59
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_MP3 },
+    { wxT("nut"), MIXO_AV_CODEC_ID_PCM_S16LE },
+    { wxT("nut"), MIXO_AV_CODEC_ID_PCM_U8 },
+    { wxT("nut"), MIXO_AV_CODEC_ID_PCM_S24LE },
+    { wxT("nut"), MIXO_AV_CODEC_ID_PCM_S32LE },
+    { wxT("nut"), MIXO_AV_CODEC_ID_ADPCM_MS },
+    { wxT("nut"), MIXO_AV_CODEC_ID_PCM_ALAW },
+    { wxT("nut"), MIXO_AV_CODEC_ID_PCM_MULAW },
+    { wxT("nut"), MIXO_AV_CODEC_ID_WMAVOICE },
+    { wxT("nut"), MIXO_AV_CODEC_ID_ADPCM_IMA_WAV },
+    { wxT("nut"), MIXO_AV_CODEC_ID_ADPCM_YAMAHA },
+    { wxT("nut"), MIXO_AV_CODEC_ID_TRUESPEECH },
+    { wxT("nut"), MIXO_AV_CODEC_ID_GSM_MS },
+    { wxT("nut"), MIXO_AV_CODEC_ID_ADPCM_G726 },
+    //{ wxT("nut"), MIXO_AV_CODEC_ID_MP2 },// Bug 59
+    { wxT("nut"), MIXO_AV_CODEC_ID_MP3 },
  #if LIBAVCODEC_VERSION_MAJOR < 58
     {
-        wxT("nut"), AUDACITY_AV_CODEC_ID_VOXWARE
+        wxT("nut"), MIXO_AV_CODEC_ID_VOXWARE
     },
  #endif
     {
-        wxT("nut"), AUDACITY_AV_CODEC_ID_AAC
+        wxT("nut"), MIXO_AV_CODEC_ID_AAC
     },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_WMAV1 },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_WMAV2 },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_WMAPRO },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_ADPCM_CT },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_ATRAC3 },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_IMC },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_AC3 },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_DTS },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_FLAC },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_ADPCM_SWF },
-    { wxT("nut"), AUDACITY_AV_CODEC_ID_VORBIS },
+    { wxT("nut"), MIXO_AV_CODEC_ID_WMAV1 },
+    { wxT("nut"), MIXO_AV_CODEC_ID_WMAV2 },
+    { wxT("nut"), MIXO_AV_CODEC_ID_WMAPRO },
+    { wxT("nut"), MIXO_AV_CODEC_ID_ADPCM_CT },
+    { wxT("nut"), MIXO_AV_CODEC_ID_ATRAC3 },
+    { wxT("nut"), MIXO_AV_CODEC_ID_IMC },
+    { wxT("nut"), MIXO_AV_CODEC_ID_AC3 },
+    { wxT("nut"), MIXO_AV_CODEC_ID_DTS },
+    { wxT("nut"), MIXO_AV_CODEC_ID_FLAC },
+    { wxT("nut"), MIXO_AV_CODEC_ID_ADPCM_SWF },
+    { wxT("nut"), MIXO_AV_CODEC_ID_VORBIS },
 
-    { wxT("ogg"), AUDACITY_AV_CODEC_ID_VORBIS },
-    { wxT("ogg"), AUDACITY_AV_CODEC_ID_FLAC },
-    { wxT("ogg"), AUDACITY_AV_CODEC_ID_OPUS },
+    { wxT("ogg"), MIXO_AV_CODEC_ID_VORBIS },
+    { wxT("ogg"), MIXO_AV_CODEC_ID_FLAC },
+    { wxT("ogg"), MIXO_AV_CODEC_ID_OPUS },
 
-    { wxT("ac3"), AUDACITY_AV_CODEC_ID_AC3 },
+    { wxT("ac3"), MIXO_AV_CODEC_ID_AC3 },
 
-    { wxT("dts"), AUDACITY_AV_CODEC_ID_DTS },
+    { wxT("dts"), MIXO_AV_CODEC_ID_DTS },
 
-    { wxT("flac"), AUDACITY_AV_CODEC_ID_FLAC },
+    { wxT("flac"), MIXO_AV_CODEC_ID_FLAC },
 
-    { wxT("RoQ"), AUDACITY_AV_CODEC_ID_ROQ_DPCM },
+    { wxT("RoQ"), MIXO_AV_CODEC_ID_ROQ_DPCM },
 
-    { wxT("rm"), AUDACITY_AV_CODEC_ID_AC3 },
+    { wxT("rm"), MIXO_AV_CODEC_ID_AC3 },
 
-    { wxT("swf"), AUDACITY_AV_CODEC_ID_MP3 },
+    { wxT("swf"), MIXO_AV_CODEC_ID_MP3 },
 
-    { wxT("avm2"), AUDACITY_AV_CODEC_ID_MP3 },
+    { wxT("avm2"), MIXO_AV_CODEC_ID_MP3 },
 
-    { wxT("voc"), AUDACITY_AV_CODEC_ID_PCM_U8 },
+    { wxT("voc"), MIXO_AV_CODEC_ID_PCM_U8 },
 
-    { wxT("wav"), AUDACITY_AV_CODEC_ID_PCM_S16LE },
-    { wxT("wav"), AUDACITY_AV_CODEC_ID_PCM_U8 },
-    { wxT("wav"), AUDACITY_AV_CODEC_ID_PCM_S24LE },
-    { wxT("wav"), AUDACITY_AV_CODEC_ID_PCM_S32LE },
-    { wxT("wav"), AUDACITY_AV_CODEC_ID_ADPCM_MS },
-    { wxT("wav"), AUDACITY_AV_CODEC_ID_PCM_ALAW },
-    { wxT("wav"), AUDACITY_AV_CODEC_ID_PCM_MULAW },
-    { wxT("wav"), AUDACITY_AV_CODEC_ID_WMAVOICE },
-    { wxT("wav"), AUDACITY_AV_CODEC_ID_ADPCM_IMA_WAV },
-    { wxT("wav"), AUDACITY_AV_CODEC_ID_ADPCM_YAMAHA },
-    { wxT("wav"), AUDACITY_AV_CODEC_ID_TRUESPEECH },
-    { wxT("wav"), AUDACITY_AV_CODEC_ID_GSM_MS },
-    { wxT("wav"), AUDACITY_AV_CODEC_ID_ADPCM_G726 },
-    //{ wxT("wav"), AUDACITY_AV_CODEC_ID_MP2 }, Bug 59 - It crashes.
-    { wxT("wav"), AUDACITY_AV_CODEC_ID_MP3 },
+    { wxT("wav"), MIXO_AV_CODEC_ID_PCM_S16LE },
+    { wxT("wav"), MIXO_AV_CODEC_ID_PCM_U8 },
+    { wxT("wav"), MIXO_AV_CODEC_ID_PCM_S24LE },
+    { wxT("wav"), MIXO_AV_CODEC_ID_PCM_S32LE },
+    { wxT("wav"), MIXO_AV_CODEC_ID_ADPCM_MS },
+    { wxT("wav"), MIXO_AV_CODEC_ID_PCM_ALAW },
+    { wxT("wav"), MIXO_AV_CODEC_ID_PCM_MULAW },
+    { wxT("wav"), MIXO_AV_CODEC_ID_WMAVOICE },
+    { wxT("wav"), MIXO_AV_CODEC_ID_ADPCM_IMA_WAV },
+    { wxT("wav"), MIXO_AV_CODEC_ID_ADPCM_YAMAHA },
+    { wxT("wav"), MIXO_AV_CODEC_ID_TRUESPEECH },
+    { wxT("wav"), MIXO_AV_CODEC_ID_GSM_MS },
+    { wxT("wav"), MIXO_AV_CODEC_ID_ADPCM_G726 },
+    //{ wxT("wav"), MIXO_AV_CODEC_ID_MP2 }, Bug 59 - It crashes.
+    { wxT("wav"), MIXO_AV_CODEC_ID_MP3 },
 #if LIBAVCODEC_VERSION_MAJOR < 58
     {
-        wxT("wav"), AUDACITY_AV_CODEC_ID_VOXWARE
+        wxT("wav"), MIXO_AV_CODEC_ID_VOXWARE
     },
 #endif
     {
-        wxT("wav"), AUDACITY_AV_CODEC_ID_AAC
+        wxT("wav"), MIXO_AV_CODEC_ID_AAC
     },
-    // { wxT("wav"), AUDACITY_AV_CODEC_ID_WMAV1 },
-    // { wxT("wav"), AUDACITY_AV_CODEC_ID_WMAV2 },
-    { wxT("wav"), AUDACITY_AV_CODEC_ID_WMAPRO },
-    { wxT("wav"), AUDACITY_AV_CODEC_ID_ADPCM_CT },
-    { wxT("wav"), AUDACITY_AV_CODEC_ID_ATRAC3 },
-    { wxT("wav"), AUDACITY_AV_CODEC_ID_IMC },
-    { wxT("wav"), AUDACITY_AV_CODEC_ID_AC3 },
-    //{ wxT("wav"), AUDACITY_AV_CODEC_ID_DTS },
-    { wxT("wav"), AUDACITY_AV_CODEC_ID_FLAC },
-    { wxT("wav"), AUDACITY_AV_CODEC_ID_ADPCM_SWF },
-    { wxT("wav"), AUDACITY_AV_CODEC_ID_VORBIS },
+    // { wxT("wav"), MIXO_AV_CODEC_ID_WMAV1 },
+    // { wxT("wav"), MIXO_AV_CODEC_ID_WMAV2 },
+    { wxT("wav"), MIXO_AV_CODEC_ID_WMAPRO },
+    { wxT("wav"), MIXO_AV_CODEC_ID_ADPCM_CT },
+    { wxT("wav"), MIXO_AV_CODEC_ID_ATRAC3 },
+    { wxT("wav"), MIXO_AV_CODEC_ID_IMC },
+    { wxT("wav"), MIXO_AV_CODEC_ID_AC3 },
+    //{ wxT("wav"), MIXO_AV_CODEC_ID_DTS },
+    { wxT("wav"), MIXO_AV_CODEC_ID_FLAC },
+    { wxT("wav"), MIXO_AV_CODEC_ID_ADPCM_SWF },
+    { wxT("wav"), MIXO_AV_CODEC_ID_VORBIS },
 
-    { NULL, AUDACITY_AV_CODEC_ID_NONE }
+    { NULL, MIXO_AV_CODEC_ID_NONE }
 };
 
 /// AAC profiles
@@ -358,23 +358,23 @@ ChoiceSetting AACProfiles { wxT("/FileFormats/FFmpegAACProfile"),
 ExposedFormat ExportFFmpegOptions::fmts[] =
 {
     { FMT_M4A,   wxT("M4A"),    wxT("m4a"),  wxT("ipod"), 48,  AV_CANMETA,              true,  TranslatableString("import-export", "M4A (AAC) Files (FFmpeg)"),
-      AUDACITY_AV_CODEC_ID_AAC,    true },
+      MIXO_AV_CODEC_ID_AAC,    true },
     { FMT_AC3,   wxT("AC3"),    wxT("ac3"),  wxT("ac3"),  7,   AV_VERSION_INT(0, 0, 0),   false, TranslatableString("import-export", "AC3 Files (FFmpeg)"),
-      AUDACITY_AV_CODEC_ID_AC3,    true },
+      MIXO_AV_CODEC_ID_AC3,    true },
     { FMT_AMRNB, wxT("AMRNB"),  wxT("amr"),  wxT("amr"),  1,   AV_VERSION_INT(0, 0, 0),   false, TranslatableString("import-export", "AMR (narrow band) Files (FFmpeg)"),
-      AUDACITY_AV_CODEC_ID_AMR_NB, true },
+      MIXO_AV_CODEC_ID_AMR_NB, true },
    #ifdef SHOW_FFMPEG_OPUS_EXPORT
     {
         FMT_OPUS,  wxT("OPUS"),   wxT("opus"), wxT("opus"), 255, AV_CANMETA,              true,  TranslatableString("import-export", "Opus (OggOpus) Files (FFmpeg)"),
-        AUDACITY_AV_CODEC_ID_OPUS,   true
+        MIXO_AV_CODEC_ID_OPUS,   true
     },
    #endif
     {
         FMT_WMA2,  wxT("WMA"),    wxT("wma"),  wxT("asf"),  2,   AV_VERSION_INT(52, 53, 0), true,  TranslatableString("import-export", "WMA (version 2) Files (FFmpeg)"),
-        AUDACITY_AV_CODEC_ID_WMAV2,  true
+        MIXO_AV_CODEC_ID_WMAV2,  true
     },
     { FMT_OTHER, wxT("FFMPEG"), wxT(""),     wxT(""),     255, AV_CANMETA,              true,  TranslatableString("import-export", "Custom FFmpeg Export"),
-      AUDACITY_AV_CODEC_ID_NONE,   true }
+      MIXO_AV_CODEC_ID_NONE,   true }
 };
 
 /// Some controls (parameters they represent) are only applicable to a number
@@ -382,84 +382,84 @@ ExposedFormat ExportFFmpegOptions::fmts[] =
 /// Syntax: first, enable a control for each applicable format-codec combination
 /// then disable it for anything else
 /// "any" - any format
-/// AUDACITY_AV_CODEC_ID_NONE - any codec
-/// This list must end with {FALSE,FFmpegExportCtrlID(0),AUDACITY_AV_CODEC_ID_NONE,NULL}
+/// MIXO_AV_CODEC_ID_NONE - any codec
+/// This list must end with {FALSE,FFmpegExportCtrlID(0),MIXO_AV_CODEC_ID_NONE,NULL}
 ApplicableFor ExportFFmpegOptions::apptable[] =
 {
-    { TRUE, FEQualityID, AUDACITY_AV_CODEC_ID_AAC, "any" },
-    { TRUE, FEQualityID, AUDACITY_AV_CODEC_ID_MP3, "any" },
-    { TRUE, FEQualityID, AUDACITY_AV_CODEC_ID_VORBIS, "any" },
-    { FALSE, FEQualityID, AUDACITY_AV_CODEC_ID_NONE, "any" },
+    { TRUE, FEQualityID, MIXO_AV_CODEC_ID_AAC, "any" },
+    { TRUE, FEQualityID, MIXO_AV_CODEC_ID_MP3, "any" },
+    { TRUE, FEQualityID, MIXO_AV_CODEC_ID_VORBIS, "any" },
+    { FALSE, FEQualityID, MIXO_AV_CODEC_ID_NONE, "any" },
 
-    { TRUE, FECutoffID, AUDACITY_AV_CODEC_ID_AC3, "any" },
-    { TRUE, FECutoffID, AUDACITY_AV_CODEC_ID_AAC, "any" },
-    { TRUE, FECutoffID, AUDACITY_AV_CODEC_ID_VORBIS, "any" },
-    { FALSE, FECutoffID, AUDACITY_AV_CODEC_ID_NONE, "any" },
+    { TRUE, FECutoffID, MIXO_AV_CODEC_ID_AC3, "any" },
+    { TRUE, FECutoffID, MIXO_AV_CODEC_ID_AAC, "any" },
+    { TRUE, FECutoffID, MIXO_AV_CODEC_ID_VORBIS, "any" },
+    { FALSE, FECutoffID, MIXO_AV_CODEC_ID_NONE, "any" },
 
-    { TRUE, FEFrameSizeID, AUDACITY_AV_CODEC_ID_FLAC, "any" },
-    { FALSE, FEFrameSizeID, AUDACITY_AV_CODEC_ID_NONE, "any" },
+    { TRUE, FEFrameSizeID, MIXO_AV_CODEC_ID_FLAC, "any" },
+    { FALSE, FEFrameSizeID, MIXO_AV_CODEC_ID_NONE, "any" },
 
-    { TRUE, FEProfileID, AUDACITY_AV_CODEC_ID_AAC, "any" },
-    { FALSE, FEProfileID, AUDACITY_AV_CODEC_ID_NONE, "any" },
+    { TRUE, FEProfileID, MIXO_AV_CODEC_ID_AAC, "any" },
+    { FALSE, FEProfileID, MIXO_AV_CODEC_ID_NONE, "any" },
 
-    { TRUE, FECompLevelID, AUDACITY_AV_CODEC_ID_FLAC, "any" },
-    { FALSE, FECompLevelID, AUDACITY_AV_CODEC_ID_NONE, "any" },
+    { TRUE, FECompLevelID, MIXO_AV_CODEC_ID_FLAC, "any" },
+    { FALSE, FECompLevelID, MIXO_AV_CODEC_ID_NONE, "any" },
 
-    { TRUE, FEUseLPCID, AUDACITY_AV_CODEC_ID_FLAC, "any" },
-    { FALSE, FEUseLPCID, AUDACITY_AV_CODEC_ID_NONE, "any" },
+    { TRUE, FEUseLPCID, MIXO_AV_CODEC_ID_FLAC, "any" },
+    { FALSE, FEUseLPCID, MIXO_AV_CODEC_ID_NONE, "any" },
 
-    { TRUE, FELPCCoeffsID, AUDACITY_AV_CODEC_ID_FLAC, "any" },
-    { FALSE, FELPCCoeffsID, AUDACITY_AV_CODEC_ID_NONE, "any" },
+    { TRUE, FELPCCoeffsID, MIXO_AV_CODEC_ID_FLAC, "any" },
+    { FALSE, FELPCCoeffsID, MIXO_AV_CODEC_ID_NONE, "any" },
 
-    { TRUE, FEMinPredID, AUDACITY_AV_CODEC_ID_FLAC, "any" },
-    { FALSE, FEMinPredID, AUDACITY_AV_CODEC_ID_NONE, "any" },
+    { TRUE, FEMinPredID, MIXO_AV_CODEC_ID_FLAC, "any" },
+    { FALSE, FEMinPredID, MIXO_AV_CODEC_ID_NONE, "any" },
 
-    { TRUE, FEMaxPredID, AUDACITY_AV_CODEC_ID_FLAC, "any" },
-    { FALSE, FEMaxPredID, AUDACITY_AV_CODEC_ID_NONE, "any" },
+    { TRUE, FEMaxPredID, MIXO_AV_CODEC_ID_FLAC, "any" },
+    { FALSE, FEMaxPredID, MIXO_AV_CODEC_ID_NONE, "any" },
 
-    { TRUE, FEPredOrderID, AUDACITY_AV_CODEC_ID_FLAC, "any" },
-    { FALSE, FEPredOrderID, AUDACITY_AV_CODEC_ID_NONE, "any" },
+    { TRUE, FEPredOrderID, MIXO_AV_CODEC_ID_FLAC, "any" },
+    { FALSE, FEPredOrderID, MIXO_AV_CODEC_ID_NONE, "any" },
 
-    { TRUE, FEMinPartOrderID, AUDACITY_AV_CODEC_ID_FLAC, "any" },
-    { FALSE, FEMinPartOrderID, AUDACITY_AV_CODEC_ID_NONE, "any" },
+    { TRUE, FEMinPartOrderID, MIXO_AV_CODEC_ID_FLAC, "any" },
+    { FALSE, FEMinPartOrderID, MIXO_AV_CODEC_ID_NONE, "any" },
 
-    { TRUE, FEMaxPartOrderID, AUDACITY_AV_CODEC_ID_FLAC, "any" },
-    { FALSE, FEMaxPartOrderID, AUDACITY_AV_CODEC_ID_NONE, "any" },
+    { TRUE, FEMaxPartOrderID, MIXO_AV_CODEC_ID_FLAC, "any" },
+    { FALSE, FEMaxPartOrderID, MIXO_AV_CODEC_ID_NONE, "any" },
 
-    { TRUE, FEMuxRateID, AUDACITY_AV_CODEC_ID_NONE, "mpeg" },
-    { TRUE, FEMuxRateID, AUDACITY_AV_CODEC_ID_NONE, "vcd" },
-    { TRUE, FEMuxRateID, AUDACITY_AV_CODEC_ID_NONE, "vob" },
-    { TRUE, FEMuxRateID, AUDACITY_AV_CODEC_ID_NONE, "svcd" },
-    { TRUE, FEMuxRateID, AUDACITY_AV_CODEC_ID_NONE, "dvd" },
-    { FALSE, FEMuxRateID, AUDACITY_AV_CODEC_ID_NONE, "any" },
+    { TRUE, FEMuxRateID, MIXO_AV_CODEC_ID_NONE, "mpeg" },
+    { TRUE, FEMuxRateID, MIXO_AV_CODEC_ID_NONE, "vcd" },
+    { TRUE, FEMuxRateID, MIXO_AV_CODEC_ID_NONE, "vob" },
+    { TRUE, FEMuxRateID, MIXO_AV_CODEC_ID_NONE, "svcd" },
+    { TRUE, FEMuxRateID, MIXO_AV_CODEC_ID_NONE, "dvd" },
+    { FALSE, FEMuxRateID, MIXO_AV_CODEC_ID_NONE, "any" },
 
-    { TRUE, FEPacketSizeID, AUDACITY_AV_CODEC_ID_NONE, "mpeg" },
-    { TRUE, FEPacketSizeID, AUDACITY_AV_CODEC_ID_NONE, "vcd" },
-    { TRUE, FEPacketSizeID, AUDACITY_AV_CODEC_ID_NONE, "vob" },
-    { TRUE, FEPacketSizeID, AUDACITY_AV_CODEC_ID_NONE, "svcd" },
-    { TRUE, FEPacketSizeID, AUDACITY_AV_CODEC_ID_NONE, "dvd" },
-    { FALSE, FEPacketSizeID, AUDACITY_AV_CODEC_ID_NONE, "any" },
+    { TRUE, FEPacketSizeID, MIXO_AV_CODEC_ID_NONE, "mpeg" },
+    { TRUE, FEPacketSizeID, MIXO_AV_CODEC_ID_NONE, "vcd" },
+    { TRUE, FEPacketSizeID, MIXO_AV_CODEC_ID_NONE, "vob" },
+    { TRUE, FEPacketSizeID, MIXO_AV_CODEC_ID_NONE, "svcd" },
+    { TRUE, FEPacketSizeID, MIXO_AV_CODEC_ID_NONE, "dvd" },
+    { FALSE, FEPacketSizeID, MIXO_AV_CODEC_ID_NONE, "any" },
 
-    { TRUE, FELanguageID, AUDACITY_AV_CODEC_ID_NONE, "matroska" },
-    { TRUE, FELanguageID, AUDACITY_AV_CODEC_ID_NONE, "mov" },
-    { TRUE, FELanguageID, AUDACITY_AV_CODEC_ID_NONE, "3gp" },
-    { TRUE, FELanguageID, AUDACITY_AV_CODEC_ID_NONE, "mp4" },
-    { TRUE, FELanguageID, AUDACITY_AV_CODEC_ID_NONE, "psp" },
-    { TRUE, FELanguageID, AUDACITY_AV_CODEC_ID_NONE, "3g2" },
-    { TRUE, FELanguageID, AUDACITY_AV_CODEC_ID_NONE, "ipod" },
-    { TRUE, FELanguageID, AUDACITY_AV_CODEC_ID_NONE, "mpegts" },
-    { FALSE, FELanguageID, AUDACITY_AV_CODEC_ID_NONE, "any" },
+    { TRUE, FELanguageID, MIXO_AV_CODEC_ID_NONE, "matroska" },
+    { TRUE, FELanguageID, MIXO_AV_CODEC_ID_NONE, "mov" },
+    { TRUE, FELanguageID, MIXO_AV_CODEC_ID_NONE, "3gp" },
+    { TRUE, FELanguageID, MIXO_AV_CODEC_ID_NONE, "mp4" },
+    { TRUE, FELanguageID, MIXO_AV_CODEC_ID_NONE, "psp" },
+    { TRUE, FELanguageID, MIXO_AV_CODEC_ID_NONE, "3g2" },
+    { TRUE, FELanguageID, MIXO_AV_CODEC_ID_NONE, "ipod" },
+    { TRUE, FELanguageID, MIXO_AV_CODEC_ID_NONE, "mpegts" },
+    { FALSE, FELanguageID, MIXO_AV_CODEC_ID_NONE, "any" },
 
-    { TRUE, FEBitReservoirID, AUDACITY_AV_CODEC_ID_MP3, "any" },
-    { TRUE, FEBitReservoirID, AUDACITY_AV_CODEC_ID_WMAV1, "any" },
-    { TRUE, FEBitReservoirID, AUDACITY_AV_CODEC_ID_WMAV2, "any" },
-    { FALSE, FEBitReservoirID, AUDACITY_AV_CODEC_ID_NONE, "any" },
+    { TRUE, FEBitReservoirID, MIXO_AV_CODEC_ID_MP3, "any" },
+    { TRUE, FEBitReservoirID, MIXO_AV_CODEC_ID_WMAV1, "any" },
+    { TRUE, FEBitReservoirID, MIXO_AV_CODEC_ID_WMAV2, "any" },
+    { FALSE, FEBitReservoirID, MIXO_AV_CODEC_ID_NONE, "any" },
 
-    { TRUE, FEVariableBlockLenID, AUDACITY_AV_CODEC_ID_WMAV1, "any" },
-    { TRUE, FEVariableBlockLenID, AUDACITY_AV_CODEC_ID_WMAV2, "any" },
-    { FALSE, FEVariableBlockLenID, AUDACITY_AV_CODEC_ID_NONE, "any" },
+    { TRUE, FEVariableBlockLenID, MIXO_AV_CODEC_ID_WMAV1, "any" },
+    { TRUE, FEVariableBlockLenID, MIXO_AV_CODEC_ID_WMAV2, "any" },
+    { FALSE, FEVariableBlockLenID, MIXO_AV_CODEC_ID_NONE, "any" },
 
-    { FALSE, FFmpegExportCtrlID(0), AUDACITY_AV_CODEC_ID_NONE, NULL }
+    { FALSE, FFmpegExportCtrlID(0), MIXO_AV_CODEC_ID_NONE, NULL }
 };
 
 namespace {
@@ -503,7 +503,7 @@ void ExportFFmpegOptions::FetchFormatList()
     for (auto ofmt : mFFmpeg->GetOutputFormats()) {
         // Any audio-capable format has default audio codec.
         // If it doesn't, then it doesn't supports any audio codecs
-        if (ofmt->GetAudioCodec() != AUDACITY_AV_CODEC_ID_NONE) {
+        if (ofmt->GetAudioCodec() != MIXO_AV_CODEC_ID_NONE) {
             mFormatNames.push_back(wxString::FromUTF8(ofmt->GetName()));
             mFormatLongNames.push_back(wxString::Format(wxT("%s - %s"), mFormatNames.back(), wxString::FromUTF8(ofmt->GetLongName())));
         }
@@ -536,7 +536,7 @@ void ExportFFmpegOptions::FetchCodecList()
         // We're only interested in audio and only in encoders
         if (codec->IsAudio() && mFFmpeg->av_codec_is_encoder(codec->GetWrappedValue())) {
             // MP2 Codec is broken.  Don't allow it.
-            if (codec->GetId() == mFFmpeg->GetAVCodecID(AUDACITY_AV_CODEC_ID_MP2)) {
+            if (codec->GetId() == mFFmpeg->GetAVCodecID(MIXO_AV_CODEC_ID_MP2)) {
                 continue;
             }
 
@@ -787,7 +787,7 @@ std::vector<std::string> ExportFFmpegOptions::GetPredictionOrderMethods() const
 
 ///
 ///
-int ExportFFmpegOptions::FetchCompatibleCodecList(AudacityAVCodecID id, const wxChar* fmt)
+int ExportFFmpegOptions::FetchCompatibleCodecList(MixoAVCodecID id, const wxChar* fmt)
 {
     const auto ffmpegId = mFFmpeg->GetAVCodecID(id);
 
@@ -804,8 +804,8 @@ int ExportFFmpegOptions::FetchCompatibleCodecList(AudacityAVCodecID id, const wx
         if (str == CompatibilityList[i].fmt) {
             // Format is found in the list
             found = 1;
-            if (CompatibilityList[i].codec.value == AUDACITY_AV_CODEC_ID_NONE) {
-                // Format is found in the list and it is compatible with AUDACITY_AV_CODEC_ID_NONE (means that it is compatible to anything)
+            if (CompatibilityList[i].codec.value == MIXO_AV_CODEC_ID_NONE) {
+                // Format is found in the list and it is compatible with MIXO_AV_CODEC_ID_NONE (means that it is compatible to anything)
                 found = 2;
                 break;
             }
@@ -830,7 +830,7 @@ int ExportFFmpegOptions::FetchCompatibleCodecList(AudacityAVCodecID id, const wx
         for (auto codec : mFFmpeg->GetCodecs()) {
             if (codec->IsAudio() && mFFmpeg->av_codec_is_encoder(codec->GetWrappedValue())) {
                 // MP2 is broken.
-                if (codec->GetId() == mFFmpeg->GetAVCodecID(AUDACITY_AV_CODEC_ID_MP2)) {
+                if (codec->GetId() == mFFmpeg->GetAVCodecID(MIXO_AV_CODEC_ID_MP2)) {
                     continue;
                 }
 
@@ -882,13 +882,13 @@ void ExportFFmpegOptions::FetchCompatibleCodecList(const std::string& format,
         return;
     }
 
-    AudacityAVCodecID selcdcid = AUDACITY_AV_CODEC_ID_NONE;
+    MixoAVCodecID selcdcid = MIXO_AV_CODEC_ID_NONE;
 
     if (!codec.empty()) {
         auto cdc = mFFmpeg->CreateEncoder(wxString(codec).ToUTF8());
 
         if (cdc != nullptr) {
-            selcdcid = mFFmpeg->GetAudacityCodecID(cdc->GetId());
+            selcdcid = mFFmpeg->GetMixoCodecID(cdc->GetId());
         }
     }
 
@@ -899,7 +899,7 @@ void ExportFFmpegOptions::FetchCompatibleCodecList(const std::string& format,
 
 ///
 ///
-int ExportFFmpegOptions::FetchCompatibleFormatList(AudacityAVCodecID id, const wxString* selfmt)
+int ExportFFmpegOptions::FetchCompatibleFormatList(MixoAVCodecID id, const wxString* selfmt)
 {
     int index = -1;
     mShownFormatNames.clear();
@@ -908,7 +908,7 @@ int ExportFFmpegOptions::FetchCompatibleFormatList(AudacityAVCodecID id, const w
     wxArrayString FromList;
     // Find all formats compatible to this codec in compatibility list
     for (int i = 0; CompatibilityList[i].fmt != NULL; i++) {
-        if (CompatibilityList[i].codec == id || (CompatibilityList[i].codec.value == AUDACITY_AV_CODEC_ID_NONE)) {
+        if (CompatibilityList[i].codec == id || (CompatibilityList[i].codec.value == MIXO_AV_CODEC_ID_NONE)) {
             if ((selfmt != NULL) && (*selfmt == CompatibilityList[i].fmt)) {
                 index = mShownFormatNames.size();
             }
@@ -976,7 +976,7 @@ void ExportFFmpegOptions::FetchCompatibleFormatList(const std::string& format,
     }
 
     wxString selfmt(format);
-    FetchCompatibleFormatList(mFFmpeg->GetAudacityCodecID(cdc->GetId()), &selfmt);
+    FetchCompatibleFormatList(mFFmpeg->GetMixoCodecID(cdc->GetId()), &selfmt);
 
     return;
 }
@@ -988,12 +988,12 @@ void ExportFFmpegOptions::FetchCompatibleFormatList(const std::string& format,
 //     wxComboBox* preset = dynamic_cast<wxComboBox*>(FindWindowById(FEPresetID, this));
 //     wxString presetname = preset->GetValue();
 //     if (presetname.empty()) {
-//         AudacityMessageBox(XO("You can't delete a preset without name"));
+//         MixoMessageBox(XO("You can't delete a preset without name"));
 //         return;
 //     }
 
 //     auto query = XO("Delete preset '%s'?").Format(presetname);
-//     int action = AudacityMessageBox(
+//     int action = MixoMessageBox(
 //         query,
 //         XO("Confirm Deletion"),
 //         wxYES_NO | wxCENTRE);
@@ -1024,7 +1024,7 @@ void ExportFFmpegOptions::FetchCompatibleFormatList(const std::string& format,
 //     wxComboBox* preset = dynamic_cast<wxComboBox*>(FindWindowById(FEPresetID, this));
 //     wxString name = preset->GetValue();
 //     if (name.empty()) {
-//         AudacityMessageBox(XO("You can't save a preset without a name"));
+//         MixoMessageBox(XO("You can't save a preset without a name"));
 //         return false;
 //     }
 //     if (bCheckForOverwrite && !mPresets->OverwriteIsOk(name)) {
@@ -1108,7 +1108,7 @@ void ExportFFmpegOptions::FetchCompatibleFormatList(const std::string& format,
 //     wxArrayString presets;
 //     mPresets->GetPresetList(presets);
 //     if (presets.Count() < 1) {
-//         AudacityMessageBox(XO("No presets to export"));
+//         MixoMessageBox(XO("No presets to export"));
 //         return;
 //     }
 
@@ -1182,8 +1182,8 @@ void ExportFFmpegOptions::FetchCompatibleFormatList(const std::string& format,
 //     bool bFound = false;
 //     for (int i = 0; CompatibilityList[i].fmt != NULL; i++) {
 //         if (*selfmt == CompatibilityList[i].fmt) {
-//             if (CompatibilityList[i].codec == mFFmpeg->GetAudacityCodecID(cdc->GetId())
-//                 || (CompatibilityList[i].codec == AUDACITY_AV_CODEC_ID_NONE)) {
+//             if (CompatibilityList[i].codec == mFFmpeg->GetMixoCodecID(cdc->GetId())
+//                 || (CompatibilityList[i].codec == MIXO_AV_CODEC_ID_NONE)) {
 //                 bFound = true;
 //                 break;
 //             }
@@ -1194,7 +1194,7 @@ void ExportFFmpegOptions::FetchCompatibleFormatList(const std::string& format,
 //     // We could also test for illegal parameters, and deliver
 //     // custom error messages in that case.
 //     // The below would make AAC codec disallowed.
-//     //if( cdc->id == AUDACITY_AV_CODEC_ID_AAC)
+//     //if( cdc->id == MIXO_AV_CODEC_ID_AAC)
 //     //   bFound = false;
 
 //     // Valid combination was found, so no reporting.
@@ -1202,7 +1202,7 @@ void ExportFFmpegOptions::FetchCompatibleFormatList(const std::string& format,
 //         return false;
 //     }
 
-//     AudacityMessageBox(
+//     MixoMessageBox(
 //         /*: "codec" is short for a "coder-decoder" algorithm */
 //         XO("Format %s is not compatible with codec %s.")
 //         .Format(*selfmt, *selcdc),
@@ -1219,11 +1219,11 @@ void ExportFFmpegOptions::FetchCompatibleFormatList(const std::string& format,
 //         if (apptable[i].control != handled) {
 //             bool codec = false;
 //             bool format = false;
-//             if (apptable[i].codec == AUDACITY_AV_CODEC_ID_NONE) {
+//             if (apptable[i].codec == MIXO_AV_CODEC_ID_NONE) {
 //                 codec = true;
 //             } else if (
 //                 cdc != NULL
-//                 && apptable[i].codec == mFFmpeg->GetAudacityCodecID(cdc->GetId())) {
+//                 && apptable[i].codec == mFFmpeg->GetMixoCodecID(cdc->GetId())) {
 //                 codec = true;
 //             }
 
@@ -1265,13 +1265,13 @@ void ExportFFmpegOptions::FetchCompatibleFormatList(const std::string& format,
 //     }
 //     mFormatName->SetLabel(wxString::Format(wxT("%s"), *selfmtlong));
 
-//     AudacityAVCodecID selcdcid = AUDACITY_AV_CODEC_ID_NONE;
+//     MixoAVCodecID selcdcid = MIXO_AV_CODEC_ID_NONE;
 
 //     if (selcdc != nullptr) {
 //         auto cdc = mFFmpeg->CreateEncoder(selcdc->ToUTF8());
 
 //         if (cdc != nullptr) {
-//             selcdcid = mFFmpeg->GetAudacityCodecID(cdc->GetId());
+//             selcdcid = mFFmpeg->GetMixoCodecID(cdc->GetId());
 //         }
 //     }
 //     int newselcdc
@@ -1317,7 +1317,7 @@ void ExportFFmpegOptions::FetchCompatibleFormatList(const std::string& format,
 //         return;
 //     }
 
-//     mCodecName->SetLabel(wxString::Format(wxT("[%d] %s"), (int)mFFmpeg->GetAudacityCodecID(cdc->GetId()).value, *selcdclong));
+//     mCodecName->SetLabel(wxString::Format(wxT("[%d] %s"), (int)mFFmpeg->GetMixoCodecID(cdc->GetId()).value, *selcdclong));
 
 //     if (selfmt != nullptr) {
 //         auto fmt = mFFmpeg->GuessOutputFormat(selfmt->ToUTF8(), nullptr, nullptr);
@@ -1328,7 +1328,7 @@ void ExportFFmpegOptions::FetchCompatibleFormatList(const std::string& format,
 //     }
 
 //     int newselfmt = FetchCompatibleFormatList(
-//         mFFmpeg->GetAudacityCodecID(cdc->GetId()), selfmt);
+//         mFFmpeg->GetMixoCodecID(cdc->GetId()), selfmt);
 
 //     if (newselfmt >= 0) {
 //         mFormatList->Select(newselfmt);

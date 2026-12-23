@@ -1,8 +1,7 @@
 /*
 * SPDX-License-Identifier: GPL-3.0-only
- * Audacity-CLA-applies
  *
- * Audacity
+ * mixo
  * A Digital Audio Editor
  *
  * Copyright (C) 2025 Audacity BVBA and others
@@ -36,7 +35,7 @@ muse::Ret make_ret(Err err, const muse::io::path_t& filePath)
     switch (err) {
     case Err::NoError:
         return muse::make_ok();
-    case Err::AudacityExceptionError:
+    case Err::MixoExceptionError:
         title = muse::mtrc("project", "mixo exception occurred");
         body = muse::mtrc("project", "A mixo exception occurred while trying to open the project file:\n“%1”").arg(muse::io::toNativeSeparators(
                                                                                                                             filePath).toString());

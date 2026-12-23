@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include <stdexcept>
 
@@ -8,7 +8,7 @@
 
 #include "context/tests/mocks/globalcontextmock.h"
 #include "global/tests/mocks/applicationmock.h"
-#include "project/tests/mocks/audacityprojectmock.h"
+#include "project/tests/mocks/mixoprojectmock.h"
 
 #include "audio/iaudiostreamsuspender.h"
 #include "mocks/audioenginemock.h"
@@ -63,8 +63,8 @@ public:
 
         m_ownerGlobalContext = std::make_shared<NiceMock<context::GlobalContextMock> >();
         m_requesterGlobalContext = std::make_shared<NiceMock<context::GlobalContextMock> >();
-        m_ownerProject = std::make_shared<NiceMock<project::AudacityProjectMock> >();
-        m_requesterProject = std::make_shared<NiceMock<project::AudacityProjectMock> >();
+        m_ownerProject = std::make_shared<NiceMock<project::MixoProjectMock> >();
+        m_requesterProject = std::make_shared<NiceMock<project::MixoProjectMock> >();
 
         ON_CALL(*m_ownerProject, au3ProjectPtr())
         .WillByDefault(Return(reinterpret_cast<uintptr_t>(&m_ownerProjectStorage)));
@@ -102,7 +102,7 @@ public:
 
     audio::AudioStreamDescriptor stream(audio::AudioStreamKind kind = audio::AudioStreamKind::Playback)
     {
-        return { kind, reinterpret_cast<AudacityProject*>(&m_ownerProjectStorage), 44100.0 };
+        return { kind, reinterpret_cast<MixoProject*>(&m_ownerProjectStorage), 44100.0 };
     }
 
     void setApplying(bool applying)
@@ -117,8 +117,8 @@ public:
     muse::modularity::ContextPtr m_requesterContext;
     std::shared_ptr<NiceMock<context::GlobalContextMock> > m_ownerGlobalContext;
     std::shared_ptr<NiceMock<context::GlobalContextMock> > m_requesterGlobalContext;
-    std::shared_ptr<NiceMock<project::AudacityProjectMock> > m_ownerProject;
-    std::shared_ptr<NiceMock<project::AudacityProjectMock> > m_requesterProject;
+    std::shared_ptr<NiceMock<project::MixoProjectMock> > m_ownerProject;
+    std::shared_ptr<NiceMock<project::MixoProjectMock> > m_requesterProject;
     std::shared_ptr<TestSuspender> m_ownerSuspender;
     std::shared_ptr<TestSuspender> m_requesterSuspender;
     SuspensionState m_ownerSuspension;
@@ -184,7 +184,7 @@ TEST_F(Au3AudioDriverControllerTests, Apply_RequesterScopedChangeDoesNotSuspendA
 TEST_F(Au3AudioDriverControllerTests, Apply_OrphanStreamIsForceStoppedInsteadOfWedgingSettings)
 {
     auto orphan = stream();
-    orphan.ownerProject = reinterpret_cast<AudacityProject*>(0x1234);
+    orphan.ownerProject = reinterpret_cast<MixoProject*>(0x1234);
     EXPECT_CALL(*m_audioEngine, currentStream())
     .WillOnce(Return(orphan))
     .WillRepeatedly(Return(std::optional<audio::AudioStreamDescriptor>()));
@@ -202,7 +202,7 @@ TEST_F(Au3AudioDriverControllerTests, Apply_OrphanStreamIsForceStoppedInsteadOfW
 TEST_F(Au3AudioDriverControllerTests, Apply_OrphanStreamThatSurvivesStopFailsBeforeWritingSettings)
 {
     auto orphan = stream();
-    orphan.ownerProject = reinterpret_cast<AudacityProject*>(0x1234);
+    orphan.ownerProject = reinterpret_cast<MixoProject*>(0x1234);
     ON_CALL(*m_audioEngine, currentStream()).WillByDefault(Return(orphan));
     audio::AudioConfigurationChange change;
     change.bufferLength = 50.0;

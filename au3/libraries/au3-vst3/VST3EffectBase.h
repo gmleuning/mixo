@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file VST3EffectBase.h
 
@@ -8,7 +8,7 @@
 
   Paul Licameli split from VST3Effect.h
 
-  @brief Part of Audacity VST3 module
+  @brief Part of mixo VST3 module
 
 **********************************************************************/
 #pragma once
@@ -24,7 +24,7 @@ class ClassInfo;
 #include "au3-effects/PerTrackEffect.h"
 
 /**
- * \brief Objects of this class connect Audacity with VST3 effects
+ * \brief Objects of this class connect mixo with VST3 effects
  */
 class VST3_API VST3EffectBase : public PerTrackEffect
 {

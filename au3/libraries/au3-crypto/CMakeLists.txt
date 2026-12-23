@@ -14,5 +14,5 @@ set( SOURCES
 set( LIBRARIES
 
 )
-audacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
+mixo_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
    "" "" )

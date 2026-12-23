@@ -12,7 +12,7 @@
 
 #include <sqlite3.h>
 
-namespace audacity::sqlite {
+namespace mixo::sqlite {
 Blob::Blob(sqlite3_blob* blob) noexcept
     : mBlob{blob}
 {
@@ -90,4 +90,4 @@ Blob::Write(const void* buffer, int64_t offset, int64_t bufferSize) noexcept
 
     return writeSize;
 }
-} // namespace audacity::sqlite
+} // namespace mixo::sqlite

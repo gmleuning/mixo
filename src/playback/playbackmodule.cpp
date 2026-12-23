@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 #include <QQmlEngine>
@@ -61,25 +61,25 @@ void PlaybackModule::registerResources()
 
 void PlaybackModule::registerUiTypes()
 {
-    qmlRegisterType<PlaybackStateModel>("Audacity.Playback", 1, 0, "PlaybackStateModel");
-    qmlRegisterType<PlaybackStatusModel>("Audacity.Playback", 1, 0, "PlaybackStatusModel");
-    qmlRegisterType<PlaybackMeterPanelModel>("Audacity.Playback", 1, 0, "PlaybackMeterPanelModel");
-    qmlRegisterType<PlaybackMeterModel>("Audacity.Playback", 1, 0, "PlaybackMeterModel");
-    qmlRegisterType<MeterModel>("Audacity.Playback", 1, 0, "MeterModel");
-    qmlRegisterType<HorizontalVolumePressureMeterItem>("Audacity.Playback", 1, 0, "HorizontalVolumePressureMeterItem");
-    qmlRegisterUncreatableType<PlaybackQualityPrefs>("Audacity.Playback", 1, 0, "PlaybackQuality", "Not creatable from QML");
-    qmlRegisterUncreatableType<DitherTypePrefs>("Audacity.Playback", 1, 0, "DitherType", "Not creatable from QML");
-    qmlRegisterUncreatableType<PlaybackMeterType>("Audacity.Playback", 1, 0, "PlaybackMeterType", "Not creatable from QML");
-    qmlRegisterUncreatableType<PlaybackMeterStyle>("Audacity.Playback", 1, 0, "PlaybackMeterStyle", "Not creatable from QML");
-    qmlRegisterUncreatableType<PlaybackMeterPosition>("Audacity.Playback", 1, 0, "PlaybackMeterPosition", "Not creatable from QML");
-    qmlRegisterUncreatableType<PlaybackMeterDbRange>("Audacity.Playback", 1, 0, "PlaybackMeterDbRange", "Not creatable from QML");
+    qmlRegisterType<PlaybackStateModel>("Mixo.Playback", 1, 0, "PlaybackStateModel");
+    qmlRegisterType<PlaybackStatusModel>("Mixo.Playback", 1, 0, "PlaybackStatusModel");
+    qmlRegisterType<PlaybackMeterPanelModel>("Mixo.Playback", 1, 0, "PlaybackMeterPanelModel");
+    qmlRegisterType<PlaybackMeterModel>("Mixo.Playback", 1, 0, "PlaybackMeterModel");
+    qmlRegisterType<MeterModel>("Mixo.Playback", 1, 0, "MeterModel");
+    qmlRegisterType<HorizontalVolumePressureMeterItem>("Mixo.Playback", 1, 0, "HorizontalVolumePressureMeterItem");
+    qmlRegisterUncreatableType<PlaybackQualityPrefs>("Mixo.Playback", 1, 0, "PlaybackQuality", "Not creatable from QML");
+    qmlRegisterUncreatableType<DitherTypePrefs>("Mixo.Playback", 1, 0, "DitherType", "Not creatable from QML");
+    qmlRegisterUncreatableType<PlaybackMeterType>("Mixo.Playback", 1, 0, "PlaybackMeterType", "Not creatable from QML");
+    qmlRegisterUncreatableType<PlaybackMeterStyle>("Mixo.Playback", 1, 0, "PlaybackMeterStyle", "Not creatable from QML");
+    qmlRegisterUncreatableType<PlaybackMeterPosition>("Mixo.Playback", 1, 0, "PlaybackMeterPosition", "Not creatable from QML");
+    qmlRegisterUncreatableType<PlaybackMeterDbRange>("Mixo.Playback", 1, 0, "PlaybackMeterDbRange", "Not creatable from QML");
 }
 
 void PlaybackModule::resolveImports()
 {
     auto ir = globalIoc()->resolve<muse::interactive::IInteractiveUriRegister>(mname);
     if (ir) {
-        ir->registerQmlUri(muse::Uri("audacity://playback/loop_region_in_out"), "Audacity/Playback/dialogs/LoopRegionInOut.qml");
+        ir->registerQmlUri(muse::Uri("mixo://playback/loop_region_in_out"), "Mixo/Playback/dialogs/LoopRegionInOut.qml");
     }
 
     auto cr = globalIoc()->resolve<muse::rcommand::ICommandsRegister>(mname);
@@ -89,7 +89,7 @@ void PlaybackModule::resolveImports()
 
     auto ar = globalIoc()->resolve<muse::api::IApiRegister>(mname);
     if (ar) {
-        ar->regApiCreator(mname, "Audacity.Playback", new muse::api::ApiCreator<api::PlaybackApi>());
+        ar->regApiCreator(mname, "Mixo.Playback", new muse::api::ApiCreator<api::PlaybackApi>());
     }
 }
 

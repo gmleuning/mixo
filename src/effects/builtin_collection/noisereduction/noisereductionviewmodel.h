@@ -1,11 +1,11 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
 #include "../common/params.h"
 
-#include "effects/builtin/qml/Audacity/BuiltinEffects/builtineffectmodel.h"
+#include "effects/builtin/qml/Mixo/BuiltinEffects/builtineffectmodel.h"
 
 #include "framework/interactive/iinteractive.h"
 

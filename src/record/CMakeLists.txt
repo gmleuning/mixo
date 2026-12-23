@@ -1,5 +1,5 @@
 #
-# Audacity: A Digital Audio Editor
+# mixo: A Digital Audio Editor
 #
 
 muse_create_module(record NO_UNITY)
@@ -58,7 +58,7 @@ target_link_libraries(record PRIVATE
         au3-wave-track
 )
 
-add_subdirectory(qml/Audacity/Record)
+add_subdirectory(qml/Mixo/Record)
 
 if (AU_BUILD_RECORD_TESTS)
     add_subdirectory(tests)

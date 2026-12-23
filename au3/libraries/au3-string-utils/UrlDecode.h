@@ -1,6 +1,6 @@
 /*!********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file UrlDecode.h
  @brief Declare a function to decode an URL encode string.
@@ -12,6 +12,6 @@
 
 #include <string>
 
-namespace audacity {
+namespace mixo {
 STRING_UTILS_API std::string UrlDecode(const std::string& url);
 }

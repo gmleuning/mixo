@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file ModuleSettings.cpp
 
@@ -71,7 +71,7 @@ static PreferencesResetHandler::Registration<ModuleSettingsResetHandler> preserv
 static const std::unordered_set<wxString>& autoEnabledModules()
 {
     // Add names to this list, of modules that are expected to ship
-    // with Audacity and enable automatically.
+    // with mixo and enable automatically.
     static std::unordered_set<wxString> modules{
         "mod-ogg",
         "mod-flac",

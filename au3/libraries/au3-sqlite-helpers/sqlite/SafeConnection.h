@@ -11,7 +11,7 @@
 
 #include "Connection.h"
 
-namespace audacity::sqlite {
+namespace mixo::sqlite {
 //! A class representing a safe connection to SQLite
 /*!
  * This class is a wrapper around the Connection class that provides a thread-safe
@@ -74,4 +74,4 @@ private:
     Connection mConnection;
     MutexType mConnectionMutex;
 };
-} // namespace audacity::sqlite
+} // namespace mixo::sqlite

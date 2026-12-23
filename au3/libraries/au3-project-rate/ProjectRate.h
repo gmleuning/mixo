@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 @file ProjectRate.h
 @brief an object holding per-project preferred sample rate
@@ -9,10 +9,10 @@ Paul Licameli split from ProjectSettings.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PROJECT_RATE__
-#define __AUDACITY_PROJECT_RATE__
+#ifndef __MIXO_PROJECT_RATE__
+#define __MIXO_PROJECT_RATE__
 
-class AudacityProject;
+class MixoProject;
 
 #include "au3-registries/ClientData.h"
 #include "au3-utility/Observer.h"
@@ -21,10 +21,10 @@ class AudacityProject;
 class PROJECT_RATE_API ProjectRate final : public ClientData::Base, public Observer::Publisher<double>
 {
 public:
-    static ProjectRate& Get(AudacityProject& project);
-    static const ProjectRate& Get(const AudacityProject& project);
+    static ProjectRate& Get(MixoProject& project);
+    static const ProjectRate& Get(const MixoProject& project);
 
-    explicit ProjectRate(AudacityProject& project);
+    explicit ProjectRate(MixoProject& project);
     ProjectRate(const ProjectRate&) = delete;
     ProjectRate& operator=(const ProjectRate&) = delete;
 

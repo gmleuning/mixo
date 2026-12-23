@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   Generator.h
 
@@ -11,8 +11,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_GENERATOR__
-#define __AUDACITY_GENERATOR__
+#ifndef __MIXO_GENERATOR__
+#define __MIXO_GENERATOR__
 
 #include "au3-effects/StatefulEffect.h"
 

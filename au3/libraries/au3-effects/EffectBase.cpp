@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   EffectBase.cpp
 
@@ -13,7 +13,7 @@
 *******************************************************************//**
 
 \class EffectBase
-\brief Base class for many of the effects in Audacity.
+\brief Base class for many of the effects in mixo.
 
 *//*******************************************************************/
 #include "EffectBase.h"
@@ -74,7 +74,7 @@ bool EffectBase::DoEffect(EffectSettings& settings,
     Finally Do([&]{ SetTracks(nullptr); });
 
     // This is for performance purposes only, no additional recovery implied
-    auto& pProject = *const_cast<AudacityProject*>(FindProject()); // how to remove this const_cast?
+    auto& pProject = *const_cast<MixoProject*>(FindProject()); // how to remove this const_cast?
     TransactionScope trans(pProject, "Effect");
 
     // Update track/group counts
@@ -220,7 +220,7 @@ void EffectBase::SetPreviewFullSelectionFlag(bool previewDurationFlag)
     mPreviewFullSelection = previewDurationFlag;
 }
 
-const AudacityProject* EffectBase::FindProject() const
+const MixoProject* EffectBase::FindProject() const
 {
     if (!inputTracks()) {
         return nullptr;

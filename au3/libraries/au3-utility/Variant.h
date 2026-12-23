@@ -1,6 +1,6 @@
 /*!********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file Variant.h
 
@@ -9,8 +9,8 @@
  Paul Licameli split from MemoryX.h
 
  **********************************************************************/
-#ifndef __AUDACITY_VARIANT__
-#define __AUDACITY_VARIANT__
+#ifndef __MIXO_VARIANT__
+#define __MIXO_VARIANT__
 
 #include <algorithm>
 #include <array>

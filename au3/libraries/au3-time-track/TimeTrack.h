@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   TimeTrack.h
 
@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TIMETRACK__
-#define __AUDACITY_TIMETRACK__
+#ifndef __MIXO_TIMETRACK__
+#define __MIXO_TIMETRACK__
 
 #include "au3-track/Track.h"
 
@@ -26,7 +26,7 @@ public:
     static wxString GetDefaultName();
 
     // Construct and also build all attachments
-    static TimeTrack* New(AudacityProject& project);
+    static TimeTrack* New(MixoProject& project);
 
     TimeTrack();
     /** @brief Copy-Constructor - create a NEW TimeTrack:: which is an independent copy of the original
@@ -47,7 +47,7 @@ public:
 
     bool SupportsBasicEditing() const override;
 
-    Track::Holder PasteInto(AudacityProject& project, TrackList& list)
+    Track::Holder PasteInto(MixoProject& project, TrackList& list)
     const override;
 
     Track::Holder Cut(double t0, double t1, bool moveClips) override; // TODO: implement moveClips
@@ -127,10 +127,10 @@ ENUMERATE_TRACK_TYPE(TimeTrack);
 class TIME_TRACK_API TimeTrackDetector final : public ClientData::Base
 {
 public:
-    static TimeTrackDetector& Get(AudacityProject& project);
-    static const TimeTrackDetector& Get(const AudacityProject& project);
+    static TimeTrackDetector& Get(MixoProject& project);
+    static const TimeTrackDetector& Get(const MixoProject& project);
 
     bool found { false };
 };
 
-#endif // __AUDACITY_TIMETRACK__
+#endif // __MIXO_TIMETRACK__

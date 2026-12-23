@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   FFmpegAPIResolver.h
 
@@ -26,8 +26,8 @@ class AVChannelLayoutWrapper;
 
 struct AVCodecIDResolver final
 {
-    AVCodecIDFwd (* GetAVCodecID)(AudacityAVCodecID);
-    AudacityAVCodecID (* GetAudacityCodecID)(AVCodecIDFwd);
+    AVCodecIDFwd (* GetAVCodecID)(MixoAVCodecID);
+    MixoAVCodecID (* GetMixoCodecID)(AVCodecIDFwd);
 };
 
 struct AVCodecFactories final

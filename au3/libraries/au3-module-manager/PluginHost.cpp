@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file PluginHost.cpp
 
@@ -76,7 +76,7 @@ void Discover(detail::PluginValidationResult& result, const wxString& providerId
 PluginHost::PluginHost(int connectPort)
 {
     FileNames::InitializePathList();
-    InitPreferences(audacity::ApplicationSettings::Call());
+    InitPreferences(mixo::ApplicationSettings::Call());
 
     auto& moduleManager = ModuleManager::Get();
     moduleManager.Initialize();

@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file PlayableTrack.h
   @brief Extends Track with notions of mute and solo setting
@@ -10,8 +10,8 @@
   Paul Licameli split from Track.h
 
 **********************************************************************/
-#ifndef __AUDACITY_PLAYABLE_TRACK__
-#define __AUDACITY_PLAYABLE_TRACK__
+#ifndef __MIXO_PLAYABLE_TRACK__
+#define __MIXO_PLAYABLE_TRACK__
 
 #include "au3-preferences/Prefs.h"
 #include "au3-track/Track.h"

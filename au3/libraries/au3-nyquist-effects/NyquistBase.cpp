@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   NyquistBase.cpp
 
@@ -136,7 +136,7 @@ ComponentInterfaceSymbol NyquistBase::GetSymbol() const
 VendorSymbol NyquistBase::GetVendor() const
 {
     if (mIsPrompt) {
-        return { wxT("Audacity"), TranslatableString("effects-nyquist", "Built-in") };
+        return { wxT("mixo"), TranslatableString("effects-nyquist", "Built-in") };
     }
 
     return mAuthor;
@@ -476,7 +476,7 @@ bool NyquistBase::Init()
         mVersion = 4;
     }
 
-    // As of Audacity 2.1.2 rc1, 'spectral' effects are allowed only if
+    // As of version 2.1.2 rc1, 'spectral' effects are allowed only if
     // the selected track(s) are in a spectrogram view, and there is at
     // least one frequency bound and Spectral Selection is enabled for the
     // selected track(s) - (but don't apply to Nyquist Prompt).
@@ -527,7 +527,7 @@ bool NyquistBase::Init()
 
 static void RegisterFunctions();
 
-//! Reads and writes Audacity's track objects, interchanging with Nyquist
+//! Reads and writes mixo's track objects, interchanging with Nyquist
 //! sound objects (implemented in the library layer written in C)
 struct NyquistBase::NyxContext
 {
@@ -666,11 +666,11 @@ bool NyquistBase::Process(EffectInstance&, EffectSettings& settings)
 
         mProps += wxString::Format(
             wxT("(putprop '*AUDACITY* (list %d %d %d) 'VERSION)\n"),
-            AUDACITY_VERSION, AUDACITY_RELEASE, AUDACITY_REVISION);
+            MIXO_VERSION, MIXO_RELEASE, MIXO_REVISION);
         wxString lang = gPrefs->Read(wxT("/Locale/Language"), wxT(""));
         lang
             =(lang.empty())
-              ? Languages::GetSystemLanguageCode(FileNames::AudacityPathList())
+              ? Languages::GetSystemLanguageCode(FileNames::MixoPathList())
               : lang;
         mProps += wxString::Format(
             wxT("(putprop '*AUDACITY* \"%s\" 'LANGUAGE)\n"), lang);
@@ -896,7 +896,7 @@ bool NyquistBase::Process(EffectInstance&, EffectSettings& settings)
             //
             // MB: setlocale is not thread-safe.  Should use uselocale()
             //     if available, or fix libnyquist to be locale-independent.
-            // See also http://bugzilla.audacityteam.org/show_bug.cgi?id=642#c9
+            // See also upstream bug 642
             // for further info about this thread safety question.
             wxString prevlocale = wxSetlocale(LC_NUMERIC, NULL);
             wxSetlocale(LC_NUMERIC, wxString(wxT("C")));
@@ -1141,13 +1141,13 @@ bool NyquistBase::ProcessOne(
             wxT("(putprop '*TRACK* \"%s\" 'NAME)\n"),
             EscapeString(mCurChannelGroup->GetName()));
         cmd += wxString::Format(wxT("(putprop '*TRACK* \"%s\" 'TYPE)\n"), type);
-        // Note: "View" property may change when Audacity's choice of track views
+        // Note: "View" property may change when mixo's choice of track views
         // has stabilized.
         cmd += wxString::Format(wxT("(putprop '*TRACK* %s 'VIEW)\n"), view);
         cmd += wxString::Format(
             wxT("(putprop '*TRACK* %d 'CHANNELS)\n"), mCurNumChannels);
 
-        // NOTE: Audacity 2.1.3 True if spectral selection is enabled regardless
+        // NOTE: version 2.1.3 True if spectral selection is enabled regardless
         // of track view.
         cmd += wxString::Format(
             wxT("(putprop '*TRACK* %s 'SPECTRAL-EDIT-ENABLED)\n"), spectralEditp);
@@ -1163,7 +1163,7 @@ bool NyquistBase::ProcessOne(
             Internat::ToString(endTime));
         cmd += wxString::Format(
             wxT(
-                "(putprop '*TRACK* (float %s) 'GAIN)\n"), // https://github.com/audacity/audacity/issues/7097:
+                "(putprop '*TRACK* (float %s) 'GAIN)\n"), // upstream issue 7097:
                                                           // not to break all
                                                           // nyquist scripts out
                                                           // there, we keep the old
@@ -1276,7 +1276,7 @@ bool NyquistBase::ProcessOne(
     }
 
     // Restore the Nyquist sixteenth note symbol for Generate plug-ins.
-    // See http://bugzilla.audacityteam.org/show_bug.cgi?id=490.
+    // See upstream bug 490.
     if (GetType() == EffectTypeGenerate) {
         cmd += wxT("(setf s 0.25)\n");
     }
@@ -1371,7 +1371,7 @@ bool NyquistBase::ProcessOne(
         wxLogMessage(wxT("\'%s\' returned:\n%s"), mName.Translation(), output);
     }
 
-    // Audacity has no idea how long Nyquist processing will take, but
+    // mixo has no idea how long Nyquist processing will take, but
     // can monitor audio being returned.
     // Anything other than audio should be returned almost instantly
     // so notify the user that process has completed (bug 558)
@@ -1614,7 +1614,7 @@ wxString NyquistBase::NyquistToWxString(const char* nyqString)
         str = wxString::FromUTF8(au3::trc("effects-nyquist",
                                           "[Warning: Nyquist returned invalid UTF-8 string, converted here as Latin-1]").c_str());
         // TODO: internationalization of strings from Nyquist effects, at least
-        // from those shipped with Audacity
+        // from those shipped with mixo
         str += LAT1CTOWX(nyqString);
     }
     return str;
@@ -2154,7 +2154,7 @@ bool NyquistBase::Parse(
         return true;
     }
 
-    // Page name in Audacity development manual
+    // Page name in mixo development manual
     if (len >= 2 && tokens[0] == wxT("manpage")) {
         // do not translate
         mManPage = UnQuote(tokens[1], false);
@@ -2234,8 +2234,8 @@ bool NyquistBase::Parse(
                 } else if (tokens[3] == wxT("time")) {
                     ctrl.type = NYQ_CTRL_TIME;
                 } else {
-                    // Note that the AudacityApp's mLogger has not yet been created,
-                    // so this brings up an alert box, but after the Audacity frame
+                    // Note that the MixoApp's mLogger has not yet been created,
+                    // so this brings up an alert box, but after the mixo frame
                     // is up.
                     wxLogWarning(
                         wxT("Bad Nyquist 'control' type specification: '%s' in plug-in file '%s'.\nControl not created."),
@@ -2323,7 +2323,7 @@ bool NyquistBase::ParseProgram(wxInputStream& stream)
     mControls.clear();
     mCategories.clear();
     mGroup = EffectGroup::Unspecified;
-    mManPage = wxEmptyString; // If not wxEmptyString, must be a page in the Audacity manual.
+    mManPage = wxEmptyString; // If not wxEmptyString, must be a page in the mixo manual.
     mHelpFile
         =wxEmptyString; // If not wxEmptyString, must be a valid HTML help file.
     mHelpFileExists = false;
@@ -2550,11 +2550,11 @@ void NyquistBase::OSCallback()
 
 FilePaths NyquistBase::GetNyquistSearchPath()
 {
-    const auto& audacityPathList = FileNames::AudacityPathList();
+    const auto& mixoPathList = FileNames::MixoPathList();
     FilePaths pathList;
 
-    for (size_t i = 0; i < audacityPathList.size(); i++) {
-        wxString prefix = audacityPathList[i] + wxFILE_SEP_PATH;
+    for (size_t i = 0; i < mixoPathList.size(); i++) {
+        wxString prefix = mixoPathList[i] + wxFILE_SEP_PATH;
         FileNames::AddUniquePathToPathList(prefix + wxT("nyquist-runtime"), pathList);
         FileNames::AddUniquePathToPathList(prefix + wxT("plugins"), pathList);
         FileNames::AddUniquePathToPathList(prefix + wxT("nyquist-plug-ins"), pathList);

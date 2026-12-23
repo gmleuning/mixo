@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file LV2Instance.cpp
 
@@ -21,7 +21,7 @@
 
 #include "LV2Instance.h"
 #include "LV2Wrapper.h"
-#include "au3-exceptions/AudacityException.h"
+#include "au3-exceptions/MixoException.h"
 
 LV2Instance::LV2Instance(
     const PerTrackEffect& effect, const LV2FeaturesList& features,

@@ -10,7 +10,7 @@
 
 #include "ICancellable.h"
 
-namespace audacity::concurrency {
+namespace mixo::concurrency {
 CancellationContext::CancellationContext(Tag)
 {
 }
@@ -69,4 +69,4 @@ void CancellationContext::OnCancelled(CancellableWPtr cancellable)
 
     mCancellableObjects.push_back(std::move(cancellable));
 }
-} // namespace audacity::concurrency
+} // namespace mixo::concurrency

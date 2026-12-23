@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -27,8 +27,8 @@ struct ProjectMeta
     QPixmap thumbnail;
 
     // QString audioComUrl;
-    // QString audacityVersion;
-    // int audacityRevision = 0;
+    // QString mixoVersion;
+    // int mixoRevision = 0;
 
     QVariantMap additionalTags;
 

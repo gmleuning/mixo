@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 @file ClientData.h
 @brief Utility ClientData::Site to register hooks into a host class that attach client data
@@ -9,8 +9,8 @@ Paul Licameli
 
 **********************************************************************/
 
-#ifndef __AUDACITY_CLIENT_DATA__
-#define __AUDACITY_CLIENT_DATA__
+#ifndef __MIXO_CLIENT_DATA__
+#define __MIXO_CLIENT_DATA__
 
 #include "ClientDataHelpers.h"
 

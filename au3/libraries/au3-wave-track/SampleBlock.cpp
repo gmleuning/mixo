@@ -1,6 +1,6 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 SampleBlock.cpp
 
@@ -10,7 +10,7 @@ SampleBlock.cpp
 #include "SampleBlock.h"
 #include "au3-math/SampleFormat.h"
 
-SampleBlockFactoryPtr SampleBlockFactory::New(AudacityProject& project)
+SampleBlockFactoryPtr SampleBlockFactory::New(MixoProject& project)
 {
     auto& factory = Factory::Get();
     if (!factory) {

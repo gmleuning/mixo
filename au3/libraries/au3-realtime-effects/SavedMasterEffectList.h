@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -7,16 +7,16 @@
 #include "RealtimeEffectList.h"
 #include <memory>
 
-class AudacityProject;
+class MixoProject;
 class RealtimeEffectList;
 
 class SavedMasterEffectList final : public ClientData::Base
 {
 public:
-    SavedMasterEffectList(AudacityProject& project);
+    SavedMasterEffectList(MixoProject& project);
 
-    static SavedMasterEffectList& Get(AudacityProject& project);
-    static const SavedMasterEffectList& Get(const AudacityProject& project);
+    static SavedMasterEffectList& Get(MixoProject& project);
+    static const SavedMasterEffectList& Get(const MixoProject& project);
 
     void UpdateCopy();
     RealtimeEffectList& List();
@@ -24,6 +24,6 @@ public:
 
 private:
 
-    AudacityProject& m_project;
+    MixoProject& m_project;
     std::unique_ptr<RealtimeEffectList> mLastSavedList;
 };

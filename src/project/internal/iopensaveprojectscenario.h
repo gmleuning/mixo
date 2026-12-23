@@ -1,8 +1,7 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-only
- * Audacity-CLA-applies
  *
- * Audacity
+ * mixo
  * A Digital Audio Editor
  *
  * Copyright (C) 2024 Audacity Limited
@@ -25,7 +24,7 @@
 
 #include "modularity/imoduleinterface.h"
 #include "global/types/retval.h"
-#include "project/iaudacityproject.h"
+#include "project/imixoproject.h"
 
 namespace au::project {
 class IOpenSaveProjectScenario : MODULE_EXPORT_INTERFACE
@@ -33,12 +32,12 @@ class IOpenSaveProjectScenario : MODULE_EXPORT_INTERFACE
     INTERFACE_ID(IOpenSaveProjectScenario)
 
 public:
-    virtual muse::RetVal<SaveLocation> askSaveLocation(IAudacityProjectPtr project, SaveMode mode,
+    virtual muse::RetVal<SaveLocation> askSaveLocation(IMixoProjectPtr project, SaveMode mode,
                                                        SaveLocationType preselectedType = SaveLocationType::Undefined) const = 0;
 
-    virtual muse::RetVal<muse::io::path_t> askLocalPath(IAudacityProjectPtr project, SaveMode mode) const = 0;
-    virtual muse::RetVal<CloudProjectInfo> askCloudLocation(IAudacityProjectPtr project, SaveMode mode) const = 0;
-    virtual muse::RetVal<CloudProjectInfo> askPublishLocation(IAudacityProjectPtr project) const = 0;
+    virtual muse::RetVal<muse::io::path_t> askLocalPath(IMixoProjectPtr project, SaveMode mode) const = 0;
+    virtual muse::RetVal<CloudProjectInfo> askCloudLocation(IMixoProjectPtr project, SaveMode mode) const = 0;
+    virtual muse::RetVal<CloudProjectInfo> askPublishLocation(IMixoProjectPtr project) const = 0;
 
     virtual muse::RetVal<muse::io::path_t> resolveLegacyProjectFormat(const muse::io::path_t& path) const = 0;
 

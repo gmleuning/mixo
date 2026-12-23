@@ -1,13 +1,13 @@
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  RealtimeEffectList.h
 
  *********************************************************************/
 
-#ifndef __AUDACITY_REALTIMEEFFECTLIST_H__
-#define __AUDACITY_REALTIMEEFFECTLIST_H__
+#ifndef __MIXO_REALTIMEEFFECTLIST_H__
+#define __MIXO_REALTIMEEFFECTLIST_H__
 
 #include <atomic>
 #include <optional>
@@ -19,7 +19,7 @@
 #include "au3-xml/XMLTagHandler.h"
 #include "au3-utility/Observer.h"
 
-class AudacityProject;
+class MixoProject;
 class ChannelGroup;
 class RealtimeEffectState;
 
@@ -61,10 +61,10 @@ public:
 
     Lock& GetLock() const { return mLock; }
 
-    static RealtimeEffectList& Get(AudacityProject& project);
-    static const RealtimeEffectList& Get(const AudacityProject& project);
+    static RealtimeEffectList& Get(MixoProject& project);
+    static const RealtimeEffectList& Get(const MixoProject& project);
     static RealtimeEffectList& Set(
-        AudacityProject& project, const std::shared_ptr<RealtimeEffectList>& list);
+        MixoProject& project, const std::shared_ptr<RealtimeEffectList>& list);
 
     static RealtimeEffectList& Get(ChannelGroup& group);
     static const RealtimeEffectList& Get(const ChannelGroup& group);
@@ -169,4 +169,4 @@ private:
     std::atomic<bool> mActive{ true };
 };
 
-#endif // __AUDACITY_REALTIMEEFFECTLIST_H__
+#endif // __MIXO_REALTIMEEFFECTLIST_H__

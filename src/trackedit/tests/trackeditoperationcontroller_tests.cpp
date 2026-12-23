@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include <gtest/gtest.h>
 
@@ -34,7 +34,7 @@ public:
         m_testCtx = std::make_shared<muse::modularity::Context>(1001);
         const auto ctx = m_testCtx;
         m_globalContext = std::make_shared<NiceMock<context::GlobalContextMock> >();
-        m_currentProject = std::make_shared<NiceMock<project::AudacityProjectMock> >();
+        m_currentProject = std::make_shared<NiceMock<project::MixoProjectMock> >();
         m_trackEditProject = std::make_shared<NiceMock<TrackeditProjectMock> >();
         ON_CALL(*m_globalContext, currentProject()).WillByDefault(Return(m_currentProject));
         ON_CALL(*m_globalContext, currentTrackeditProject()).WillByDefault(Return(m_trackEditProject));

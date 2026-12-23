@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file TypeList.h
   @brief Metaprogramming utilities for manipulating lists of types
@@ -10,8 +10,8 @@
   Paul Licameli
 
 **********************************************************************/
-#ifndef __AUDACITY_TYPELIST__
-#define __AUDACITY_TYPELIST__
+#ifndef __MIXO_TYPELIST__
+#define __MIXO_TYPELIST__
 
 #include <cstddef>
 #include <tuple>

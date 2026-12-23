@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include <gtest/gtest.h>
 
@@ -81,7 +81,7 @@ TEST_F(ProjectInspectorTests, HealthyProject)
     ASSERT_EQ(result.documents.size(), 1u);
     const DocumentInfo& document = result.documents.front();
     EXPECT_TRUE(document.readable);
-    EXPECT_EQ(document.audacityVersion, "4.0.2");
+    EXPECT_EQ(document.mixoVersion, "4.0.2");
     EXPECT_EQ(document.rate, 44100);
     EXPECT_EQ(document.waveTracks, 1u);
     EXPECT_EQ(document.clips, 2u);
@@ -165,7 +165,7 @@ TEST_F(ProjectInspectorTests, RowsThatNoDocumentReferencesAreOrphans)
     EXPECT_EQ(inspection.val.database.orphanBlocks, 1);
 }
 
-TEST_F(ProjectInspectorTests, AutosaveIsTheDocumentThatAudacityLoads)
+TEST_F(ProjectInspectorTests, AutosaveIsTheDocumentThatMixoLoads)
 {
     //! [GIVEN] A complete project document and an autosave that references a block the file does not hold
     const auto path = file("autosave.aup4");
@@ -237,7 +237,7 @@ TEST_F(ProjectInspectorTests, OriginalWithoutWalIsNotChanged)
 TEST_F(ProjectInspectorTests, FileThatIsNotADatabase)
 {
     const auto path = file("text.aup4");
-    std::ofstream(path) << "This is not an Audacity project.";
+    std::ofstream(path) << "This is not an mixo project.";
 
     const muse::RetVal<Inspection> inspection = inspect(path);
 
@@ -310,7 +310,7 @@ TEST_F(ProjectInspectorTests, BlocksOfCutLinesAreNotReferenced)
     //! [WHEN] It is inspected
     const muse::RetVal<Inspection> inspection = inspect(path);
 
-    //! [THEN] Audacity does not load cut lines, so nothing is missing
+    //! [THEN] mixo does not load cut lines, so nothing is missing
     ASSERT_TRUE(inspection.ret) << inspection.ret.toString();
     EXPECT_TRUE(inspection.val.missingBlocks.empty());
     EXPECT_TRUE(inspection.val.isHealthy());
@@ -383,13 +383,13 @@ TEST_F(ProjectInspectorTests, AnAutosaveRowThatCannotBeReadIsNotReplacedByThePro
     //! [WHEN] It is inspected
     const muse::RetVal<Inspection> inspection = inspect(path);
 
-    //! [THEN] The autosave is the document that Audacity loads, and it is not readable
+    //! [THEN] The autosave is the document that mixo loads, and it is not readable
     ASSERT_TRUE(inspection.ret) << inspection.ret.toString();
     EXPECT_EQ(inspection.val.activeDocument, "autosave");
     EXPECT_TRUE(inspection.val.has(Problem::DocumentNotReadable));
 }
 
-TEST_F(ProjectInspectorTests, AFileOfAnotherApplicationIsNotAnAudacityProject)
+TEST_F(ProjectInspectorTests, AFileOfAnotherApplicationIsNotAnMixoProject)
 {
     const auto path = file("foreign.aup4");
     writeProjectFile(path, twoClipProject(true, true));
@@ -402,7 +402,7 @@ TEST_F(ProjectInspectorTests, AFileOfAnotherApplicationIsNotAnAudacityProject)
     const muse::RetVal<Inspection> inspection = inspect(path);
 
     ASSERT_TRUE(inspection.ret) << inspection.ret.toString();
-    EXPECT_TRUE(inspection.val.has(Problem::NotAudacityProject));
+    EXPECT_TRUE(inspection.val.has(Problem::NotMixoProject));
 }
 
 TEST_F(ProjectInspectorTests, AProjectOfANewerSchemaIsNotSupported)
@@ -419,7 +419,7 @@ TEST_F(ProjectInspectorTests, AProjectOfANewerSchemaIsNotSupported)
 
     ASSERT_TRUE(inspection.ret) << inspection.ret.toString();
     EXPECT_TRUE(inspection.val.has(Problem::NewerProjectVersion));
-    EXPECT_FALSE(inspection.val.has(Problem::NotAudacityProject));
+    EXPECT_FALSE(inspection.val.has(Problem::NotMixoProject));
 }
 
 TEST_F(ProjectInspectorTests, AWorkFolderThatHoldsTheOriginalLeavesTheOriginal)
@@ -443,7 +443,7 @@ TEST_F(ProjectInspectorTests, AWorkFolderThatHoldsTheOriginalLeavesTheOriginal)
     EXPECT_EQ(readFileBytes(walPath), walBytes);
 }
 
-TEST_F(ProjectInspectorTests, AProjectElementWithoutTheVersionsThatAudacityReadsIsNotReadable)
+TEST_F(ProjectInspectorTests, AProjectElementWithoutTheVersionsThatMixoReadsIsNotReadable)
 {
     const TestProject project = twoClipProject(true, true);
     const std::vector<std::pair<std::string, std::string> > cases = { { "audacityversion", "" }, { "version", "x" } };
@@ -473,7 +473,7 @@ TEST_F(ProjectInspectorTests, AProjectElementWithoutTheVersionsThatAudacityReads
         //! [WHEN] It is inspected
         const muse::RetVal<Inspection> inspection = inspect(path);
 
-        //! [THEN] Audacity cannot load the document, so it is not readable
+        //! [THEN] mixo cannot load the document, so it is not readable
         ASSERT_TRUE(inspection.ret) << inspection.ret.toString();
         EXPECT_TRUE(inspection.val.has(Problem::DocumentNotReadable));
         ASSERT_EQ(inspection.val.documents.size(), 1u);

@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  *
  * Transport helpers for playback scenarios: commands, state and polling waits. The playhead is
  * polled until it passes a point or a timeout elapses, so stream start-up latency and the sleep
@@ -7,7 +7,7 @@
  */
 
 var u = require("TestUtils.js")
-var Playback = require("Audacity.Playback")
+var Playback = require("Mixo.Playback")
 
 var POLL_MS = 100
 

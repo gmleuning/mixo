@@ -1,12 +1,12 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
 
 #include "context/tests/mocks/globalcontextmock.h"
-#include "project/tests/mocks/audacityprojectmock.h"
+#include "project/tests/mocks/mixoprojectmock.h"
 
 #include "project/internal/au3/au3metadata.h"
 
@@ -45,9 +45,9 @@ protected:
     muse::modularity::ContextPtr m_ctx;
     const std::shared_ptr<NiceMock<context::GlobalContextMock> > m_globalContext
         = std::make_shared<NiceMock<context::GlobalContextMock> >();
-    const std::shared_ptr<NiceMock<AudacityProjectMock> > m_currentProject
-        = std::make_shared<NiceMock<AudacityProjectMock> >();
-    const std::shared_ptr<AudacityProject> m_au3Project = AudacityProject::Create();
+    const std::shared_ptr<NiceMock<MixoProjectMock> > m_currentProject
+        = std::make_shared<NiceMock<MixoProjectMock> >();
+    const std::shared_ptr<MixoProject> m_au3Project = MixoProject::Create();
     std::unique_ptr<Au3Metadata> m_metadata;
 };
 

@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -11,7 +11,7 @@
 
 namespace au::trackedit {
 inline static const std::string SELECT_STEP_HANDLER_ID("trackedit/select");
-inline static const muse::Uri SELECT_STEP_DIALOG_URI("audacity://trackedit/select/step");
+inline static const muse::Uri SELECT_STEP_DIALOG_URI("mixo://trackedit/select/step");
 inline static const muse::TranslatableString SELECT_STEP_TITLE("trackedit", "Select");
 
 class SelectStepHandler : public macromanager::IMacroStepHandler, public muse::Contextable, public muse::async::Asyncable

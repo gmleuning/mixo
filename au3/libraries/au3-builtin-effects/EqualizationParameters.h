@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   EqualizationParameters.h
 
@@ -10,8 +10,8 @@
   Paul Licameli split from Equalization.h
 
 ***********************************************************************/
-#ifndef __AUDACITY_EQUALIZATION_PARAMETERS__
-#define __AUDACITY_EQUALIZATION_PARAMETERS__
+#ifndef __MIXO_EQUALIZATION_PARAMETERS__
+#define __MIXO_EQUALIZATION_PARAMETERS__
 
 #include "au3-command-parameters/ShuttleAutomation.h"
 

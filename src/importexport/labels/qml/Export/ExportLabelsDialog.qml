@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 import QtQuick
 import QtQuick.Controls
@@ -8,8 +8,8 @@ import QtQuick.Layouts
 import Muse.Ui
 import Muse.UiComponents
 
-import Audacity.UiComponents 1.0
-import Audacity.Export
+import Mixo.UiComponents 1.0
+import Mixo.Export
 
 import "internal"
 

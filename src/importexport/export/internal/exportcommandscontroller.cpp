@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "exportcommandscontroller.h"
 
@@ -83,7 +83,7 @@ Ret ExportCommandsController::exportAudio(const ExportFormatSettings& settings, 
 Ret ExportCommandsController::runExport(const std::string& extension, int sampleRate, ExportChannelLayout channels,
                                         const std::string& folder, const std::string& fileName, const Val& parameters)
 {
-    const project::IAudacityProjectPtr project = globalContext()->currentProject();
+    const project::IMixoProjectPtr project = globalContext()->currentProject();
     if (!project) {
         return make_ret(Ret::Code::NotSupported, "no project is open");
     }

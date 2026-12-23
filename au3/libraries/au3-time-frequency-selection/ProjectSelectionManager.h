@@ -1,6 +1,6 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 ProjectSelectionManager.cpp
 
@@ -8,15 +8,15 @@ Paul Licameli split from ProjectManager.cpp
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PROJECT_SELECTION_MANAGER__
-#define __AUDACITY_PROJECT_SELECTION_MANAGER__
+#ifndef __MIXO_PROJECT_SELECTION_MANAGER__
+#define __MIXO_PROJECT_SELECTION_MANAGER__
 
 #include "au3-registries/ClientData.h" // to inherit
 #include "au3-utility/Observer.h"
 #include "au3-components/ComponentInterfaceSymbol.h"
 #include "au3-utility/Observer.h"
 
-class AudacityProject;
+class MixoProject;
 struct ProjectNumericFormatsEvent;
 
 //! This object is useful mostly as an observer of others in the project
@@ -28,10 +28,10 @@ struct ProjectNumericFormatsEvent;
 class TIME_FREQUENCY_SELECTION_API ProjectSelectionManager final : public ClientData::Base
 {
 public:
-    static ProjectSelectionManager& Get(AudacityProject& project);
-    static const ProjectSelectionManager& Get(const AudacityProject& project);
+    static ProjectSelectionManager& Get(MixoProject& project);
+    static const ProjectSelectionManager& Get(const MixoProject& project);
 
-    explicit ProjectSelectionManager(AudacityProject& project);
+    explicit ProjectSelectionManager(MixoProject& project);
     ProjectSelectionManager(const ProjectSelectionManager&) = delete;
     ProjectSelectionManager& operator=(
         const ProjectSelectionManager&) = delete;
@@ -53,7 +53,7 @@ private:
     void SnapSelection();
 
     Observer::Subscription mFormatsSubscription;
-    AudacityProject& mProject;
+    MixoProject& mProject;
 
     Observer::Subscription mSnappingChangedSubscription;
     Observer::Subscription mTimeSignatureChangedSubscription;

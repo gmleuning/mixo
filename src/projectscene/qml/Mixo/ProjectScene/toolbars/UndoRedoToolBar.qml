@@ -1,0 +1,40 @@
+/*
+* mixo: A Digital Audio Editor
+*/
+import QtQuick
+
+import Muse.UiComponents
+
+import Mixo.ProjectScene
+
+StyledToolBarView {
+    id: root
+
+    navigationPanel.name: "UndoRedoToolBar"
+    navigationPanel.accessible.name: qsTrc("projectscene", "Undo and redo")
+
+    spacing: -1
+    rowHeight: 30
+
+    model: UndoRedoToolBarModel {}
+
+    sourceComponentCallback: function (type) {
+        switch (type) {
+        case ToolBarItemType.ACTION:
+            return controlComp
+        }
+
+        return null
+    }
+
+    Component {
+        id: controlComp
+
+        StyledToolBarItem {
+            width: 30
+            height: width
+
+            navigation.panel: root.navigationPanel
+        }
+    }
+}

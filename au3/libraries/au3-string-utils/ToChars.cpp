@@ -1,6 +1,6 @@
 /*!********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file ToChars.h
  @brief Define functions to convert numeric types to string representation.
@@ -125,7 +125,7 @@ Changes:
 
 * SIMD is returned where possible.
 * Buffer size is obeyed
-* Some Audacity specific cases covered
+* Some mixo specific cases covered
 
 Adapted from JSON for Modern C++
 
@@ -1165,7 +1165,7 @@ ToCharsResult float_to_chars(
     const int kMinExp = digitsAfterDecimalPoint < 0 ? -4 : -digitsAfterDecimalPoint;
     constexpr int kMaxExp = std::numeric_limits<double>::digits10;
 
-    // Audacity specific extension imitating Internat::ToDisplayString
+    // mixo specific extension imitating Internat::ToDisplayString
     // for a consistent behavior
     if (digitsAfterDecimalPoint >= 0) {
         if (len + decimal_exponent > 0 && -decimal_exponent > digitsAfterDecimalPoint) {

@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file TypedAny.h
   @brief Wrapper class for std::any, making type distinctions
@@ -8,14 +8,14 @@
   Paul Licameli
 
 **********************************************************************/
-#ifndef __AUDACITY_TYPED_ANY__
-#define __AUDACITY_TYPED_ANY__
+#ifndef __MIXO_TYPED_ANY__
+#define __MIXO_TYPED_ANY__
 
 #include <any>
 #include <type_traits>
 #include <utility>
 
-namespace audacity {
+namespace mixo {
 //! Generates distinct, non-interconvertible types wrapping std::any
 /*!
  @tparam Tag discriminates generated classes; a "CRTP" parameter

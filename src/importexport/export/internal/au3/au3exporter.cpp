@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 #include "au3exporter.h"
@@ -382,7 +382,7 @@ muse::Ret Au3Exporter::prepareMix(Au3Project& project, const Options& options)
 }
 
 muse::Ret Au3Exporter::exportData(const muse::io::path_t& path, const Options& options, muse::ProgressPtr progress,
-                                  au::project::IAudacityProjectPtr project)
+                                  au::project::IMixoProjectPtr project)
 {
     auto exportProject = project ? project : globalContext()->currentProject();
     IF_ASSERT_FAILED(exportProject) {

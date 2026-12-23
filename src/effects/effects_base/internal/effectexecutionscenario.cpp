@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "effectexecutionscenario.h"
 
@@ -15,7 +15,7 @@
 #include "au3-project/Project.h"
 #include "au3-effects/Effect.h"
 #include "au3-effects/MixAndRender.h"
-#include "au3-exceptions/AudacityException.h"
+#include "au3-exceptions/MixoException.h"
 
 #include "au3-track/Track.h"
 #include "au3-wave-track/WaveTrack.h"
@@ -778,7 +778,7 @@ muse::Ret EffectExecutionScenario::performEffectInternal(au3::Au3Project& projec
                     }
                 }
                 notifyIfTracksWereAdded(project, tracksBefore, *prj);
-            } catch (::AudacityException& e) {
+            } catch (::MixoException& e) {
                 success = make_ret(Err::EffectProcessFailed);
                 if (const auto box = dynamic_cast<MessageBoxException*>(&e)) {
                     std::string message = box->ErrorMessage().translated().toStdString();

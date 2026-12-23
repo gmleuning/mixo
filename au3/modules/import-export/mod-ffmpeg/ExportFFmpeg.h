@@ -47,8 +47,8 @@ public:
     bool SetValue(int id, const ExportValue& value) override;
     SampleRateList GetSampleRateList() const override;
 
-    void Load(const audacity::BasicSettings& config) override;
-    void Store(audacity::BasicSettings& settings) const override;
+    void Load(const mixo::BasicSettings& config) override;
+    void Store(mixo::BasicSettings& settings) const override;
 
 // private:
     // bool CheckFFmpeg(bool showError);
@@ -65,7 +65,7 @@ public:
     FFmpegExporter(std::shared_ptr<FFmpegFunctions> ffmpeg, const wxFileNameWrapper& filename, int numChannels, int subformat);
 
     /// Format initialization
-    bool Init(const char* shortname, AudacityProject* project, int sampleRate, const Tags* metadata,
+    bool Init(const char* shortname, MixoProject* project, int sampleRate, const Tags* metadata,
               const ExportProcessor::Parameters& parameters);
 
     /// Encodes audio
@@ -75,7 +75,7 @@ public:
     bool Finalize();
 
     std::unique_ptr<Mixer> CreateMixer(
-        const AudacityProject& project, bool selectionOnly, double startTime, double stopTime, MixerOptions::Downmix* mixerSpec);
+        const MixoProject& project, bool selectionOnly, double startTime, double stopTime, MixerOptions::Downmix* mixerSpec);
 
 private:
 
@@ -137,7 +137,7 @@ class FFmpegExportProcessor final : public ExportProcessor
 public:
     FFmpegExportProcessor(std::shared_ptr<FFmpegFunctions> ffmpeg, int format);
 
-    bool Initialize(AudacityProject& project, const Parameters& parameters, const wxFileNameWrapper& filename, double t0, double t1,
+    bool Initialize(MixoProject& project, const Parameters& parameters, const wxFileNameWrapper& filename, double t0, double t1,
                     bool selectedOnly, double sampleRate, unsigned channels, MixerOptions::Downmix* mixerSpec, const Tags* tags) override;
 
     ExportResult Process(ExportProcessorDelegate& delegate) override;

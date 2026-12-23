@@ -105,7 +105,7 @@ std::string AppShellConfiguration::contributionUrl() const
     return PROJECT_URL;
 }
 
-std::string AppShellConfiguration::audacityVersion() const
+std::string AppShellConfiguration::mixoVersion() const
 {
     return String(application()->version().toString() + u"." + application()->build()).toStdString();
 }

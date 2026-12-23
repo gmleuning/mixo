@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -10,7 +10,7 @@
 
 #include "framework/global/modularity/ioc.h"
 
-class AudacityProject;
+class MixoProject;
 
 namespace au::spectrogram {
 class FrequencySelectionRestorer : public IFrequencySelectionRestorer, public muse::Contextable
@@ -26,13 +26,13 @@ public:
     FrequencySelection loadFrequencySelectionState() const override;
 
 private:
-    AudacityProject* au3Project() const
+    MixoProject* au3Project() const
     {
         const auto project = globalContext()->currentProject();
         if (!project) {
             return nullptr;
         }
-        return reinterpret_cast<AudacityProject*>(project->au3ProjectPtr());
+        return reinterpret_cast<MixoProject*>(project->au3ProjectPtr());
     }
 };
 }

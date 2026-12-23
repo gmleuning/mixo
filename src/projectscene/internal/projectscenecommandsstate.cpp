@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "projectscenecommandsstate.h"
 
@@ -9,7 +9,7 @@
 #include "framework/global/containers.h"
 #include "framework/global/log.h"
 
-#include "project/iaudacityproject.h"
+#include "project/imixoproject.h"
 
 #include "../projectscenecommands.h"
 
@@ -42,7 +42,7 @@ const std::vector<Command> TRACK_HEIGHT_COMMANDS {
 bool anyTrack(const au::context::IGlobalContext& globalContext,
               const std::function<bool(const IProjectViewState&, au::trackedit::TrackId)>& predicate)
 {
-    const au::project::IAudacityProjectPtr project = globalContext.currentProject();
+    const au::project::IMixoProjectPtr project = globalContext.currentProject();
     const IProjectViewStatePtr viewState = project ? project->viewState() : nullptr;
     const au::trackedit::ITrackeditProjectPtr trackeditProject = globalContext.currentTrackeditProject();
     if (!viewState || !trackeditProject) {
@@ -124,7 +124,7 @@ void ProjectSceneCommandsState::deinit()
 
 void ProjectSceneCommandsState::subscribeToTrackHeights()
 {
-    const project::IAudacityProjectPtr project = globalContext()->currentProject();
+    const project::IMixoProjectPtr project = globalContext()->currentProject();
     const IProjectViewStatePtr viewState = project ? project->viewState() : nullptr;
     if (!viewState) {
         return;

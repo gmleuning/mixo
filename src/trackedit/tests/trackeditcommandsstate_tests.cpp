@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include <gtest/gtest.h>
 
@@ -11,7 +11,7 @@
 #include "mocks/trackeditinteractionmock.h"
 #include "mocks/trackeditprojectmock.h"
 #include "context/tests/mocks/globalcontextmock.h"
-#include "project/tests/mocks/audacityprojectmock.h"
+#include "project/tests/mocks/mixoprojectmock.h"
 
 using ::testing::NiceMock;
 using ::testing::Return;
@@ -23,7 +23,7 @@ public:
     void SetUp() override
     {
         m_globalContext = std::make_shared<NiceMock<context::GlobalContextMock> >();
-        m_project = std::make_shared<NiceMock<project::AudacityProjectMock> >();
+        m_project = std::make_shared<NiceMock<project::MixoProjectMock> >();
         m_selectionController = std::make_shared<NiceMock<SelectionControllerMock> >();
         m_trackNavigationController = std::make_shared<NiceMock<TrackNavigationControllerMock> >();
         m_trackeditInteraction = std::make_shared<NiceMock<TrackeditInteractionMock> >();
@@ -65,7 +65,7 @@ public:
     std::shared_ptr<TrackeditCommandsState> m_state;
 
     std::shared_ptr<context::GlobalContextMock> m_globalContext;
-    std::shared_ptr<project::AudacityProjectMock> m_project;
+    std::shared_ptr<project::MixoProjectMock> m_project;
     std::shared_ptr<SelectionControllerMock> m_selectionController;
     std::shared_ptr<TrackNavigationControllerMock> m_trackNavigationController;
     std::shared_ptr<TrackeditInteractionMock> m_trackeditInteraction;

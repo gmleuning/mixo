@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  *
  * TC3.1 step 5: quitting kept the projects. Discarding unsaved projects asks
  * for confirmation; discarding some keeps the dialog open with the others.

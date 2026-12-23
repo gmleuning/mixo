@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -7,7 +7,7 @@
 #include <optional>
 #include <string>
 
-class AudacityProject;
+class MixoProject;
 
 namespace au::audio {
 using AudioDeviceSelection = std::optional<std::string>;
@@ -108,7 +108,7 @@ enum class AudioStreamKind {
 struct AudioStreamDescriptor {
     AudioStreamKind kind = AudioStreamKind::Playback;
     // Invariant: AudioIO owns at most one process-wide stream.
-    AudacityProject* ownerProject = nullptr;
+    MixoProject* ownerProject = nullptr;
     double sampleRate = 0.0;
 };
 }

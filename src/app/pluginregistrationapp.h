@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #ifndef AU_APP_PLUGINREGISTRATIONAPP_H
 #define AU_APP_PLUGINREGISTRATIONAPP_H
@@ -17,7 +17,7 @@ class PluginRegistrationApp : public muse::BaseApplication
     muse::GlobalInject<muse::diagnostics::IDiagnosticsConfiguration> diagnosticsConfiguration;
 
 public:
-    PluginRegistrationApp(const std::shared_ptr<AudacityCmdOptions>& options);
+    PluginRegistrationApp(const std::shared_ptr<MixoCmdOptions>& options);
 
 protected:
     void applyCommandLineOptions(const std::shared_ptr<muse::CmdOptions>& options) override;

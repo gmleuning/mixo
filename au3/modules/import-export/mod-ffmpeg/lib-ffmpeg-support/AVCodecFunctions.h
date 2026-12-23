@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   AVCodecFunctions.h
 
@@ -50,7 +50,7 @@ struct FFMPEG_SUPPORT_API AVCodecFunctions
                                         AVCodecConfigFwd config, unsigned flags, const void** out_configs,
                                         int* out_num_configs) = nullptr;
 
-    // New API for decoding and encoding. Audacity will preffer it when available.
+    // New API for decoding and encoding. mixo will preffer it when available.
     int (*avcodec_send_packet)(AVCodecContext* avctx, const AVPacket* avpkt) = nullptr;
     int (*avcodec_receive_frame)(AVCodecContext* avctx, AVFrame* frame) = nullptr;
     int (*avcodec_send_frame)(AVCodecContext* avctx, const AVFrame* frame) = nullptr;

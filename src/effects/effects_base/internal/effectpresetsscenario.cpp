@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "effectpresetsscenario.h"
 
@@ -30,7 +30,7 @@ void EffectPresetsScenario::loadPreset(const EffectInstanceId& effectInstanceId,
 
 void EffectPresetsScenario::savePresetAs(const EffectInstanceId& effectInstanceId)
 {
-    RetVal<Val> rv = interactive()->openSync(UriQuery("audacity://effects/presets/input_name"));
+    RetVal<Val> rv = interactive()->openSync(UriQuery("mixo://effects/presets/input_name"));
     std::string name = rv.val.toString();
     if (rv.ret.code() == (int)Ret::Code::Cancel || name.empty()) {
         LOGD() << "input preset name is canceled";

@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -18,7 +18,7 @@
 
 struct TrackListEvent;
 
-class AudacityProject;
+class MixoProject;
 class RealtimeEffectList;
 class WaveTrack;
 class RealtimeEffectState;
@@ -27,7 +27,7 @@ class wxString;
 struct TrackListEvent;
 
 namespace au3 {
-using Au3Project = ::AudacityProject;
+using Au3Project = ::MixoProject;
 }
 
 namespace au::effects {
@@ -77,7 +77,7 @@ public:
     static wxString resolveEffectId(const wxString&);
 
 private:
-    void onProjectChanged(const au::project::IAudacityProjectPtr& project);
+    void onProjectChanged(const au::project::IMixoProjectPtr& project);
     void registerRealtimeEffectList(TrackId, RealtimeEffectList&);
     void unregisterRealtimeEffectList(TrackId);
     void onTrackListEvent(const TrackListEvent&);

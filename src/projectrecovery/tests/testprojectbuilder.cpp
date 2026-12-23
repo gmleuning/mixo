@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "testprojectbuilder.h"
 
@@ -60,7 +60,7 @@ XmlAttribute doubleAttribute(const std::string& name, double value)
 sqlite3* openDatabase(const std::filesystem::path& path)
 {
     sqlite3* db = nullptr;
-    EXPECT_FALSE(audacity::sqlite::Initialize().IsError());
+    EXPECT_FALSE(mixo::sqlite::Initialize().IsError());
     EXPECT_EQ(sqlite3_open(path.string().c_str(), &db), SQLITE_OK);
     return db;
 }

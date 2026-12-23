@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "nyquistpromptloader.h"
 #include "nyquistprompteffect.h"
@@ -20,7 +20,7 @@ void NyquistPromptLoader::preInit()
 
 void NyquistPromptLoader::init()
 {
-    qmlRegisterSingletonType<NyquistPromptViewModelFactory>("Audacity.Nyquist", 1, 0, "NyquistPromptViewModelFactory",
+    qmlRegisterSingletonType<NyquistPromptViewModelFactory>("Mixo.Nyquist", 1, 0, "NyquistPromptViewModelFactory",
                                                             [] (QQmlEngine*, QJSEngine*) -> QObject* {
         return new NyquistPromptViewModelFactory();
     });

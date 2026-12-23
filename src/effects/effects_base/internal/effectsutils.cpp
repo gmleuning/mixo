@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 
 #include "effectsutils.h"
@@ -32,7 +32,7 @@ namespace au::effects {
 muse::String utils::effectFamilyToString(EffectFamily family)
 {
     switch (family) {
-    case EffectFamily::Builtin: return u"Audacity";
+    case EffectFamily::Builtin: return u"mixo";
     case EffectFamily::VST3: return u"VST3";
 #ifdef Q_OS_LINUX
     case EffectFamily::LV2: return u"LV2";
@@ -64,7 +64,7 @@ muse::String utils::effectFamilyLabel(EffectFamily family)
 
 EffectFamily utils::effectFamilyFromString(const muse::String& family)
 {
-    if (family == u"Audacity") {
+    if (family == u"mixo") {
         return EffectFamily::Builtin;
     } else if (family == u"VST3") {
         return EffectFamily::VST3;
@@ -581,7 +581,7 @@ using CiStringSet = std::set<CiString>;
 using EffectMetaSet = std::unordered_set<const EffectMeta*>;
 using AmbiguousTitleEntries = std::map<CiString /*effect title*/, CiStringSet>;
 
-bool shippedByAudacity(const EffectMeta& meta)
+bool shippedByMixo(const EffectMeta& meta)
 {
     return meta.family == EffectFamily::Builtin
            || (meta.family == EffectFamily::Nyquist
@@ -625,7 +625,7 @@ MenuItem* makeRealtimeBuiltinEffectSubmenu(const EffectMetaList& effects, IEffec
     return makeEffectSubmenu(utils::effectFamilyLabel(EffectFamily::Builtin), ids, effectMenu);
 }
 
-MenuItemList audacityDestructiveEffectsGroup(const EffectMetaList& effects, IEffectMenuItemFactory& effectMenu)
+MenuItemList mixoDestructiveEffectsGroup(const EffectMetaList& effects, IEffectMenuItemFactory& effectMenu)
 {
     std::map<muse::String /*category*/, CiStringSet> categories;
     for (const EffectMeta& meta : effects) {
@@ -695,7 +695,7 @@ MenuItemList thirdPartyGroup(const EffectMetaList& effects, IEffectMenuItemFacto
 }
 
 struct EffectGroups {
-    EffectMetaList audacityEffects;
+    EffectMetaList mixoEffects;
     EffectMetaList thirdPartyEffects;
 };
 
@@ -703,8 +703,8 @@ EffectGroups splitEffects(const EffectMetaList& effects)
 {
     EffectGroups groups;
     for (const EffectMeta& meta : effects) {
-        if (shippedByAudacity(meta)) {
-            groups.audacityEffects.push_back(meta);
+        if (shippedByMixo(meta)) {
+            groups.mixoEffects.push_back(meta);
         } else {
             groups.thirdPartyEffects.push_back(meta);
         }
@@ -716,7 +716,7 @@ MenuItemList realtimeEffectMenu(const EffectMetaList& effects, IEffectMenuItemFa
 {
     const EffectGroups groups = splitEffects(effects);
     MenuItemList items;
-    items << makeRealtimeBuiltinEffectSubmenu(groups.audacityEffects, effectMenu);
+    items << makeRealtimeBuiltinEffectSubmenu(groups.mixoEffects, effectMenu);
     items << thirdPartyGroup(groups.thirdPartyEffects, effectMenu);
     return items;
 }
@@ -725,7 +725,7 @@ MenuItemList destructiveEffectMenu(EffectMetaList effects, IEffectMenuItemFactor
 {
     const EffectGroups groups = splitEffects(effects);
     MenuItemList items;
-    items << audacityDestructiveEffectsGroup(groups.audacityEffects, effectMenu);
+    items << mixoDestructiveEffectsGroup(groups.mixoEffects, effectMenu);
     items << thirdPartyGroup(groups.thirdPartyEffects, effectMenu);
     return items;
 }

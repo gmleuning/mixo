@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "macroserialization.h"
 
@@ -14,7 +14,7 @@ const std::string METADATA_KEY("metadata");
 const std::string FILE_VERSION_KEY("fileVersion");
 const std::string CREATED_KEY("created");
 const std::string EDITED_KEY("edited");
-const std::string AUDACITY_VERSION_KEY("audacityVersion");
+const std::string MIXO_VERSION_KEY("mixoVersion");
 const std::string NAME_KEY("name");
 const std::string STEPS_KEY("steps");
 const std::string COMMAND_KEY("command");
@@ -33,7 +33,7 @@ JsonObject metadataToJson(const std::optional<MacroMetadata>& metadata)
     if (metadata) {
         object.set(CREATED_KEY, metadata->created.toString());
         object.set(EDITED_KEY, metadata->edited.toString());
-        object.set(AUDACITY_VERSION_KEY, metadata->audacityVersion);
+        object.set(MIXO_VERSION_KEY, metadata->mixoVersion);
     }
 
     return object;
@@ -43,15 +43,16 @@ std::optional<MacroMetadata> metadataFromJson(const JsonObject& object)
 {
     const JsonValue created = object.value(CREATED_KEY);
     const JsonValue edited = object.value(EDITED_KEY);
-    const JsonValue audacityVersion = object.value(AUDACITY_VERSION_KEY);
-    if (!created.isString() || !edited.isString() || !audacityVersion.isString()) {
+    //! NOTE Macros made with Audacity have its version instead
+    const JsonValue mixoVersion = object.contains(MIXO_VERSION_KEY) ? object.value(MIXO_VERSION_KEY) : object.value("audacityVersion");
+    if (!created.isString() || !edited.isString() || !mixoVersion.isString()) {
         return std::nullopt;
     }
 
     return MacroMetadata {
         DateTime::fromStringISOFormat(created.toString()),
         DateTime::fromStringISOFormat(edited.toString()),
-        audacityVersion.toStdString()
+        mixoVersion.toStdString()
     };
 }
 }

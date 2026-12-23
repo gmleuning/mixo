@@ -14,8 +14,6 @@ $copyright (_ "GNU General Public License v2.0")
 ;; License: GPL v2+
 ;; http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 ;;
-;; For information about writing and modifying Nyquist plug-ins:
-;; https://wiki.audacityteam.org/wiki/Nyquist_Plug-ins_Reference
 
 
 $control PITCH (_ "Pluck MIDI pitch") int "" 60 1 120
@@ -43,6 +41,6 @@ $control DUR (_ "Duration (60s max)") time "" 1 0 60
           (scale (/ 0.8 max-peak) pluck-sound)
           pluck-sound)))
   ;; Length of sound is zero!
-  ;; If previewing give Audacity a bit of silence, else return null string.
+  ;; If previewing give mixo a bit of silence, else return null string.
   (*previewp* (s-rest 0.1))
   (t ""))

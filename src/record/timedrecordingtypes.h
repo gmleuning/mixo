@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -13,7 +13,7 @@ struct TimedRecordingOptions {
     int64_t durationSeconds = 60 * 60;
     bool saveProject = false;
     bool exportAudio = false;
-    bool quitAudacity = false;
+    bool quitMixo = false;
 };
 
 struct TimedRecordingSchedule {

@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 
 #include <gtest/gtest.h>
@@ -81,9 +81,9 @@ protected:
     std::unique_ptr<WaveBitmapCache> m_bitmapCache;
     bool m_dbScale = false;
 
-    ::AudacityProject& project()
+    ::MixoProject& project()
     {
-        return *reinterpret_cast<::AudacityProject*>(m_accessor.au3ProjectPtr());
+        return *reinterpret_cast<::MixoProject*>(m_accessor.au3ProjectPtr());
     }
 
     void SetUp() override

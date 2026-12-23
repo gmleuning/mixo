@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   Internat.h
 
@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_INTERNAT__
-#define __AUDACITY_INTERNAT__
+#ifndef __MIXO_INTERNAT__
+#define __MIXO_INTERNAT__
 
 #include <vector>
 #include <wx/longlong.h>

@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -14,7 +14,7 @@
 #include "framework/global/types/retval.h"
 #include "framework/global/types/val.h"
 
-#include "project/iaudacityproject.h"
+#include "project/imixoproject.h"
 
 #include "types/exportformatsettings.h"
 #include "types/exporttypes.h"
@@ -47,7 +47,7 @@ public:
 
     virtual void init() = 0;
     virtual muse::Ret exportData(const muse::io::path_t& path, const Options& options = {}, muse::ProgressPtr progress = nullptr,
-                                 au::project::IAudacityProjectPtr project = nullptr) = 0;
+                                 au::project::IMixoProjectPtr project = nullptr) = 0;
 
     virtual muse::Ret prepareSeparateFiles(const Options& options = {}) = 0;
     virtual std::vector<std::string> separateFileNames() const = 0;

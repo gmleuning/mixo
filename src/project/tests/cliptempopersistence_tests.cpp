@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 #include <gtest/gtest.h>
@@ -113,9 +113,9 @@ protected:
     QTemporaryDir m_directory;
     au3::Au3ProjectAccessor m_accessor { au::testutils::makeTestContext() };
 
-    ::AudacityProject& project()
+    ::MixoProject& project()
     {
-        return *reinterpret_cast<::AudacityProject*>(m_accessor.au3ProjectPtr());
+        return *reinterpret_cast<::MixoProject*>(m_accessor.au3ProjectPtr());
     }
 
     QString projectPath() const { return m_directory.filePath("tempo.aup4"); }

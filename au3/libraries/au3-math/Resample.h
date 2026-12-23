@@ -1,6 +1,6 @@
 /**********************************************************************
 
-   Audacity: A Digital Audio Editor
+   mixo: A Digital Audio Editor
    Audacity(R) is copyright (c) 1999-2012 Audacity Team.
    License: GPL v2 or later.  See License.txt.
 
@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_RESAMPLE_H__
-#define __AUDACITY_RESAMPLE_H__
+#ifndef __MIXO_RESAMPLE_H__
+#define __MIXO_RESAMPLE_H__
 
 #include "SampleFormat.h"
 
@@ -33,7 +33,7 @@ class MATH_API Resample final
 public:
     /// Resamplers may have more than one method, offering a
     /// tradeoff between speed and quality.
-    /// Audacity identifies two methods out of all of the choices:
+    /// mixo identifies two methods out of all of the choices:
     /// a Fast method intended for real-time audio I/O, and a Best
     /// method intended for mixing and exporting.
     //
@@ -87,4 +87,4 @@ protected:
     bool mbWantConstRateResampling;
 };
 
-#endif // __AUDACITY_RESAMPLE_H__
+#endif // __MIXO_RESAMPLE_H__

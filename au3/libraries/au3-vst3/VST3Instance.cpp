@@ -2,7 +2,7 @@
 
 #include <public.sdk/source/vst/utility/uid.h>
 
-#include "au3-exceptions/AudacityException.h"
+#include "au3-exceptions/MixoException.h"
 #include "VST3Wrapper.h"
 #include "au3-module-manager/ConfigInterface.h"
 #include "VST3Utils.h"

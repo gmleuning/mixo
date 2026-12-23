@@ -1,6 +1,6 @@
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file AudioGraphChannel.h
 
@@ -10,8 +10,8 @@
  Paul Licameli
 
  **********************************************************************/
-#ifndef __AUDACITY_AUDIO_GRAPH_CHANNEL__
-#define __AUDACITY_AUDIO_GRAPH_CHANNEL__
+#ifndef __MIXO_AUDIO_GRAPH_CHANNEL__
+#define __MIXO_AUDIO_GRAPH_CHANNEL__
 
 namespace AudioGraph {
 //! Mutually exclusive channel classifications

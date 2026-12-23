@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include <QGuiApplication>
 
@@ -588,7 +588,7 @@ void SelectionViewController::resetDataSelection()
 
 IProjectViewStatePtr SelectionViewController::viewState() const
 {
-    IAudacityProjectPtr prj = globalContext()->currentProject();
+    IMixoProjectPtr prj = globalContext()->currentProject();
     return prj ? prj->viewState() : nullptr;
 }
 

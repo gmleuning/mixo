@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   PluginManager.h
 
@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PLUGINMANAGER_H__
-#define __AUDACITY_PLUGINMANAGER_H__
+#ifndef __MIXO_PLUGINMANAGER_H__
+#define __MIXO_PLUGINMANAGER_H__
 
 #include <wx/defs.h>
 
@@ -28,7 +28,7 @@ class IEffectIdResolver;
 
 typedef std::map<PluginID, PluginDescriptor> PluginMap;
 
-namespace audacity {
+namespace mixo {
 class BasicSettings;
 }
 
@@ -83,7 +83,7 @@ public:
 
     // Initialization must inject a factory to make a concrete subtype of
     // BasicSettings
-    using ConfigFactory = std::function<std::unique_ptr<audacity::BasicSettings>(const FilePath& localFilename)>;
+    using ConfigFactory = std::function<std::unique_ptr<mixo::BasicSettings>(const FilePath& localFilename)>;
 
     /*! @pre `factory != nullptr` */
     void Initialize(ConfigFactory, std::unique_ptr<IEffectIdResolver> resolver);
@@ -101,7 +101,7 @@ public:
     static Identifier GetEffectNameFromID(const PluginID& ID);
 
     // This string persists in configuration files
-    // So config compatibility will break if it is changed across Audacity versions
+    // So config compatibility will break if it is changed across mixo versions
     static wxString GetPluginTypeString(PluginType type);
 
     static bool IsPluginAvailable(const PluginDescriptor& plug);
@@ -181,7 +181,7 @@ private:
 
     PluginDescriptor& CreatePlugin(const PluginID& id, ComponentInterface* ident, PluginType type);
 
-    audacity::BasicSettings* GetSettings();
+    mixo::BasicSettings* GetSettings();
 
     bool HasGroup(const RegistryPath& group);
     bool GetSubgroups(const RegistryPath& group, RegistryPaths& subgroups);
@@ -205,7 +205,7 @@ private:
 
     bool IsDirty();
     void SetDirty(bool dirty = true);
-    std::unique_ptr<audacity::BasicSettings> mSettings;
+    std::unique_ptr<mixo::BasicSettings> mSettings;
 
     bool mDirty;
     int mCurrentIndex;
@@ -218,4 +218,4 @@ private:
 // Latest version of the plugin registry config
 constexpr auto REGVERCUR = "1.5";
 
-#endif /* __AUDACITY_PLUGINMANAGER_H__ */
+#endif /* __MIXO_PLUGINMANAGER_H__ */

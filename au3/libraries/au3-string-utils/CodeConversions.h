@@ -1,6 +1,6 @@
 /*!********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file CodeConversions.h
  @brief Declare functions to perform UTF-8 to std::wstring conversions.
@@ -14,7 +14,7 @@
 #include <string_view>
 #include <wx/string.h>
 
-namespace audacity {
+namespace mixo {
 STRING_UTILS_API std::string ToUTF8(const std::wstring& wstr);
 STRING_UTILS_API std::string ToUTF8(const wchar_t* wstr);
 STRING_UTILS_API std::string ToUTF8(const wxString& wstr);

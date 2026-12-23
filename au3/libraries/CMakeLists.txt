@@ -10,7 +10,7 @@ before processing individual library subdirectories.
 # This is a simple wrapper around wxwidgets::wxwidgets that provides include paths
 # and linking, but does NOT include GUI restrictions as compile definitions.
 #
-# The audacity_library() macro in au3defs.cmake automatically applies wxBase
+# The mixo_library() macro in au3defs.cmake automatically applies wxBase
 # restrictions (wxUSE_GUI=0, etc.) as PRIVATE compile definitions to any library
 # that links to wxBase. This ensures:
 # - Libraries using wxBase get the restrictions applied to their own compilation

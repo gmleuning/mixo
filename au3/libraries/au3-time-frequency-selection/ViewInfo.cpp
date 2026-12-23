@@ -1,6 +1,6 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 ViewInfo.cpp
 
@@ -230,20 +230,20 @@ void PlayRegion::Notify()
 
 const TranslatableString LoopToggleText = TranslatableString("time-frequency-selection", "Enable &Looping");
 
-static const AudacityProject::AttachedObjects::RegisteredFactory key{
-    []( AudacityProject& project ) {
+static const MixoProject::AttachedObjects::RegisteredFactory key{
+    []( MixoProject& project ) {
         return std::make_unique<ViewInfo>(0.0, ZoomInfo::GetDefaultZoom());
     }
 };
 
-ViewInfo& ViewInfo::Get(AudacityProject& project)
+ViewInfo& ViewInfo::Get(MixoProject& project)
 {
     return project.AttachedObjects::Get< ViewInfo >(key);
 }
 
-const ViewInfo& ViewInfo::Get(const AudacityProject& project)
+const ViewInfo& ViewInfo::Get(const MixoProject& project)
 {
-    return Get(const_cast< AudacityProject& >(project));
+    return Get(const_cast< MixoProject& >(project));
 }
 
 ViewInfo::ViewInfo(double start, double pixelsPerSecond)
@@ -279,7 +279,7 @@ void ViewInfo::WriteXMLAttributes(XMLWriter& xmlFile) const
 //! Construct once at static initialization time to hook project file IO
 static struct ViewInfo::ProjectFileIORegistration {
     ProjectFileIORegistry::AttributeReaderEntries entries {
-        [](AudacityProject& project) -> NotifyingSelectedRegion&
+        [](MixoProject& project) -> NotifyingSelectedRegion&
         {
             return ViewInfo::Get(project).selectedRegion;
         },
@@ -288,7 +288,7 @@ static struct ViewInfo::ProjectFileIORegistration {
 
     ProjectFileIORegistry::AttributeReaderEntries entries2 {
 // Just a pointer to function, but needing overload resolution as non-const:
-        (ViewInfo & (*)(AudacityProject&)) & ViewInfo::Get,
+        (ViewInfo & (*)(MixoProject&)) & ViewInfo::Get,
         {
             { "vpos", [](auto& viewInfo, auto value){
                     viewInfo.vpos = value.Get(viewInfo.vpos);
@@ -310,7 +310,7 @@ int ViewInfo::UpdateScrollPrefsID()
 }
 
 static ProjectFileIORegistry::AttributeWriterEntry entry {
-    [](const AudacityProject& project, XMLWriter& xmlFile){
+    [](const MixoProject& project, XMLWriter& xmlFile){
         ViewInfo::Get(project).WriteXMLAttributes(xmlFile);
     }
 };
@@ -318,10 +318,10 @@ static ProjectFileIORegistry::AttributeWriterEntry entry {
 // Undo/redo handling of selection changes
 namespace {
 struct SelectedRegionRestorer final : UndoStateExtension {
-    SelectedRegionRestorer(AudacityProject& project)
+    SelectedRegionRestorer(MixoProject& project)
         : mSelectedRegion{ViewInfo::Get(project).selectedRegion}
     {}
-    void RestoreUndoRedoState(AudacityProject& project) override
+    void RestoreUndoRedoState(MixoProject& project) override
     {
         ViewInfo::Get(project).selectedRegion = mSelectedRegion;
     }
@@ -329,7 +329,7 @@ struct SelectedRegionRestorer final : UndoStateExtension {
     SelectedRegion mSelectedRegion;
 };
 
-UndoRedoExtensionRegistry::Entry<SelectedRegionRestorer> sEntry { [](AudacityProject& project) -> std::shared_ptr<UndoStateExtension> {
+UndoRedoExtensionRegistry::Entry<SelectedRegionRestorer> sEntry { [](MixoProject& project) -> std::shared_ptr<UndoStateExtension> {
         return std::make_shared<SelectedRegionRestorer>(project);
     }
 };

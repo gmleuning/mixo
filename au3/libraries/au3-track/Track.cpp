@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   Track.cpp
 
@@ -9,7 +9,7 @@
 *******************************************************************//**
 
 \class Track
-\brief Fundamental data object of Audacity, displayed in the TrackPanel.
+\brief Fundamental data object of mixo, displayed in the TrackPanel.
 Classes derived form it include the WaveTrack, NoteTrack, LabelTrack
 and TimeTrack.
 
@@ -325,27 +325,27 @@ bool Track::LinkConsistencyFix(bool doFix)
 // same value as in the default constructed TrackId:
 long TrackList::sCounter = -1;
 
-static const AudacityProject::AttachedObjects::RegisteredFactory key{
-    [](AudacityProject& project) { return TrackList::Create(&project); }
+static const MixoProject::AttachedObjects::RegisteredFactory key{
+    [](MixoProject& project) { return TrackList::Create(&project); }
 };
 
-TrackList& TrackList::Get(AudacityProject& project)
+TrackList& TrackList::Get(MixoProject& project)
 {
     return project.AttachedObjects::Get< TrackList >(key);
 }
 
-const TrackList& TrackList::Get(const AudacityProject& project)
+const TrackList& TrackList::Get(const MixoProject& project)
 {
-    return Get(const_cast< AudacityProject& >(project));
+    return Get(const_cast< MixoProject& >(project));
 }
 
-TrackList::TrackList(AudacityProject* pOwner)
+TrackList::TrackList(MixoProject* pOwner)
     : mOwner{pOwner}, mCtorThread{std::this_thread::get_id()}
 {
 }
 
 // Factory function
-TrackListHolder TrackList::Create(AudacityProject* pOwner)
+TrackListHolder TrackList::Create(MixoProject* pOwner)
 {
     return std::make_shared<TrackList>(pOwner);
 }
@@ -899,7 +899,7 @@ void Track::WriteCommonXMLAttributes(
 {
     if (includeNameAndSelected) {
         // May write name and selectedness redundantly for right channels,
-        // but continue doing that in case the file is opened in Audacity 3.1.x
+        // but continue doing that in case the file is opened in version 3.1.x
         // which does not have unique ChannelGroupData for the track
         xmlFile.WriteAttr(wxT("name"), GetName());
         xmlFile.WriteAttr(wxT("isSelected"), this->GetSelected());
@@ -952,7 +952,7 @@ Track::LinkType Track::GetLinkType() const noexcept
     return mLinkType;
 }
 
-TrackListHolder TrackList::Temporary(AudacityProject* pProject,
+TrackListHolder TrackList::Temporary(MixoProject* pProject,
                                      const Track::Holder& pTrack)
 {
     assert(pTrack == nullptr || pTrack->GetOwner() == nullptr);

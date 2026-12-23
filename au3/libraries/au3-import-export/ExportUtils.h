@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ExportUtils.h
 
@@ -17,7 +17,7 @@
 
 #include <functional>
 
-class AudacityProject;
+class MixoProject;
 class TrackList;
 class WaveTrack;
 
@@ -47,7 +47,7 @@ public:
 
     static TrackIterRange<const WaveTrack> FindExportWaveTracks(const TrackList& tracks, bool selectedOnly);
 
-    static bool HasSelectedAudio(const AudacityProject& project);
+    static bool HasSelectedAudio(const MixoProject& project);
 
     static ExportProcessor::Parameters ParametersFromEditor(const ExportOptionsEditor& editor);
 
@@ -59,7 +59,7 @@ public:
     };
 
     using ExportHook = std::function<ExportHookResult(
-                                         AudacityProject&, const FileExtension&,
+                                         MixoProject&, const FileExtension&,
                                          AudiocomTrace, bool)>;
 
     using Priority = unsigned;
@@ -67,5 +67,5 @@ public:
 
     static void RegisterExportHook(ExportHook hook, Priority = DEFAULT_EXPORT_HOOK_PRIORITY);
     static void PerformInteractiveExport(
-        AudacityProject& project, const FileExtension& format, AudiocomTrace trace, bool selectedOnly);
+        MixoProject& project, const FileExtension& format, AudiocomTrace trace, bool selectedOnly);
 };

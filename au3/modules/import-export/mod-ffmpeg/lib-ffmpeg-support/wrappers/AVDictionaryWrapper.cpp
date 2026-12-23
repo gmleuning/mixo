@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   AVDictionaryWrapper.cpp
 
@@ -108,7 +108,7 @@ std::string_view AVDictionaryWrapper::Get(
         return defaultValue;
     }
 
-    AudacityAVDictionaryEntry* entry
+    MixoAVDictionaryEntry* entry
         =mFFmpeg.av_dict_get(mAVDictionary, key.data(), nullptr, flags);
 
     if (entry != nullptr) {
@@ -125,7 +125,7 @@ bool AVDictionaryWrapper::HasValue(
         return false;
     }
 
-    AudacityAVDictionaryEntry* entry
+    MixoAVDictionaryEntry* entry
         =mFFmpeg.av_dict_get(mAVDictionary, key.data(), nullptr, flags);
 
     return entry != nullptr;

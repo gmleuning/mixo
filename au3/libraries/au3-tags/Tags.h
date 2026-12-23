@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   Tags.h
 
@@ -22,12 +22,12 @@
   useful for streaming.
 
   Use of this functionality requires that libid3tag be compiled in
-  with Audacity.
+  with mixo.
 
 **********************************************************************/
 
-#ifndef __AUDACITY_TAGS__
-#define __AUDACITY_TAGS__
+#ifndef __MIXO_TAGS__
+#define __MIXO_TAGS__
 
 #include "au3-xml/XMLTagHandler.h"
 
@@ -46,7 +46,7 @@ class wxGridCellStringRenderer;
 class wxGridEvent;
 class wxTextCtrl;
 
-class AudacityProject;
+class MixoProject;
 class Grid;
 class ShuttleGui;
 class ComboEditor;
@@ -68,11 +68,11 @@ class TAGS_API Tags final : public XMLTagHandler, public std::enable_shared_from
 {
 public:
 
-    static Tags& Get(AudacityProject& project);
-    static const Tags& Get(const AudacityProject& project);
+    static Tags& Get(MixoProject& project);
+    static const Tags& Get(const MixoProject& project);
     // Returns reference to *tags
     static Tags& Set(
-        AudacityProject& project, const std::shared_ptr<Tags>& tags);
+        MixoProject& project, const std::shared_ptr<Tags>& tags);
 
     Tags(); // constructor
     Tags(const Tags&) = default;
@@ -115,7 +115,7 @@ public:
     size_t Count() const;
 
     // UndoStateExtension implementation
-    void RestoreUndoRedoState(AudacityProject&) override;
+    void RestoreUndoRedoState(MixoProject&) override;
 
     friend TAGS_API bool operator ==(const Tags& lhs, const Tags& rhs);
 

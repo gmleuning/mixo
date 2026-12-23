@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -12,7 +12,7 @@
 
 namespace au::importexport {
 inline static const std::string EXPORT_AUDIO_STEP_HANDLER_ID("importexport/export/audio");
-inline static const muse::Uri EXPORT_AUDIO_STEP_DIALOG_URI("audacity://importexport/export/audio-step");
+inline static const muse::Uri EXPORT_AUDIO_STEP_DIALOG_URI("mixo://importexport/export/audio-step");
 //: Macro step title: shown in the list of steps that can be added to a macro
 inline static const muse::TranslatableString EXPORT_AUDIO_STEP_TITLE("export", "Export audio");
 

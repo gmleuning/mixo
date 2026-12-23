@@ -4,5 +4,5 @@
  * SPDX-FileContributor: Dmitry Vedenko
  */
 
-namespace audacity::sqlite {
-} // namespace audacity::sqlite
+namespace mixo::sqlite {
+} // namespace mixo::sqlite

@@ -19,7 +19,7 @@
 
 struct sqlite3;
 
-namespace audacity::sqlite {
+namespace mixo::sqlite {
 //! The mode in which the database should be opened
 enum class OpenMode
 {
@@ -139,4 +139,4 @@ private:
     bool mInDestructor {};
     bool mIsOwned {};
 };
-} // namespace audacity::sqlite
+} // namespace mixo::sqlite

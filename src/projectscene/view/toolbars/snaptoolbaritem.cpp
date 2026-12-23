@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "snaptoolbaritem.h"
 
@@ -102,7 +102,7 @@ void SnapToolBarItem::setIsSnapEnabled(bool newIsSnapEnabled)
 
 IProjectViewStatePtr SnapToolBarItem::viewState() const
 {
-    IAudacityProjectPtr prj = globalContext()->currentProject();
+    IMixoProjectPtr prj = globalContext()->currentProject();
     return prj ? prj->viewState() : nullptr;
 }
 

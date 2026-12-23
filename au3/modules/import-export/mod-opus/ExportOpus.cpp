@@ -2,7 +2,7 @@
 
    SPDX-License-Identifier: GPL-2.0-or-later
 
-   Audacity: A Digital Audio Editor
+   mixo: A Digital Audio Editor
 
    ExportOpus.cpp
 
@@ -210,7 +210,7 @@ class OpusExportProcessor final : public ExportProcessor
             {
                 // As per OGG docs - stream serialno should be a random
                 // number. It is used to stitch the streams, this doesn't
-                // matter much for Audacity
+                // matter much for mixo
                 std::mt19937 gen(std::time(nullptr));
                 ogg_stream_init(&stream, gen());
             }
@@ -271,7 +271,7 @@ public:
 
     ~OpusExportProcessor();
 
-    bool Initialize(AudacityProject& project, const Parameters& parameters, const wxFileNameWrapper& filename, double t0, double t1,
+    bool Initialize(MixoProject& project, const Parameters& parameters, const wxFileNameWrapper& filename, double t0, double t1,
                     bool selectedOnly, double sampleRate, unsigned channels, MixerOptions::Downmix* mixerSpec, const Tags* tags) override;
 
     ExportResult Process(ExportProcessorDelegate& delegate) override;
@@ -548,9 +548,9 @@ void OpusExportProcessor::WriteTags()
 
     for (const auto& pair : context.metadata->GetRange()) {
         const auto key = pair.first == TAG_YEAR ? std::string("DATE")
-                         : audacity::ToUTF8(pair.first);
+                         : mixo::ToUTF8(pair.first);
 
-        const auto value = audacity::ToUTF8(pair.second);
+        const auto value = mixo::ToUTF8(pair.second);
 
         commentsPacket.Write<uint32_t>(key.size() + value.size() + 1);
         commentsPacket.Write(key.data(), key.size());
@@ -567,7 +567,7 @@ OpusExportProcessor::~OpusExportProcessor()
 }
 
 bool OpusExportProcessor::Initialize(
-    AudacityProject& project, const Parameters& parameters,
+    MixoProject& project, const Parameters& parameters,
     const wxFileNameWrapper& fName, double t0, double t1, bool selectionOnly,
     double sampleRate, unsigned numChannels, MixerOptions::Downmix* mixerSpec,
     const Tags* metadata)

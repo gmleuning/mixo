@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "recordmodule.h"
 
@@ -41,9 +41,9 @@ void RecordModule::resolveImports()
 {
     auto ir = globalIoc()->resolve<muse::interactive::IInteractiveUriRegister>(mname);
     if (ir) {
-        ir->registerQmlUri(muse::Uri("audacity://record/timedrecording"), "Audacity.Record", "TimedRecordingDialog");
-        ir->registerQmlUri(muse::Uri("audacity://record/timedrecording/progress"), "Audacity.Record", "TimedRecordingProgressDialog");
-        ir->registerQmlUri(Uri("audacity://record/sound-activation-level"), "Audacity.Record", "SoundActivationLevelDialog");
+        ir->registerQmlUri(muse::Uri("mixo://record/timedrecording"), "Mixo.Record", "TimedRecordingDialog");
+        ir->registerQmlUri(muse::Uri("mixo://record/timedrecording/progress"), "Mixo.Record", "TimedRecordingProgressDialog");
+        ir->registerQmlUri(Uri("mixo://record/sound-activation-level"), "Mixo.Record", "SoundActivationLevelDialog");
     }
 
     auto cr = globalIoc()->resolve<muse::rcommand::ICommandsRegister>(mname);

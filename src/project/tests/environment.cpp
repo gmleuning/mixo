@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 #include "testing/environment.h"
@@ -17,7 +17,7 @@
 
 namespace au::project {
 static auto s_testCtx = au::testutils::makeTestContext();
-static muse::testing::SuiteEnvironment audacityproject_se
+static muse::testing::SuiteEnvironment mixoproject_se
     = muse::testing::SuiteEnvironment()
       .setDependencyModules({ new au::au3::Au3WrapModule()
                             })

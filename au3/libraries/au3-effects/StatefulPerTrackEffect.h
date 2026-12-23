@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   StatefulPerTrackEffect.h
 
@@ -11,8 +11,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_STATEFUL_PER_TRACK_EFFECT__
-#define __AUDACITY_STATEFUL_PER_TRACK_EFFECT__
+#ifndef __MIXO_STATEFUL_PER_TRACK_EFFECT__
+#define __MIXO_STATEFUL_PER_TRACK_EFFECT__
 
 #include "PerTrackEffect.h" // to inherit
 #include "StatefulEffectBase.h" // to inherit

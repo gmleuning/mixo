@@ -1,14 +1,14 @@
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file TypeListVisitor.h
 
   Paul Licameli
 
 **********************************************************************/
-#ifndef __AUDACITY_TYPELIST_VISITOR__
-#define __AUDACITY_TYPELIST_VISITOR__
+#ifndef __MIXO_TYPELIST_VISITOR__
+#define __MIXO_TYPELIST_VISITOR__
 
 #include "TypeList.h"
 #include <functional>

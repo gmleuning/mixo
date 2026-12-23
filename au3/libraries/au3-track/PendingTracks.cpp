@@ -1,6 +1,6 @@
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file PendingTracks.cpp
 
@@ -11,24 +11,24 @@
 #include "au3-project/Project.h"
 #include "Track.h"
 
-static const AudacityProject::AttachedObjects::RegisteredFactory
+static const MixoProject::AttachedObjects::RegisteredFactory
     sPendingTracksKey{
-    [](AudacityProject& project){
+    [](MixoProject& project){
         return std::make_shared<PendingTracks>(project);
     }
 };
 
-PendingTracks& PendingTracks::Get(AudacityProject& project)
+PendingTracks& PendingTracks::Get(MixoProject& project)
 {
     return project.AttachedObjects::Get<PendingTracks>(sPendingTracksKey);
 }
 
-const PendingTracks& PendingTracks::Get(const AudacityProject& project)
+const PendingTracks& PendingTracks::Get(const MixoProject& project)
 {
-    return Get(const_cast<AudacityProject&>(project));
+    return Get(const_cast<MixoProject&>(project));
 }
 
-PendingTracks::PendingTracks(AudacityProject& project)
+PendingTracks::PendingTracks(MixoProject& project)
     : mTracks{TrackList::Get(project)}
     , mTrackListSubscription{mTracks.Subscribe(
                                  [this](const TrackListEvent& event){

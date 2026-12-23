@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 
 #include "legacyaupimporter.h"
@@ -201,7 +201,7 @@ bool writeSilence(SNDFILE* sndFile, size_t frames, int channels)
 }
 
 LegacyAupImporter::LegacyAupImporter()
-    : m_tempDir(std::make_unique<QTemporaryDir>(QDir::tempPath() + "/audacity-legacy-aup-XXXXXX"))
+    : m_tempDir(std::make_unique<QTemporaryDir>(QDir::tempPath() + "/mixo-legacy-aup-XXXXXX"))
 {
 }
 

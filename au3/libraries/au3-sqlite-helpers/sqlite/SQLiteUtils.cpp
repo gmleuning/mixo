@@ -8,7 +8,7 @@
 
 #include "sqlite3.h"
 
-namespace audacity::sqlite {
+namespace mixo::sqlite {
 namespace {
 // This singleton handles initialization/shutdown of the SQLite library.
 // It is needed because our local SQLite is built with SQLITE_OMIT_AUTOINIT
@@ -100,4 +100,4 @@ void SetLogCallback(LogCallback callback)
 {
     GetIniter().SetLogCallback(std::move(callback));
 }
-} // namespace audacity::sqlite
+} // namespace mixo::sqlite

@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ExportPCM.cpp
 
@@ -55,8 +55,8 @@ public:
     bool GetValue(ExportOptionID, ExportValue& value) const override;
     bool SetValue(ExportOptionID, const ExportValue& value) override;
     SampleRateList GetSampleRateList() const override;
-    void Load(const audacity::BasicSettings& config) override;
-    void Store(audacity::BasicSettings& config) const override;
+    void Load(const mixo::BasicSettings& config) override;
+    void Store(mixo::BasicSettings& config) const override;
 
 private:
     const int mType;
@@ -91,7 +91,7 @@ public:
 
     ~PCMExportProcessor() override;
 
-    bool Initialize(AudacityProject& project, const Parameters& parameters, const wxFileNameWrapper& filename, double t0, double t1,
+    bool Initialize(MixoProject& project, const Parameters& parameters, const wxFileNameWrapper& filename, double t0, double t1,
                     bool selectedOnly, double sampleRate, unsigned channels, MixerOptions::Downmix* mixerSpec, const Tags* tags) override;
 
     ExportResult Process(ExportProcessorDelegate& delegate) override;
@@ -115,8 +115,8 @@ public:
     bool GetValue(ExportOptionID id, ExportValue& value) const override;
     bool SetValue(ExportOptionID id, const ExportValue& value) override;
     SampleRateList GetSampleRateList() const override;
-    void Load(const audacity::BasicSettings& config) override;
-    void Store(audacity::BasicSettings& config) const override;
+    void Load(const mixo::BasicSettings& config) override;
+    void Store(mixo::BasicSettings& config) const override;
 
 private:
     bool IsValidType(const ExportValue& typeValue) const;
@@ -155,23 +155,23 @@ enum
     FMT_OTHER
 };
 
-int LoadOtherFormat(const audacity::BasicSettings& config, int def)
+int LoadOtherFormat(const mixo::BasicSettings& config, int def)
 {
     return config.Read(wxString("/FileFormats/ExportFormat_SF1"), def);
 }
 
-void SaveOtherFormat(audacity::BasicSettings& config, int val)
+void SaveOtherFormat(mixo::BasicSettings& config, int val)
 {
     config.Write(wxT("/FileFormats/ExportFormat_SF1"), val);
 }
 
-int LoadEncoding(const audacity::BasicSettings& config, int type, int def)
+int LoadEncoding(const mixo::BasicSettings& config, int type, int def)
 {
     return config.Read(wxString::Format(wxT("/FileFormats/ExportFormat_SF1_Type/%s_%x"),
                                         sf_header_shortname(type), type), def);
 }
 
-void SaveEncoding(audacity::BasicSettings& config, int type, int val)
+void SaveEncoding(mixo::BasicSettings& config, int type, int val)
 {
     config.Write(wxString::Format(wxT("/FileFormats/ExportFormat_SF1_Type/%s_%x"),
                                   sf_header_shortname(type), type), val);
@@ -254,12 +254,12 @@ ExportOptionsSFTypedEditor::SampleRateList ExportOptionsSFTypedEditor::GetSample
     return {};
 }
 
-void ExportOptionsSFTypedEditor::Load(const audacity::BasicSettings& config)
+void ExportOptionsSFTypedEditor::Load(const mixo::BasicSettings& config)
 {
     mEncoding = LoadEncoding(config, mType, mEncoding);
 }
 
-void ExportOptionsSFTypedEditor::Store(audacity::BasicSettings& config) const
+void ExportOptionsSFTypedEditor::Store(mixo::BasicSettings& config) const
 {
     SaveEncoding(config, mType, mEncoding);
 }
@@ -403,7 +403,7 @@ ExportOptionsSFEditor::SampleRateList ExportOptionsSFEditor::GetSampleRateList()
     return {};
 }
 
-void ExportOptionsSFEditor::Load(const audacity::BasicSettings& config)
+void ExportOptionsSFEditor::Load(const mixo::BasicSettings& config)
 {
     mType = LoadOtherFormat(config, mType);
     for (auto& p : mEncodings) {
@@ -432,7 +432,7 @@ void ExportOptionsSFEditor::Load(const audacity::BasicSettings& config)
     }
 }
 
-void ExportOptionsSFEditor::Store(audacity::BasicSettings& config) const
+void ExportOptionsSFEditor::Store(mixo::BasicSettings& config) const
 {
     SaveOtherFormat(config, mType);
     for (auto& [type, encoding] : mEncodings) {
@@ -532,7 +532,7 @@ std::unique_ptr<ExportProcessor> ExportPCM::CreateProcessor(int format) const
     return std::make_unique<PCMExportProcessor>(format);
 }
 
-bool PCMExportProcessor::Initialize(AudacityProject& project,
+bool PCMExportProcessor::Initialize(MixoProject& project,
                                     const Parameters& parameters,
                                     const wxFileNameWrapper& fName,
                                     double t0, double t1, bool selectionOnly,
@@ -733,7 +733,7 @@ ExportResult PCMExportProcessor::Process(ExportProcessorDelegate& delegate)
                 sf_error_str(context.sf, buffer2, 1000);
                 //Used to give this error message
 #if 0
-                AudacityMessageBox(
+                MixoMessageBox(
                     /*: %s will be the error message from libsndfile, which
                      * is usually something unhelpful (and untranslated) like "system
                      * error" */

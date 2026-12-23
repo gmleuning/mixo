@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   FileNames.cpp
 
@@ -16,7 +16,7 @@ for us to keep track of the different kinds of files we read and write
 from.
 
 JKC: In time I plan to add all file names and file extensions
-used throughout Audacity into this one place.
+used throughout mixo into this one place.
 
 *//********************************************************************/
 
@@ -51,9 +51,9 @@ used throughout Audacity into this one place.
 
 const FileNames::FileType
 FileNames::AllFiles{ TranslatableString("files", "All files"), { wxT("") } }
-/*: an Audacity project is the state of the program, stored as
+/*: an mixo project is the state of the program, stored as
      files that can be reopened to resume the session later */
-, FileNames::AudacityProjects{ TranslatableString("files", "AUP3 project files"), { wxT("aup3") }, true },
+, FileNames::MixoProjects{ TranslatableString("files", "AUP3 project files"), { wxT("aup3") }, true },
 FileNames::DynamicLibraries{
 #if defined(__WXMSW__)
     TranslatableString("files", "Dynamically Linked Libraries"), { wxT("dll") }, true
@@ -161,7 +161,7 @@ bool FileNames::DoCopyFile(
 #else
     // PRL:  Compensate for buggy wxCopyFile that returns false success,
     // which was a cause of case 4 in comment 10 of
-    // http://bugzilla.audacityteam.org/show_bug.cgi?id=1759
+    // upstream bug 1759
     // Destination file was created, but was empty
     // Bug was introduced after wxWidgets 2.8.12 at commit
     // 0597e7f977c87d107e24bf3e95ebfa3d60efc249 of wxWidgets repo
@@ -218,21 +218,6 @@ void FileNames::MakeNameUnique(FilePaths& otherNames,
     otherNames.push_back(newName.GetFullName());
 }
 
-// The APP name has upercase first letter (so that Quit Audacity is correctly
-// capitalised on Mac, but we want lower case APP name in paths.
-// This function does that substitution, IF the last component of
-// the path is 'Audacity'.
-wxString FileNames::LowerCaseAppNameInPath(const wxString& dirIn)
-{
-    wxString dir = dirIn;
-    // BUG 1577 Capitalisation of Audacity in path...
-    if (dir.EndsWith("Audacity")) {
-        int nChars = dir.length() - wxString("Audacity").length();
-        dir = dir.Left(nChars) + "audacity";
-    }
-    return dir;
-}
-
 namespace // Implementation for user directories
 {
 enum class DirTarget
@@ -275,8 +260,8 @@ FilePath GetXDGTargetDir(DirTarget target)
         newDir = wxFileName::GetHomeDir() + dirDefault;
     }
 
-#ifdef AUDACITY_NAME
-    newDir = newDir + wxT("/" AUDACITY_NAME);
+#ifdef MIXO_NAME
+    newDir = newDir + wxT("/" MIXO_NAME);
 #else
     newDir = newDir + wxT("/mixo");
 #endif
@@ -295,7 +280,7 @@ FilePath GetUserTargetDir(DirTarget target, bool allowRoaming)
         wxString newDir(GetXDGTargetDir(target));
 #else
         // Use OS-provided user data dir folder
-        wxString newDir(FileNames::LowerCaseAppNameInPath(
+        wxString newDir((
                             allowRoaming ? PlatformCompatibility::GetUserDataDir()
                             : PlatformCompatibility::GetUserLocalDataDir()));
 #endif
@@ -322,7 +307,7 @@ FilePath FileNames::ResourcesDir()
 #if __WXMSW__
     static auto resourcesDir = wxFileName(PlatformCompatibility::GetExecutablePath()).GetPath();
 #else
-    static auto resourcesDir = LowerCaseAppNameInPath(PlatformCompatibility::GetResourcesDir());
+    static auto resourcesDir = (PlatformCompatibility::GetResourcesDir());
 #endif
     return resourcesDir;
 }
@@ -331,19 +316,19 @@ FilePath FileNames::HtmlHelpDir()
 {
 #if defined(__WXMAC__)
     wxFileName exePath(PlatformCompatibility::GetExecutablePath());
-    // Path ends for example in "Audacity.app/Contents/MacOSX"
+    // Path ends for example in "Mixo.app/Contents/MacOSX"
     //exePath.RemoveLastDir();
     //exePath.RemoveLastDir();
     // just remove the MacOSX part.
     exePath.RemoveLastDir();
 
-    //for mac this puts us within the .app: Audacity.app/Contents/SharedSupport/
+    //for mac this puts us within the .app: Mixo.app/Contents/SharedSupport/
     return wxFileName(exePath.GetPath() + wxT("/help/manual"), wxEmptyString).GetFullPath();
 #else
     //linux goes into /*prefix*/share/mixo/
     //windows (probably) goes into the dir containing the .exe
     wxString dataDir
-        =FileNames::LowerCaseAppNameInPath(PlatformCompatibility::GetDataDir());
+        =(PlatformCompatibility::GetDataDir());
     return wxFileName(dataDir + wxT("/help/manual"), wxEmptyString).GetFullPath();
 #endif
 }
@@ -376,7 +361,7 @@ FilePath FileNames::PlugInDir()
 
 FilePath FileNames::Configuration()
 {
-    return wxFileName(ConfigDir(), wxT("audacity.cfg")).GetFullPath();
+    return wxFileName(ConfigDir(), wxT("mixo.cfg")).GetFullPath();
 }
 
 FilePath FileNames::PluginRegistry()
@@ -396,7 +381,7 @@ FilePath FileNames::BaseDir()
 #if defined(__WXMAC__)
     baseDir = PlatformCompatibility::GetExecutablePath();
 
-    // Path ends for example in "Audacity.app/Contents/MacOSX"
+    // Path ends for example in "Mixo.app/Contents/MacOSX"
     //baseDir.RemoveLastDir();
     //baseDir.RemoveLastDir();
     // just remove the MacOSX part.
@@ -407,7 +392,7 @@ FilePath FileNames::BaseDir()
     baseDir = PlatformCompatibility::GetExecutablePath();
 #else
     // Linux goes into /*prefix*/share/mixo/
-    baseDir = FileNames::LowerCaseAppNameInPath(PlatformCompatibility::GetPluginsDir());
+    baseDir = (PlatformCompatibility::GetPluginsDir());
 #endif
 
     return baseDir.GetPath();
@@ -514,7 +499,7 @@ wxFileNameWrapper FileNames::DefaultToDocumentsFolder(const wxString& preference
     if (bIsDefaultPath) {
         // The default path might not exist since it is a sub-directory of 'Documents'
         // There is no error if the path could not be created.  That's OK.
-        // The dialog that Audacity offers will allow the user to select a valid directory.
+        // The dialog that mixo offers will allow the user to select a valid directory.
         result.Mkdir(0755, wxPATH_MKDIR_FULL);
     }
 #else
@@ -612,20 +597,20 @@ void FileNames::UpdateDefaultPath(Operation op, const FilePath& path)
     }
 }
 
-static FilePaths sAudacityPathList;
+static FilePaths sMixoPathList;
 
-const FilePaths& FileNames::AudacityPathList()
+const FilePaths& FileNames::MixoPathList()
 {
-    if (sAudacityPathList.empty()) {
+    if (sMixoPathList.empty()) {
         InitializePathList();
-        assert(!sAudacityPathList.empty());
+        assert(!sMixoPathList.empty());
     }
-    return sAudacityPathList;
+    return sMixoPathList;
 }
 
-void FileNames::SetAudacityPathList(FilePaths list)
+void FileNames::SetMixoPathList(FilePaths list)
 {
-    sAudacityPathList = std::move(list);
+    sMixoPathList = std::move(list);
 }
 
 // static
@@ -633,7 +618,7 @@ void FileNames::AddUniquePathToPathList(const FilePath& pathArg,
                                         FilePaths& pathList)
 {
     wxFileNameWrapper pathNorm { pathArg };
-    // https://github.com/audacity/audacity/issues/6448 :
+    // upstream issue 6448 :
     // Do not seek to expand environment variables here: it is not needed, and
     // wxWidgets has an issue doing so - See
     // https://github.com/wxWidgets/wxWidgets/issues/19214

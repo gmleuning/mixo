@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include <gtest/gtest.h>
 
@@ -9,7 +9,7 @@
 #include "au3-tags/Tags.h"
 #include "mod-ffmpeg/FFmpegMetadata.h"
 
-//! The mapping between Audacity tags and FFmpeg metadata keys, without FFmpeg.
+//! The mapping between mixo tags and FFmpeg metadata keys, without FFmpeg.
 //! metadataroundtrip_tests.cpp checks the FFmpeg formats end to end.
 
 namespace {
@@ -142,7 +142,7 @@ TEST(FFmpegMetadataTests, ImportsGenericKeys)
 
 TEST(FFmpegMetadataTests, ImportsKeysOlderVersionsExported)
 {
-    //! Audacity used to export Artist and Year as author and year for all but AAC
+    //! mixo used to export Artist and Year as author and year for all but AAC
     const Tags tags = importTags({ { "author", wxT("Artist") }, { "year", wxT("2026") } });
 
     EXPECT_EQ(tags.GetTag(TAG_ARTIST), wxT("Artist"));

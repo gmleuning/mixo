@@ -1,12 +1,12 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
 #include <cstdint>
 #include <vector>
 
-class AudacityProject;
+class MixoProject;
 
 class TrackId;
 class Track;
@@ -21,7 +21,7 @@ class LabelStruct;
 using LabelTrackList = std::vector<LabelTrack*>;
 
 namespace au::au3 {
-using Au3Project = ::AudacityProject;
+using Au3Project = ::MixoProject;
 
 using Au3TrackId = ::TrackId;
 using Au3Track = ::Track;

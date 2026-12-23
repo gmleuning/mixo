@@ -14,7 +14,7 @@
 
 #include "sqlite3.h"
 
-namespace audacity::sqlite {
+namespace mixo::sqlite {
 struct StatementHandle final
 {
     sqlite3_stmt* Handle {};
@@ -461,4 +461,4 @@ int64_t Row::ReadData(int columnIndex, void* buffer, int64_t maxSize) const
 
     return size;
 }
-} // namespace audacity::sqlite
+} // namespace mixo::sqlite

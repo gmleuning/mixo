@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   Sequence.cpp
 
@@ -118,7 +118,7 @@ void ensureSampleBufferSize(SampleBuffer& buffer, sampleFormat format,
         if (!buffer.ptr() || (pSecondBuffer && !pSecondBuffer->ptr())) {
             // malloc failed
             // Perhaps required is a really crazy value,
-            // and perhaps we should throw an AudacityException, but that is
+            // and perhaps we should throw an MixoException, but that is
             // a second-order concern
             THROW_INCONSISTENCY_EXCEPTION;
         }
@@ -194,7 +194,7 @@ bool Sequence::ConvertToSampleFormat(sampleFormat format,
                 ? gHighQualityDither
                 : DitherType::none);
 
-            // Note this fix for http://bugzilla.audacityteam.org/show_bug.cgi?id=451,
+            // Note this fix for upstream bug 451,
             // using Blockify, allows (len < mMinSamples).
             // This will happen consistently when going from more bytes per sample to fewer...
             // This will create a block that's smaller than mMinSamples, which
@@ -1000,7 +1000,7 @@ void Sequence::WriteXML(XMLWriter& xmlFile) const
     for (b = 0; b < blockCount; b++) {
         const SeqBlock& bb = mBlock[b];
 
-        // See http://bugzilla.audacityteam.org/show_bug.cgi?id=451.
+        // See upstream bug 451.
         if (bb.sb->GetSampleCount() > mMaxSamples) {
             // PRL:  Bill observed this error.  Not sure how it was caused.
             // I have added code in ConsistencyCheck that should abort the

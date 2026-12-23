@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  *
  * TC4.1: Loop region past the clip end (issues #12683, #12171, #11477, #13035; PR #12755)
  *
@@ -20,7 +20,7 @@ var Home = require("steps/Home.js")
 var Create = require("steps/Create.js")
 var u = require("steps/TestUtils.js")
 var T = require("steps/Transport.js")
-var Playback = require("Audacity.Playback")
+var Playback = require("Mixo.Playback")
 
 var CLIP_END = 2.0
 var LOOP_START = 1.5

@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -15,7 +15,7 @@
 #include "trackedit/iprojecthistory.h"
 #include "trackedit/trackedittypes.h"
 
-class AudacityProject;
+class MixoProject;
 class LabelTrack;
 class TrackList;
 class WaveTrack;
@@ -54,7 +54,7 @@ struct ProjectLabelTrack {
 };
 
 struct ProjectEditWorkspace {
-    std::shared_ptr<AudacityProject> project;
+    std::shared_ptr<MixoProject> project;
     ::TrackList* tracks = nullptr;
     WaveTrackFactory* factory = nullptr;
     std::vector<ProjectAudioTrack> audioTracks;
@@ -103,9 +103,9 @@ bool projectApiScopeActive();
 ProjectEditSession* currentProjectEditSession();
 ProjectLabelTrack snapshotLabelTrack(LabelTrack& track, double start, double end);
 QObject* makeCurrentProjectSelection(
-    AudacityProject* project, double start, double end, const ClipKeyList& selectedClips, QObject* parent);
+    MixoProject* project, double start, double end, const ClipKeyList& selectedClips, QObject* parent);
 QObject* beginRootProjectEdit(
-    AudacityProject* project, double start, double end, const ClipKeyList& selectedClips, const QString& name, IProjectHistoryPtr history,
+    MixoProject* project, double start, double end, const ClipKeyList& selectedClips, const QString& name, IProjectHistoryPtr history,
     std::function<bool()> projectAvailable, std::function<void(double, double, const std::vector<int64_t>&)> setSelection, QObject* parent);
 void throwProjectError(QObject* object, const QString& message);
 } // namespace au::trackedit::api

@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include <gtest/gtest.h>
 
@@ -17,7 +17,7 @@ TEST(Effects_RealtimeEffectsCopyTests, EmptyCopyRefSharesStatesAndDeepCopiesThem
     RealtimeEffectState::EffectFactory::Scope factoryScope {
         [](const PluginID&) -> const EffectInstanceFactory* { return &project::dummyFactory(); }
     };
-    const auto project = ::AudacityProject::Create();
+    const auto project = ::MixoProject::Create();
     const auto track = ::WaveTrackFactory::Get(*project).Create();
     const auto state = RealtimeEffectState::make_shared(wxString::FromUTF8("au-test:effect"));
     ASSERT_TRUE(RealtimeEffectList::Get(*track).AddState(state));

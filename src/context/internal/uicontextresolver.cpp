@@ -30,8 +30,8 @@ using namespace au::context;
 using namespace muse;
 using namespace muse::ui;
 
-static const Uri HOME_PAGE_URI("audacity://home");
-static const Uri PROJECT_PAGE_URI("audacity://project");
+static const Uri HOME_PAGE_URI("mixo://home");
+static const Uri PROJECT_PAGE_URI("mixo://project");
 
 static const muse::Uri EXTENSIONS_DIALOG_URI("muse://extensions/viewer");
 

@@ -1,5 +1,5 @@
 #
-# Audacity: A Digital Audio Editor
+# mixo: A Digital Audio Editor
 #
 
 set(MODULE_TEST au_project_tests)
@@ -7,14 +7,14 @@ set(MODULE_TEST au_project_tests)
 set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/environment.cpp
 
-    ${CMAKE_CURRENT_LIST_DIR}/mocks/audacityprojectmock.h
+    ${CMAKE_CURRENT_LIST_DIR}/mocks/mixoprojectmock.h
     ${CMAKE_CURRENT_LIST_DIR}/mocks/projectconfigurationmock.h
     ${CMAKE_CURRENT_LIST_DIR}/mocks/trackeditprojectcreatormock.h
     ${CMAKE_CURRENT_LIST_DIR}/mocks/cloudprojectsprovidermock.h
     ${CMAKE_CURRENT_LIST_DIR}/mocks/dummyeffectinstancefactory.h
     ${CMAKE_CURRENT_LIST_DIR}/mocks/recentfilescontrollermock.h
     ${CMAKE_CURRENT_LIST_DIR}/mocks/au3audiocomservicemock.h
-    ${CMAKE_CURRENT_LIST_DIR}/audacityproject_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/mixoproject_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/projectrecovery_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/damagedproject_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/realtimeeffectspersistence_tests.cpp
@@ -39,7 +39,7 @@ set(MODULE_TEST_LINK
     exporter # ProjectActionsController injects the concrete ExportConfiguration
     muse::actions
     muse::draw
-    sqlite # required for SQLITE_CANTOPEN and SQLITE_READONLY macros used in audacityproject_tests.cpp
+    sqlite # required for SQLITE_CANTOPEN and SQLITE_READONLY macros used in mixoproject_tests.cpp
 )
 
 set(MODULE_TEST_DATA_ROOT ${CMAKE_CURRENT_LIST_DIR})

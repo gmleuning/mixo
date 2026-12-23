@@ -3,13 +3,13 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Muse.Ui
 import Muse.UiComponents
-import Audacity.Effects
-import Audacity.BuiltinEffects
-import Audacity.BuiltinEffectsCollection
-import Audacity.UiComponents
+import Mixo.Effects
+import Mixo.BuiltinEffects
+import Mixo.BuiltinEffectsCollection
+import Mixo.UiComponents
 
 // TODO: move to common controls
-import Audacity.Preferences
+import Mixo.Preferences
 
 BuiltinEffectBase {
     id: root

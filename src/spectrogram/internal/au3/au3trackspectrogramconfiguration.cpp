@@ -1,11 +1,11 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "au3trackspectrogramconfiguration.h"
 #include "au3spectrogramutils.h"
 #include "au3spectrogramsettings.h"
 
-#include "project/iaudacityproject.h"
+#include "project/imixoproject.h"
 #include "au3wrap/internal/domaccessor.h"
 #include "context/iglobalcontext.h"
 
@@ -17,7 +17,7 @@ namespace au::spectrogram {
 std::shared_ptr<Au3TrackSpectrogramConfiguration> Au3TrackSpectrogramConfiguration::create(int trackId,
                                                                                            const context::IGlobalContext& context)
 {
-    const project::IAudacityProjectPtr project = context.currentProject();
+    const project::IMixoProjectPtr project = context.currentProject();
     if (!project) {
         return nullptr;
     }
@@ -25,7 +25,7 @@ std::shared_ptr<Au3TrackSpectrogramConfiguration> Au3TrackSpectrogramConfigurati
     return std::make_shared<Au3TrackSpectrogramConfiguration>(trackId, *au3Project);
 }
 
-Au3TrackSpectrogramConfiguration::Au3TrackSpectrogramConfiguration(int trackId, AudacityProject& project)
+Au3TrackSpectrogramConfiguration::Au3TrackSpectrogramConfiguration(int trackId, MixoProject& project)
     : m_trackId(trackId), m_weakProject(project.shared_from_this())
 {
     maybeReloadSettings();

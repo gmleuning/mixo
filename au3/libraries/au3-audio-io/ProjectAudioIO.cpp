@@ -1,10 +1,10 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 ProjectAudioIO.cpp
 
-Paul Licameli split from AudacityProject.cpp
+Paul Licameli split from MixoProject.cpp
 
 **********************************************************************/
 
@@ -16,7 +16,7 @@ Paul Licameli split from AudacityProject.cpp
 #include "au3-project-rate/ProjectRate.h"
 
 AudioIOStartTransportOptions
-ProjectAudioIO::DefaultOptionsFactory(AudacityProject& project, bool)
+ProjectAudioIO::DefaultOptionsFactory(MixoProject& project, bool)
 {
     auto& projectAudioIO = Get(project);
     AudioIOStartTransportOptions options{
@@ -32,28 +32,28 @@ ProjectAudioIO::DefaultOptionsFactory(AudacityProject& project, bool)
 }
 
 AudioIOStartTransportOptions ProjectAudioIO::GetDefaultOptions(
-    AudacityProject& project, bool newDefaults)
+    MixoProject& project, bool newDefaults)
 {
     return DefaultOptions::Call(project, newDefaults);
 }
 
-static const AudacityProject::AttachedObjects::RegisteredFactory sAudioIOKey{
-    []( AudacityProject& parent ){
+static const MixoProject::AttachedObjects::RegisteredFactory sAudioIOKey{
+    []( MixoProject& parent ){
         return std::make_shared< ProjectAudioIO >(parent);
     }
 };
 
-ProjectAudioIO& ProjectAudioIO::Get(AudacityProject& project)
+ProjectAudioIO& ProjectAudioIO::Get(MixoProject& project)
 {
     return project.AttachedObjects::Get< ProjectAudioIO >(sAudioIOKey);
 }
 
-const ProjectAudioIO& ProjectAudioIO::Get(const AudacityProject& project)
+const ProjectAudioIO& ProjectAudioIO::Get(const MixoProject& project)
 {
-    return Get(const_cast<AudacityProject&>(project));
+    return Get(const_cast<MixoProject&>(project));
 }
 
-ProjectAudioIO::ProjectAudioIO(AudacityProject& project)
+ProjectAudioIO::ProjectAudioIO(MixoProject& project)
     : mProject{project}
 {
 }

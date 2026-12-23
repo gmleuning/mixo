@@ -29,7 +29,7 @@ set -euo pipefail # exit on error, error on unset variable, preserve errors in p
 #   RELEASE_TYPE  alpha, beta, rc or stable; any label when CREATE_TAG is not 'true'
 #   CREATE_TAG    'true' when a tag and a release will be made from the result
 # Parameters, as environment variables (the defaults are MuseScore's):
-TAG_PREFIX="${TAG_PREFIX-v}" # tag = <prefix><version>[-<label>], e.g. 'v4.0.0' or 'Audacity-4.0.0'
+TAG_PREFIX="${TAG_PREFIX-v}" # tag = <prefix><version>[-<label>], e.g. 'v4.0.0' or 'mixo-4.0.0'
 TAG_LABEL_SEPARATOR="${TAG_LABEL_SEPARATOR-.}" # between a pre-release type and its number, e.g. 'rc.2' or 'beta-2'
 APP_DISPLAY_NAME="${APP_DISPLAY_NAME-MuseScore Studio}" # release name = '<app> <version> <label>'
 STABLE_RELEASE_LABEL="${STABLE_RELEASE_LABEL-Release}" # the <label> of a stable release; may be empty

@@ -1,6 +1,6 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 ImportFFmpeg.cpp
 
@@ -222,7 +222,7 @@ public:
 
     ///! Writes extracted metadata to tags object
     ///\param avf - file context
-    ///\ tags - Audacity tags object
+    ///\ tags - mixo tags object
     void WriteMetadata(Tags* tags);
 
     ///! Called by Import.cpp
@@ -275,18 +275,18 @@ TranslatableString FFmpegImportPlugin::GetPluginFormatDescription()
 }
 
 std::unique_ptr<ImportFileHandle> FFmpegImportPlugin::Open(
-    const FilePath& filename, AudacityProject*)
+    const FilePath& filename, MixoProject*)
 {
     auto ffmpeg = FFmpegFunctions::Load();
 
     //Check if we're loading explicitly supported format
     wxString extension = filename.AfterLast(wxT('.'));
     if (SupportsExtension(extension)) {
-        //Audacity is trying to load something that is declared as
+        //mixo is trying to load something that is declared as
         //officially supported by this plugin.
         //If we don't have FFmpeg configured - tell the user about it.
         //Since this will be happening often, use disableable "FFmpeg not found" dialog
-        //insdead of usual AudacityMessageBox()
+        //insdead of usual MixoMessageBox()
         bool newsession = NewImportingSession.Read();
         if (!ffmpeg) {
             // auto dontShowDlg = FFmpegNotFoundDontShow.Read();
@@ -373,7 +373,7 @@ bool FFmpegImportFileHandle::InitCodecs()
 
             const int channels = codecContextPtr->GetChannels();
             const sampleFormat preferredFormat
-                =codecContextPtr->GetPreferredAudacitySampleFormat();
+                =codecContextPtr->GetPreferredMixoSampleFormat();
 
             auto codecContext = codecContextPtr.get();
 
@@ -386,7 +386,7 @@ bool FFmpegImportFileHandle::InitCodecs()
             if (stream->GetDuration() > 0) {
                 duration = stream->GetDuration() * stream->GetTimeBase().num / stream->GetTimeBase().den;
             } else {
-                duration = mAVFormatContext->GetDuration() / AUDACITY_AV_TIME_BASE;
+                duration = mAVFormatContext->GetDuration() / MIXO_AV_TIME_BASE;
             }
 
             wxString bitrate;
@@ -431,8 +431,8 @@ double FFmpegImportFileHandle::GetDuration() const
 
     // try container duration first
     const auto fileDuration = mAVFormatContext->GetDuration();
-    if (fileDuration > 0 && fileDuration != AUDACITY_AV_NOPTS_VALUE) {
-        return static_cast<double>(fileDuration) / static_cast<double>(AUDACITY_AV_TIME_BASE);
+    if (fileDuration > 0 && fileDuration != MIXO_AV_NOPTS_VALUE) {
+        return static_cast<double>(fileDuration) / static_cast<double>(MIXO_AV_TIME_BASE);
     }
 
     // fallback: use the longest audio stream duration we know about
@@ -445,7 +445,7 @@ double FFmpegImportFileHandle::GetDuration() const
         }
 
         const auto streamDuration = stream->GetDuration();
-        if (streamDuration <= 0 || streamDuration == int64_t(AUDACITY_AV_NOPTS_VALUE)) {
+        if (streamDuration <= 0 || streamDuration == int64_t(MIXO_AV_NOPTS_VALUE)) {
             continue;
         }
 
@@ -513,7 +513,7 @@ void FFmpegImportFileHandle::Import(
         const int64_t streamStartTime
             =mAVFormatContext->GetStream(sc.StreamIndex)->GetStartTime();
 
-        if (streamStartTime != int64_t(AUDACITY_AV_NOPTS_VALUE) && streamStartTime > 0) {
+        if (streamStartTime != int64_t(MIXO_AV_NOPTS_VALUE) && streamStartTime > 0) {
             stream_delay = streamStartTime;
 
             wxLogDebug(
@@ -522,7 +522,7 @@ void FFmpegImportFileHandle::Import(
         }
         if (stream_delay > 0) {
             for (auto track : *tracks) {
-                track->InsertSilence(0, double(stream_delay) / AUDACITY_AV_TIME_BASE);
+                track->InsertSilence(0, double(stream_delay) / MIXO_AV_TIME_BASE);
             }
         }
 
@@ -667,8 +667,8 @@ void FFmpegImportFileHandle::WriteData(StreamContext* sc, const AVPacketWrapper*
     int64_t filesize = mFFmpeg->avio_size(mAVFormatContext->GetAVIOContext()->GetWrappedValue());
     // PTS (presentation time) is the proper way of getting current position
     if (
-        packet->GetPresentationTimestamp() != AUDACITY_AV_NOPTS_VALUE
-        && mAVFormatContext->GetDuration() != AUDACITY_AV_NOPTS_VALUE) {
+        packet->GetPresentationTimestamp() != MIXO_AV_NOPTS_VALUE
+        && mAVFormatContext->GetDuration() != MIXO_AV_NOPTS_VALUE) {
         auto timeBase = avStream->GetTimeBase();
 
         mProgressPos
@@ -676,7 +676,7 @@ void FFmpegImportFileHandle::WriteData(StreamContext* sc, const AVPacketWrapper*
 
         mProgressLen
             =(mAVFormatContext->GetDuration() > 0
-              ? mAVFormatContext->GetDuration() / AUDACITY_AV_TIME_BASE
+              ? mAVFormatContext->GetDuration() / MIXO_AV_TIME_BASE
               : 1);
     }
     // When PTS is not set, use number of frames and number of current frame
