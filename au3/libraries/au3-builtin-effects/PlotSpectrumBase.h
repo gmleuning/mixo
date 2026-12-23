@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   PlotSpectrumBase.h
 
@@ -14,17 +14,17 @@
 #include "au3-fft/SpectrumAnalyst.h"
 #include <memory>
 
-class AudacityProject;
+class MixoProject;
 
 class BUILTIN_EFFECTS_API PlotSpectrumBase
 {
 public:
-    PlotSpectrumBase(AudacityProject& project);
+    PlotSpectrumBase(MixoProject& project);
 
 protected:
     bool GetAudio();
 
-    AudacityProject* mProject;
+    MixoProject* mProject;
     std::unique_ptr<SpectrumAnalyst> mAnalyst;
 
     bool mDrawGrid;

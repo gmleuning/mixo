@@ -1,8 +1,7 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-only
- * Audacity-CLA-applies
  *
- * Audacity
+ * mixo
  * A Digital Audio Editor
  *
  * Copyright (C) 2024 Audacity Limited
@@ -90,6 +89,6 @@ private:
 
     project::ProjectMeta m_projectMetaInfo;
     QList<Property> m_properties;
-    IAudacityProjectPtr m_project;
+    IMixoProjectPtr m_project;
 };
 }

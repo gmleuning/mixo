@@ -10,7 +10,7 @@
 
 struct sqlite3_blob;
 
-namespace audacity::sqlite {
+namespace mixo::sqlite {
 //! A class representing a BLOB in a SQLite database
 class SQLITE_HELPERS_API Blob final
 {
@@ -60,4 +60,4 @@ public:
 private:
     sqlite3_blob* mBlob {};
 }; // class Blob
-} // namespace audacity::sqlite
+} // namespace mixo::sqlite

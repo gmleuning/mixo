@@ -136,7 +136,7 @@ add_to_link_if_exists(muse::uicomponents)
 add_to_link_if_exists(muse::workspace)
 
 add_to_link_if_exists(appshell)
-add_to_link_if_exists(audacity_extensions)
+add_to_link_if_exists(mixo_extensions)
 add_to_link_if_exists(au3audio)
 add_to_link_if_exists(au3wrap)
 add_to_link_if_exists(au3cloud)
@@ -164,22 +164,22 @@ add_to_link_if_exists(spectrogram)
 add_to_link_if_exists(usageinfo)
 add_to_link_if_exists(automation)
 
-set (AUDACITY_APPEND_SRC)
+set (MIXO_APPEND_SRC)
 
-list(APPEND AUDACITY_APPEND_SRC backgroundprocess.h)
+list(APPEND MIXO_APPEND_SRC backgroundprocess.h)
 if (OS_IS_MAC)
-    list(APPEND AUDACITY_APPEND_SRC internal/platform/macos/backgroundprocess.mm)
+    list(APPEND MIXO_APPEND_SRC internal/platform/macos/backgroundprocess.mm)
 else()
-    list(APPEND AUDACITY_APPEND_SRC internal/platform/stub/backgroundprocess.cpp)
+    list(APPEND MIXO_APPEND_SRC internal/platform/stub/backgroundprocess.cpp)
 endif()
 
 if (MUSE_MODULE_TESTFLOW)
-    list(APPEND AUDACITY_APPEND_SRC testflowrunner.cpp testflowrunner.h)
+    list(APPEND MIXO_APPEND_SRC testflowrunner.cpp testflowrunner.h)
 endif()
 
 if (OS_IS_WIN)
-    list(APPEND AUDACITY_APPEND_SRC ${WINDOWS_ICONS_RC})
-    list(APPEND AUDACITY_APPEND_SRC ${WINDOWS_VERSION_RC})
+    list(APPEND MIXO_APPEND_SRC ${WINDOWS_ICONS_RC})
+    list(APPEND MIXO_APPEND_SRC ${WINDOWS_VERSION_RC})
 endif()
 
 ###########################################
@@ -194,7 +194,7 @@ qt_add_resources(APP_RCC_SOURCES app.qrc)
 qt_add_executable(${EXECUTABLE_NAME}
     WIN32 MACOSX_BUNDLE
     ${APP_RCC_SOURCES}
-    ${AUDACITY_APPEND_SRC}
+    ${MIXO_APPEND_SRC}
     main.cpp
     appfactory.cpp
     appfactory.h

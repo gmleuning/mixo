@@ -1,17 +1,17 @@
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file TransactionScope.h
 
   Paul Licameli split from DBConnection.h
 
 **********************************************************************/
-#ifndef __AUDACITY_TRANSACTION_SCOPE__
-#define __AUDACITY_TRANSACTION_SCOPE__
+#ifndef __MIXO_TRANSACTION_SCOPE__
+#define __MIXO_TRANSACTION_SCOPE__
 
 #include "au3-utility/GlobalVariable.h"
-class AudacityProject;
+class MixoProject;
 #include <functional>
 #include <memory>
 #include <wx/string.h>
@@ -29,14 +29,14 @@ class TRANSACTIONS_API TransactionScope
 public:
     //! Type of function supplying implementation of steps
     struct TRANSACTIONS_API Factory : GlobalHook<Factory,
-                                                 std::unique_ptr<TransactionScopeImpl>(AudacityProject&)
+                                                 std::unique_ptr<TransactionScopeImpl>(MixoProject&)
                                                  > {};
 
     //! Construct from a project
     /*!
      If no implementation factory is installed, or the factory returns null,
      then this object does nothing */
-    TransactionScope(AudacityProject& project, const char* name);
+    TransactionScope(MixoProject& project, const char* name);
 
     //! Rollback transaction if it was not yet committed
     ~TransactionScope();

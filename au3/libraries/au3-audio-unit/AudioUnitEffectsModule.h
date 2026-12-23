@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file AudioUnitEffectsModule.h
 
@@ -10,8 +10,8 @@
   Paul Licameli split from AudioUnitEffect.h
 
 **********************************************************************/
-#ifndef AUDACITY_AUDIOUNIT_EFFECTS_MODULE_H
-#define AUDACITY_AUDIOUNIT_EFFECTS_MODULE_H
+#ifndef MIXO_AUDIOUNIT_EFFECTS_MODULE_H
+#define MIXO_AUDIOUNIT_EFFECTS_MODULE_H
 
 #include <AudioToolbox/AudioUnitUtilities.h>
 #include "au3-utility/Callable.h"

@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -29,13 +29,13 @@ public:
 
     muse::IApplication::RunMode runMode() const;
 
-    std::shared_ptr<AudacityCmdOptions> options() const;
+    std::shared_ptr<MixoCmdOptions> options() const;
 
     void printVersion() const;
     void printLongVersion() const;
 
 private:
     QCommandLineParser m_parser;
-    const std::shared_ptr<AudacityCmdOptions> m_options = std::make_shared<AudacityCmdOptions>();
+    const std::shared_ptr<MixoCmdOptions> m_options = std::make_shared<MixoCmdOptions>();
 };
 }

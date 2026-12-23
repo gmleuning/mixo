@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include <gtest/gtest.h>
 
@@ -21,7 +21,7 @@ TEST(EffectsBase_EffectsCommandsTests, EffectIdWithUriDelimiters_SurvivesCommand
 
 TEST(EffectsBase_EffectsCommandsTests, EffectId_IsASinglePathSegment)
 {
-    const EffectId id = EffectId::fromStdString("Effect_Nyquist_Audacity_ShelfFilter_/usr/share/audacity/ShelfFilter.ny");
+    const EffectId id = EffectId::fromStdString("Effect_Nyquist_Mixo_ShelfFilter_/usr/share/mixo/ShelfFilter.ny");
 
     const std::vector<std::string> segments = makeEffectOpenCommand(id).pathSegments();
 

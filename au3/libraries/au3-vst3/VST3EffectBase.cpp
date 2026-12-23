@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file VST3EffectBase.cpp
 
@@ -8,7 +8,7 @@
 
   Paul Licameli split from VST3Effect.cpp
 
-  @brief Part of Audacity VST3 module
+  @brief Part of mixo VST3 module
 
 **********************************************************************/
 

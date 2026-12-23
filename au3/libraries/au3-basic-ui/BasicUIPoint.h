@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 @file BasicUIPoint.h
 @brief A pair of screen coordinates for use in toolkit-neutral UI facades
@@ -8,8 +8,8 @@ Audacity: A Digital Audio Editor
 Paul Licameli
 
 **********************************************************************/
-#ifndef __AUDACITY_BASIC_UI_POINT__
-#define __AUDACITY_BASIC_UI_POINT__
+#ifndef __MIXO_BASIC_UI_POINT__
+#define __MIXO_BASIC_UI_POINT__
 
 namespace BasicUI {
 //! A pair of screen coordinates, x increasing rightward, y downward

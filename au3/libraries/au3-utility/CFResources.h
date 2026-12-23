@@ -1,6 +1,6 @@
 /*!********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file CFResources.h
 
@@ -10,8 +10,8 @@
 
  **********************************************************************/
 
-#ifndef __AUDACITY_CFRESOURCES__
-#define __AUDACITY_CFRESOURCES__
+#ifndef __MIXO_CFRESOURCES__
+#define __MIXO_CFRESOURCES__
 
 #ifdef __APPLE__
 

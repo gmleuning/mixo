@@ -1,6 +1,5 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-only
- * MuseScore/Audacity CLA applies
  *
  * Copyright (C) MuseScore/Audacity and others
  *
@@ -74,17 +73,17 @@ TEST(ExtensionsLoaderTests, ParsesContributions) {
     constexpr const char* json
         =
             R"({
-        "uri": "audacity://extensions/test",
+        "uri": "mixo://extensions/test",
         "type": "macros",
         "title": "Test",
         "actions": [],
         "contributes": {
-            "audacity.effects": [{
+            "mixo.effects": [{
                 "id": "gain",
                 "enabled": true,
                 "scale": 0.5,
                 "choices": ["low", "high"],
-                "metadata": { "vendor": "Audacity" }
+                "metadata": { "vendor": "mixo" }
             }],
             "ignored": "not an array"
         }
@@ -94,7 +93,7 @@ TEST(ExtensionsLoaderTests, ParsesContributions) {
 
     ASSERT_TRUE(result.ret);
     ASSERT_EQ(result.val.contributes.size(), 1u);
-    const auto effects = result.val.contributes.find("audacity.effects");
+    const auto effects = result.val.contributes.find("mixo.effects");
     ASSERT_NE(effects, result.val.contributes.end());
     ASSERT_EQ(effects->second.size(), 1u);
 
@@ -107,5 +106,22 @@ TEST(ExtensionsLoaderTests, ParsesContributions) {
     ASSERT_EQ(choices.size(), 2u);
     EXPECT_EQ(choices[0].toString(), "low");
     EXPECT_EQ(choices[1].toString(), "high");
-    EXPECT_EQ(effect.at("metadata").toMap().at("vendor").toString(), "Audacity");
+    EXPECT_EQ(effect.at("metadata").toMap().at("vendor").toString(), "mixo");
+}
+
+TEST(ExtensionsLoaderTests, ReadsContributionsMadeForAudacity) {
+    constexpr const char* json
+        = R"({
+        "uri": "audacity://extensions/test",
+        "type": "macros",
+        "title": "Test",
+        "actions": [],
+        "contributes": { "audacity.effects": [{ "id": "gain" }] }
+    })";
+
+    const auto result = ExtensionsLoader().parseManifest(ByteArray(json));
+
+    ASSERT_TRUE(result.ret);
+    EXPECT_EQ(result.val.contributes.count("mixo.effects"), 1u);
+    EXPECT_EQ(result.val.contributes.count("audacity.effects"), 0u);
 }

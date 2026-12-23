@@ -1,16 +1,16 @@
 <RCC>
     <qresource prefix="/">
-        <file>qml/Audacity/Spectrogram/qmldir</file>
-        <file>qml/Audacity/Spectrogram/ClipSpectrogramView.qml</file>
-        <file>qml/Audacity/Spectrogram/ChannelSpectralSelectionContainer.qml</file>
-        <file>qml/Audacity/Spectrogram/SpectrogramChannelRuler.qml</file>
-        <file>qml/Audacity/Spectrogram/SpectrogramRulerCustomizePopup.qml</file>
-        <file>qml/Audacity/Spectrogram/TrackSpectralSelectionContainer.qml</file>
-        <file>qml/Audacity/Spectrogram/TrackSpectrogramBaseSection.qml</file>
-        <file>qml/Audacity/Spectrogram/TrackSpectrogramAlgorithmSection.qml</file>
-        <file>qml/Audacity/Spectrogram/TrackSpectrogramColorsSection.qml</file>
-        <file>qml/Audacity/Spectrogram/TrackSpectrogramScaleSection.qml</file>
-        <file>qml/Audacity/Spectrogram/TrackSpectrogramSelectionSection.qml</file>
-        <file>qml/Audacity/Spectrogram/TrackSpectrogramSettingsDialog.qml</file>
+        <file>qml/Mixo/Spectrogram/qmldir</file>
+        <file>qml/Mixo/Spectrogram/ClipSpectrogramView.qml</file>
+        <file>qml/Mixo/Spectrogram/ChannelSpectralSelectionContainer.qml</file>
+        <file>qml/Mixo/Spectrogram/SpectrogramChannelRuler.qml</file>
+        <file>qml/Mixo/Spectrogram/SpectrogramRulerCustomizePopup.qml</file>
+        <file>qml/Mixo/Spectrogram/TrackSpectralSelectionContainer.qml</file>
+        <file>qml/Mixo/Spectrogram/TrackSpectrogramBaseSection.qml</file>
+        <file>qml/Mixo/Spectrogram/TrackSpectrogramAlgorithmSection.qml</file>
+        <file>qml/Mixo/Spectrogram/TrackSpectrogramColorsSection.qml</file>
+        <file>qml/Mixo/Spectrogram/TrackSpectrogramScaleSection.qml</file>
+        <file>qml/Mixo/Spectrogram/TrackSpectrogramSelectionSection.qml</file>
+        <file>qml/Mixo/Spectrogram/TrackSpectrogramSettingsDialog.qml</file>
     </qresource>
 </RCC>

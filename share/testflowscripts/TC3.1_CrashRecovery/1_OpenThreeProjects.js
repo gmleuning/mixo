@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  *
  * TC3.1 step 1: open three projects, one per window, and leave them open.
  * Only the first has a track: actions go to the test's window, the first.

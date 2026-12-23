@@ -1,12 +1,12 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
 #include "au3-preferences/BasicSettings.h"
 
 namespace au::au3 {
-class Au3CommonSettings : public audacity::BasicSettings
+class Au3CommonSettings : public mixo::BasicSettings
 {
 public:
     Au3CommonSettings();

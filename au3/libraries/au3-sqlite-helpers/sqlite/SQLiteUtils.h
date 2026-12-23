@@ -11,9 +11,9 @@
 
 #include "Error.h"
 
-namespace audacity::sqlite {
+namespace mixo::sqlite {
 SQLITE_HELPERS_API Error Initialize() noexcept;
 
 using LogCallback = std::function<void (int, std::string_view)>;
 SQLITE_HELPERS_API void SetLogCallback(LogCallback callback);
-} // namespace audacity::sqlite
+} // namespace mixo::sqlite

@@ -1,6 +1,6 @@
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  RealtimeEffectManager.cpp
 
@@ -19,24 +19,24 @@
 
 static const AttachedProjectObjects::RegisteredFactory manager
 {
-    [](AudacityProject& project)
+    [](MixoProject& project)
     {
         return std::make_shared<RealtimeEffectManager>(project);
     }
 };
 
-RealtimeEffectManager& RealtimeEffectManager::Get(AudacityProject& project)
+RealtimeEffectManager& RealtimeEffectManager::Get(MixoProject& project)
 {
     return project.AttachedObjects::Get<RealtimeEffectManager&>(manager);
 }
 
 const RealtimeEffectManager&
-RealtimeEffectManager::Get(const AudacityProject& project)
+RealtimeEffectManager::Get(const MixoProject& project)
 {
-    return Get(const_cast<AudacityProject&>(project));
+    return Get(const_cast<MixoProject&>(project));
 }
 
-RealtimeEffectManager::RealtimeEffectManager(AudacityProject& project)
+RealtimeEffectManager::RealtimeEffectManager(MixoProject& project)
     : mProject(project)
 {
 }
@@ -230,7 +230,7 @@ RealtimeEffectManager::MakeNewState(
 
 namespace {
 RealtimeEffectList&
-FindStates(AudacityProject& project, ChannelGroup* pGroup)
+FindStates(MixoProject& project, ChannelGroup* pGroup)
 {
     return pGroup
            ? RealtimeEffectList::Get(*pGroup)

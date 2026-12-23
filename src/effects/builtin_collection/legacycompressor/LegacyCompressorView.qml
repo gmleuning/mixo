@@ -1,13 +1,13 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 import QtQuick
 
 import Muse.UiComponents
 
-import Audacity.Effects
-import Audacity.BuiltinEffects
-import Audacity.BuiltinEffectsCollection
+import Mixo.Effects
+import Mixo.BuiltinEffects
+import Mixo.BuiltinEffectsCollection
 
 import "../dynamics/compressor"
 

@@ -4,10 +4,10 @@ import QtQuick.Layouts
 
 import Muse.UiComponents
 
-import Audacity.UiComponents
-import Audacity.Effects
-import Audacity.BuiltinEffects
-import Audacity.BuiltinEffectsCollection
+import Mixo.UiComponents
+import Mixo.Effects
+import Mixo.BuiltinEffects
+import Mixo.BuiltinEffectsCollection
 
 BuiltinEffectBase {
     id: root

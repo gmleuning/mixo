@@ -6,7 +6,7 @@
 
 #include "SafeConnection.h"
 
-namespace audacity::sqlite {
+namespace mixo::sqlite {
 SafeConnection::SafeConnection(Tag, Connection connection)
     : mConnection(std::move(connection))
 {
@@ -123,4 +123,4 @@ bool SafeConnection::Lock::IsValid() const noexcept
 {
     return mSafeConnection != nullptr;
 }
-} // namespace audacity::sqlite
+} // namespace mixo::sqlite

@@ -1,6 +1,6 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 FFmpeg.h
 
@@ -13,8 +13,8 @@ Describes shared object that is used to access FFmpeg libraries.
 
 *//*******************************************************************/
 
-#if !defined(__AUDACITY_FFMPEG__)
-#define __AUDACITY_FFMPEG__
+#if !defined(__MIXO_FFMPEG__)
+#define __MIXO_FFMPEG__
 
 #include "au3-preferences/Prefs.h"
 

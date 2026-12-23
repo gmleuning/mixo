@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   AVCodecIDLookup.cpp
 
@@ -27,14 +27,14 @@ void RegisterId()
 {
     FFmpegAPIResolver::Get().AddAVCodecIDResolver(55, {
             &GetAVCodeID,
-            &GetAudacityCodecID
+            &GetMixoCodecID
         });
 }
 
 const bool registered = ([]() {
     FFmpegAPIResolver::Get().AddAVCodecIDResolver(55, {
             &GetAVCodeID,
-            &GetAudacityCodecID
+            &GetMixoCodecID
         });
 
     return true;

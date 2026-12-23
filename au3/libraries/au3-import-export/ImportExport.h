@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ImportExport.h
 
@@ -13,15 +13,15 @@
 
 #include "au3-registries/ClientData.h"
 
-class AudacityProject;
+class MixoProject;
 
 class IMPORT_EXPORT_API ImportExport final : public ClientData::Base
 {
 public:
     static constexpr double InvalidRate = 0;
 
-    static ImportExport& Get(AudacityProject& project);
-    static const ImportExport& Get(const AudacityProject& project);
+    static ImportExport& Get(MixoProject& project);
+    static const ImportExport& Get(const MixoProject& project);
 
     ImportExport();
     ImportExport(const ImportExport&) = delete;

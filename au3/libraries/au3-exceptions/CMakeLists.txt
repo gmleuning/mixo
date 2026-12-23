@@ -1,7 +1,7 @@
 #[[
 Toolkit neutral library for exceptions.
 
-Abstract class AudacityException with a member function for a delayed
+Abstract class MixoException with a member function for a delayed
 handler action, enqueued in the main thread;
 
 Some commonly useful subclasses, with delayed handlers that are no-ops or
@@ -18,8 +18,8 @@ level code.
 set( TARGET au3-exceptions )
 
 set( SOURCES
-   AudacityException.cpp
-   AudacityException.h
+   MixoException.cpp
+   MixoException.h
    InconsistencyException.cpp
    InconsistencyException.h
    UserException.cpp
@@ -34,6 +34,6 @@ PRIVATE
    wxBase
 )
 
-audacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
+mixo_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
    "${DEFINES}" ""
 )

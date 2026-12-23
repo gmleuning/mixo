@@ -2,7 +2,7 @@
 
 /*!********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file HexHelpers.h
  @brief Define helper functions for hex-to-num conversion.
@@ -14,7 +14,7 @@
 #include <cassert>
 #include <cctype>
 
-namespace audacity {
+namespace mixo {
 inline uint8_t HexCharToNum(char c) noexcept
 {
     assert(std::isxdigit(c) != 0);

@@ -1,6 +1,6 @@
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  TempDirectory.h
 
@@ -8,8 +8,8 @@
 
  **********************************************************************/
 
-#ifndef __AUDACITY_TEMP_DIRECTORY__
-#define __AUDACITY_TEMP_DIRECTORY__
+#ifndef __MIXO_TEMP_DIRECTORY__
+#define __MIXO_TEMP_DIRECTORY__
 
 #include "au3-basic-ui/BasicUI.h"
 

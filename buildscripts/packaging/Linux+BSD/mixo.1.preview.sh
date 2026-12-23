@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# Audacity: A Digital Audio Editor
+# mixo: A Digital Audio Editor
 #
 
 cd "$(dirname "$0")"
@@ -15,7 +15,7 @@ case $1 in
 esac
 
 sed \
-    -e 's!@MAN_AUDACITY_UPPER@!AUDACITY!g' \
+    -e 's!@MAN_MIXO_UPPER@!MIXO!g' \
     -e 's!@Variables_substituted_by_CMAKE_on_installation@!!g' \
     -e 's!@MUSE_APP_INSTALL_SUFFIX@!!g' \
     -e 's!@MUSE_APP_NAME_VERSION@!mixo!g' \

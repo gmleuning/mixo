@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   Export.cpp
 
@@ -80,7 +80,7 @@ ExportTaskBuilder& ExportTaskBuilder::SetTags(const Tags* tags) noexcept
     return *this;
 }
 
-ExportTask ExportTaskBuilder::Build(AudacityProject& project)
+ExportTask ExportTaskBuilder::Build(MixoProject& project)
 {
     //File rename stuff should be moved out to somewhere else...
     auto filename = mFileName;

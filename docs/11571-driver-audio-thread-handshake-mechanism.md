@@ -1,8 +1,8 @@
-# [11571](https://github.com/audacity/audacity/issues/11571)
+# [11571](upstream issue 11571)
 
 ## Intro
 
-Issue [Audacity freezes when adding a track](https://github.com/audacity/audacity/issues/11571) exposed a deadlock, that was never uncovered before (although foreseen by Paul Licameli), but due to programmatic-fast start/stop monitoring event sequence finally was reproduced.
+Issue [mixo freezes when adding a track](upstream issue 11571) exposed a deadlock, that was never uncovered before (although foreseen by Paul Licameli), but due to programmatic-fast start/stop monitoring event sequence finally was reproduced.
 
 We draw here an explanation to strengthen the intuitive understanding of an otherwise rather complex construct. This is a simplification.
 

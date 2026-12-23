@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 import QtQuick
 import QtQuick.Controls
@@ -8,7 +8,7 @@ import QtQuick.Layouts
 import Muse.Ui
 import Muse.UiComponents
 
-import Audacity.Export 1.0
+import Mixo.Export 1.0
 import "internal"
 
 StyledDialogView {

@@ -1,6 +1,6 @@
 /*!*******************************************************************
 
-   Audacity: A Digital Audio Editor
+   mixo: A Digital Audio Editor
 
    @file PluginProvider.h
    @brief Generalized interface for discovery of plug-ins for one protocol
@@ -40,8 +40,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PLUGINPROVIDER_H__
-#define __AUDACITY_PLUGINPROVIDER_H__
+#ifndef __MIXO_PLUGINPROVIDER_H__
+#define __MIXO_PLUGINPROVIDER_H__
 
 #include <functional>
 #include <memory>
@@ -62,7 +62,7 @@ class PluginManagerInterface;
 //
 // Don't even think about adding provider types, like effect, importer, etc. in
 // here.  The provider interface should not have to change when new types of
-// plug-ins are added to Audacity.
+// plug-ins are added to mixo.
 //
 // In addition a single provider may want to provide multiple plug-in types.
 // ============================================================================
@@ -206,7 +206,7 @@ public:
 
 // ----------------------------------------------------------------------------
 // This will create a class and instance that will register the provider entry
-// point during Audacity startup.  At the appropriate time, the entry point
+// point during mixo startup.  At the appropriate time, the entry point
 // will be called to create the provider instance.
 // ----------------------------------------------------------------------------
 
@@ -234,11 +234,11 @@ public:
     DECLARE_BUILTIN_PROVIDER_BASE(name)                   \
     void name::Register()                                 \
     {                                                     \
-        RegisterProviderFactory(AudacityModule);                  \
+        RegisterProviderFactory(MixoModule);                  \
     }                                                     \
     void name::Unregister()                               \
     {                                                     \
-        UnregisterProviderFactory(AudacityModule);                \
+        UnregisterProviderFactory(MixoModule);                \
     }
 
-#endif // __AUDACITY_MODULEINTERFACE_H__
+#endif // __MIXO_MODULEINTERFACE_H__

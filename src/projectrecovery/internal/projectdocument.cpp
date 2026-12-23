@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "projectdocument.h"
 
@@ -98,7 +98,7 @@ std::optional<ProjectDocument> au::projectrecovery::readProjectDocument(const Xm
 
     ProjectDocument project;
     project.version = textAttribute(*root, "version");
-    project.audacityVersion = textAttribute(*root, "audacityversion");
+    project.mixoVersion = textAttribute(*root, "audacityversion");
     project.rate = realAttribute(*root, "rate");
     project.tempo = realAttribute(*root, "time_signature_tempo", 120);
     for (const XmlNode& child : root->children) {

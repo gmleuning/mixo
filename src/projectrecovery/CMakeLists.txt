@@ -1,5 +1,5 @@
 #
-# Audacity: A Digital Audio Editor
+# mixo: A Digital Audio Editor
 #
 
 muse_create_module(projectrecovery)
@@ -37,7 +37,7 @@ target_sources(projectrecovery PRIVATE
 
 target_link_libraries(projectrecovery PRIVATE sqlite au3-project au3-sqlite-helpers)
 
-add_subdirectory(qml/Audacity/ProjectRecovery)
+add_subdirectory(qml/Mixo/ProjectRecovery)
 
 if (AU_BUILD_PROJECTRECOVERY_TESTS)
     add_subdirectory(tests)

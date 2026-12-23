@@ -1,10 +1,10 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  *
  * Common utilities for testflow scripts.
  */
 
-var Project = require("Audacity.Project")
+var Project = require("Mixo.Project")
 
 var EPSILON = 0.001
 

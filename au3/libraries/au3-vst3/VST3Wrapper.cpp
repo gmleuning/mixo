@@ -7,14 +7,14 @@
 
 #include "au3-components/EffectInterface.h"
 
-#include "AudacityVst3HostApplication.h"
+#include "MixoVst3HostApplication.h"
 
 #include <pluginterfaces/vst/ivsteditcontroller.h>
 #include <pluginterfaces/vst/ivstparameterchanges.h>
 #include <wx/dir.h>
 #include <wx/tokenzr.h>
 
-#include "au3-exceptions/AudacityException.h"
+#include "au3-exceptions/MixoException.h"
 #include "au3-module-manager/ConfigInterface.h"
 #include "au3-files/FileException.h"
 #include "memorystream.h"
@@ -471,7 +471,7 @@ VST3Wrapper::VST3Wrapper(VST3::Hosting::Module& module, const VST3::Hosting::Cla
     if (!effectComponent) {
         throw std::runtime_error("Cannot create VST3 effect component");
     }
-    if (effectComponent->initialize(&AudacityVst3HostApplication::Get()) != kResultOk) {
+    if (effectComponent->initialize(&MixoVst3HostApplication::Get()) != kResultOk) {
         throw std::runtime_error("Cannot initialize VST3 effect component");
     }
 
@@ -503,7 +503,7 @@ VST3Wrapper::VST3Wrapper(VST3::Hosting::Module& module, const VST3::Hosting::Cla
 
     mEditController = editController;
 
-    mEditController->initialize(&AudacityVst3HostApplication::Get());
+    mEditController->initialize(&MixoVst3HostApplication::Get());
 
     mComponentHandler = owned(safenew ComponentHandler(*this));
     mEditController->setComponentHandler(mComponentHandler);

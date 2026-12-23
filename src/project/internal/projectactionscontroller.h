@@ -29,7 +29,7 @@
 
 #include "project/iprojectconfiguration.h"
 #include "project/iprojectfilescontroller.h"
-#include "project/iaudacityproject.h"
+#include "project/imixoproject.h"
 #include "project/projectcommands.h"
 #include "multiwindows/imultiwindowsprovider.h"
 
@@ -83,7 +83,7 @@ public:
     bool isProjectOpened(const muse::io::path_t& projectPath) const;
 
 private:
-    project::IAudacityProjectPtr currentProject() const;
+    project::IMixoProjectPtr currentProject() const;
 
     muse::Ret newProject();
     muse::Ret open(const muse::rcommand::Params& params);
@@ -99,25 +99,25 @@ private:
 
     muse::Ret openProject(const muse::io::path_t& path,
                           const muse::String& displayNameOverride = muse::String(), const muse::String& projectId = muse::String());
-    muse::Ret loadWithFallback(const IAudacityProjectPtr& project, const muse::io::path_t& loadPath, const std::string& format);
+    muse::Ret loadWithFallback(const IMixoProjectPtr& project, const muse::io::path_t& loadPath, const std::string& format);
     muse::Ret doOpenProject(const muse::io::path_t& filePath);
     void resumeCloudSyncOfCurrentProject();
-    IAudacityProjectPtr createProjectInCurrentWindow();
+    IMixoProjectPtr createProjectInCurrentWindow();
     muse::RetVal<muse::io::path_t> askFallbackTemporaryDir() const;
     void showTemporaryDirError() const;
     muse::Ret openCloudProject(const muse::io::path_t& localPath, const std::optional<std::string>& projectId,
                                const std::optional<std::string>& snapshotId = std::nullopt, bool forceOverwrite = false);
     //! TODO AU4
-    // muse::Ret openAudacityUrl(const QUrl& url);
-    muse::RetVal<IAudacityProjectPtr> loadProject(const muse::io::path_t& filePath);
+    // muse::Ret openMixoUrl(const QUrl& url);
+    muse::RetVal<IMixoProjectPtr> loadProject(const muse::io::path_t& filePath);
     muse::io::paths_t selectOpeningFiles();
     muse::io::paths_t selectImportFiles();
 
     bool shouldRetryLoadAfterError(const muse::Ret& ret, const muse::io::path_t& filepath);
     void warnProjectCannotBeOpened(const muse::Ret& ret, const muse::io::path_t& filepath) const;
 
-    muse::IInteractive::Button askAboutSavingProject(IAudacityProjectPtr project);
-    bool confirmCloseWithUnsavedChanges(const IAudacityProjectPtr& project);
+    muse::IInteractive::Button askAboutSavingProject(IMixoProjectPtr project);
+    bool confirmCloseWithUnsavedChanges(const IMixoProjectPtr& project);
     bool stopOngoingRecording();
     bool doCloseOpenedProject(bool quitApp);
 
@@ -126,7 +126,7 @@ private:
     bool saveProjectAt(const SaveLocation& saveLocation, SaveMode saveMode = SaveMode::Save, bool force = false);
     bool doSaveProjectLocally(const muse::io::path_t& filePath, SaveMode saveMode);
 
-    RecentFile makeRecentFile(IAudacityProjectPtr project);
+    RecentFile makeRecentFile(IMixoProjectPtr project);
     muse::Ret clearRecentProjects();
 
     muse::Ret exportAudio();
@@ -147,9 +147,9 @@ private:
     muse::Ret openCloudAudioFile(const muse::rcommand::Params& params);
 
     muse::Ret updateCloudAudioPreview(const muse::rcommand::Params& params);
-    void doUpdateCloudAudioPreview(const IAudacityProjectPtr& project, const std::function<void()>& onFinished = nullptr);
+    void doUpdateCloudAudioPreview(const IMixoProjectPtr& project, const std::function<void()>& onFinished = nullptr);
     void downloadCloudProject(const std::string& projectId, const muse::io::path_t& localPath,
-                              std::function<void(IAudacityProjectPtr)> onSuccess);
+                              std::function<void(IMixoProjectPtr)> onSuccess);
     bool dispatchAudioPreviewToWindowWithProject(const muse::io::path_t& projectPath, const std::string& projectId);
 
     muse::Ret openCustomFFmpegOptions();

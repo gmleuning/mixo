@@ -1,6 +1,6 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 wxFileNameWrapper.h
 
@@ -8,8 +8,8 @@ Paul Licameli
 
 **********************************************************************/
 
-#ifndef __AUDACITY_WXFILENAMEWRAPPER__
-#define __AUDACITY_WXFILENAMEWRAPPER__
+#ifndef __MIXO_WXFILENAMEWRAPPER__
+#define __MIXO_WXFILENAMEWRAPPER__
 
 class wxArrayString;
 

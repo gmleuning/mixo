@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  *
  * TC4.4: Play selection reaching past the clip end (PR #12755)
  *
@@ -18,7 +18,7 @@ var Home = require("steps/Home.js")
 var Create = require("steps/Create.js")
 var u = require("steps/TestUtils.js")
 var T = require("steps/Transport.js")
-var Playback = require("Audacity.Playback")
+var Playback = require("Mixo.Playback")
 
 var CLIP_END = 4.0
 var SEL_START = 3.5

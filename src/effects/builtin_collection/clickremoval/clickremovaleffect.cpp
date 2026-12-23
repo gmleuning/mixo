@@ -1,10 +1,10 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ClickRemovalEffect.cpp
 
@@ -23,8 +23,8 @@
   The structure was largely stolen from Domonic Mazzoni's NoiseRemoval
   module, and reworked for the NEW effect.
 
-  This file is intended to become part of Audacity.  You may modify
-  and/or distribute it under the same terms as Audacity itself.
+  This file is intended to become part of mixo.  You may modify
+  and/or distribute it under the same terms as mixo itself.
 
 *//*******************************************************************/
 #include "clickremovaleffect.h"

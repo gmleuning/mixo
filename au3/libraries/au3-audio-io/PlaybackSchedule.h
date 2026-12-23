@@ -1,6 +1,6 @@
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file PlaybackSchedule.h
 
@@ -8,8 +8,8 @@
 
  **********************************************************************/
 
-#ifndef __AUDACITY_PLAYBACK_SCHEDULE__
-#define __AUDACITY_PLAYBACK_SCHEDULE__
+#ifndef __MIXO_PLAYBACK_SCHEDULE__
+#define __MIXO_PLAYBACK_SCHEDULE__
 
 #include "au3-utility/MemoryX.h"
 #include "au3-utility/MessageBuffer.h"
@@ -19,7 +19,7 @@
 #include <chrono>
 #include <vector>
 
-class AudacityProject;
+class MixoProject;
 struct AudioIOStartTransportOptions;
 class BoundedEnvelope;
 using PRCrossfadeData = std::vector< std::vector < float > >;

@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file LV2Utils.h
 
@@ -10,8 +10,8 @@
 
 *********************************************************************/
 
-#ifndef __AUDACITY__LV2__UTILS__
-#define __AUDACITY__LV2__UTILS__
+#ifndef __MIXO__LV2__UTILS__
+#define __MIXO__LV2__UTILS__
 
 #include <memory>
 #include <wx/string.h>

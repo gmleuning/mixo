@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include <algorithm>
 #include <cstdlib>
@@ -100,7 +100,7 @@ protected:
     std::string m_workingProjectPath;
 };
 
-//! https://github.com/audacity/audacity/issues/11571 and https://github.com/audacity/audacity/issues/11825
+//! upstream issue 11571 and upstream issue 11825
 //! are caused by `StopMonitoring` waiting for an acknowledgement from the `AudioThread`, which may never come
 //! if `StartMonitoring` - `StopMonitoring` are called in quick succession.
 //!

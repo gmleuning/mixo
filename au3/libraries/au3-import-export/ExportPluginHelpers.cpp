@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ExportPluginHelpers.cpp
 
@@ -21,7 +21,7 @@
 
 //Create a mixer by computing the time warp factor
 std::unique_ptr<Mixer> ExportPluginHelpers::CreateMixer(
-    const AudacityProject& project, bool selectionOnly, double startTime,
+    const MixoProject& project, bool selectionOnly, double startTime,
     double stopTime, unsigned numOutChannels, size_t outBufferSize,
     bool outInterleaved, double outRate, sampleFormat outFormat,
     MixerOptions::Downmix* mixerSpec)

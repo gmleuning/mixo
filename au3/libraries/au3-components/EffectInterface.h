@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-   Audacity: A Digital Audio Editor
+   mixo: A Digital Audio Editor
 
    @file EffectInterface.h
 
@@ -39,8 +39,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECTINTERFACE_H__
-#define __AUDACITY_EFFECTINTERFACE_H__
+#ifndef __MIXO_EFFECTINTERFACE_H__
+#define __MIXO_EFFECTINTERFACE_H__
 
 #include "ComponentInterface.h"
 #include "ComponentInterfaceSymbol.h"
@@ -122,7 +122,7 @@ private:
 };
 
 //! Externalized state of a plug-in
-struct EffectSettings : audacity::TypedAny<EffectSettings> {
+struct EffectSettings : mixo::TypedAny<EffectSettings> {
     using TypedAny::TypedAny;
     EffectSettingsExtra extra;
 
@@ -304,7 +304,7 @@ public:
     //! Whether the effect sorts "above the line" in the menus
     virtual bool IsDefault() const = 0;
 
-    //! In which versions of Audacity was an effect realtime capable?
+    //! In which versions of mixo was an effect realtime capable?
     enum class RealtimeSince : unsigned {
         Never,
         // For built-in effects that became realtime in 3.2.x or a later version
@@ -314,7 +314,7 @@ public:
         Always,
     };
 
-    //! Since which version of Audacity has the effect supported realtime?
+    //! Since which version of mixo has the effect supported realtime?
     virtual RealtimeSince RealtimeSupport() const = 0;
 
     //! Whether the effect supports realtime previewing (while audio is playing).
@@ -338,7 +338,7 @@ public:
     //! Whether the effect dialog should have a Debug button; default, always false.
     virtual bool EnablesDebug() const;
 
-    //! Name of a page in the Audacity alpha manual, default is empty
+    //! Name of a page in the mixo alpha manual, default is empty
     virtual ManualPageID ManualPage() const;
 
     //! Fully qualified local help file name, default is empty
@@ -686,4 +686,4 @@ COMPONENTS_API const RegistryPath& FactoryDefaultsGroup();
 //! Compute part of a registry path, given a name which may be empty
 COMPONENTS_API RegistryPath UserPresetsGroup(const RegistryPath& name);
 
-#endif // __AUDACITY_EFFECTINTERFACE_H__
+#endif // __MIXO_EFFECTINTERFACE_H__

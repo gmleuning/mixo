@@ -4,7 +4,7 @@
 
 #include "../iwavepainter.h"
 
-#include "project/iaudacityproject.h"
+#include "project/imixoproject.h"
 
 #include "au3wrap/au3types.h"
 #include "WaveMetrics.h"
@@ -13,16 +13,16 @@ namespace au::projectscene::samplespainterutils {
 float FromDB(float value, double dBRange);
 float ValueOfPixel(int yy, int height, bool offset, bool dB, double dBRange, float zoomMin, float zoomMax);
 int getWaveYPos(float value, float min, float max, int height, bool dB, bool outer, float dBr, bool clip);
-std::optional<int> hitChannelIndex(std::shared_ptr<au::project::IAudacityProject> project, const trackedit::ClipKey& clipKey,
+std::optional<int> hitChannelIndex(std::shared_ptr<au::project::IMixoProject> project, const trackedit::ClipKey& clipKey,
                                    const QPoint& position, const IWavePainter::Params& params);
-std::optional<int> hitNearestSampleChannelIndex(std::shared_ptr<au::project::IAudacityProject> project, const trackedit::ClipKey& clipKey,
+std::optional<int> hitNearestSampleChannelIndex(std::shared_ptr<au::project::IMixoProject> project, const trackedit::ClipKey& clipKey,
                                                 const QPoint& position, const IWavePainter::Params& params);
-void setLastClickPos(const unsigned int currentChannel, std::shared_ptr<au::project::IAudacityProject> project,
+void setLastClickPos(const unsigned int currentChannel, std::shared_ptr<au::project::IMixoProject> project,
                      const trackedit::ClipKey& clipKey, const QPoint& lastPosition, const QPoint& currentPosition,
                      const IWavePainter::Params& params);
-void smoothLastClickPos(const unsigned int currentChannel, std::shared_ptr<au::project::IAudacityProject> project,
+void smoothLastClickPos(const unsigned int currentChannel, std::shared_ptr<au::project::IMixoProject> project,
                         const trackedit::ClipKey& clipKey, const QPoint& currentPosition, const IWavePainter::Params& params);
 void setIsolatedPoint(const unsigned int currentChannel, const trackedit::ClipKey& clipKey,
-                      std::shared_ptr<au::project::IAudacityProject> project, const QPoint& isolatedPoint, const QPoint& currentPosition,
+                      std::shared_ptr<au::project::IMixoProject> project, const QPoint& isolatedPoint, const QPoint& currentPosition,
                       const IWavePainter::Params& params);
 }

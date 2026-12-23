@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   XMLTagHandler.h
 
@@ -16,8 +16,8 @@
   input values from XML files.
 
 **********************************************************************/
-#ifndef __AUDACITY_XML_TAG_HANDLER__
-#define __AUDACITY_XML_TAG_HANDLER__
+#ifndef __MIXO_XML_TAG_HANDLER__
+#define __MIXO_XML_TAG_HANDLER__
 
 #include <string_view>
 #include <vector>
@@ -82,4 +82,4 @@ public:
     XMLTagHandler* ReadXMLChild(const char* tag);
 };
 
-#endif // define __AUDACITY_XML_TAG_HANDLER__
+#endif // define __MIXO_XML_TAG_HANDLER__

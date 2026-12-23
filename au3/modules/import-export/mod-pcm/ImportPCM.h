@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 #pragma once
@@ -15,5 +15,5 @@ public:
     wxString GetPluginStringID() override;
     TranslatableString GetPluginFormatDescription() override;
     std::unique_ptr<ImportFileHandle> Open(
-        const FilePath& Filename, AudacityProject*) override;
+        const FilePath& Filename, MixoProject*) override;
 };

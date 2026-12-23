@@ -1,10 +1,10 @@
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file Base64.cpp
 
- @brief Base64 encode/decode (extracted from Audacity sources)
+ @brief Base64 encode/decode (extracted from mixo sources)
 
  **********************************************************************/
 

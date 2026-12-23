@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   SnapUtils.cpp
 
@@ -50,7 +50,7 @@ wxString DeduceSnapTo()
         return defaultSnapTo;
     }
 
-    // It appears that we are migrating from an older version of Audacity
+    // It appears that we are migrating from an older version of mixo
     // where snapping was controlled by the "/SelectionFormat".
     // We are only trying to match the known values from the
     // config to the appropriate snapping function, this matching
@@ -145,7 +145,7 @@ const SnapRegistryItem* SnapFunctionsRegistry::Find(const Identifier& id)
 }
 
 SnapResult SnapFunctionsRegistry::Snap(
-    const Identifier& id, const AudacityProject& project, double time,
+    const Identifier& id, const MixoProject& project, double time,
     bool nearest)
 {
     auto item = Find(id);
@@ -158,7 +158,7 @@ SnapResult SnapFunctionsRegistry::Snap(
 }
 
 SnapResult SnapFunctionsRegistry::SingleStep(
-    const Identifier& id, const AudacityProject& project, double time,
+    const Identifier& id, const MixoProject& project, double time,
     bool upwards)
 {
     auto item = Find(id);
@@ -211,13 +211,13 @@ public:
     }
 
     SnapResult
-    Snap(const AudacityProject&, double time, bool nearest) const override
+    Snap(const MixoProject&, double time, bool nearest) const override
     {
         return SnapWithMultiplier(time, mMultiplier, nearest);
     }
 
     SnapResult SingleStep(
-        const AudacityProject& project, double time, bool upwards) const override
+        const MixoProject& project, double time, bool upwards) const override
     {
         const auto step = (upwards ? 1.0 : -1.0) / mMultiplier;
         const double result = time + step;
@@ -246,7 +246,7 @@ public:
     }
 
     SnapResult
-    Snap(const AudacityProject& project, double time, bool nearest) const override
+    Snap(const MixoProject& project, double time, bool nearest) const override
     {
         if (!mMultiplierFunctor) {
             return { time, false };
@@ -255,7 +255,7 @@ public:
     }
 
     SnapResult SingleStep(
-        const AudacityProject& project, double time, bool upwards) const override
+        const MixoProject& project, double time, bool upwards) const override
     {
         if (!mMultiplierFunctor) {
             return { time, false };

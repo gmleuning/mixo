@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ExportOptionsEditor.h
 
@@ -12,7 +12,7 @@
 
 #include "ExportTypes.h"
 
-namespace audacity {
+namespace mixo {
 class BasicSettings;
 }
 
@@ -54,6 +54,6 @@ public:
 
     virtual SampleRateList GetSampleRateList() const = 0;
 
-    virtual void Store(audacity::BasicSettings& settings) const = 0;
-    virtual void Load(const audacity::BasicSettings& config) = 0;
+    virtual void Store(mixo::BasicSettings& settings) const = 0;
+    virtual void Load(const mixo::BasicSettings& config) = 0;
 };

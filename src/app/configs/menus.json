@@ -5,31 +5,31 @@
     "id": "title:Built-in",
     "items": [
      {
-      "id": "Effect_Audacity_Audacity_Bass and Treble_Built-in Effect: Bass and Treble",
+      "id": "Effect_mixo_mixo_Bass and Treble_Built-in Effect: Bass and Treble",
       "title": "Bass and Treble"
      },
      {
-      "id": "Effect_Audacity_Audacity_Compressor_Built-in Effect: Compressor",
+      "id": "Effect_mixo_mixo_Compressor_Built-in Effect: Compressor",
       "title": "Compressor"
      },
      {
-      "id": "Effect_Audacity_Audacity_Distortion_Built-in Effect: Distortion",
+      "id": "Effect_mixo_mixo_Distortion_Built-in Effect: Distortion",
       "title": "Distortion"
      },
      {
-      "id": "Effect_Audacity_Audacity_Limiter_Built-in Effect: Limiter",
+      "id": "Effect_mixo_mixo_Limiter_Built-in Effect: Limiter",
       "title": "Limiter"
      },
      {
-      "id": "Effect_Audacity_Audacity_Phaser_Built-in Effect: Phaser",
+      "id": "Effect_mixo_mixo_Phaser_Built-in Effect: Phaser",
       "title": "Phaser"
      },
      {
-      "id": "Effect_Audacity_Audacity_Reverb_Built-in Effect: Reverb",
+      "id": "Effect_mixo_mixo_Reverb_Built-in Effect: Reverb",
       "title": "Reverb"
      },
      {
-      "id": "Effect_Audacity_Audacity_Wahwah_Built-in Effect: Wahwah",
+      "id": "Effect_mixo_mixo_Wahwah_Built-in Effect: Wahwah",
       "title": "Wahwah"
      }
     ],
@@ -570,23 +570,23 @@
       "id": "-"
      },
      {
-      "id": "command://effects/open/Effect_Audacity_Audacity_Chirp_Built-in%20Effect%3A%20Chirp",
+      "id": "command://effects/open/Effect_mixo_mixo_Chirp_Built-in%20Effect%3A%20Chirp",
       "title": "Chirp"
      },
      {
-      "id": "command://effects/open/Effect_Audacity_Audacity_DTMF%20Tones_Built-in%20Effect%3A%20DTMF%20Tones",
+      "id": "command://effects/open/Effect_mixo_mixo_DTMF%20Tones_Built-in%20Effect%3A%20DTMF%20Tones",
       "title": "DTMF Tones"
      },
      {
-      "id": "command://effects/open/Effect_Audacity_Audacity_Noise_Built-in%20Effect%3A%20Noise",
+      "id": "command://effects/open/Effect_mixo_mixo_Noise_Built-in%20Effect%3A%20Noise",
       "title": "Noise"
      },
      {
-      "id": "command://effects/open/Effect_Audacity_Audacity_Silence_Built-in%20Effect%3A%20Silence",
+      "id": "command://effects/open/Effect_mixo_mixo_Silence_Built-in%20Effect%3A%20Silence",
       "title": "Silence"
      },
      {
-      "id": "command://effects/open/Effect_Audacity_Audacity_Tone_Built-in%20Effect%3A%20Tone",
+      "id": "command://effects/open/Effect_mixo_mixo_Tone_Built-in%20Effect%3A%20Tone",
       "title": "Tone"
      },
      {
@@ -629,31 +629,31 @@
       "id": "title:Volume and compression",
       "items": [
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Amplify_Built-in%20Effect%3A%20Amplify",
+        "id": "command://effects/open/Effect_mixo_mixo_Amplify_Built-in%20Effect%3A%20Amplify",
         "title": "Amplify"
        },
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Auto%20Duck_Built-in%20Effect%3A%20Auto%20Duck",
+        "id": "command://effects/open/Effect_mixo_mixo_Auto%20Duck_Built-in%20Effect%3A%20Auto%20Duck",
         "title": "Auto duck"
        },
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Compressor_Built-in%20Effect%3A%20Compressor",
+        "id": "command://effects/open/Effect_mixo_mixo_Compressor_Built-in%20Effect%3A%20Compressor",
         "title": "Compressor"
        },
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Limiter_Built-in%20Effect%3A%20Limiter",
+        "id": "command://effects/open/Effect_mixo_mixo_Limiter_Built-in%20Effect%3A%20Limiter",
         "title": "Limiter"
        },
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Loudness%20Normalization_Built-in%20Effect%3A%20Loudness%20Normalization",
+        "id": "command://effects/open/Effect_mixo_mixo_Loudness%20Normalization_Built-in%20Effect%3A%20Loudness%20Normalization",
         "title": "Loudness Normalization"
        },
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Normalize_Built-in%20Effect%3A%20Normalize",
+        "id": "command://effects/open/Effect_mixo_mixo_Normalize_Built-in%20Effect%3A%20Normalize",
         "title": "Normalize"
        },
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Remove%20DC%20offset_Built-in%20Effect%3A%20Remove%20DC%20offset",
+        "id": "command://effects/open/Effect_mixo_mixo_Remove%20DC%20offset_Built-in%20Effect%3A%20Remove%20DC%20offset",
         "title": "Remove DC offset"
        }
       ],
@@ -663,11 +663,11 @@
       "id": "title:Fading",
       "items": [
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Fade%20In_Built-in%20Effect%3A%20Fade%20In",
+        "id": "command://effects/open/Effect_mixo_mixo_Fade%20In_Built-in%20Effect%3A%20Fade%20In",
         "title": "Fade In"
        },
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Fade%20Out_Built-in%20Effect%3A%20Fade%20Out",
+        "id": "command://effects/open/Effect_mixo_mixo_Fade%20Out_Built-in%20Effect%3A%20Fade%20Out",
         "title": "Fade Out"
        },
        {
@@ -693,15 +693,15 @@
       "id": "title:Pitch and tempo",
       "items": [
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Change%20pitch_Built-in%20Effect%3A%20Change%20pitch",
+        "id": "command://effects/open/Effect_mixo_mixo_Change%20pitch_Built-in%20Effect%3A%20Change%20pitch",
         "title": "Change pitch"
        },
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Paulstretch_Built-in%20Effect%3A%20Paulstretch",
+        "id": "command://effects/open/Effect_mixo_mixo_Paulstretch_Built-in%20Effect%3A%20Paulstretch",
         "title": "Paulstretch"
        },
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Sliding%20stretch_Built-in%20Effect%3A%20Sliding%20stretch",
+        "id": "command://effects/open/Effect_mixo_mixo_Sliding%20stretch_Built-in%20Effect%3A%20Sliding%20stretch",
         "title": "Sliding stretch"
        }
       ],
@@ -711,15 +711,15 @@
       "id": "title:EQ and filters",
       "items": [
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Bass%20and%20Treble_Built-in%20Effect%3A%20Bass%20and%20Treble",
+        "id": "command://effects/open/Effect_mixo_mixo_Bass%20and%20Treble_Built-in%20Effect%3A%20Bass%20and%20Treble",
         "title": "Bass and Treble"
        },
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Filter%20Curve_Built-in%20Effect%3A%20Filter%20Curve",
+        "id": "command://effects/open/Effect_mixo_mixo_Filter%20Curve_Built-in%20Effect%3A%20Filter%20Curve",
         "title": "Filter Curve EQ"
        },
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Graphic%20EQ_Built-in%20Effect%3A%20Graphic%20EQ",
+        "id": "command://effects/open/Effect_mixo_mixo_Graphic%20EQ_Built-in%20Effect%3A%20Graphic%20EQ",
         "title": "Graphic EQ"
        },
        {
@@ -745,15 +745,15 @@
       "id": "title:Noise removal and repair",
       "items": [
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Click%20removal_Built-in%20Effect%3A%20Click%20removal",
+        "id": "command://effects/open/Effect_mixo_mixo_Click%20removal_Built-in%20Effect%3A%20Click%20removal",
         "title": "Click removal"
        },
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Noise%20reduction_Built-in%20Effect%3A%20Noise%20reduction",
+        "id": "command://effects/open/Effect_mixo_mixo_Noise%20reduction_Built-in%20Effect%3A%20Noise%20reduction",
         "title": "Noise reduction"
        },
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Repair_Built-in%20Effect%3A%20Repair",
+        "id": "command://effects/open/Effect_mixo_mixo_Repair_Built-in%20Effect%3A%20Repair",
         "title": "Repair"
        },
        {
@@ -771,11 +771,11 @@
       "id": "title:Delay and reverb",
       "items": [
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Echo_Built-in%20Effect%3A%20Echo",
+        "id": "command://effects/open/Effect_mixo_mixo_Echo_Built-in%20Effect%3A%20Echo",
         "title": "Echo"
        },
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Reverb_Built-in%20Effect%3A%20Reverb",
+        "id": "command://effects/open/Effect_mixo_mixo_Reverb_Built-in%20Effect%3A%20Reverb",
         "title": "Reverb"
        },
        {
@@ -789,15 +789,15 @@
       "id": "title:Distortion and modulation",
       "items": [
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Distortion_Built-in%20Effect%3A%20Distortion",
+        "id": "command://effects/open/Effect_mixo_mixo_Distortion_Built-in%20Effect%3A%20Distortion",
         "title": "Distortion"
        },
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Phaser_Built-in%20Effect%3A%20Phaser",
+        "id": "command://effects/open/Effect_mixo_mixo_Phaser_Built-in%20Effect%3A%20Phaser",
         "title": "Phaser"
        },
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Wahwah_Built-in%20Effect%3A%20Wahwah",
+        "id": "command://effects/open/Effect_mixo_mixo_Wahwah_Built-in%20Effect%3A%20Wahwah",
         "title": "Wahwah"
        },
        {
@@ -815,15 +815,15 @@
       "id": "title:Special",
       "items": [
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Invert_Built-in%20Effect%3A%20Invert",
+        "id": "command://effects/open/Effect_mixo_mixo_Invert_Built-in%20Effect%3A%20Invert",
         "title": "Invert"
        },
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Reverse_Built-in%20Effect%3A%20Reverse",
+        "id": "command://effects/open/Effect_mixo_mixo_Reverse_Built-in%20Effect%3A%20Reverse",
         "title": "Reverse"
        },
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Truncate%20silence_Built-in%20Effect%3A%20Truncate%20silence",
+        "id": "command://effects/open/Effect_mixo_mixo_Truncate%20silence_Built-in%20Effect%3A%20Truncate%20silence",
         "title": "Truncate silence"
        }
       ],
@@ -855,7 +855,7 @@
       "id": "title:Legacy",
       "items": [
        {
-        "id": "command://effects/open/Effect_Audacity_Audacity_Legacy%20Compressor_Built-in%20Effect%3A%20Legacy%20Compressor",
+        "id": "command://effects/open/Effect_mixo_mixo_Legacy%20Compressor_Built-in%20Effect%3A%20Legacy%20Compressor",
         "title": "Legacy Compressor"
        },
        {
@@ -921,7 +921,7 @@
       "id": "-"
      },
      {
-      "id": "command://effects/open/Effect_Audacity_Audacity_Nyquist%20prompt_Built-in%20Effect%3A%20Nyquist%20prompt",
+      "id": "command://effects/open/Effect_mixo_mixo_Nyquist%20prompt_Built-in%20Effect%3A%20Nyquist%20prompt",
       "title": "Nyquist prompt"
      },
      {
@@ -1498,31 +1498,31 @@
     "id": "title:Built-in",
     "items": [
      {
-      "id": "Effect_Audacity_Audacity_Bass and Treble_Built-in Effect: Bass and Treble",
+      "id": "Effect_mixo_mixo_Bass and Treble_Built-in Effect: Bass and Treble",
       "title": "Bass and Treble"
      },
      {
-      "id": "Effect_Audacity_Audacity_Compressor_Built-in Effect: Compressor",
+      "id": "Effect_mixo_mixo_Compressor_Built-in Effect: Compressor",
       "title": "Compressor"
      },
      {
-      "id": "Effect_Audacity_Audacity_Distortion_Built-in Effect: Distortion",
+      "id": "Effect_mixo_mixo_Distortion_Built-in Effect: Distortion",
       "title": "Distortion"
      },
      {
-      "id": "Effect_Audacity_Audacity_Limiter_Built-in Effect: Limiter",
+      "id": "Effect_mixo_mixo_Limiter_Built-in Effect: Limiter",
       "title": "Limiter"
      },
      {
-      "id": "Effect_Audacity_Audacity_Phaser_Built-in Effect: Phaser",
+      "id": "Effect_mixo_mixo_Phaser_Built-in Effect: Phaser",
       "title": "Phaser"
      },
      {
-      "id": "Effect_Audacity_Audacity_Reverb_Built-in Effect: Reverb",
+      "id": "Effect_mixo_mixo_Reverb_Built-in Effect: Reverb",
       "title": "Reverb"
      },
      {
-      "id": "Effect_Audacity_Audacity_Wahwah_Built-in Effect: Wahwah",
+      "id": "Effect_mixo_mixo_Wahwah_Built-in Effect: Wahwah",
       "title": "Wahwah"
      }
     ],

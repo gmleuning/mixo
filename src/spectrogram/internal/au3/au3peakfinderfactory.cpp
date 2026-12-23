@@ -19,7 +19,7 @@ std::unique_ptr<au::spectrogram::IPeakFinder> Au3PeakFinderFactory::newInstance(
         return nullptr;
     }
 
-    ::WaveTrack* const waveTrack = au3::DomAccessor::findWaveTrack(*reinterpret_cast<::AudacityProject*>(prj->au3ProjectPtr()),
+    ::WaveTrack* const waveTrack = au3::DomAccessor::findWaveTrack(*reinterpret_cast<::MixoProject*>(prj->au3ProjectPtr()),
                                                                    ::TrackId { trackId });
 
     IF_ASSERT_FAILED(waveTrack) {

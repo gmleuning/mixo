@@ -1,6 +1,6 @@
 # **********************************************************************
 #
-#  Audacity: A Digital Audio Editor
+#  mixo: A Digital Audio Editor
 #
 # **********************************************************************
 
@@ -36,9 +36,9 @@ include(${MUSE_FRAMEWORK_SRC_PATH}/cmake/MuseDeclareOptions.cmake)
 include(DeclareModuleSetup)
 
 ###########################################
-# AudacityDependencies
+# MixoDependencies
 ###########################################
-set(AUDACITY_ROOT ${CMAKE_CURRENT_LIST_DIR}/au3)
+set(MIXO_ROOT ${CMAKE_CURRENT_LIST_DIR}/au3)
 add_definitions(-DINSTALL_PREFIX="${CMAKE_INSTALL_PREFIX}")
 
 include(GetPlatformInfo)
@@ -86,15 +86,15 @@ option(AU_BUILD_SHARED_TESTS "Build shared tests" ${MUSE_ENABLE_UNIT_TESTS})
 option(AU_BUILD_TRACKEDIT_TESTS "Build trackedit tests" ${MUSE_ENABLE_UNIT_TESTS})
 option(AU_BUILD_UICOMPONENTS_TESTS "Build uicomponents tests" ${MUSE_ENABLE_UNIT_TESTS})
 
-option(AU_MODULE_EFFECTS_VST "Build audacity vst module" ON)
-option(AU_MODULE_EFFECTS_NYQUIST "Build audacity nyquist module" ON)
+option(AU_MODULE_EFFECTS_VST "Build mixo vst module" ON)
+option(AU_MODULE_EFFECTS_NYQUIST "Build mixo nyquist module" ON)
 
 if (OS_IS_LIN)
-    option(AU_MODULE_EFFECTS_LV2 "Build audacity lv2 module" ON)
+    option(AU_MODULE_EFFECTS_LV2 "Build mixo lv2 module" ON)
 endif(OS_IS_LIN)
 
 if( CMAKE_SYSTEM_NAME MATCHES "Darwin" )
-    option(AU_MODULE_EFFECTS_AUDIO_UNIT "Build Audacity Audio Unit module" ON)
+    option(AU_MODULE_EFFECTS_AUDIO_UNIT "Build mixo Audio Unit module" ON)
 endif()
 
 # Time-stretching and pitch-shifting libraries
@@ -105,7 +105,7 @@ option(AU_USE_SOUNDTOUCH "Build with SoundTouch support for pitch/tempo effects"
 option(AU_USE_LIBCURL "Use libcurl for HTTP requests" OFF)
 
 # Time track
-option(AU_LOAD_TIMETRACK "Load time track from Audacity 3 projects" OFF)
+option(AU_LOAD_TIMETRACK "Load time track from version 3 projects" OFF)
 
 # Port mixer
 option(AU_USE_PORTMIXER "Use PortMixer for audio device management" ON)
@@ -157,7 +157,7 @@ set(APP_BUILTIN_WORKSPACES_DIR "${CMAKE_CURRENT_LIST_DIR}/share/workspaces")
 
 # === Compile ===
 option(MU_COMPILE_INSTALL_QTQML_FILES "Whether to bundle qml files along with the installation (relevant on MacOS only)" ON)
-option(MUSE_COMPILE_USE_UNITY "Use unity build." ON) # many AU4 modules still disable unity per-module; re-enabling is tracked in https://github.com/audacity/audacity/issues/11805
+option(MUSE_COMPILE_USE_UNITY "Use unity build." ON) # many AU4 modules still disable unity per-module; re-enabling is tracked in upstream issue 11805
 option(MUSE_COMPILE_USE_CCACHE "Try use ccache" ON)
 
 ###########################################
@@ -210,7 +210,7 @@ add_subdirectory(src)
 add_subdirectory(share)
 
 if (MSVC)
-    # Now that the `audacity` target is defined, we can set it as the startup project in Visual Studio.
+    # Now that the `mixo` target is defined, we can set it as the startup project in Visual Studio.
     set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT mixo)
 endif()
 

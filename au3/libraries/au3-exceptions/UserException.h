@@ -1,19 +1,19 @@
 /*!
  @file UserException.h
- @brief An AudacityException with no visible message
+ @brief An MixoException with no visible message
 
  Created by Paul Licameli on 11/27/16.
 
 */
 
-#ifndef __AUDACITY_USER_EXCEPTION__
-#define __AUDACITY_USER_EXCEPTION__
+#ifndef __MIXO_USER_EXCEPTION__
+#define __MIXO_USER_EXCEPTION__
 
-#include "AudacityException.h"
+#include "MixoException.h"
 
 //! Can be thrown when user cancels operations, as with a progress dialog.  Delayed handler does nothing
 /*! This class does not inherit from MessageBoxException. */
-class EXCEPTIONS_API UserException final : public AudacityException
+class EXCEPTIONS_API UserException final : public MixoException
 {
 public:
     UserException() {}

@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ModuleManager.cpp
 
@@ -11,10 +11,10 @@
 *******************************************************************//*!
 
 \file ModuleManager.cpp
-\brief Based on LoadLadspa, this code loads pluggable Audacity
+\brief Based on LoadLadspa, this code loads pluggable mixo
 extension modules.  It also has the code to
 invoke a function returning a replacement window,
-i.e. an alternative to the usual interface, for Audacity.
+i.e. an alternative to the usual interface, for mixo.
 
 *//*******************************************************************/
 
@@ -55,7 +55,7 @@ Module::~Module()
     // DV: The current Registry code makes unloading of the modules
     // impossible. The order in which static objects are destroyed
     // may result in the Registry instance being destroyed after the ModuleManager.
-    // The way Audacity is currently implemented, it is not possible to
+    // The way mixo is currently implemented, it is not possible to
     // guarantee that the ModuleManager instance is initialized before
     // any of the Registry instances.
     if (mLib != nullptr && mLib->IsLoaded()) {
@@ -70,14 +70,14 @@ static BasicUI::MessageBoxResult DoMessageBox(const TranslatableString& msg)
                           MessageBoxOptions {}.Caption(TranslatableString("module-manager", "Module Unsuitable")));
 }
 
-// Module's Major.Minor version should match the current Audacity build
+// Module's Major.Minor version should match the current mixo build
 static bool IsVersionCompatible(const wxString& moduleVersion)
 {
-    wxArrayString parts1 = wxStringTokenize(AUDACITY_VERSION_STRING, ".");
+    wxArrayString parts1 = wxStringTokenize(MIXO_VERSION_STRING, ".");
     wxArrayString parts2 = wxStringTokenize(moduleVersion, ".");
 
     if (parts1.size() < 2 || parts2.size() < 2) {
-        wxLogError("Invalid version format. mixo version: %s, module version: %s", AUDACITY_VERSION_STRING, moduleVersion);
+        wxLogError("Invalid version format. mixo version: %s, module version: %s", MIXO_VERSION_STRING, moduleVersion);
         assert(false);
         return false;
     }
@@ -133,7 +133,7 @@ bool Module::Load(wxString& deferredErrorMessage)
     wxString moduleVersion = versionFn();
     if (!IsVersionCompatible(moduleVersion)) {
         DoMessageBox(
-            //: %1 is the module name, %2 is the Audacity version string the module targets
+            //: %1 is the module name, %2 is the mixo version string the module targets
             TranslatableString("module-manager", "The module “%1” is matched with mixo version “%2”.\n\nIt will not be loaded.")
             .Format(ShortName, moduleVersion));
         wxLogMessage(wxT("The module \"%s\" is matched with mixo version \"%s\". It will not be loaded."), mName, moduleVersion);
@@ -246,17 +246,17 @@ ModuleManager::~ModuleManager()
 // static
 void ModuleManager::FindModules(FilePaths& files)
 {
-    const auto& audacityPathList = FileNames::AudacityPathList();
+    const auto& mixoPathList = FileNames::MixoPathList();
     FilePaths pathList;
     wxString pathVar;
 
     // Code from LoadLadspa that might be useful in load modules.
-    pathVar = wxGetenv(wxT("AUDACITY_MODULES_PATH"));
+    pathVar = wxGetenv(wxT("MIXO_MODULES_PATH"));
     if (!pathVar.empty()) {
         FileNames::AddMultiPathsToPathList(pathVar, pathList);
     }
 
-    for (const auto& path : audacityPathList) {
+    for (const auto& path : mixoPathList) {
         wxString prefix = path + wxFILE_SEP_PATH;
         FileNames::AddUniquePathToPathList(prefix + wxT("modules"),
                                            pathList);
@@ -470,7 +470,7 @@ bool ModuleManager::DiscoverProviders()
     FilePaths pathList;
 
     // Code from LoadLadspa that might be useful in load modules.
-    wxString pathVar = wxString::FromUTF8(getenv("AUDACITY_MODULES_PATH"));
+    wxString pathVar = wxString::FromUTF8(getenv("MIXO_MODULES_PATH"));
 
     if (!pathVar.empty()) {
         FileNames::AddMultiPathsToPathList(pathVar, pathList);

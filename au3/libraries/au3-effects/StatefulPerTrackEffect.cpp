@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   StatefulPerTrackEffect.cpp
 
@@ -13,7 +13,7 @@
 *******************************************************************//**
 
 \class StatefulPerTrackEffect
-\brief Base class for many of the effects in Audacity.
+\brief Base class for many of the effects in mixo.
 
 *//*******************************************************************/
 #include "StatefulPerTrackEffect.h"

@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 #include <gtest/gtest.h>
@@ -8,7 +8,7 @@
 #include "effects/effects_base/internal/realtimeeffectservice.h"
 
 #include "context/tests/mocks/globalcontextmock.h"
-#include "project/tests/mocks/audacityprojectmock.h"
+#include "project/tests/mocks/mixoprojectmock.h"
 #include "project/tests/mocks/dummyeffectinstancefactory.h"
 
 #include "testing/testcontext.h"
@@ -32,8 +32,8 @@ protected:
         m_globalContext = std::make_shared<NiceMock<context::GlobalContextMock> >();
         muse::modularity::ioc(m_ctx)->registerExport<context::IGlobalContext>("utests", m_globalContext);
 
-        m_au3Project = ::AudacityProject::Create();
-        m_project = std::make_shared<NiceMock<project::AudacityProjectMock> >();
+        m_au3Project = ::MixoProject::Create();
+        m_project = std::make_shared<NiceMock<project::MixoProjectMock> >();
 
         ON_CALL(*m_project, au3ProjectPtr())
         .WillByDefault(Return(reinterpret_cast<uintptr_t>(m_au3Project.get())));
@@ -53,8 +53,8 @@ protected:
 
     muse::modularity::ContextPtr m_ctx;
     std::shared_ptr<NiceMock<context::GlobalContextMock> > m_globalContext;
-    std::shared_ptr<NiceMock<project::AudacityProjectMock> > m_project;
-    std::shared_ptr<::AudacityProject> m_au3Project;
+    std::shared_ptr<NiceMock<project::MixoProjectMock> > m_project;
+    std::shared_ptr<::MixoProject> m_au3Project;
     muse::async::Notification m_currentProjectChanged;
     std::shared_ptr<RealtimeEffectService> m_service;
 };

@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   EqualizationCurvesList.h
 
@@ -10,8 +10,8 @@
   Paul Licameli split from Equalization.h
 
 ***********************************************************************/
-#ifndef __AUDACITY_EQUALIZATION_CURVES_LIST__
-#define __AUDACITY_EQUALIZATION_CURVES_LIST__
+#ifndef __MIXO_EQUALIZATION_CURVES_LIST__
+#define __MIXO_EQUALIZATION_CURVES_LIST__
 
 #include "EqualizationCurves.h"
 

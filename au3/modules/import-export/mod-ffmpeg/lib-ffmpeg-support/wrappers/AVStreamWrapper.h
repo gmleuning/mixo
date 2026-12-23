@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   AVStreamWrapper.h
 
@@ -42,8 +42,8 @@ public:
     virtual int GetId() const noexcept = 0;
     virtual void SetId(int id) noexcept = 0;
 
-    virtual AudacityAVRational GetTimeBase() const noexcept = 0;
-    virtual void SetTimeBase(AudacityAVRational time_base) noexcept = 0;
+    virtual MixoAVRational GetTimeBase() const noexcept = 0;
+    virtual void SetTimeBase(MixoAVRational time_base) noexcept = 0;
 
     virtual int64_t GetStartTime() const noexcept = 0;
     virtual void SetStartTime(int64_t start_time) noexcept = 0;
@@ -60,8 +60,8 @@ public:
     virtual AVSampleFormatFwd GetDiscard() const noexcept = 0;
     virtual void SetDiscard(AVDiscardFwd discard) noexcept = 0;
 
-    virtual AudacityAVRational GetSampleAspectRatio() const noexcept = 0;
-    virtual void SetSampleAspectRatio(AudacityAVRational sample_aspect_ratio) noexcept = 0;
+    virtual MixoAVRational GetSampleAspectRatio() const noexcept = 0;
+    virtual void SetSampleAspectRatio(MixoAVRational sample_aspect_ratio) noexcept = 0;
 
     virtual AVDictionaryWrapper GetMetadata() const noexcept = 0;
     virtual void SetMetadata(AVDictionaryWrapper metadata) noexcept = 0;

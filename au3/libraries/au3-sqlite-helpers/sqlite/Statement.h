@@ -16,7 +16,7 @@
 
 struct sqlite3_stmt;
 
-namespace audacity::sqlite {
+namespace mixo::sqlite {
 struct StatementHandle;
 using StatementHandlePtr = std::shared_ptr<StatementHandle>;
 
@@ -222,4 +222,4 @@ private:
 
     friend class Connection;
 };
-} // namespace audacity::sqlite
+} // namespace mixo::sqlite

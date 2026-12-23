@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /*!********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file Callable.h
 
@@ -10,8 +10,8 @@
  Paul Licameli
 
  **********************************************************************/
-#ifndef __AUDACITY_CALLABLE__
-#define __AUDACITY_CALLABLE__
+#ifndef __MIXO_CALLABLE__
+#define __MIXO_CALLABLE__
 
 #include <functional>
 #include <memory>

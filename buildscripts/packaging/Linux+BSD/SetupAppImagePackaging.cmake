@@ -59,7 +59,7 @@ endif()
 configure_file(${CMAKE_CURRENT_LIST_DIR}/io.github.gmleuning.mixo.appdata.xml.in io.github.gmleuning.mixo${MUSE_APP_INSTALL_SUFFIX}.appdata.xml)
 install(FILES ${PROJECT_BINARY_DIR}/io.github.gmleuning.mixo${MUSE_APP_INSTALL_SUFFIX}.appdata.xml DESTINATION share/metainfo)
 
-# Add .AUP4 to MIME database (informs system that filetypes .AUP4 are Audacity files)
+# Add .AUP4 to MIME database (informs system that filetypes .AUP4 are mixo files)
 configure_file(${CMAKE_CURRENT_LIST_DIR}/mixo.xml.in mixo${MUSE_APP_INSTALL_SUFFIX}.xml)
 install(FILES ${PROJECT_BINARY_DIR}/mixo${MUSE_APP_INSTALL_SUFFIX}.xml DESTINATION share/mime/packages COMPONENT doc)
 

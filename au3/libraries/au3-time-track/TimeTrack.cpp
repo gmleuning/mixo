@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   TimeTrack.cpp
 
@@ -25,25 +25,25 @@
 #define TIMETRACK_MIN 0.01
 #define TIMETRACK_MAX 10.0
 
-static const AudacityProject::AttachedObjects::RegisteredFactory sTimeTrackDetectorKey {
-    [](AudacityProject&) {
+static const MixoProject::AttachedObjects::RegisteredFactory sTimeTrackDetectorKey {
+    [](MixoProject&) {
         return std::make_shared<TimeTrackDetector>();
     }
 };
 
-TimeTrackDetector& TimeTrackDetector::Get(AudacityProject& project)
+TimeTrackDetector& TimeTrackDetector::Get(MixoProject& project)
 {
     return project.AttachedObjects::Get<TimeTrackDetector>(sTimeTrackDetectorKey);
 }
 
-const TimeTrackDetector& TimeTrackDetector::Get(const AudacityProject& project)
+const TimeTrackDetector& TimeTrackDetector::Get(const MixoProject& project)
 {
-    return Get(const_cast<AudacityProject&>(project));
+    return Get(const_cast<MixoProject&>(project));
 }
 
 static ProjectFileIORegistry::ObjectReaderEntry readerEntry {
     "timetrack",
-    [](AudacityProject& project) -> XMLTagHandler* {
+    [](MixoProject& project) -> XMLTagHandler* {
         TimeTrackDetector::Get(project).found = true;
 #ifdef AU_LOAD_TIMETRACK
         return TimeTrack::New(project);
@@ -58,7 +58,7 @@ wxString TimeTrack::GetDefaultName()
     return wxString::FromUTF8(au3::trc("time-track", "Time Track").c_str());
 }
 
-TimeTrack* TimeTrack::New(AudacityProject& project)
+TimeTrack* TimeTrack::New(MixoProject& project)
 {
     auto& tracks = TrackList::Get(project);
     auto result = tracks.Add(std::make_shared<TimeTrack>());
@@ -161,7 +161,7 @@ bool TimeTrack::SupportsBasicEditing() const
     return false;
 }
 
-Track::Holder TimeTrack::PasteInto(AudacityProject& project, TrackList& list)
+Track::Holder TimeTrack::PasteInto(MixoProject& project, TrackList& list)
 const
 {
     // TODO: properly implement moveClips for TimeTrack::PasteInto
@@ -385,7 +385,7 @@ void TimeTrack::testMe()
 
 //! Installer of the time warper
 static Mixer::WarpOptions::DefaultWarp::Scope installer{
-    [](const AudacityProject* pProject) -> const BoundedEnvelope*
+    [](const MixoProject* pProject) -> const BoundedEnvelope*
     {
         if (pProject) {
             auto& list = TrackList::Get(*pProject);

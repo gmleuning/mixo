@@ -1,6 +1,6 @@
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file RealtimeEffectState.h
 
@@ -8,8 +8,8 @@
 
  *********************************************************************/
 
-#ifndef __AUDACITY_REALTIMEEFFECTSTATE_H__
-#define __AUDACITY_REALTIMEEFFECTSTATE_H__
+#ifndef __MIXO_REALTIMEEFFECTSTATE_H__
+#define __MIXO_REALTIMEEFFECTSTATE_H__
 
 #include <atomic>
 #include <cstddef>
@@ -212,4 +212,4 @@ private:
     //! @}
 };
 
-#endif // __AUDACITY_REALTIMEEFFECTSTATE_H__
+#endif // __MIXO_REALTIMEEFFECTSTATE_H__

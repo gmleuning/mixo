@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 #include "tempodetection.h"
@@ -242,7 +242,7 @@ void TempoDetection::applyTempoToClips(const std::vector<WaveTrack*>& waveTracks
 
 void TempoDetection::makeRoomAndCloseGaps(const std::vector<ImportedClipInfo>& importedClips)
 {
-    auto* au3Project = reinterpret_cast<AudacityProject*>(
+    auto* au3Project = reinterpret_cast<MixoProject*>(
         globalContext()->currentProject()->au3ProjectPtr());
 
     for (const auto& info : importedClips) {

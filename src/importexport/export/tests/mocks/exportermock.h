@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -12,7 +12,7 @@ class ExporterMock : public IExporter
 {
 public:
     MOCK_METHOD(void, init, (), (override));
-    MOCK_METHOD(muse::Ret, exportData, (const muse::io::path_t&, const Options&, muse::ProgressPtr, au::project::IAudacityProjectPtr),
+    MOCK_METHOD(muse::Ret, exportData, (const muse::io::path_t&, const Options&, muse::ProgressPtr, au::project::IMixoProjectPtr),
                 (override));
 
     MOCK_METHOD(muse::Ret, prepareSeparateFiles, (const Options&), (override));

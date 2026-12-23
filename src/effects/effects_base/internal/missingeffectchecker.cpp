@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "missingeffectchecker.h"
 
@@ -64,7 +64,7 @@ void MissingEffectChecker::warnIfEffectsMissing()
                                                  } });
     }
 
-    muse::UriQuery query("audacity://effects/missing_plugins");
+    muse::UriQuery query("mixo://effects/missing_plugins");
     query.addParam("missingPlugins", muse::Val(missingPluginInfos));
     interactive()->openSync(query);
 }

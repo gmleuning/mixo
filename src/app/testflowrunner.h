@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -20,15 +20,15 @@ class TestflowRunner : public muse::async::Asyncable
 
 public:
     //! NOTE Call before the startup scenario is resolved
-    static void prepare(const muse::modularity::ContextPtr& ctx, const AudacityCmdOptions::Testflow& options);
-    static void runIfRequested(const muse::modularity::ContextPtr& ctx, const AudacityCmdOptions::Testflow& options);
+    static void prepare(const muse::modularity::ContextPtr& ctx, const MixoCmdOptions::Testflow& options);
+    static void runIfRequested(const muse::modularity::ContextPtr& ctx, const MixoCmdOptions::Testflow& options);
 
 private:
     struct ScriptDirectives {
         bool allowRecovery = false;
     };
 
-    TestflowRunner(const muse::modularity::ContextPtr& ctx, const AudacityCmdOptions::Testflow& options,
+    TestflowRunner(const muse::modularity::ContextPtr& ctx, const MixoCmdOptions::Testflow& options,
                    const muse::io::path_t& scriptPath);
 
     void run();
@@ -38,7 +38,7 @@ private:
     static ScriptDirectives readDirectives(const muse::io::path_t& scriptPath);
 
     muse::modularity::ContextPtr m_ctx;
-    AudacityCmdOptions::Testflow m_options;
+    MixoCmdOptions::Testflow m_options;
     muse::io::path_t m_scriptPath;
     int m_startedSteps = 0;
 };

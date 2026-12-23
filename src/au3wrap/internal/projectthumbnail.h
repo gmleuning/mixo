@@ -10,8 +10,8 @@ namespace au::au3 {
 class ProjectThumbnail final : public ClientData::Base, public XMLTagHandler
 {
 public:
-    static ProjectThumbnail& Get(AudacityProject& project);
-    static const ProjectThumbnail& Get(const AudacityProject& project);
+    static ProjectThumbnail& Get(MixoProject& project);
+    static const ProjectThumbnail& Get(const MixoProject& project);
 
     void SetData(std::vector<uint8_t> data);
     const std::vector<uint8_t>& GetData() const;

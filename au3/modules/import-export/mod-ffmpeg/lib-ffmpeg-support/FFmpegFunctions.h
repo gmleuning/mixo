@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   FFmpegFunctions.h
 
@@ -85,8 +85,8 @@ struct FFMPEG_SUPPORT_API FFmpegFunctions : AVCodecFunctions, AVFormatFunctions,
 
     static std::shared_ptr<FFmpegFunctions> Load(bool fromUserPathOnly = false);
 
-    AVCodecIDFwd (*GetAVCodecID)(AudacityAVCodecID) = nullptr;
-    AudacityAVCodecID (*GetAudacityCodecID)(AVCodecIDFwd) = nullptr;
+    AVCodecIDFwd (*GetAVCodecID)(MixoAVCodecID) = nullptr;
+    MixoAVCodecID (*GetMixoCodecID)(AVCodecIDFwd) = nullptr;
 
     static std::vector<wxString> GetSearchPaths(bool fromUserPathOnly);
     //! The folder of the FFmpeg that came with the program, empty if there is none

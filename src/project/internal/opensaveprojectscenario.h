@@ -1,8 +1,7 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-only
- * Audacity-CLA-applies
  *
- * Audacity
+ * mixo
  * A Digital Audio Editor
  *
  * Copyright (C) 2024 Audacity Limited
@@ -57,12 +56,12 @@ public:
     OpenSaveProjectScenario(const muse::modularity::ContextPtr& ctx)
         : muse::Contextable(ctx) {}
 
-    muse::RetVal<SaveLocation> askSaveLocation(IAudacityProjectPtr project, SaveMode mode,
+    muse::RetVal<SaveLocation> askSaveLocation(IMixoProjectPtr project, SaveMode mode,
                                                SaveLocationType preselectedType = SaveLocationType::Undefined) const override;
 
-    muse::RetVal<muse::io::path_t> askLocalPath(IAudacityProjectPtr project, SaveMode mode) const override;
-    muse::RetVal<CloudProjectInfo> askCloudLocation(IAudacityProjectPtr project, SaveMode mode) const override;
-    muse::RetVal<CloudProjectInfo> askPublishLocation(IAudacityProjectPtr project) const override;
+    muse::RetVal<muse::io::path_t> askLocalPath(IMixoProjectPtr project, SaveMode mode) const override;
+    muse::RetVal<CloudProjectInfo> askCloudLocation(IMixoProjectPtr project, SaveMode mode) const override;
+    muse::RetVal<CloudProjectInfo> askPublishLocation(IMixoProjectPtr project) const override;
 
     muse::RetVal<muse::io::path_t> resolveLegacyProjectFormat(const muse::io::path_t& path) const override;
 
@@ -80,7 +79,7 @@ private:
     /// \param isPublishShare:
     ///     false -> this is part of a "Save to cloud" action
     ///     true -> this is part of a "Publish" action
-    muse::RetVal<CloudProjectInfo> doAskCloudLocation(IAudacityProjectPtr project, SaveMode mode, bool isPublishShare) const;
+    muse::RetVal<CloudProjectInfo> doAskCloudLocation(IMixoProjectPtr project, SaveMode mode, bool isPublishShare) const;
 
     bool warnBeforePublishing(bool isPublishShare, muse::cloud::Visibility visibility) const;
 

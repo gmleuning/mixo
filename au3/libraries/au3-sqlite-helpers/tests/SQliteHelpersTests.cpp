@@ -10,7 +10,7 @@
 
 TEST_CASE("SQLiteHelpers", "")
 {
-    using namespace audacity::sqlite;
+    using namespace mixo::sqlite;
 
     auto connection = Connection::Open(":memory:", OpenMode::Memory);
     REQUIRE(connection);

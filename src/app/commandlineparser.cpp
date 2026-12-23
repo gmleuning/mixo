@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "commandlineparser.h"
 
@@ -236,8 +236,8 @@ void CommandLineParser::parse(int argc, char** argv)
     if (m_options->runMode == IApplication::RunMode::GuiApp) {
         for (const QString& file : projectfiles) {
             const QUrl url = QUrl::fromUserInput(file, QDir::currentPath(), QUrl::AssumeLocalFile);
-            const bool isCloudUrl = !url.isLocalFile() && url.scheme() == QStringLiteral("audacity");
-            const bool isLocalProject = url.isLocalFile() && project::isAudacityFile(muse::io::path_t(file));
+            const bool isCloudUrl = !url.isLocalFile() && url.scheme() == QStringLiteral("mixo");
+            const bool isLocalProject = url.isLocalFile() && project::isMixoFile(muse::io::path_t(file));
 
             if (isCloudUrl || isLocalProject) {
                 if (!m_options->startup.projectUrl.has_value()) {
@@ -265,7 +265,7 @@ muse::IApplication::RunMode CommandLineParser::runMode() const
     return m_options->runMode;
 }
 
-std::shared_ptr<AudacityCmdOptions> CommandLineParser::options() const
+std::shared_ptr<MixoCmdOptions> CommandLineParser::options() const
 {
     return m_options;
 }

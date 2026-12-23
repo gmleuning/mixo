@@ -6,33 +6,33 @@
 
 using namespace au::au3;
 
-static const AudacityProject::AttachedObjects::RegisteredFactory key {
-    [](AudacityProject&) {
+static const MixoProject::AttachedObjects::RegisteredFactory key {
+    [](MixoProject&) {
         return std::make_shared<ProjectThumbnail>();
     }
 };
 
 static ProjectFileIORegistry::ObjectWriterEntry writerEntry {
-    [](const AudacityProject& project, XMLWriter& xmlFile) {
-        ProjectThumbnail::Get(const_cast<AudacityProject&>(project)).WriteXML(xmlFile);
+    [](const MixoProject& project, XMLWriter& xmlFile) {
+        ProjectThumbnail::Get(const_cast<MixoProject&>(project)).WriteXML(xmlFile);
     }
 };
 
 static ProjectFileIORegistry::ObjectReaderEntry readerEntry {
     "thumbnail",
-    [](AudacityProject& project) -> XMLTagHandler* {
+    [](MixoProject& project) -> XMLTagHandler* {
         return &ProjectThumbnail::Get(project);
     }
 };
 
-ProjectThumbnail& ProjectThumbnail::Get(AudacityProject& project)
+ProjectThumbnail& ProjectThumbnail::Get(MixoProject& project)
 {
     return project.AttachedObjects::Get<ProjectThumbnail>(key);
 }
 
-const ProjectThumbnail& ProjectThumbnail::Get(const AudacityProject& project)
+const ProjectThumbnail& ProjectThumbnail::Get(const MixoProject& project)
 {
-    return Get(const_cast<AudacityProject&>(project));
+    return Get(const_cast<MixoProject&>(project));
 }
 
 void ProjectThumbnail::SetData(std::vector<uint8_t> data)

@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   WaveClipUtilities.h
 
@@ -10,8 +10,8 @@
   @brief Various operations on WaveClip, needing only its public interface
 
 **********************************************************************/
-#ifndef __AUDACITY_WAVE_CLIP_UTILITIES__
-#define __AUDACITY_WAVE_CLIP_UTILITIES__
+#ifndef __MIXO_WAVE_CLIP_UTILITIES__
+#define __MIXO_WAVE_CLIP_UTILITIES__
 
 enum class sampleFormat : unsigned;
 

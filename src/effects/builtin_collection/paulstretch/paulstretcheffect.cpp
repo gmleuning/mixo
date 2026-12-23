@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   paulstretcheffect.cpp
 
@@ -332,7 +332,7 @@ bool PaulstretchEffect::ProcessOne(
 
 size_t PaulstretchEffect::GetBufferSize(double rate) const
 {
-    // Audacity's fft requires a power of 2
+    // mixo's fft requires a power of 2
     auto tmp = rate * mTime_resolution / 2.0;
     tmp = log(tmp) / log(2.0);
     tmp = pow(2.0, floor(tmp + 0.5));

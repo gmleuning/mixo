@@ -1,5 +1,5 @@
 #
-# Audacity: A Digital Audio Editor
+# mixo: A Digital Audio Editor
 #
 
 set(MODULE_TEST au3audio_tests)

@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file AudioGraphBuffers.h
   @brief Buffers that mediate data transfer between a Source and a Sink
@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_AUDIO_GRAPH_BUFFERS__
-#define __AUDACITY_AUDIO_GRAPH_BUFFERS__
+#ifndef __MIXO_AUDIO_GRAPH_BUFFERS__
+#define __MIXO_AUDIO_GRAPH_BUFFERS__
 
 #include "au3-math/SampleFormat.h"
 #include <vector>

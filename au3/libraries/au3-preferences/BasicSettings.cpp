@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   BasicSettings.h
 
@@ -11,7 +11,7 @@
 
 #include "BasicSettings.h"
 
-using namespace audacity;
+using namespace mixo;
 
 BasicSettings::BasicSettings() = default;
 

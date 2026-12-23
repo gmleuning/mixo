@@ -1,10 +1,10 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 ProjectAudioIO.h
 
-Paul Licameli split from AudacityProject.h
+Paul Licameli split from MixoProject.h
 
 **********************************************************************/
 
@@ -17,7 +17,7 @@ Paul Licameli split from AudacityProject.h
 #include <wx/weakref.h>
 
 #include <memory>
-class AudacityProject;
+class MixoProject;
 struct AudioIOStartTransportOptions;
 class Meter;
 
@@ -28,7 +28,7 @@ class AUDIO_IO_API ProjectAudioIO final : public ClientData::Base
 public:
     //! Default factory function ignores the second argument
     static AudioIOStartTransportOptions
-    DefaultOptionsFactory(AudacityProject& project, bool newDefaults);
+    DefaultOptionsFactory(MixoProject& project, bool newDefaults);
 
     //! Global hook making AudioIOStartTransportOptions for a project, which
     //! has a non-trivial default implementation
@@ -38,15 +38,15 @@ public:
 
     //! Invoke the global hook, supplying a default argument
     static AudioIOStartTransportOptions GetDefaultOptions(
-        AudacityProject& project, bool newDefaults = false /*!< if true, policy is meant to respond to
+        MixoProject& project, bool newDefaults = false /*!< if true, policy is meant to respond to
          looping region; but specifying that is outside this library's scope
       */
         );
 
-    static ProjectAudioIO& Get(AudacityProject& project);
-    static const ProjectAudioIO& Get(const AudacityProject& project);
+    static ProjectAudioIO& Get(MixoProject& project);
+    static const ProjectAudioIO& Get(const MixoProject& project);
 
-    explicit ProjectAudioIO(AudacityProject& project);
+    explicit ProjectAudioIO(MixoProject& project);
     ProjectAudioIO(const ProjectAudioIO&) = delete;
     ProjectAudioIO& operator=(const ProjectAudioIO&) = delete;
     ~ProjectAudioIO();
@@ -63,7 +63,7 @@ public:
         const std::shared_ptr<IMeterSender>& capture);
 
 private:
-    AudacityProject& mProject;
+    MixoProject& mProject;
 
     // Project owned meters
     std::shared_ptr<IMeterSender> mPlaybackMeter;

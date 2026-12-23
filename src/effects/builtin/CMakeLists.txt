@@ -1,5 +1,5 @@
 #
-# Audacity: A Digital Audio Editor
+# mixo: A Digital Audio Editor
 #
 muse_create_module(effects_builtin NO_UNITY)
 
@@ -31,4 +31,4 @@ target_link_libraries(effects_builtin PUBLIC
         au3-components # exposed by this module's public headers
 )
 
-add_subdirectory(qml/Audacity/BuiltinEffects)
+add_subdirectory(qml/Mixo/BuiltinEffects)

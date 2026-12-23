@@ -18,7 +18,6 @@ set( SOURCES
    XMLTagHandler.h
    XMLWriter.cpp
    XMLWriter.h
-   audacityproject.dtd
 )
 set( LIBRARIES
 PUBLIC
@@ -31,6 +30,6 @@ PRIVATE
    expat::expat
    wxBase
 )
-audacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
+mixo_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file AudioUnitInstance.h
 
@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_AUDIO_UNIT_INSTANCE__
-#define __AUDACITY_AUDIO_UNIT_INSTANCE__
+#ifndef __MIXO_AUDIO_UNIT_INSTANCE__
+#define __MIXO_AUDIO_UNIT_INSTANCE__
 
 #include "au3-effects/PerTrackEffect.h"
 #include <atomic>

@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 #include <gtest/gtest.h>
@@ -10,7 +10,7 @@
 #include <sqlite3.h>
 #include <wx/log.h>
 
-#include "au3-exceptions/AudacityException.h"
+#include "au3-exceptions/MixoException.h"
 #include "au3-files/TempDirectory.h"
 #include "au3-project/Project.h"
 #include "au3-project-file-io/ProjectFileIO.h"
@@ -93,7 +93,7 @@ TEST_P(ProjectRecoveryTests, IgnoringAutosaveKeepsTheLoadedConnection)
     au3::Au3ProjectAccessor project(context);
     ASSERT_TRUE(project.load(m_path, true));
 
-    auto& fileIO = ProjectFileIO::Get(*reinterpret_cast<AudacityProject*>(project.au3ProjectPtr()));
+    auto& fileIO = ProjectFileIO::Get(*reinterpret_cast<MixoProject*>(project.au3ProjectPtr()));
     EXPECT_TRUE(fileIO.HasConnection());
     EXPECT_EQ(project.getFileName(), muse::io::path_t(m_path));
     EXPECT_TRUE(project.isTemporary());

@@ -1,6 +1,6 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 ProjectHistory.h
 
@@ -8,15 +8,15 @@ Paul Licameli split from ProjectManager.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PROJECT_HISTORY__
-#define __AUDACITY_PROJECT_HISTORY__
+#ifndef __MIXO_PROJECT_HISTORY__
+#define __MIXO_PROJECT_HISTORY__
 
 #include "au3-registries/ClientData.h"
 #include "au3-utility/GlobalVariable.h"
 
 #include <typeindex>
 
-class AudacityProject;
+class MixoProject;
 struct UndoState;
 enum class UndoPush : unsigned char;
 
@@ -30,13 +30,13 @@ public:
      current state changes because of undo or redo
      */
     struct PROJECT_HISTORY_API AutoSave : GlobalHook<AutoSave,
-                                                     void(AudacityProject&)
+                                                     void(MixoProject&)
                                                      > {};
 
-    static ProjectHistory& Get(AudacityProject& project);
-    static const ProjectHistory& Get(const AudacityProject& project);
+    static ProjectHistory& Get(MixoProject& project);
+    static const ProjectHistory& Get(const MixoProject& project);
 
-    explicit ProjectHistory(AudacityProject& project)
+    explicit ProjectHistory(MixoProject& project)
         : mProject{project}
     {}
     ProjectHistory(const ProjectHistory&) = delete;
@@ -63,7 +63,7 @@ public:
     void SetDirty(bool value) { mDirty = value; }
 
 private:
-    AudacityProject& mProject;
+    MixoProject& mProject;
 
     bool mDirty{ false };
 };

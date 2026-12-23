@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   AudioIO.h
 
@@ -10,8 +10,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_AUDIO_IO__
-#define __AUDACITY_AUDIO_IO__
+#ifndef __MIXO_AUDIO_IO__
+#define __MIXO_AUDIO_IO__
 
 #include "au3-audio-devices/AudioIOBase.h" // to inherit
 #include "au3-mixer/AudioIOSequences.h"
@@ -45,7 +45,7 @@ class OtherPlayableSequence;
 class RealtimeEffectState;
 class Resample;
 
-class AudacityProject;
+class MixoProject;
 
 struct PaStreamCallbackTimeInfo;
 typedef unsigned long PaStreamCallbackFlags;
@@ -66,7 +66,7 @@ enum class Acknowledge {
  starts or stops
 */
 struct AudioIOEvent {
-    AudacityProject* pProject;
+    MixoProject* pProject;
     enum Type {
         PLAYBACK,
         CAPTURE,
@@ -94,10 +94,10 @@ struct AudioIOEvent {
  * structure, which tells us how long we have been playing / recording
  * @param statusFlags PortAudio stream status flags
  * @param userData pointer to user-defined data structure. Provided for
- * flexibility by PortAudio, but not used by Audacity - the data is stored in
+ * flexibility by PortAudio, but not used by mixo - the data is stored in
  * the AudioIO class instead.
  */
-int audacityAudioCallback(
+int mixoAudioCallback(
     const void* inputBuffer, void* outputBuffer, unsigned long framesPerBuffer, const PaStreamCallbackTimeInfo* timeInfo,
     PaStreamCallbackFlags statusFlags, void* userData);
 
@@ -423,7 +423,7 @@ public:
     // Used only for testing purposes in alpha builds
     bool mSimulateRecordingErrors{ false };
 
-    // Whether to check the error code passed to audacityAudioCallback to
+    // Whether to check the error code passed to mixoAudioCallback to
     // detect more dropouts
     std::atomic<bool> mDetectUpstreamDropouts{ true };
 
@@ -469,17 +469,17 @@ public:
      @post result: `!result || result->GetEffect() != nullptr`
      */
     std::shared_ptr<RealtimeEffectState>
-    AddState(AudacityProject& project, ChannelGroup* pGroup, const PluginID& id);
+    AddState(MixoProject& project, ChannelGroup* pGroup, const PluginID& id);
 
     //! Forwards to RealtimeEffectManager::ReplaceState with proper init scope
     /*!
      @post result: `!result || result->GetEffect() != nullptr`
      */
     std::shared_ptr<RealtimeEffectState>
-    ReplaceState(AudacityProject& project, ChannelGroup* pGroup, size_t index, const PluginID& id);
+    ReplaceState(MixoProject& project, ChannelGroup* pGroup, size_t index, const PluginID& id);
 
     //! Forwards to RealtimeEffectManager::RemoveState with proper init scope
-    void RemoveState(AudacityProject& project, ChannelGroup* pGroup, std::shared_ptr<RealtimeEffectState> pState);
+    void RemoveState(MixoProject& project, ChannelGroup* pGroup, std::shared_ptr<RealtimeEffectState> pState);
 
     /** \brief Start up Portaudio for capture and recording as needed for
      * input monitoring and software playthrough only
@@ -537,7 +537,7 @@ public:
     wxString LastPaErrorString();
 
     wxLongLong GetLastPlaybackTime() const { return mLastPlaybackTimeMillis; }
-    std::shared_ptr<AudacityProject> GetOwningProject() const
+    std::shared_ptr<MixoProject> GetOwningProject() const
     { return mOwningProject.lock(); }
 
     /** \brief Pause and un-pause playback and recording */
@@ -579,13 +579,13 @@ public:
      */
     static bool ValidateDeviceNames(const wxString& play, const wxString& rec);
 
-    bool IsAvailable(AudacityProject& project) const;
+    bool IsAvailable(MixoProject& project) const;
 
     /** \brief Return a valid sample rate that is supported by the current I/O
     * device(s).
     *
     * The return from this function is used to determine the sample rate that
-    * audacity actually runs the audio I/O stream at. if there is no suitable
+    * mixo actually runs the audio I/O stream at. if there is no suitable
     * rate available from the hardware, it returns 0.
     * The sampleRate argument gives the desired sample rate (the rate of the
     * audio to be handled, i.e. the currently Project Rate).
@@ -631,7 +631,7 @@ private:
      */
     void StopPortAudioStream();
 
-    void SetOwningProject(const std::shared_ptr<AudacityProject>& pProject);
+    void SetOwningProject(const std::shared_ptr<MixoProject>& pProject);
     void ResetOwningProject();
 
     /*!

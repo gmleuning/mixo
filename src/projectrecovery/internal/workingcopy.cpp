@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "workingcopy.h"
 
@@ -46,7 +46,7 @@ muse::Ret WorkingCopy::prepare(const muse::io::path_t& original, const muse::io:
 
     // we are working in a temporary folder, DO NOT touch the original file(s)
     const muse::io::path_t parent = workDir.empty()
-                                    ? fileSystem()->temporaryDirectoryPath().appendingComponent("audacity-projectrecovery")
+                                    ? fileSystem()->temporaryDirectoryPath().appendingComponent("mixo-projectrecovery")
                                     : workDir;
     const size_t tag = std::hash<std::string> {}(fileSystem()->absoluteFilePath(original).toStdString());
     static std::atomic<uint64_t> copies { 0 };

@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -11,8 +11,8 @@ namespace au::context {
 class GlobalContextMock : public IGlobalContext
 {
 public:
-    MOCK_METHOD(void, setCurrentProject, (const project::IAudacityProjectPtr&), (override));
-    MOCK_METHOD(project::IAudacityProjectPtr, currentProject, (), (const, override));
+    MOCK_METHOD(void, setCurrentProject, (const project::IMixoProjectPtr&), (override));
+    MOCK_METHOD(project::IMixoProjectPtr, currentProject, (), (const, override));
     MOCK_METHOD(muse::async::Notification, currentProjectChanged, (), (const, override));
 
     MOCK_METHOD(trackedit::ITrackeditProjectPtr, currentTrackeditProject, (), (const, override));

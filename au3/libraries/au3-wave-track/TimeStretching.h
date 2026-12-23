@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   TimeStretching.h
 
@@ -10,8 +10,8 @@
   @brief Various operations on WaveTrack, related to time stretching
 
 **********************************************************************/
-#ifndef __AUDACITY_TIME_STRETCHING__
-#define __AUDACITY_TIME_STRETCHING__
+#ifndef __MIXO_TIME_STRETCHING__
+#define __MIXO_TIME_STRETCHING__
 
 #include "au3-strings/Internat.h"
 #include "au3-utility/IteratorX.h"

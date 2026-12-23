@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   TimeAndPitchInterface.h
 
@@ -28,7 +28,7 @@ public:
     static bool IsPassThroughMode(double stretchRatio);
 
     // Limit the pitch shift range to +/- one octave. When
-    // https://github.com/audacity/audacity/issues/5904 is addressed, we may
+    // upstream issue 5904 is addressed, we may
     // alleviate this restriction.
     static constexpr auto MaxCents = 1200;
     static constexpr auto MinCents = -1200;

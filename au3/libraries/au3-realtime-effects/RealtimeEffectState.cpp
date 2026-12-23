@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file RealtimeEffectState.cpp
 
@@ -843,8 +843,15 @@ static PluginID normalizeEffectIdPathSeparators(const PluginID& id)
     return wxJoin(parts, '_');
 }
 
-static PluginID resolveEffectId(const PluginID& id)
+//! NOTE Projects made with Audacity name the built-in effects after it
+static PluginID resolveEffectId(const PluginID& savedId)
 {
+    PluginID id = savedId;
+    wxString rest;
+    if (id.StartsWith("Effect_Audacity_Audacity_", &rest)) {
+        id = "Effect_mixo_mixo_" + rest;
+    }
+
     if (const PluginID resolved = RealtimeEffectState::EffectIdResolver::Call(id); !resolved.empty()) {
         return resolved;
     }

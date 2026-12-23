@@ -1,6 +1,6 @@
 /**********************************************************************
 
-   Audacity: A Digital Audio Editor
+   mixo: A Digital Audio Editor
 
    PluginInterface.h
 
@@ -39,8 +39,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PLUGININTERFACE_H__
-#define __AUDACITY_PLUGININTERFACE_H__
+#ifndef __MIXO_PLUGININTERFACE_H__
+#define __MIXO_PLUGININTERFACE_H__
 
 #include "au3-components/EffectInterface.h"
 #include "au3-components/ComponentInterface.h"
@@ -83,7 +83,7 @@ public:
 
     static const PluginID& DefaultRegistrationCallback(
         PluginProvider* provider, ComponentInterface* ident);
-    static const PluginID& AudacityCommandRegistrationCallback(
+    static const PluginID& MixoCommandRegistrationCallback(
         PluginProvider* provider, ComponentInterface* ident);
 
     //! Was the plugin registry already populated for a path (maybe from loading the config file)?
@@ -120,4 +120,4 @@ public:
     virtual bool RemoveConfig(ConfigurationType type, const PluginID& ID, const RegistryPath& group, const RegistryPath& key) = 0;
 };
 
-#endif // __AUDACITY_PLUGININTERFACE_H__
+#endif // __MIXO_PLUGININTERFACE_H__

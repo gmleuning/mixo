@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ProjectFileIOExtension.h
 
@@ -13,7 +13,7 @@
 #include <functional>
 #include <string>
 
-class AudacityProject;
+class MixoProject;
 class ProjectSerializer;
 
 using ProjectSaveCallback
@@ -56,17 +56,17 @@ public:
 
     //! This hook is called before the project is opened
     virtual OnOpenAction
-    OnOpen(AudacityProject& project, const std::string& path) = 0;
+    OnOpen(MixoProject& project, const std::string& path) = 0;
     //! This hook is called after the project is loaded
-    virtual void OnLoad(AudacityProject& project)             = 0;
+    virtual void OnLoad(MixoProject& project)             = 0;
     //! This hook is called before the project is saved
     virtual OnSaveAction OnSave(
-        AudacityProject& project, const ProjectSaveCallback& projectSaveCallback)      = 0;
+        MixoProject& project, const ProjectSaveCallback& projectSaveCallback)      = 0;
     //! This hook is called before the project is closed
-    virtual OnCloseAction OnClose(AudacityProject& project) = 0;
+    virtual OnCloseAction OnClose(MixoProject& project) = 0;
     //! This hook is called after the project blob is saved
     virtual void OnUpdateSaved(
-        AudacityProject& project, const ProjectSerializer& serializer) = 0;
+        MixoProject& project, const ProjectSerializer& serializer) = 0;
 };
 
 //! Extension registry for project file I/O extensions
@@ -78,11 +78,11 @@ struct PROJECT_FILE_IO_API ProjectFileIOExtensionRegistry final
     };
 
     static OnOpenAction
-    OnOpen(AudacityProject& project, const std::string& path);
-    static void OnLoad(AudacityProject& project);
+    OnOpen(MixoProject& project, const std::string& path);
+    static void OnLoad(MixoProject& project);
     static OnSaveAction OnSave(
-        AudacityProject& project, const ProjectSaveCallback& projectSaveCallback);
-    static OnCloseAction OnClose(AudacityProject& project);
+        MixoProject& project, const ProjectSaveCallback& projectSaveCallback);
+    static OnCloseAction OnClose(MixoProject& project);
     static void
-    OnUpdateSaved(AudacityProject& project, const ProjectSerializer& serializer);
+    OnUpdateSaved(MixoProject& project, const ProjectSerializer& serializer);
 };

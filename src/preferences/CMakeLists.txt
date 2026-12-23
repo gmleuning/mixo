@@ -8,7 +8,7 @@ target_sources(preferences PRIVATE
 
 target_link_libraries(preferences PRIVATE importer)
 
-add_subdirectory(qml/Audacity/Preferences)
+add_subdirectory(qml/Mixo/Preferences)
 
 if (AU_BUILD_PREFERENCES_TESTS)
     add_subdirectory(tests)

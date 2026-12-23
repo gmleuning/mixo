@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   SelectedRegion.h
 
@@ -22,8 +22,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SELECTEDREGION__
-#define __AUDACITY_SELECTEDREGION__
+#ifndef __MIXO_SELECTEDREGION__
+#define __MIXO_SELECTEDREGION__
 
 #include <wx/defs.h>
 #include <wx/chartype.h> // for wxChar, a typedef

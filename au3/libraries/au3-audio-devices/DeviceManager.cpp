@@ -1,6 +1,6 @@
 /**********************************************************************
 
-   Audacity - A Digital Audio Editor
+   mixo - A Digital Audio Editor
    Copyright 1999-2010 Audacity Team
    Michael Chinen
 

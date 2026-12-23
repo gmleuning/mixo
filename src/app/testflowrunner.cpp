@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "testflowrunner.h"
 
@@ -35,7 +35,7 @@ namespace {
 }
 }
 
-void TestflowRunner::prepare(const muse::modularity::ContextPtr& ctx, const AudacityCmdOptions::Testflow& options)
+void TestflowRunner::prepare(const muse::modularity::ContextPtr& ctx, const MixoCmdOptions::Testflow& options)
 {
     if (options.testCaseNameOrFile.isEmpty()) {
         return;
@@ -53,7 +53,7 @@ void TestflowRunner::prepare(const muse::modularity::ContextPtr& ctx, const Auda
     effectsInitializer->setStartupPluginValidationPolicy(au::effects::StartupPluginValidationPolicy::Skip);
 }
 
-void TestflowRunner::runIfRequested(const muse::modularity::ContextPtr& ctx, const AudacityCmdOptions::Testflow& options)
+void TestflowRunner::runIfRequested(const muse::modularity::ContextPtr& ctx, const MixoCmdOptions::Testflow& options)
 {
     if (options.testCaseNameOrFile.isEmpty()) {
         return;
@@ -63,7 +63,7 @@ void TestflowRunner::runIfRequested(const muse::modularity::ContextPtr& ctx, con
     (new TestflowRunner(ctx, options, resolveScriptPath(options.testCaseNameOrFile)))->run();
 }
 
-TestflowRunner::TestflowRunner(const muse::modularity::ContextPtr& ctx, const AudacityCmdOptions::Testflow& options,
+TestflowRunner::TestflowRunner(const muse::modularity::ContextPtr& ctx, const MixoCmdOptions::Testflow& options,
                                const muse::io::path_t& scriptPath)
     : m_ctx(ctx), m_options(options), m_scriptPath(scriptPath)
 {

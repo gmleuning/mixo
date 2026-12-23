@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 pragma ComponentBehavior: Bound
 
@@ -9,7 +9,7 @@ import QtQuick.Layouts
 import Muse.Ui
 import Muse.UiComponents
 
-import Audacity.UiComponents 1.0
+import Mixo.UiComponents 1.0
 
 BaseSection {
     id: root

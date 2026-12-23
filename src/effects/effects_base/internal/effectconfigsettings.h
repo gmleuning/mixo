@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -10,7 +10,7 @@
 #include "au3-preferences/BasicSettings.h"
 
 namespace au::au3 {
-class EffectConfigSettings final : public audacity::BasicSettings
+class EffectConfigSettings final : public mixo::BasicSettings
 {
 public:
     EffectConfigSettings(const std::string& filename);

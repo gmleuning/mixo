@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   AVFrameWrapperImpl.inl
 
@@ -108,7 +108,7 @@ public:
       return {};
    }
 
-   AudacityAVRational GetSampleAspectRatio() const noexcept override
+   MixoAVRational GetSampleAspectRatio() const noexcept override
    {
       if (mAVFrame != nullptr)
          return { mAVFrame->sample_aspect_ratio.num,

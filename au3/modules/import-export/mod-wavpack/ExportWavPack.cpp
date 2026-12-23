@@ -2,7 +2,7 @@
 
    SPDX-License-Identifier: GPL-2.0-or-later
 
-   Audacity: A Digital Audio Editor
+   mixo: A Digital Audio Editor
 
    ExportWavPack.cpp
 
@@ -120,8 +120,8 @@ public:
     bool GetValue(ExportOptionID id, ExportValue& value) const override;
     bool SetValue(ExportOptionID id, const ExportValue& value) override;
     SampleRateList GetSampleRateList() const override;
-    void Load(const audacity::BasicSettings& config) override;
-    void Store(audacity::BasicSettings& config) const override;
+    void Load(const mixo::BasicSettings& config) override;
+    void Store(mixo::BasicSettings& config) const override;
 
 private:
     void OnHybridModeChange(bool hybridMode);
@@ -156,7 +156,7 @@ public:
 
     ~WavPackExportProcessor();
 
-    bool Initialize(AudacityProject& project, const Parameters& parameters, const wxFileNameWrapper& filename, double t0, double t1,
+    bool Initialize(MixoProject& project, const Parameters& parameters, const wxFileNameWrapper& filename, double t0, double t1,
                     bool selectedOnly, double sampleRate, unsigned channels, MixerOptions::Downmix* mixerSpec, const Tags* tags) override;
 
     ExportResult Process(ExportProcessorDelegate& delegate) override;
@@ -228,7 +228,7 @@ ExportOptionsWavPackEditor::SampleRateList ExportOptionsWavPackEditor::GetSample
     return {};
 }
 
-void ExportOptionsWavPackEditor::Load(const audacity::BasicSettings& config)
+void ExportOptionsWavPackEditor::Load(const mixo::BasicSettings& config)
 {
     auto quality = std::get_if<int>(&mValues[OptionIDQuality]);
     auto bitDepth = std::get_if<int>(&mValues[OptionIDBitDepth]);
@@ -245,7 +245,7 @@ void ExportOptionsWavPackEditor::Load(const audacity::BasicSettings& config)
     OnHybridModeChange(*hybridMode);
 }
 
-void ExportOptionsWavPackEditor::Store(audacity::BasicSettings& config) const
+void ExportOptionsWavPackEditor::Store(mixo::BasicSettings& config) const
 {
     auto it = mValues.find(OptionIDQuality);
     if (it != mValues.end()) {
@@ -366,7 +366,7 @@ WavPackExportProcessor::~WavPackExportProcessor()
     }
 }
 
-bool WavPackExportProcessor::Initialize(AudacityProject& project,
+bool WavPackExportProcessor::Initialize(MixoProject& project,
                                         const Parameters& parameters,
                                         const wxFileNameWrapper& fName,
                                         double t0, double t1, bool selectionOnly,

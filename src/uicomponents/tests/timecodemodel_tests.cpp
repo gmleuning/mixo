@@ -1,9 +1,9 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include <gtest/gtest.h>
 
-#include "uicomponents/qml/Audacity/UiComponents/timecodemodel.h"
+#include "uicomponents/qml/Mixo/UiComponents/timecodemodel.h"
 
 namespace au::uicomponents {
 constexpr double SAMPLE_RATE = 44100.0;

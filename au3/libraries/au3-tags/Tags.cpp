@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   Tags.cpp
 
@@ -21,7 +21,7 @@
   It can present the user with a dialog for editing this information.
 
   Use of this functionality requires that libid3tag be compiled in
-  with Audacity.
+  with mixo.
 
 *//****************************************************************//**
 
@@ -182,7 +182,7 @@ static const wxChar* DefaultGenres[] =
     wxT("Indie"),
     wxT("BritPop"),
 
-    // Standard name is offensive (see "http://www.audacityteam.org/forum/viewtopic.php?f=11&t=3924").
+    // Standard name is offensive.
     wxT("Offensive"), // wxT("Negerpunk"),
 
     wxT("Polsk Punk"),
@@ -203,24 +203,24 @@ static const wxChar* DefaultGenres[] =
 
 static ProjectFileIORegistry::ObjectReaderEntry readerEntry{
     "tags",
-    []( AudacityProject& project ){ return &Tags::Get(project); }
+    []( MixoProject& project ){ return &Tags::Get(project); }
 };
 
-static const AudacityProject::AttachedObjects::RegisteredFactory key{
-    [](AudacityProject&){ return std::make_shared< Tags >(); }
+static const MixoProject::AttachedObjects::RegisteredFactory key{
+    [](MixoProject&){ return std::make_shared< Tags >(); }
 };
 
-Tags& Tags::Get(AudacityProject& project)
+Tags& Tags::Get(MixoProject& project)
 {
     return project.AttachedObjects::Get< Tags >(key);
 }
 
-const Tags& Tags::Get(const AudacityProject& project)
+const Tags& Tags::Get(const MixoProject& project)
 {
-    return Get(const_cast< AudacityProject& >(project));
+    return Get(const_cast< MixoProject& >(project));
 }
 
-Tags& Tags::Set(AudacityProject& project, const std::shared_ptr< Tags >& tags)
+Tags& Tags::Set(MixoProject& project, const std::shared_ptr< Tags >& tags)
 {
     auto& result = *tags;
     project.AttachedObjects::Assign(key, tags);
@@ -547,18 +547,18 @@ void Tags::WriteXML(XMLWriter& xmlFile) const
 }
 
 static ProjectFileIORegistry::ObjectWriterEntry entry {
-    [](const AudacityProject& project, XMLWriter& xmlFile){
+    [](const MixoProject& project, XMLWriter& xmlFile){
         Tags::Get(project).WriteXML(xmlFile);
     }
 };
 
 // Undo/redo handling
-static UndoRedoExtensionRegistry::Entry<Tags> sEntry { [](AudacityProject& project) -> std::shared_ptr<UndoStateExtension> {
+static UndoRedoExtensionRegistry::Entry<Tags> sEntry { [](MixoProject& project) -> std::shared_ptr<UndoStateExtension> {
         return Tags::Get(project).shared_from_this();
     }
 };
 
-void Tags::RestoreUndoRedoState(AudacityProject& project)
+void Tags::RestoreUndoRedoState(MixoProject& project)
 {
     // Restore tags
     Tags::Set(project, shared_from_this());

@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 @file DBConnection.cpp
 @brief Implements DBConnection
@@ -15,7 +15,7 @@ Paul Licameli -- split from ProjectFileIO.cpp
 
 #include <wx/string.h>
 
-#include "au3-files/AudacityLogger.h"
+#include "au3-files/MixoLogger.h"
 #include "au3-basic-ui/BasicUI.h"
 #include "au3-files/FileNames.h"
 #include "au3-strings/Internat.h"
@@ -23,13 +23,13 @@ Paul Licameli -- split from ProjectFileIO.cpp
 #include "au3-files/FileException.h"
 #include "au3-files/wxFileNameWrapper.h"
 
-#define AUDACITY_PROJECT_PAGE_SIZE 65536
+#define MIXO_PROJECT_PAGE_SIZE 65536
 
 #define xstr(a) str(a)
 #define str(a) #a
 
 static const char* PageSizeConfig
-    ="PRAGMA <schema>.page_size = " xstr(AUDACITY_PROJECT_PAGE_SIZE) ";"
+    ="PRAGMA <schema>.page_size = " xstr(MIXO_PROJECT_PAGE_SIZE) ";"
                                                                      "VACUUM <schema>;";
 
 // Configuration to provide "safe" connections
@@ -48,7 +48,7 @@ static const char* FastConfig
      "PRAGMA <schema>.journal_mode = OFF;";
 
 DBConnection::DBConnection(
-    const std::weak_ptr<AudacityProject>& pProject,
+    const std::weak_ptr<MixoProject>& pProject,
     const std::shared_ptr<DBConnectionErrors>& pErrors,
     CheckpointFailureCallback callback)
     : mpProject{pProject}
@@ -99,7 +99,7 @@ void DBConnection::SetError(
                  au3::qtToWx(mpErrors->mLastError.debugStr()),
                  au3::qtToWx(mpErrors->mLibraryError.debugStr()));
 
-    auto logger = AudacityLogger::Get();
+    auto logger = MixoLogger::Get();
     if (logger) {
         mpErrors->mLog = logger->GetLog(10);
     }
@@ -131,7 +131,7 @@ void DBConnection::SetDBError(
                  au3::qtToWx(mpErrors->mLastError.debugStr()),
                  au3::qtToWx(mpErrors->mLibraryError.debugStr()));
 
-    auto logger = AudacityLogger::Get();
+    auto logger = MixoLogger::Get();
     if (logger) {
         mpErrors->mLog = logger->GetLog(10);
     }
@@ -548,7 +548,7 @@ void DBConnection::CheckpointThread(sqlite3* db, const FilePath& fileName)
                                                   message, TranslatableString("project-file-io", "Warning"), "Error:_Disk_full_or_not_writable" };
             },
                 SimpleGuard<void> {},
-                [this](AudacityException* e) {
+                [this](MixoException* e) {
                 // This executes in the main thread.
                 if (mCallback) {
                     mCallback();
@@ -592,7 +592,7 @@ struct DBConnectionTransactionScopeImpl final : TransactionScopeImpl {
 };
 
 static TransactionScope::Factory::Scope scope {
-    [](AudacityProject& project) -> std::unique_ptr<TransactionScopeImpl> {
+    [](MixoProject& project) -> std::unique_ptr<TransactionScopeImpl> {
         auto& connectionPtr = ConnectionPtr::Get(project);
         if (auto pConnection = connectionPtr.mpConnection.get()) {
             return
@@ -685,9 +685,9 @@ ConnectionPtr::~ConnectionPtr()
     }
 }
 
-static const AudacityProject::AttachedObjects::RegisteredFactory
+static const MixoProject::AttachedObjects::RegisteredFactory
     sConnectionPtrKey{
-    []( AudacityProject& ){
+    []( MixoProject& ){
         // Ignore the argument; this is just a holder of a
         // unique_ptr to DBConnection, which must be filled in later
         // (when we can get a weak_ptr to the project)
@@ -696,14 +696,14 @@ static const AudacityProject::AttachedObjects::RegisteredFactory
     }
 };
 
-ConnectionPtr& ConnectionPtr::Get(AudacityProject& project)
+ConnectionPtr& ConnectionPtr::Get(MixoProject& project)
 {
     auto& result
         =project.AttachedObjects::Get< ConnectionPtr >(sConnectionPtrKey);
     return result;
 }
 
-const ConnectionPtr& ConnectionPtr::Get(const AudacityProject& project)
+const ConnectionPtr& ConnectionPtr::Get(const MixoProject& project)
 {
-    return Get(const_cast< AudacityProject& >(project));
+    return Get(const_cast< MixoProject& >(project));
 }

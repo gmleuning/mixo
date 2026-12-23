@@ -7,10 +7,10 @@
 
 #include <cassert>
 
-#include "au3-exceptions/AudacityException.h"
+#include "au3-exceptions/MixoException.h"
 #include "sqlite3.h"
 
-namespace audacity::sqlite {
+namespace mixo::sqlite {
 Error::Error() noexcept
     : mCode(SQLITE_OK)
 {
@@ -137,4 +137,4 @@ TranslatableString Error::GetErrorString() const
         return TranslatableString("sqlite-helpers", "Unknown error");
     }
 }
-} // namespace audacity::sqlite
+} // namespace mixo::sqlite

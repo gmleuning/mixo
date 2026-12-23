@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "au3tracksinteraction.h"
 
@@ -17,7 +17,7 @@
 #include "au3-project-rate/QualitySettings.h"
 #include "au3-effects/MixAndRender.h"
 #include "au3-realtime-effects/RealtimeEffectList.h"
-#include "au3-exceptions/AudacityException.h"
+#include "au3-exceptions/MixoException.h"
 #include "au3-exceptions/UserException.h"
 
 #include "framework/global/types/number.h"
@@ -186,7 +186,7 @@ muse::Ret Au3TracksInteraction::paste(const std::vector<ITrackDataPtr>& data, se
         }
     }
 
-    project::IAudacityProjectPtr project = globalContext()->currentProject();
+    project::IMixoProjectPtr project = globalContext()->currentProject();
     auto tracks = project->trackeditProject()->trackList();
 
     if (moveAllTracks) {
@@ -1199,7 +1199,7 @@ bool Au3TracksInteraction::mixStereoTracksDownToMono(const TrackIdList& tracksId
         std::vector<std::pair<Au3WaveTrack*, std::shared_ptr<Au3WaveTrack> > > toReplace;
         try {
             for (Au3WaveTrack* waveTrack : stereoTracks) {
-                //! NOTE As in Audacity 3, a channel counts for as much as the pan and the volume of the track
+                //! NOTE As in version 3, a channel counts for as much as the pan and the volume of the track
                 //! give it: panned all the way to one side, the mix is that channel alone.
                 const float leftVolume = waveTrack->GetChannelVolume(0);
                 const float rightVolume = waveTrack->GetChannelVolume(1);
@@ -1218,7 +1218,7 @@ bool Au3TracksInteraction::mixStereoTracksDownToMono(const TrackIdList& tracksId
                 }
                 toReplace.emplace_back(waveTrack, copy);
             }
-        } catch (const AudacityException&) {
+        } catch (const MixoException&) {
             //! NOTE E.g. the audio could not be read or written. The project is as it was.
             failed = true;
             return false;

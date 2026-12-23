@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #ifndef AU_RECORD_RECORDCONTROLLER_H
 #define AU_RECORD_RECORDCONTROLLER_H

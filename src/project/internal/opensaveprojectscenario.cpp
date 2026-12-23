@@ -1,8 +1,7 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-only
- * Audacity-CLA-applies
  *
- * Audacity
+ * mixo
  * A Digital Audio Editor
  *
  * Copyright (C) 2024 Audacity Limited
@@ -112,7 +111,7 @@ const char* PROJECT_NOT_FULLY_SYNCED_TEXT
     = "The latest version of this project was not fully uploaded to audio.com. You can load the last complete version instead.";
 }
 
-RetVal<SaveLocation> OpenSaveProjectScenario::askSaveLocation(IAudacityProjectPtr project, SaveMode mode,
+RetVal<SaveLocation> OpenSaveProjectScenario::askSaveLocation(IMixoProjectPtr project, SaveMode mode,
                                                               SaveLocationType preselectedType) const
 {
     SaveLocationType type = preselectedType;
@@ -172,7 +171,7 @@ RetVal<SaveLocation> OpenSaveProjectScenario::askSaveLocation(IAudacityProjectPt
     }
 }
 
-RetVal<muse::io::path_t> OpenSaveProjectScenario::askLocalPath(IAudacityProjectPtr project, SaveMode saveMode) const
+RetVal<muse::io::path_t> OpenSaveProjectScenario::askLocalPath(IMixoProjectPtr project, SaveMode saveMode) const
 {
     std::string dialogTitle = muse::trc("project/save", "Save project");
     std::string filenameAddition;
@@ -261,7 +260,7 @@ RetVal<SaveLocationType> OpenSaveProjectScenario::saveLocationType() const
 
 RetVal<SaveLocationType> OpenSaveProjectScenario::askSaveLocationType() const
 {
-    UriQuery query("audacity://project/asklocationtype");
+    UriQuery query("mixo://project/asklocationtype");
     query.addParam("purpose", Val(std::string("save")));
     bool shouldAsk = configuration()->shouldAskSaveLocationType();
     query.addParam("askAgain", Val(shouldAsk));
@@ -280,20 +279,20 @@ RetVal<SaveLocationType> OpenSaveProjectScenario::askSaveLocationType() const
     return RetVal<SaveLocationType>::make_ok(type);
 }
 
-RetVal<CloudProjectInfo> OpenSaveProjectScenario::askCloudLocation(IAudacityProjectPtr project, SaveMode mode) const
+RetVal<CloudProjectInfo> OpenSaveProjectScenario::askCloudLocation(IMixoProjectPtr project, SaveMode mode) const
 {
     return doAskCloudLocation(project, mode, false);
 }
 
-RetVal<CloudProjectInfo> OpenSaveProjectScenario::askPublishLocation(IAudacityProjectPtr project) const
+RetVal<CloudProjectInfo> OpenSaveProjectScenario::askPublishLocation(IMixoProjectPtr project) const
 {
     return doAskCloudLocation(project, SaveMode::Save, true);
 }
 
 //! TODO AU4
-RetVal<CloudProjectInfo> OpenSaveProjectScenario::doAskCloudLocation(IAudacityProjectPtr project, SaveMode mode, bool isPublishShare) const
+RetVal<CloudProjectInfo> OpenSaveProjectScenario::doAskCloudLocation(IMixoProjectPtr project, SaveMode mode, bool isPublishShare) const
 {
-    RetVal<Val> rv = interactive()->openSync(UriQuery("audacity://project/savetocloud"));
+    RetVal<Val> rv = interactive()->openSync(UriQuery("mixo://project/savetocloud"));
     if (!rv.ret) {
         return rv.ret;
     }

@@ -9,7 +9,7 @@ Language, fourth edition, for describing ad-hoc RAII actions.
 Historically, MemoryX.h began as a wrapper of C++11 <memory>, which by itself
 did not yet provide std::make_unique.  That explains the name.
 
-Audacity now uses C++17, and yet, need arose for other anticipations of future
+mixo now uses C++17, and yet, need arose for other anticipations of future
 standards.  It also provides other pervasively used utilities that don't
 correspond to things in the standard.
 ]]
@@ -68,6 +68,6 @@ if(CMAKE_SYSTEM_NAME MATCHES "Darwin")
     set( LIBRARIES PRIVATE ${CORE_FOUNDATION})
 endif()
 
-audacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
+mixo_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

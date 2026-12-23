@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include <gtest/gtest.h>
 
@@ -86,7 +86,7 @@ TEST(DocumentEditTests, BlockIdsOfOtherTypesAreNotChanged)
     XmlDocument sizeDocument = intDocument;
     blockIdValue(sizeDocument, 0, 0).type = FieldType::SizeT;
 
-    //! [THEN] Audacity reads a negative Int, so it is silenced; a SizeT cannot be negative, so it is an error
+    //! [THEN] mixo reads a negative Int, so it is silenced; a SizeT cannot be negative, so it is an error
     const muse::Ret intRet = silenceBlocks(intDocument, { 5 });
     ASSERT_TRUE(intRet) << intRet.toString();
     EXPECT_EQ(blockIdValue(intDocument, 0, 0).integer, -100);

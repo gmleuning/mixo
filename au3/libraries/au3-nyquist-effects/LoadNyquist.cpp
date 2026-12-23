@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   LoadNyquist.cpp
 
@@ -23,7 +23,7 @@
 #include <nyx.h>
 
 // ============================================================================
-// List of effects that ship with Audacity.  These will be autoregistered.
+// List of effects that ship with mixo.  These will be autoregistered.
 // ============================================================================
 const static wxChar* kShippedEffects[] =
 {
@@ -60,13 +60,13 @@ const static wxChar* kShippedEffects[] =
 // ============================================================================
 // Module registration entry point
 //
-// This is the symbol that Audacity looks for when the module is built as a
+// This is the symbol that mixo looks for when the module is built as a
 // dynamic library.
 //
-// When the module is builtin to Audacity, we use the same function, but it is
+// When the module is builtin to mixo, we use the same function, but it is
 // declared static so as not to clash with other builtin modules.
 // ============================================================================
-DECLARE_PROVIDER_ENTRY(AudacityModule)
+DECLARE_PROVIDER_ENTRY(MixoModule)
 {
     // Create and register the importer
     // Trust the module manager not to leak this
@@ -129,11 +129,11 @@ TranslatableString NyquistEffectsModule::GetDescription() const
 bool NyquistEffectsModule::Initialize()
 {
     wxLogDebug("Starting initialization");
-    const auto& audacityPathList = FileNames::AudacityPathList();
+    const auto& mixoPathList = FileNames::MixoPathList();
 
-    wxLogDebug("mixo path list has %zu entries", audacityPathList.size());
-    for (size_t i = 0, cnt = audacityPathList.size(); i < cnt; i++) {
-        wxFileName name(audacityPathList[i], wxT(""));
+    wxLogDebug("mixo path list has %zu entries", mixoPathList.size());
+    for (size_t i = 0, cnt = mixoPathList.size(); i < cnt; i++) {
+        wxFileName name(mixoPathList[i], wxT(""));
         name.AppendDir(wxT("nyquist-runtime"));
         name.SetFullName(wxT("nyquist.lsp"));
         wxLogDebug("Checking path: %s", name.GetFullPath());
@@ -180,7 +180,7 @@ FilePath NyquistEffectsModule::InstallPath()
 void NyquistEffectsModule::AutoRegisterPlugins(PluginManagerInterface& pm)
 {
     // Autoregister effects that we "think" are ones that have been shipped with
-    // Audacity.  A little simplistic, but it should suffice for now.
+    // mixo.  A little simplistic, but it should suffice for now.
     auto pathList = NyquistBase::GetNyquistSearchPath();
     FilePaths files;
     TranslatableString ignoredErrMsg;

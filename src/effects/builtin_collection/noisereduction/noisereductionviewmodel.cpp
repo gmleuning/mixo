@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "noisereductioneffect.h"
 #include "noisereductionviewmodel.h"

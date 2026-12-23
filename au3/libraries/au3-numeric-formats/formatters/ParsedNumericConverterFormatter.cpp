@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file ParsedNumericConverterFormatter.cpp
 
@@ -25,7 +25,7 @@ namespace {
 NumericConverter
 \class NumericConverter
 \brief NumericConverter provides the advanced formatting control used
-in the selection bar of Audacity.
+in the selection bar of mixo.
 
   Any negative value given to the converter is considered invalid and
   all digit positions of the resulting string will be filled with hyphens.

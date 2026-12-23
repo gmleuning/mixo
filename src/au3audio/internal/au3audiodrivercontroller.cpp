@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 #include "au3audiodrivercontroller.h"
@@ -495,7 +495,7 @@ bool Au3AudioDriverController::streamNeedsSuspension(
     return false;
 }
 
-muse::modularity::ContextPtr Au3AudioDriverController::contextForProject(const AudacityProject* project) const
+muse::modularity::ContextPtr Au3AudioDriverController::contextForProject(const MixoProject* project) const
 {
     if (!project || !application()) {
         return {};
@@ -503,14 +503,14 @@ muse::modularity::ContextPtr Au3AudioDriverController::contextForProject(const A
     for (const auto& context : application()->contexts()) {
         const auto globalContext = muse::modularity::ioc(context)->resolve<au::context::IGlobalContext>("au3audio");
         const auto candidate = globalContext ? globalContext->currentProject() : nullptr;
-        if (candidate && reinterpret_cast<AudacityProject*>(candidate->au3ProjectPtr()) == project) {
+        if (candidate && reinterpret_cast<MixoProject*>(candidate->au3ProjectPtr()) == project) {
             return context;
         }
     }
     return {};
 }
 
-AudacityProject* Au3AudioDriverController::projectForContext(
+MixoProject* Au3AudioDriverController::projectForContext(
     const muse::modularity::ContextPtr& context) const
 {
     if (!context) {
@@ -521,7 +521,7 @@ AudacityProject* Au3AudioDriverController::projectForContext(
               "au3audio");
     const auto project
         = globalContext ? globalContext->currentProject() : nullptr;
-    return project ? reinterpret_cast<AudacityProject*>(project->au3ProjectPtr())
+    return project ? reinterpret_cast<MixoProject*>(project->au3ProjectPtr())
            : nullptr;
 }
 

@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
@@ -11,7 +11,7 @@
 #include "record/tests/mocks/recordmock.h"
 #include "trackedit/tests/mocks/trackeditinteractionmock.h"
 
-#include "mocks/audacityprojectmock.h"
+#include "mocks/mixoprojectmock.h"
 #include "mocks/au3audiocomservicemock.h"
 #include "mocks/cloudprojectsprovidermock.h"
 #include "mocks/recentfilescontrollermock.h"
@@ -33,7 +33,7 @@ public:
     {
         m_controller = std::make_shared<ProjectActionsController>();
 
-        m_project = std::make_shared<NiceMock<AudacityProjectMock> >();
+        m_project = std::make_shared<NiceMock<MixoProjectMock> >();
         m_globalContext = std::make_shared<NiceMock<context::GlobalContextMock> >();
         m_interactive = std::make_shared<NiceMock<muse::InteractiveMock> >();
         m_record = std::make_shared<NiceMock<record::RecordMock> >();
@@ -76,7 +76,7 @@ public:
     }
 
     std::shared_ptr<ProjectActionsController> m_controller;
-    std::shared_ptr<AudacityProjectMock> m_project;
+    std::shared_ptr<MixoProjectMock> m_project;
     std::shared_ptr<context::GlobalContextMock> m_globalContext;
     std::shared_ptr<muse::InteractiveMock> m_interactive;
     std::shared_ptr<record::RecordMock> m_record;

@@ -10,19 +10,19 @@ using namespace au::au3;
 
 static const AttachedProjectObjects::RegisteredFactory key
 {
-    [](AudacityProject&) {
+    [](MixoProject&) {
         return std::make_shared<ViewInfo>();
     }
 };
 
-ViewInfo& ViewInfo::Get(AudacityProject& project)
+ViewInfo& ViewInfo::Get(MixoProject& project)
 {
     return project.AttachedObjects::Get<ViewInfo&>(key);
 }
 
-const ViewInfo& ViewInfo::Get(const AudacityProject& project)
+const ViewInfo& ViewInfo::Get(const MixoProject& project)
 {
-    return Get(const_cast<AudacityProject&>(project));
+    return Get(const_cast<MixoProject&>(project));
 }
 
 ViewInfo::ViewInfo() {}
@@ -66,7 +66,7 @@ void ViewInfo::setHPos(double pos)
 }
 
 static ProjectFileIORegistry::AttributeWriterEntry entry {
-    [](const AudacityProject& project, XMLWriter& xmlFile){
+    [](const MixoProject& project, XMLWriter& xmlFile){
         if (xmlFile.WritesFor<HistoryPushTest>()) {
             return;
         }
@@ -78,7 +78,7 @@ static ProjectFileIORegistry::AttributeWriterEntry entry {
 };
 
 static ProjectFileIORegistry::AttributeReaderEntries entries {
-    (ViewInfo & (*)(AudacityProject&)) & ViewInfo::Get, {
+    (ViewInfo & (*)(MixoProject&)) & ViewInfo::Get, {
         { "viewstate_zoom", [](auto& viewInfo, auto value) {
                 const double zoom = value.Get(viewInfo.zoom());
                 viewInfo.setZoom(zoom);
@@ -97,15 +97,15 @@ static ProjectFileIORegistry::AttributeReaderEntries entries {
 namespace {
 struct RestorerNotification : public ClientData::Base
 {
-    static RestorerNotification& Get(AudacityProject& project);
+    static RestorerNotification& Get(MixoProject& project);
     muse::async::Notification notification;
 };
 
-static const AudacityProject::AttachedObjects::RegisteredFactory key{ [](AudacityProject&) {
+static const MixoProject::AttachedObjects::RegisteredFactory key{ [](MixoProject&) {
         return std::make_shared<RestorerNotification>();
     } };
 
-RestorerNotification& RestorerNotification::Get(AudacityProject& project)
+RestorerNotification& RestorerNotification::Get(MixoProject& project)
 {
     return project.AttachedObjects::Get<RestorerNotification>(key);
 }
@@ -113,12 +113,12 @@ RestorerNotification& RestorerNotification::Get(AudacityProject& project)
 
 namespace au::au3 {
 struct ViewStateRestorer final : UndoStateExtension {
-    ViewStateRestorer(AudacityProject& project)
+    ViewStateRestorer(MixoProject& project)
     {
         m_viewInfo = ViewInfo::Get(project);
     }
 
-    void RestoreUndoRedoState(AudacityProject& project) override
+    void RestoreUndoRedoState(MixoProject& project) override
     {
         ViewInfo::Get(project) = m_viewInfo;
         RestorerNotification::Get(project).notification.notify();
@@ -129,13 +129,13 @@ struct ViewStateRestorer final : UndoStateExtension {
 }
 
 namespace {
-UndoRedoExtensionRegistry::Entry<ViewStateRestorer> sEntry { [](AudacityProject& project) -> std::shared_ptr<UndoStateExtension> {
+UndoRedoExtensionRegistry::Entry<ViewStateRestorer> sEntry { [](MixoProject& project) -> std::shared_ptr<UndoStateExtension> {
         return std::make_shared<ViewStateRestorer>(project);
     }
 };
 }
 
-void au::au3::setViewStateRestorerNotification(AudacityProject& project, muse::async::Notification notification)
+void au::au3::setViewStateRestorerNotification(MixoProject& project, muse::async::Notification notification)
 {
     RestorerNotification::Get(project).notification = notification;
 }

@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -15,7 +15,7 @@
 namespace au::trackedit::changeDetection {
 /**
  * Takes two structures, one created before and one after Undo/Redo.
- * It compares these, and calls the corresponding notifications in Audacity,
+ * It compares these, and calls the corresponding notifications in mixo,
  * to update as small a GUI section as needed, for reflecting the changes before and after.
  * @param before The TracksAndClips structure before the change
  * @param after The TracksAndClips structure after the change

@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ModuleManager.h
 
@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_MODULEMANAGER_H__
-#define __AUDACITY_MODULEMANAGER_H__
+#ifndef __MIXO_MODULEMANAGER_H__
+#define __MIXO_MODULEMANAGER_H__
 
 #include "au3-utility/IteratorX.h"
 #include <functional>
@@ -95,7 +95,7 @@ public:
     static ModuleManager& Get();
 
     // This string persists in configuration files
-    // So config compatibility will break if it is changed across Audacity versions
+    // So config compatibility will break if it is changed across mixo versions
     static wxString GetPluginTypeString();
 
     static PluginID GetID(const PluginProvider* provider);
@@ -172,4 +172,4 @@ static struct Init {
     Init() { RegisterProviderFactory(nullptr); }
 } sInitBuiltinModules;
 
-#endif /* __AUDACITY_MODULEMANAGER_H__ */
+#endif /* __MIXO_MODULEMANAGER_H__ */

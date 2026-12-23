@@ -1,6 +1,6 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 AudioIOBase.cpp
 
@@ -340,7 +340,7 @@ void AudioIOBase::ResetMeters()
 }
 
 void AudioIOBase::SetCaptureMeter(
-    const std::shared_ptr<AudacityProject>& project, const std::weak_ptr<IMeterSender>& wMeter)
+    const std::shared_ptr<MixoProject>& project, const std::weak_ptr<IMeterSender>& wMeter)
 {
     if (auto pOwningProject = mOwningProject.lock();
         (pOwningProject) && (pOwningProject != project)) {
@@ -356,7 +356,7 @@ void AudioIOBase::SetCaptureMeter(
 }
 
 void AudioIOBase::SetPlaybackMeter(
-    const std::shared_ptr<AudacityProject>& project, const std::weak_ptr<IMeterSender>& wMeter)
+    const std::shared_ptr<MixoProject>& project, const std::weak_ptr<IMeterSender>& wMeter)
 {
     if (auto pOwningProject = mOwningProject.lock();
         (pOwningProject) && (pOwningProject != project)) {

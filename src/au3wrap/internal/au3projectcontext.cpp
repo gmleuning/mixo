@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "../au3projectcontext.h"
 
@@ -15,17 +15,17 @@ public:
     std::weak_ptr<muse::modularity::Context> context;
 };
 
-const AttachedProjectObjects::RegisteredFactory contextKey{ [](AudacityProject&) {
+const AttachedProjectObjects::RegisteredFactory contextKey{ [](MixoProject&) {
         return std::make_shared<ProjectIocContext>();
     } };
 } // namespace
 
-void setProjectIocContext(AudacityProject& project, const muse::modularity::ContextPtr& context)
+void setProjectIocContext(MixoProject& project, const muse::modularity::ContextPtr& context)
 {
     project.AttachedObjects::Get<ProjectIocContext>(contextKey).context = context;
 }
 
-muse::modularity::ContextPtr projectIocContext(AudacityProject& project)
+muse::modularity::ContextPtr projectIocContext(MixoProject& project)
 {
     const auto* attachment = project.AttachedObjects::Find<ProjectIocContext>(contextKey);
     return attachment ? attachment->context.lock() : nullptr;

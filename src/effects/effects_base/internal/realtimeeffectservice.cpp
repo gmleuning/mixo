@@ -12,7 +12,7 @@
 #include "au3-realtime-effects/RealtimeEffectState.h"
 #include "au3-realtime-effects/RealtimeEffectList.h"
 
-#include "project/iaudacityproject.h"
+#include "project/imixoproject.h"
 
 #include "global/types/translatablestring.h"
 #include "au3wrap/internal/wxtypes_convert.h"
@@ -51,7 +51,7 @@ void RealtimeEffectService::init()
     onProjectChanged(globalContext()->currentProject());
 }
 
-void RealtimeEffectService::onProjectChanged(const au::project::IAudacityProjectPtr& project)
+void RealtimeEffectService::onProjectChanged(const au::project::IMixoProjectPtr& project)
 {
     m_rtEffectSubscriptions.clear();
 

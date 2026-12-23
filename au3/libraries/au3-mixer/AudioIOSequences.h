@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   AudioIOSequences.h
 
@@ -9,8 +9,8 @@
   @brief interfaces for playable and recordable sample channel groups
 
 **********************************************************************/
-#ifndef __AUDACITY_AUDIO_IO_SEQUENCES__
-#define __AUDACITY_AUDIO_IO_SEQUENCES__
+#ifndef __MIXO_AUDIO_IO_SEQUENCES__
+#define __MIXO_AUDIO_IO_SEQUENCES__
 
 #include "WideSampleSequence.h"
 class ChannelGroup;

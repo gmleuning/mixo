@@ -5,8 +5,8 @@ VST3 effect plugin discovery and processing logic, without user interface
 set( TARGET au3-vst3 )
 
 set( SOURCES
-   AudacityVst3HostApplication.cpp
-   AudacityVst3HostApplication.h
+   MixoVst3HostApplication.cpp
+   MixoVst3HostApplication.h
    VST3EffectBase.cpp
    VST3EffectBase.h
    VST3EffectsModule.cpp
@@ -47,7 +47,7 @@ PRIVATE
    au3-strings
    wxBase
 )
-audacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
+mixo_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
    "" ""
 )
 

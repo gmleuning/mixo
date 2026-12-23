@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ShuttlePrefs.h
 
@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SHUTTLE_PREFS__
-#define __AUDACITY_SHUTTLE_PREFS__
+#ifndef __MIXO_SHUTTLE_PREFS__
+#define __MIXO_SHUTTLE_PREFS__
 
 #include "au3-components/SettingsVisitor.h"
 

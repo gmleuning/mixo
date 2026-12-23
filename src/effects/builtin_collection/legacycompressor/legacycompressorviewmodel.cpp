@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "legacycompressorviewmodel.h"
 #include "au3-builtin-effects/LegacyCompressorBase.h"

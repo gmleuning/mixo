@@ -1,6 +1,6 @@
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file IteratorX.h
 
@@ -9,8 +9,8 @@
  Paul Licameli split from MemoryX.h
 
  **********************************************************************/
-#ifndef __AUDACITY_ITERATOR_X__
-#define __AUDACITY_ITERATOR_X__
+#ifndef __MIXO_ITERATOR_X__
+#define __MIXO_ITERATOR_X__
 
 #include <algorithm>
 #include <functional>
@@ -286,4 +286,4 @@ template<typename Integral> struct IotaRange : IteratorRange<NumberIterator<Inte
     {}
 };
 
-#endif // __AUDACITY_MEMORY_X_H__
+#endif // __MIXO_MEMORY_X_H__

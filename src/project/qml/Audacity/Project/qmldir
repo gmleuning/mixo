@@ -1,8 +1,0 @@
-module Audacity.Project
-ProjectsPage 1.0 ProjectsPage.qml
-AskLocationTypeDialog 1.0 AskLocationTypeDialog.qml
-AudioGenerationSettings 1.0 AudioGenerationSettings.qml
-ProjectsView 1.0 ProjectsView.qml
-ProjectsListView 1.0 ProjectsListView.qml
-ProjectsGridView 1.0 ProjectsGridView.qml
-Message 1.0 Message.qml

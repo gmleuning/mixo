@@ -1,7 +1,7 @@
 
 # **********************************************************************
 #
-#  Audacity: A Digital Audio Editor
+#  mixo: A Digital Audio Editor
 #
 #  au3wrapDefs.cmake
 #
@@ -14,17 +14,17 @@
 # **********************************************************************
 
 # Include AU3 compatibility layer
-# This provides the audacity_library() macro and import_export_symbol() function
+# This provides the mixo_library() macro and import_export_symbol() function
 # It also defines PKGLIBDIR and LIBDIR which are shared by all AU3 code
-include(${AUDACITY_ROOT}/au3defs.cmake)
+include(${MIXO_ROOT}/au3defs.cmake)
 
 # Path variables for AU3 code
-set(AU3_LIBRARIES ${AUDACITY_ROOT}/libraries)
-set(AU3_MODULES ${AUDACITY_ROOT}/modules)
+set(AU3_LIBRARIES ${MIXO_ROOT}/libraries)
+set(AU3_MODULES ${MIXO_ROOT}/modules)
 
 set(AU3_DEF
-    # Audacity version information (defined in au3defs.cmake, included above)
-    ${AUDACITY_VERSION_DEFS}
+    # mixo version information (defined in au3defs.cmake, included above)
+    ${MIXO_VERSION_DEFS}
 
     # Path definitions for plugins (defined in au3defs.cmake, included above)
     -DPKGLIBDIR="${PKGLIBDIR}"
@@ -57,7 +57,7 @@ set(AU3_LINK "")
 # Platform-specific libraries for au3wrap
 # These belong on the portmixer/portaudio wrappers that actually need them -
 # moving them (and retiring AU3_LINK) is tracked in
-# https://github.com/audacity/audacity/issues/11806
+# upstream issue 11806
 if(OS_IS_MAC)
     find_library(CoreAudio NAMES CoreAudio)
     find_library(CoreAudioKit NAMES CoreAudioKit)

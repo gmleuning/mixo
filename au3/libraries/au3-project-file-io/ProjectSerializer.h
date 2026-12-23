@@ -1,6 +1,6 @@
 /**********************************************************************
 
-   Audacity: A Digital Audio Editor
+   mixo: A Digital Audio Editor
    Audacity(R) is copyright (c) 1999-2010 Audacity Team.
    License: GPL v2 or later.  See License.txt.
 
@@ -8,8 +8,8 @@
 
 *******************************************************************/
 
-#ifndef __AUDACITY_PROJECTSERIALIZER__
-#define __AUDACITY_PROJECTSERIALIZER__
+#ifndef __MIXO_PROJECTSERIALIZER__
+#define __MIXO_PROJECTSERIALIZER__
 
 #include "au3-xml/XMLTagHandler.h"
 
@@ -32,7 +32,7 @@ class BufferedStreamReader;
 using NameMap = std::unordered_map<wxString, unsigned short>;
 using IdMap = std::unordered_map<unsigned short, std::string>;
 
-// This class's overrides do NOT throw AudacityException.
+// This class's overrides do NOT throw MixoException.
 class PROJECT_FILE_IO_API ProjectSerializer final : public XMLWriter
 {
 public:

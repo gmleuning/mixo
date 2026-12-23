@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 @file Beats.h
 
@@ -8,8 +8,8 @@ Paul Licameli
 Michael Papadopoulos split from Decibels.h
 
 **********************************************************************/
-#ifndef __AUDACITY_BEATS__
-#define __AUDACITY_BEATS__
+#ifndef __MIXO_BEATS__
+#define __MIXO_BEATS__
 
 #include "au3-preferences/Prefs.h"
 

@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  *
  * TC3.1 step 3: escaping the dialog kept the projects. Skip closes it.
  *

@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 // Regression test for: master-track realtime effects lost on save/reload.
@@ -17,7 +17,7 @@
 #include "global/io/fileinfo.h"
 #include "global/types/ret.h"
 
-#include "project/internal/audacityproject.h"
+#include "project/internal/mixoproject.h"
 
 #include "project/tests/mocks/trackeditprojectcreatormock.h"
 #include "project/tests/mocks/projectviewstatecreatormock.h"
@@ -40,7 +40,7 @@ class Project_RealtimeEffectsPersistenceTests : public ::testing::Test
 {
 protected:
     muse::modularity::ContextPtr m_testCtx;
-    std::unique_ptr<Audacity4Project> m_currentProject;
+    std::unique_ptr<Mixo4Project> m_currentProject;
     std::shared_ptr<au::project::TrackeditProjectCreatorMock> m_trackeditProjectCreator;
     std::shared_ptr<au::projectscene::ProjectViewStateCreatorMock> m_projectViewStateCreator;
     std::shared_ptr<au::trackedit::ClipboardMock> m_clipboard;
@@ -63,9 +63,9 @@ protected:
         }
     }
 
-    std::unique_ptr<Audacity4Project> makeProject()
+    std::unique_ptr<Mixo4Project> makeProject()
     {
-        auto project = std::make_unique<Audacity4Project>(m_testCtx);
+        auto project = std::make_unique<Mixo4Project>(m_testCtx);
         project->trackeditProjectCreator.set(m_trackeditProjectCreator);
         project->viewStateCreator.set(m_projectViewStateCreator);
         project->clipboard.set(m_clipboard);
@@ -74,15 +74,15 @@ protected:
         return project;
     }
 
-    static ::AudacityProject& au3Project(const std::unique_ptr<Audacity4Project>& project)
+    static ::MixoProject& au3Project(const std::unique_ptr<Mixo4Project>& project)
     {
-        return *reinterpret_cast<::AudacityProject*>(project->m_au3Project->au3ProjectPtr());
+        return *reinterpret_cast<::MixoProject*>(project->m_au3Project->au3ProjectPtr());
     }
 
     // Save through Au3ProjectAccessor::save() directly (the method under test),
     // bypassing the facade's thumbnail creation. Friendship is granted to this
     // fixture, not to the TEST_F-generated subclass, so the access must live here.
-    static bool saveDirect(const std::unique_ptr<Audacity4Project>& project, const muse::io::path_t& path)
+    static bool saveDirect(const std::unique_ptr<Mixo4Project>& project, const muse::io::path_t& path)
     {
         return project->m_au3Project->save(path);
     }
@@ -163,6 +163,23 @@ TEST_F(Project_RealtimeEffectsPersistenceTests, RealtimeEffectState_LoadNormaliz
 
     ASSERT_TRUE(state.HandleXMLTag(RealtimeEffectState::XMLTag(), attrs));
     EXPECT_EQ(state.GetID().ToStdString(), aup4Id);
+}
+
+TEST_F(Project_RealtimeEffectsPersistenceTests, RealtimeEffectState_LoadRenamesBuiltInEffectsOfAudacity)
+{
+    const std::string audacityId = "Effect_Audacity_Audacity_Reverb_Built-in Effect: Reverb";
+
+    RealtimeEffectState::EffectFactory::Scope effectFactoryScope {
+        [](const PluginID&) -> const EffectInstanceFactory* { return &dummyFactory(); }
+    };
+
+    RealtimeEffectState state { {} };
+    const AttributesList attrs {
+        { "id", XMLAttributeValueView { std::string_view { audacityId } } }
+    };
+
+    ASSERT_TRUE(state.HandleXMLTag(RealtimeEffectState::XMLTag(), attrs));
+    EXPECT_EQ(state.GetID().ToStdString(), "Effect_mixo_mixo_Reverb_Built-in Effect: Reverb");
 }
 
 TEST_F(Project_RealtimeEffectsPersistenceTests, RealtimeEffectState_LoadStoresResolvedEffectId)

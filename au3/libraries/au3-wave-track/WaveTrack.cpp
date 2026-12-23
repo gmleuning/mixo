@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   WaveTrack.cpp
 
@@ -373,7 +373,7 @@ Track::LinkType ToLinkType(int value)
 }
 }
 
-double WaveTrack::ProjectNyquistFrequency(const AudacityProject& project)
+double WaveTrack::ProjectNyquistFrequency(const MixoProject& project)
 {
     auto& tracks = TrackList::Get(project);
     return std::max(ProjectRate::Get(project).GetRate(),
@@ -508,7 +508,7 @@ WaveTrack::Holder WaveTrackFactory::Create(size_t nChannels, const WaveTrack& pr
     return proto.EmptyCopy(nChannels, mpFactory);
 }
 
-WaveTrack* WaveTrack::New(AudacityProject& project)
+WaveTrack* WaveTrack::New(MixoProject& project)
 {
     auto& trackFactory = WaveTrackFactory::Get(project);
     auto& tracks = TrackList::Get(project);
@@ -697,7 +697,7 @@ auto WaveTrack::ClassTypeInfo() -> const TypeInfo&
 }
 
 Track::Holder WaveTrack::PasteInto(
-    AudacityProject& project, TrackList& list) const
+    MixoProject& project, TrackList& list) const
 {
     auto& trackFactory = WaveTrackFactory::Get(project);
     auto& pSampleBlockFactory = trackFactory.GetSampleBlockFactory();
@@ -1402,7 +1402,7 @@ void ClipEdgeFades::Restore(WaveTrack& track, const std::function<double(double)
 // be pasted with visible split lines.  Normally, effects do not
 // want these extra lines, so they may be merged out.
 //
-/*! @excsafety{Weak} -- This WaveTrack remains destructible in case of AudacityException. */
+/*! @excsafety{Weak} -- This WaveTrack remains destructible in case of MixoException. */
 void WaveTrack::ClearAndPaste(
     double t0,                     // Start of time to clear
     double t1,                     // End of time to clear
@@ -2716,7 +2716,7 @@ const char* WaveTrack::WaveTrack_tag = "wavetrack";
 static constexpr auto Offset_attr = "offset";
 static constexpr auto Rate_attr = "rate";
 static constexpr auto Volume_attr
-    ="gain"; // https://github.com/audacity/audacity/issues/7097: keep
+    ="gain"; // upstream issue 7097: keep
              // backward-compatibility with older projects.
 static constexpr auto Pan_attr = "pan";
 static constexpr auto Linked_attr = "linked";
@@ -3342,7 +3342,7 @@ void WaveTrack::GetEnvelopeValues(
                     return;
                 }
 
-                // This check prevents problem cited in http://bugzilla.audacityteam.org/show_bug.cgi?id=528#c11,
+                // This check prevents problem cited in upstream bug 528,
                 // Gale's cross_fade_out project, which was already corrupted by bug 528.
                 // This conditional prevents the previous write past the buffer end, in clip->GetEnvelope() call.
                 // Never increase rlen here.
@@ -3840,34 +3840,34 @@ void WaveTrack::ZipClips(bool mustAlign)
     pOwner->Remove(*pRight);
 }
 
-static auto TrackFactoryFactory = []( AudacityProject& project ) {
+static auto TrackFactoryFactory = []( MixoProject& project ) {
     return std::make_shared< WaveTrackFactory >(
         ProjectRate::Get(project),
         SampleBlockFactory::New(project));
 };
 
-static const AudacityProject::AttachedObjects::RegisteredFactory key2{
+static const MixoProject::AttachedObjects::RegisteredFactory key2{
     TrackFactoryFactory
 };
 
-WaveTrackFactory& WaveTrackFactory::Get(AudacityProject& project)
+WaveTrackFactory& WaveTrackFactory::Get(MixoProject& project)
 {
     return project.AttachedObjects::Get< WaveTrackFactory >(key2);
 }
 
-const WaveTrackFactory& WaveTrackFactory::Get(const AudacityProject& project)
+const WaveTrackFactory& WaveTrackFactory::Get(const MixoProject& project)
 {
-    return Get(const_cast< AudacityProject& >(project));
+    return Get(const_cast< MixoProject& >(project));
 }
 
-WaveTrackFactory& WaveTrackFactory::Reset(AudacityProject& project)
+WaveTrackFactory& WaveTrackFactory::Reset(MixoProject& project)
 {
     auto result = TrackFactoryFactory(project);
     project.AttachedObjects::Assign(key2, result);
     return *result;
 }
 
-void WaveTrackFactory::Destroy(AudacityProject& project)
+void WaveTrackFactory::Destroy(MixoProject& project)
 {
     project.AttachedObjects::Assign(key2, nullptr);
 }

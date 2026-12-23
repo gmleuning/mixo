@@ -1,13 +1,13 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 SampleBlock.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SAMPLE_BLOCK__
-#define __AUDACITY_SAMPLE_BLOCK__
+#ifndef __MIXO_SAMPLE_BLOCK__
+#define __MIXO_SAMPLE_BLOCK__
 
 #include "au3-utility/GlobalVariable.h"
 #include "au3-math/SampleFormat.h"
@@ -20,7 +20,7 @@ SampleBlock.h
 #include "au3-utility/Observer.h"
 #include "au3-xml/XMLTagHandler.h"
 
-class AudacityProject;
+class MixoProject;
 class ProjectFileIO;
 class XMLWriter;
 
@@ -109,11 +109,11 @@ class WAVE_TRACK_API SampleBlockFactory : public Observer::Publisher<SampleBlock
 public:
     //! Global factory of per-project factories of sample blocks
     struct WAVE_TRACK_API Factory : GlobalHook<Factory,
-                                               SampleBlockFactoryPtr(AudacityProject&)
+                                               SampleBlockFactoryPtr(MixoProject&)
                                                > {};
 
     // Invoke the installed factory (throw an exception if none was installed)
-    static SampleBlockFactoryPtr New(AudacityProject& project);
+    static SampleBlockFactoryPtr New(MixoProject& project);
 
     virtual ~SampleBlockFactory();
 

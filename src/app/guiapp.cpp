@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "guiapp.h"
 
@@ -30,7 +30,7 @@ using namespace au::app;
 using namespace au::appshell;
 namespace project = au::project;
 
-GuiApp::GuiApp(const std::shared_ptr<AudacityCmdOptions>& options)
+GuiApp::GuiApp(const std::shared_ptr<MixoCmdOptions>& options)
     : muse::ui::GuiApplication(options)
 {
 }
@@ -57,7 +57,7 @@ std::shared_ptr<muse::CmdOptions> GuiApp::makeContextOptions(const muse::StringL
 
 QString GuiApp::mainWindowQmlPath(const QString& platform) const
 {
-    return QString(":/qt/qml/Audacity/AppShell/platform/%1/Main.qml").arg(platform);
+    return QString(":/qt/qml/Mixo/AppShell/platform/%1/Main.qml").arg(platform);
 }
 
 void GuiApp::showContextSplash(const muse::modularity::ContextPtr& ctxId)
@@ -72,8 +72,8 @@ void GuiApp::showContextSplash(const muse::modularity::ContextPtr& ctxId)
 
 void GuiApp::doStartupScenario(const muse::modularity::ContextPtr& ctxId)
 {
-    const std::shared_ptr<AudacityCmdOptions> options
-        = std::dynamic_pointer_cast<AudacityCmdOptions>(contextData(ctxId).options);
+    const std::shared_ptr<MixoCmdOptions> options
+        = std::dynamic_pointer_cast<MixoCmdOptions>(contextData(ctxId).options);
     IF_ASSERT_FAILED(options) {
         return;
     }
@@ -123,7 +123,7 @@ void GuiApp::applyCommandLineOptions(const std::shared_ptr<muse::CmdOptions>& op
 {
     BaseApplication::applyCommandLineOptions(opt);
 
-    std::shared_ptr<AudacityCmdOptions> options = std::dynamic_pointer_cast<AudacityCmdOptions>(opt);
+    std::shared_ptr<MixoCmdOptions> options = std::dynamic_pointer_cast<MixoCmdOptions>(opt);
     IF_ASSERT_FAILED(options) {
         return;
     }
@@ -133,7 +133,7 @@ void GuiApp::applyCommandLineOptions(const std::shared_ptr<muse::CmdOptions>& op
     }
 }
 
-void GuiApp::applyRescueOptions(const AudacityCmdOptions::App& options)
+void GuiApp::applyRescueOptions(const MixoCmdOptions::App& options)
 {
     if (options.safeMode) {
         qmlOverrides()->suspend();
@@ -154,7 +154,7 @@ void GuiApp::doSetup(const std::shared_ptr<muse::CmdOptions>& options)
     muse::ui::GuiApplication::doSetup(options);
 
     //! NOTE After the setup, because the modules read their settings in it. The windows are made later
-    if (const auto auOptions = std::dynamic_pointer_cast<AudacityCmdOptions>(options)) {
+    if (const auto auOptions = std::dynamic_pointer_cast<MixoCmdOptions>(options)) {
         applyRescueOptions(auOptions->app);
     }
 
@@ -191,7 +191,7 @@ void GuiApp::onSecondInstanceArgs(const QStringList& args)
         window->requestShowOnFront();
     }
 
-    auto parsed = std::dynamic_pointer_cast<AudacityCmdOptions>(makeContextOptions(muse::StringList(args)));
+    auto parsed = std::dynamic_pointer_cast<MixoCmdOptions>(makeContextOptions(muse::StringList(args)));
     if (!parsed) {
         return;
     }

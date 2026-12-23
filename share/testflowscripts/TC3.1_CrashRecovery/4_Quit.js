@@ -1,7 +1,7 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  *
- * TC3.1 step 4: skipping kept the projects. Quit Audacity quits.
+ * TC3.1 step 4: skipping kept the projects. Quit mixo quits.
  *
  * @testflow allow-recovery
  */

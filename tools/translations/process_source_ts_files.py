@@ -7,7 +7,7 @@
 # https://github.com/musescore/MuseScore/pull/20641#issuecomment-1868644804).
 #
 # Can additionally be used to generate fake translations to be displayed in
-# Audacity's UI when the language is set to «Placeholder translations» in
+# mixo's UI when the language is set to «Placeholder translations» in
 # Preferences > General.
 # This enables developers to see which strings have been correctly marked for
 # translation without having to wait for a proper translation to be made.
@@ -17,7 +17,7 @@
 #   2. Set POSTPROCESS_ARGS to "--generate-placeholder-translations"
 #   3. Call run_lupdate.sh
 #   4. Call run_lrelease.sh (or build with AU_RUN_LRELEASE=ON)
-#   5. Compile & run Audacity
+#   5. Compile & run mixo
 #   6. In Preferences > General, set language to «Placeholder translations»
 
 import argparse

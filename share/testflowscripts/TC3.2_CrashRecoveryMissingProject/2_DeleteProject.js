@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  *
  * TC3.2 step 2: the project is offered for recovery. Its files are then
  * deleted, as a user could do between two runs.
@@ -14,7 +14,7 @@ var r = require("steps/AutoRecovery.js");
 // by run_testflow.sh, never in the user's own
 var DELETE_UNSAVED_PROJECTS =
     'case "$XDG_DATA_HOME" in "${TMPDIR:-/tmp}"/?*) ;; *) exit 1 ;; esac; ' +
-    'rm "$XDG_DATA_HOME"/Audacity/*/SessionData/*.aup4unsaved*';
+    'rm "$XDG_DATA_HOME"/mixo/*/SessionData/*.aup4unsaved*';
 
 var testCase = {
     name: "TC3.2.2: Delete the project",

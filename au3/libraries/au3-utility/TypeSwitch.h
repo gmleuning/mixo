@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file TypeSwitch.h
   @brief Dispatch to one of a set of functions by the run-time type of an object
@@ -8,8 +8,8 @@
   Paul Licameli
 
 **********************************************************************/
-#ifndef __AUDACITY_TYPE_SWITCH__
-#define __AUDACITY_TYPE_SWITCH__
+#ifndef __MIXO_TYPE_SWITCH__
+#define __MIXO_TYPE_SWITCH__
 
 #include "Callable.h"
 #include "Tuple.h"

@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "viewtrackslistmodel.h"
 
@@ -267,7 +267,7 @@ int ViewTracksListModel::rowCount(const QModelIndex&) const
 }
 
 namespace {
-au::trackedit::TrackViewType getTrackViewType(const au::project::IAudacityProjectPtr& prj, const au::trackedit::TrackId& trackId)
+au::trackedit::TrackViewType getTrackViewType(const au::project::IMixoProjectPtr& prj, const au::trackedit::TrackId& trackId)
 {
     if (!prj) {
         return au::trackedit::TrackViewType::Undefined;
@@ -326,7 +326,7 @@ QVariant ViewTracksListModel::data(const QModelIndex& index, int role) const
         return track.type == au::trackedit::TrackType::Stereo;
 
     case IsAutomationEnabledRole: {
-        const project::IAudacityProjectPtr prj = globalContext()->currentProject();
+        const project::IMixoProjectPtr prj = globalContext()->currentProject();
         const IProjectViewStatePtr vs = prj ? prj->viewState() : nullptr;
 
         if (!vs) {
@@ -403,7 +403,7 @@ bool ViewTracksListModel::isVerticalRulersVisible() const
 
 int ViewTracksListModel::verticalRulerWidth() const
 {
-    const project::IAudacityProjectPtr prj = globalContext()->currentProject();
+    const project::IMixoProjectPtr prj = globalContext()->currentProject();
     const IProjectViewStatePtr viewState = prj ? prj->viewState() : nullptr;
 
     if (!viewState) {
@@ -425,7 +425,7 @@ QModelIndex ViewTracksListModel::indexOf(trackedit::TrackId trackId)
 
 int ViewTracksListModel::totalTracksHeight() const
 {
-    const project::IAudacityProjectPtr prj = globalContext()->currentProject();
+    const project::IMixoProjectPtr prj = globalContext()->currentProject();
     const IProjectViewStatePtr viewState = prj ? prj->viewState() : nullptr;
 
     if (!viewState) {

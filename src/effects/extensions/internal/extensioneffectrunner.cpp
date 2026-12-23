@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "extensioneffectrunner.h"
 
@@ -186,7 +186,7 @@ void ExtensionEffectRun::start()
     if (appContext) {
         workspace.projectAvailable = [appContext, project] {
             const auto active = appContext->currentProject();
-            return active && reinterpret_cast<AudacityProject*>(active->au3ProjectPtr()) == project;
+            return active && reinterpret_cast<MixoProject*>(active->au3ProjectPtr()) == project;
         };
     }
     m_projectSession = std::make_unique<trackedit::api::ProjectEditSession>(std::move(workspace));

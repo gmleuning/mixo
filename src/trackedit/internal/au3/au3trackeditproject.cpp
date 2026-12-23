@@ -620,14 +620,14 @@ ITrackeditProjectPtr Au3TrackeditProjectCreator::create(const std::shared_ptr<IA
     return std::make_shared<Au3TrackeditProject>(au3project->iocContext(), au3project);
 }
 
-TimeSignatureRestorer::TimeSignatureRestorer(AudacityProject& project)
+TimeSignatureRestorer::TimeSignatureRestorer(MixoProject& project)
     : mTempo{ProjectTimeSignature::Get(project).GetTempo()}
     , mUpper{ProjectTimeSignature::Get(project).GetUpperTimeSignature()}
     , mLower{ProjectTimeSignature::Get(project).GetLowerTimeSignature()}
 {
 }
 
-void TimeSignatureRestorer::RestoreUndoRedoState(AudacityProject& project)
+void TimeSignatureRestorer::RestoreUndoRedoState(MixoProject& project)
 {
     auto& timeSignature = ProjectTimeSignature::Get(project);
 
@@ -638,7 +638,7 @@ void TimeSignatureRestorer::RestoreUndoRedoState(AudacityProject& project)
 
 void TimeSignatureRestorer::reg()
 {
-    static UndoRedoExtensionRegistry::Entry<TimeSignatureRestorer> sEntry { [](AudacityProject& project) -> std::shared_ptr<UndoStateExtension>
+    static UndoRedoExtensionRegistry::Entry<TimeSignatureRestorer> sEntry { [](MixoProject& project) -> std::shared_ptr<UndoStateExtension>
         { return std::make_shared<TimeSignatureRestorer>(project); }
     };
 }

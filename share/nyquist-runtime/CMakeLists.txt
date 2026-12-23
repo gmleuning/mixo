@@ -1,5 +1,5 @@
 #[[
-Nyquist runtime files (.lsp and .raw files) for Audacity.
+Nyquist runtime files (.lsp and .raw files) for mixo.
 
 This CMakeLists.txt handles:
 1. Installing runtime files for release builds

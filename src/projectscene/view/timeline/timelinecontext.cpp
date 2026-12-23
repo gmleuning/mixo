@@ -532,13 +532,13 @@ double TimelineContext::maxFrameEndTime() const
 
 au::trackedit::ITrackeditProjectPtr TimelineContext::trackEditProject() const
 {
-    project::IAudacityProjectPtr prj = globalContext()->currentProject();
+    project::IMixoProjectPtr prj = globalContext()->currentProject();
     return prj ? prj->trackeditProject() : nullptr;
 }
 
 IProjectViewStatePtr TimelineContext::viewState() const
 {
-    project::IAudacityProjectPtr prj = globalContext()->currentProject();
+    project::IMixoProjectPtr prj = globalContext()->currentProject();
     return prj ? prj->viewState() : nullptr;
 }
 

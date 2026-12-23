@@ -1,6 +1,6 @@
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  RealtimeEffectManager.h
 
@@ -8,8 +8,8 @@
 
  **********************************************************************/
 
-#ifndef __AUDACITY_REALTIME_EFFECT_MANAGER__
-#define __AUDACITY_REALTIME_EFFECT_MANAGER__
+#ifndef __MIXO_REALTIME_EFFECT_MANAGER__
+#define __MIXO_REALTIME_EFFECT_MANAGER__
 
 #include <atomic>
 #include <chrono>
@@ -54,11 +54,11 @@ public:
 
     using Latency = std::chrono::microseconds;
 
-    RealtimeEffectManager(AudacityProject& project);
+    RealtimeEffectManager(MixoProject& project);
     ~RealtimeEffectManager();
 
-    static RealtimeEffectManager& Get(AudacityProject& project);
-    static const RealtimeEffectManager& Get(const AudacityProject& project);
+    static RealtimeEffectManager& Get(MixoProject& project);
+    static const RealtimeEffectManager& Get(const MixoProject& project);
 
     // Realtime effect processing
 
@@ -182,7 +182,7 @@ private:
         }
     }
 
-    AudacityProject& mProject;
+    MixoProject& mProject;
     //Latency mLatency{ 0 };
 
     std::atomic<bool> mSuspended{ true };
@@ -203,7 +203,7 @@ class InitializationScope
 public:
     InitializationScope() {}
     explicit InitializationScope(
-        std::weak_ptr<AudacityProject> wProject, double sampleRate,
+        std::weak_ptr<MixoProject> wProject, double sampleRate,
         unsigned numPlaybackChannels, size_t audioThreadBufferSize)
         : mSampleRate{sampleRate}
         , mwProject{move(wProject)}
@@ -239,7 +239,7 @@ public:
     size_t mAudioThreadBufferSize;
 
 private:
-    std::weak_ptr<AudacityProject> mwProject;
+    std::weak_ptr<MixoProject> mwProject;
 };
 
 //! Brackets one block of processing in one thread
@@ -248,7 +248,7 @@ class ProcessingScope
 public:
     //! Require a prior InializationScope to ensure correct nesting
     explicit ProcessingScope(InitializationScope&,
-                             std::weak_ptr<AudacityProject> wProject)
+                             std::weak_ptr<MixoProject> wProject)
         : mwProject{move(wProject)}
     {
         if (auto pProject = mwProject.lock()) {
@@ -283,7 +283,7 @@ public:
     }
 
 private:
-    std::weak_ptr<AudacityProject> mwProject;
+    std::weak_ptr<MixoProject> mwProject;
     bool mSuspended{};
 };
 }

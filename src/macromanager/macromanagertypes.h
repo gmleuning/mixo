@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -49,7 +49,7 @@ using MacroStep = std::variant<CommandStep, MacroReference, CustomStep>;
 struct MacroMetadata {
     muse::DateTime created;
     muse::DateTime edited;
-    std::string audacityVersion;
+    std::string mixoVersion;
 };
 
 struct Macro {

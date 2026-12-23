@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 #include <memory>
@@ -110,7 +110,7 @@ ZoomState getProjectZoomState(au::au3::Au3Project* au3Project)
     };
 }
 
-std::pair<float, float> getVerticalDisplayBounds(const std::shared_ptr<au::project::IAudacityProject>& project,
+std::pair<float, float> getVerticalDisplayBounds(const std::shared_ptr<au::project::IMixoProject>& project,
                                                  const au::trackedit::TrackId& trackId)
 {
     au::au3::Au3Project* au3Project = reinterpret_cast<au::au3::Au3Project*>(project->au3ProjectPtr());
@@ -127,7 +127,7 @@ std::pair<float, float> getVerticalDisplayBounds(const std::shared_ptr<au::proje
     return { min, max };
 }
 
-void setVerticalDisplayBounds(const std::shared_ptr<au::project::IAudacityProject>& project, const au::trackedit::TrackId& trackId,
+void setVerticalDisplayBounds(const std::shared_ptr<au::project::IMixoProject>& project, const au::trackedit::TrackId& trackId,
                               const std::pair<float, float>& bounds)
 {
     au::au3::Au3Project* au3Project = reinterpret_cast<au::au3::Au3Project*>(project->au3ProjectPtr());
@@ -141,7 +141,7 @@ void setVerticalDisplayBounds(const std::shared_ptr<au::project::IAudacityProjec
     cache.SetDisplayBounds(bounds.first, bounds.second);
 }
 
-au::trackedit::TrackViewType getTrackViewType(const std::shared_ptr<au::project::IAudacityProject>& project,
+au::trackedit::TrackViewType getTrackViewType(const std::shared_ptr<au::project::IMixoProject>& project,
                                               const au::trackedit::TrackId& trackId)
 {
     const au::au3::Au3Project* au3Project = reinterpret_cast<au::au3::Au3Project*>(project->au3ProjectPtr());
@@ -156,7 +156,7 @@ au::trackedit::TrackViewType getTrackViewType(const std::shared_ptr<au::project:
     return viewType == au::trackedit::TrackViewType::Undefined ? au::trackedit::TrackViewType::Waveform : viewType;
 }
 
-int getTrackRulerType(const std::shared_ptr<au::project::IAudacityProject>& project, const au::trackedit::TrackId& trackId)
+int getTrackRulerType(const std::shared_ptr<au::project::IMixoProject>& project, const au::trackedit::TrackId& trackId)
 {
     const au::au3::Au3Project* au3Project = reinterpret_cast<const au::au3::Au3Project*>(project->au3ProjectPtr());
 
@@ -169,7 +169,7 @@ int getTrackRulerType(const std::shared_ptr<au::project::IAudacityProject>& proj
     return static_cast<int>(cache.GetRulerType());
 }
 
-void setTrackRulerType(const std::shared_ptr<au::project::IAudacityProject>& project, const au::trackedit::TrackId& trackId, int rulerType)
+void setTrackRulerType(const std::shared_ptr<au::project::IMixoProject>& project, const au::trackedit::TrackId& trackId, int rulerType)
 {
     au::au3::Au3Project* au3Project = reinterpret_cast<au::au3::Au3Project*>(project->au3ProjectPtr());
 
@@ -323,7 +323,7 @@ int ProjectViewState::trackVerticalPosition(const trackedit::TrackId& trackId) c
 
 ProjectViewState::TrackData& ProjectViewState::makeTrackData(const trackedit::TrackId& trackId) const
 {
-    const project::IAudacityProjectPtr prj = globalContext()->currentProject();
+    const project::IMixoProjectPtr prj = globalContext()->currentProject();
 
     const std::pair<float, float> defaultBounds = getVerticalDisplayBounds(prj, trackId);
     const int defaultRulerType = getTrackRulerType(prj, trackId);
@@ -525,7 +525,7 @@ void ProjectViewState::doSetTrackHeight(const trackedit::TrackId& trackId, int h
 
     recomputeTotalTrackHeight();
 
-    const project::IAudacityProjectPtr prj = globalContext()->currentProject();
+    const project::IMixoProjectPtr prj = globalContext()->currentProject();
     if (prj) {
         au3::Au3Project* au3Project = reinterpret_cast<au3::Au3Project*>(prj->au3ProjectPtr());
         if (au3Project) {

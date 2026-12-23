@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 #include <QtQml/qqml.h>
@@ -56,10 +56,10 @@ void ExporterModule::resolveImports()
 {
     auto ir = globalIoc()->resolve<muse::interactive::IInteractiveUriRegister>(mname);
     if (ir) {
-        ir->registerQmlUri(Uri("audacity://project/export"), "Export/ExportDialog.qml");
-        ir->registerQmlUri(Uri("audacity://project/export/ffmpeg"), "Export/CustomFFmpegDialog.qml");
-        ir->registerQmlUri(Uri("audacity://project/export/metadata"), "Export/MetadataDialog.qml");
-        ir->registerQmlUri(Uri("audacity://project/export/mapping"), "Export/CustomMappingDialog.qml");
+        ir->registerQmlUri(Uri("mixo://project/export"), "Export/ExportDialog.qml");
+        ir->registerQmlUri(Uri("mixo://project/export/ffmpeg"), "Export/CustomFFmpegDialog.qml");
+        ir->registerQmlUri(Uri("mixo://project/export/metadata"), "Export/MetadataDialog.qml");
+        ir->registerQmlUri(Uri("mixo://project/export/mapping"), "Export/CustomMappingDialog.qml");
         ir->registerQmlUri(EXPORT_AUDIO_STEP_DIALOG_URI, "Export/ExportAudioStepDialog.qml");
     }
 
@@ -76,18 +76,18 @@ void ExporterModule::registerResources()
 
 void ExporterModule::registerUiTypes()
 {
-    qmlRegisterType<ExportPreferencesModel>("Audacity.Export", 1, 0, "ExportPreferencesModel");
-    qmlRegisterType<DynamicExportOptionsModel>("Audacity.Export", 1, 0, "DynamicExportOptionsModel");
-    qmlRegisterType<CustomFFmpegPreferencesModel>("Audacity.Export", 1, 0, "CustomFFmpegPreferencesModel");
-    qmlRegisterType<MetadataModel>("Audacity.Export", 1, 0, "MetadataModel");
-    qmlRegisterType<CustomMappingModel>("Audacity.Export", 1, 0, "CustomMappingModel");
-    qmlRegisterType<ChannelMappingTableViewModel>("Audacity.Export", 1, 0, "ChannelMappingTableViewModel");
-    qmlRegisterType<ExportAudioStepModel>("Audacity.Export", 1, 0, "ExportAudioStepModel");
+    qmlRegisterType<ExportPreferencesModel>("Mixo.Export", 1, 0, "ExportPreferencesModel");
+    qmlRegisterType<DynamicExportOptionsModel>("Mixo.Export", 1, 0, "DynamicExportOptionsModel");
+    qmlRegisterType<CustomFFmpegPreferencesModel>("Mixo.Export", 1, 0, "CustomFFmpegPreferencesModel");
+    qmlRegisterType<MetadataModel>("Mixo.Export", 1, 0, "MetadataModel");
+    qmlRegisterType<CustomMappingModel>("Mixo.Export", 1, 0, "CustomMappingModel");
+    qmlRegisterType<ChannelMappingTableViewModel>("Mixo.Export", 1, 0, "ChannelMappingTableViewModel");
+    qmlRegisterType<ExportAudioStepModel>("Mixo.Export", 1, 0, "ExportAudioStepModel");
     qmlRegisterUncreatableMetaObject(ChannelMappingTableViewCellType::staticMetaObject,
-                                     "Audacity.Export", 1, 0, "ChannelMappingTableViewCellType", "");
+                                     "Mixo.Export", 1, 0, "ChannelMappingTableViewCellType", "");
 
-    qmlRegisterUncreatableType<importexport::ExportChannelsPref>("Audacity.Export", 1, 0, "ExportChannels", "Not creatable from QML");
-    qmlRegisterUncreatableType<ExportOptionType>("Audacity.Export", 1, 0, "ExportOptionType", "Not creatable from QML");
+    qmlRegisterUncreatableType<importexport::ExportChannelsPref>("Mixo.Export", 1, 0, "ExportChannels", "Not creatable from QML");
+    qmlRegisterUncreatableType<ExportOptionType>("Mixo.Export", 1, 0, "ExportOptionType", "Not creatable from QML");
 }
 
 void ExporterModule::onInit(const muse::IApplication::RunMode&)

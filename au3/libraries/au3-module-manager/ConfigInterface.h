@@ -1,6 +1,6 @@
 /**********************************************************************
 
-   Audacity: A Digital Audio Editor
+   mixo: A Digital Audio Editor
 
    ConfigInterface.h
 
@@ -39,8 +39,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_CONFIGINTERFACE_H__
-#define __AUDACITY_CONFIGINTERFACE_H__
+#ifndef __MIXO_CONFIGINTERFACE_H__
+#define __MIXO_CONFIGINTERFACE_H__
 
 #include "au3-strings/Identifier.h"
 #include <functional>
@@ -114,4 +114,4 @@ MODULE_MANAGER_API bool RemoveConfig(const EffectDefinitionInterface& ident, Con
                                      const RegistryPath& key);
 }
 
-#endif // __AUDACITY_CONFIGINTERFACE_H__
+#endif // __MIXO_CONFIGINTERFACE_H__

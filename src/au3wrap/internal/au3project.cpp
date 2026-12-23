@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "au3project.h"
 
@@ -25,7 +25,7 @@
 
 //! HACK
 //! Static variable is not initialized
-//! static SampleBlockFactory::Factory::Scope scope{ []( AudacityProject &project )
+//! static SampleBlockFactory::Factory::Scope scope{ []( MixoProject &project )
 //! so, to fix it, included this file here
 #include "au3-project-file-io/SqliteSampleBlock.cpp"
 
@@ -169,9 +169,9 @@ muse::Ret Au3ProjectAccessor::load(const muse::io::path_t& filePath, bool ignore
         if (loaded) {
             conn.emplace(std::move(*loaded));
         }
-    } catch (AudacityException&) {
+    } catch (MixoException&) {
         LOGE() << "Project loading failed: " << filePath << " with exception";
-        return project::make_ret(project::Err::AudacityExceptionError, filePath);
+        return project::make_ret(project::Err::MixoExceptionError, filePath);
     }
 
     if (!conn) {
@@ -329,7 +329,7 @@ void Au3ProjectAccessor::close()
     //! NOTE Step 2 - We compact the project only around the tracks that were actually
     //! saved. This will allow us to later on clear the UndoManager states bypassing
     //! the deletion of blocks 1 by 1, which can take a long time for projects with
-    //!  large unsaved audio ; see https://github.com/audacity/audacity/issues/7382
+    //!  large unsaved audio ; see upstream issue 7382
     //! ============================================================================
     auto& projectFileIO = ProjectFileIO::Get(project);
 

@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   Effect.cpp
 
@@ -11,7 +11,7 @@
 *******************************************************************//**
 
 \class Effect
-\brief Base class for many of the effects in Audacity.
+\brief Base class for many of the effects in mixo.
 
 *//*******************************************************************/
 #include "Effect.h"
@@ -53,12 +53,12 @@ ComponentInterfaceSymbol Effect::GetSymbol() const
 VendorSymbol Effect::GetVendor() const
 {
     // The internal string is part of the ids in saved projects and presets
-    return { wxT("Audacity"), TranslatableString("effects", "Built-in") };
+    return { wxT("mixo"), TranslatableString("effects", "Built-in") };
 }
 
 wxString Effect::GetVersion() const
 {
-    return AUDACITY_VERSION_STRING;
+    return MIXO_VERSION_STRING;
 }
 
 TranslatableString Effect::GetDescription() const
@@ -70,7 +70,7 @@ EffectFamilySymbol Effect::GetFamily() const
 {
     // Unusually, the internal and visible strings differ for the built-in
     // effect family.
-    return { wxT("Audacity"), TranslatableString("effects", "Built-in") };
+    return { wxT("mixo"), TranslatableString("effects", "Built-in") };
 }
 
 bool Effect::IsInteractive() const

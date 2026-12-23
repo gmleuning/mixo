@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-   Audacity: A Digital Audio Editor
+   mixo: A Digital Audio Editor
 
    @file EffectPlugin.h
 
@@ -8,8 +8,8 @@
    split from EffectInterface.h
 
 **********************************************************************/
-#ifndef __AUDACITY_EFFECTPLUGIN_H__
-#define __AUDACITY_EFFECTPLUGIN_H__
+#ifndef __MIXO_EFFECTPLUGIN_H__
+#define __MIXO_EFFECTPLUGIN_H__
 
 #include "au3-components/EffectInterface.h"
 
@@ -72,7 +72,7 @@ public:
 
     /*!
      Will only operate on tracks that have the "selected" flag set to true,
-     which is consistent with Audacity's standard UI, and only when
+     which is consistent with mixo's standard UI, and only when
      finder succeeds
 
      @return true on success

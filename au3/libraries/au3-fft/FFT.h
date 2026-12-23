@@ -29,8 +29,8 @@
   you need to use doubles.
 
 **********************************************************************/
-#ifndef __AUDACITY_FFT_H__
-#define __AUDACITY_FFT_H__
+#ifndef __MIXO_FFT_H__
+#define __MIXO_FFT_H__
 
 #include <wx/defs.h>
 

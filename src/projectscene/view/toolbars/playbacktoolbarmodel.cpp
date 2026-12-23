@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "playbacktoolbarmodel.h"
 
@@ -12,7 +12,7 @@
 #include "playback/view/toolbars/playbacktoolbarbpmitem.h"
 #include "playback/view/toolbars/playbacktoolbarspeeditem.h"
 #include "playback/view/toolbars/playbacktoolbartimesignatureitem.h"
-#include "record/qml/Audacity/Record/playbacktoolbarrecordlevelitem.h"
+#include "record/qml/Mixo/Record/playbacktoolbarrecordlevelitem.h"
 #include "record/recordcommands.h"
 #include "projectscene/view/toolbars/snaptoolbaritem.h"
 
@@ -150,7 +150,7 @@ void PlaybackToolBarModel::reload()
     load();
 }
 
-void PlaybackToolBarModel::setupProjectConnections(project::IAudacityProject& project)
+void PlaybackToolBarModel::setupProjectConnections(project::IMixoProject& project)
 {
     const auto vs = project.viewState();
     vs->clipGainAutomationEnabled().ch.onReceive(this, [this](bool){ updateClipGainAutomationState(); });

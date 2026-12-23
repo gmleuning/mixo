@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file Observer.cpp
   @brief Publisher-subscriber pattern, also known as Observer

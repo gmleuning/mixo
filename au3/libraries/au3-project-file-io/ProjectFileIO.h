@@ -1,15 +1,15 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 ProjectFileIO.h
 
-Paul Licameli split from AudacityProject.h
+Paul Licameli split from MixoProject.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_PROJECT_FILE_IO__
-#define __AUDACITY_PROJECT_FILE_IO__
+#ifndef __MIXO_PROJECT_FILE_IO__
+#define __MIXO_PROJECT_FILE_IO__
 
 #include <cstdint>
 #include <memory>
@@ -27,7 +27,7 @@ Paul Licameli split from AudacityProject.h
 struct sqlite3;
 struct sqlite3_stmt;
 
-class AudacityProject;
+class MixoProject;
 class DBConnection;
 struct DBConnectionErrors;
 class ProjectSerializer;
@@ -58,7 +58,7 @@ enum class ProjectFileIOMessage : int {
 };
 
 ///\brief Object associated with a project that manages reading and writing
-/// of Audacity project file formats, and autosave
+/// of mixo project file formats, and autosave
 class PROJECT_FILE_IO_API ProjectFileIO final : public ClientData::Base, public XMLTagHandler, private PrefsListener,
     public std::enable_shared_from_this<ProjectFileIO>, public Observer::Publisher<ProjectFileIOMessage>
 {
@@ -82,10 +82,10 @@ public:
     // class.  Reinvocations have no effect.  Return value is true for success.
     static bool InitializeSQL();
 
-    static ProjectFileIO& Get(AudacityProject& project);
-    static const ProjectFileIO& Get(const AudacityProject& project);
+    static ProjectFileIO& Get(MixoProject& project);
+    static const ProjectFileIO& Get(const MixoProject& project);
 
-    explicit ProjectFileIO(AudacityProject& project);
+    explicit ProjectFileIO(MixoProject& project);
 
     ProjectFileIO(const ProjectFileIO&) = delete;
     ProjectFileIO& operator=(const ProjectFileIO&) = delete;
@@ -296,7 +296,7 @@ private:
     Connection& CurrConn();
 
     // non-static data members
-    AudacityProject& mProject;
+    MixoProject& mProject;
 
     wxString mTitle;
 
@@ -328,13 +328,13 @@ class PROJECT_FILE_IO_API InvisibleTemporaryProject
 public:
     InvisibleTemporaryProject();
     ~InvisibleTemporaryProject();
-    AudacityProject& Project()
+    MixoProject& Project()
     {
         return *mpProject;
     }
 
 private:
-    std::shared_ptr<AudacityProject> mpProject;
+    std::shared_ptr<MixoProject> mpProject;
 };
 
 #endif

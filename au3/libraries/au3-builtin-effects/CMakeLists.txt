@@ -119,6 +119,6 @@ set( DEFINES
    $<$<BOOL:${AU_USE_SOUNDTOUCH}>:USE_SOUNDTOUCH=1>
    $<$<BOOL:${AU_USE_SBSMS}>:USE_SBSMS=1>
 )
-audacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
+mixo_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
    "${DEFINES}" ""
 )

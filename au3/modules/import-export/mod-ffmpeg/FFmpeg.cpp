@@ -1,6 +1,6 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 FFmpeg.cpp
 
@@ -42,7 +42,7 @@ bool LoadFFmpeg(bool showerror)
     }
 }
 
-/** Called during Audacity start-up to try and load the ffmpeg libraries */
+/** Called during mixo start-up to try and load the ffmpeg libraries */
 void FFmpegStartup()
 {
     bool enabled = FFmpegEnabled.Read();
@@ -52,7 +52,7 @@ void FFmpegStartup()
         //! message (already translated)
         //!       XO(
         //! "FFmpeg was configured in Preferences and successfully loaded before, \
-        //          \nbut this time Audacity failed to load it at startup. \
+        //          \nbut this time mixo failed to load it at startup. \
         //          \n\nYou may want to go back to Preferences > Libraries and re-configure it."),
         //!             XO("FFmpeg startup failed")
     }

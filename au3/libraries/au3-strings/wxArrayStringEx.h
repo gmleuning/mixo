@@ -1,6 +1,6 @@
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file wxArrayStringEx.h
 
@@ -8,8 +8,8 @@
 
  **********************************************************************/
 
-#ifndef __AUDACITY_WX_ARRAY_STRING_EX__
-#define __AUDACITY_WX_ARRAY_STRING_EX__
+#ifndef __MIXO_WX_ARRAY_STRING_EX__
+#define __MIXO_WX_ARRAY_STRING_EX__
 
 #include <wx/arrstr.h>
 

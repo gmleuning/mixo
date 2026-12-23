@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   WaveTrack.h
 
@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_WAVETRACK__
-#define __AUDACITY_WAVETRACK__
+#ifndef __MIXO_WAVETRACK__
+#define __MIXO_WAVETRACK__
 
 #include "au3-clip-processing/ClipInterface.h"
 #include "au3-clip-processing/PlaybackDirection.h"
@@ -25,7 +25,7 @@
 #include <wx/thread.h>
 #include <wx/longlong.h>
 
-class AudacityProject;
+class MixoProject;
 class BlockArray;
 
 namespace BasicUI {
@@ -231,14 +231,14 @@ public:
 
     static wxString GetDefaultAudioTrackNamePreference();
 
-    static double ProjectNyquistFrequency(const AudacityProject& project);
+    static double ProjectNyquistFrequency(const MixoProject& project);
 
     //
     // Constructor / Destructor / Duplicator
     //
 
     // Construct and also build all attachments
-    static WaveTrack* New(AudacityProject& project);
+    static WaveTrack* New(MixoProject& project);
 
     //! Don't call directly, but use Create
     WaveTrack(CreateToken&&, const SampleBlockFactoryPtr& pFactory, sampleFormat format, double rate);
@@ -735,7 +735,7 @@ public:
     void RemoveInterval(const IntervalHolder& interval);
     void RemoveInterval(const IntervalConstHolder& interval);
 
-    Track::Holder PasteInto(AudacityProject& project, TrackList& list)
+    Track::Holder PasteInto(MixoProject& project, TrackList& list)
     const override;
 
     bool HasClipNamed(const wxString& name) const;
@@ -921,10 +921,10 @@ class ProjectRate;
 class WAVE_TRACK_API WaveTrackFactory final : public ClientData::Base
 {
 public:
-    static WaveTrackFactory& Get(AudacityProject& project);
-    static const WaveTrackFactory& Get(const AudacityProject& project);
-    static WaveTrackFactory& Reset(AudacityProject& project);
-    static void Destroy(AudacityProject& project);
+    static WaveTrackFactory& Get(MixoProject& project);
+    static const WaveTrackFactory& Get(const MixoProject& project);
+    static WaveTrackFactory& Reset(MixoProject& project);
+    static void Destroy(MixoProject& project);
 
     WaveTrackFactory(
         const ProjectRate& rate,
@@ -1003,4 +1003,4 @@ extern WAVE_TRACK_API StringSetting AudioTrackNameSetting;
 using WaveTrackIORegistry = XMLMethodRegistry<WaveTrack>;
 DECLARE_XML_METHOD_REGISTRY(WAVE_TRACK_API, WaveTrackIORegistry);
 
-#endif // __AUDACITY_WAVETRACK__
+#endif // __MIXO_WAVETRACK__

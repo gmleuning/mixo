@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ExportMP3.cpp
 
@@ -116,8 +116,8 @@ public:
     bool SetValue(int id, const ExportValue& value) override;
     bool GetValue(int id, ExportValue& value) const override;
     SampleRateList GetSampleRateList() const override;
-    void Load(const audacity::BasicSettings& config) override;
-    void Store(audacity::BasicSettings& config) const override;
+    void Load(const mixo::BasicSettings& config) override;
+    void Store(mixo::BasicSettings& config) const override;
 
 private:
     void OnModeChange(const std::string& mode);
@@ -172,7 +172,7 @@ typedef void lame_mp3_tags_fid_t(lame_global_flags*, FILE*);
 #if defined(__WXMSW__)
 // An alternative solution to give Windows an additional chance of writing the tag before
 // falling bato to lame_mp3_tag_fid().  The latter can have DLL sharing issues when mixing
-// Debug/Release builds of Audacity and the lame DLL.
+// Debug/Release builds of mixo and the lame DLL.
 typedef unsigned long beWriteInfoTag_t(lame_global_flags*, char*);
 
 // We use this to determine if the user has selected an older, Blade API only, lame_enc.dll
@@ -344,7 +344,7 @@ class MP3ExportProcessor final : public ExportProcessor
     } context;
 
 public:
-    bool Initialize(AudacityProject& project, const Parameters& parameters, const wxFileNameWrapper& filename, double t0, double t1,
+    bool Initialize(MixoProject& project, const Parameters& parameters, const wxFileNameWrapper& filename, double t0, double t1,
                     bool selectedOnly, double sampleRate, unsigned channels, MixerOptions::Downmix* mixerSpec, const Tags* tags) override;
 
     ExportResult Process(ExportProcessorDelegate& delegate) override;
@@ -641,7 +641,7 @@ MP3ExportOptionsEditor::SampleRateList MP3ExportOptionsEditor::GetSampleRateList
     return result;
 }
 
-void MP3ExportOptionsEditor::Load(const audacity::BasicSettings& config)
+void MP3ExportOptionsEditor::Load(const mixo::BasicSettings& config)
 {
     wxString mode;
     if (config.Read(wxT("/FileFormats/MP3RateModeChoice"), &mode)) {
@@ -662,7 +662,7 @@ void MP3ExportOptionsEditor::Load(const audacity::BasicSettings& config)
     OnModeChange(*std::get_if<std::string>(&mValues[MP3OptionIDMode]));
 }
 
-void MP3ExportOptionsEditor::Store(audacity::BasicSettings& config) const
+void MP3ExportOptionsEditor::Store(mixo::BasicSettings& config) const
 {
     auto it = mValues.find(MP3OptionIDMode);
     config.Write(wxT("/FileFormats/MP3RateModeChoice"), wxString(*std::get_if<std::string>(&it->second)));
@@ -991,14 +991,14 @@ bool MP3Exporter::InitLibraryExternal(wxString libpath)
             be_version v;
             beVersion(&v);
 
-            //: %1.%2 is the lame_enc.dll version, %3.%4.%5 is the Audacity version
+            //: %1.%2 is the lame_enc.dll version, %3.%4.%5 is the mixo version
             mBladeVersion = TranslatableString("import-export", "You are linking to lame_enc.dll v%1.%2. This version is not compatible with mixo %3.%4.%5.\nPlease download the latest version of ‘LAME for mixo’.")
                             .Format(
                 v.byMajorVersion,
                 v.byMinorVersion,
-                AUDACITY_VERSION,
-                AUDACITY_RELEASE,
-                AUDACITY_REVISION);
+                MIXO_VERSION,
+                MIXO_RELEASE,
+                MIXO_REVISION);
         }
 #endif
 
@@ -1605,7 +1605,7 @@ bool ExportMP3::CheckFileName(wxFileName& WXUNUSED(filename), int WXUNUSED(forma
     return true;
 }
 
-bool MP3ExportProcessor::Initialize(AudacityProject& project,
+bool MP3ExportProcessor::Initialize(MixoProject& project,
                                     const Parameters& parameters,
                                     const wxFileNameWrapper& fName,
                                     double t0, double t1, bool selectionOnly,

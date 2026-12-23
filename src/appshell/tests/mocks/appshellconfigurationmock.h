@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -26,7 +26,7 @@ public:
     MOCK_METHOD(std::string, forumUrl, (), (const, override));
     MOCK_METHOD(std::string, contributionUrl, (), (const, override));
 
-    MOCK_METHOD(std::string, audacityVersion, (), (const, override));
+    MOCK_METHOD(std::string, mixoVersion, (), (const, override));
     MOCK_METHOD(std::string, appRevision, (), (const, override));
 
     MOCK_METHOD(bool, needShowSplashScreen, (), (const, override));

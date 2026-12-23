@@ -1,14 +1,14 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   XMLWriter.h
 
   Leland Lucius, Dmitry Vedenko
 
 **********************************************************************/
-#ifndef __AUDACITY_XML_XML_FILE_WRITER__
-#define __AUDACITY_XML_XML_FILE_WRITER__
+#ifndef __MIXO_XML_XML_FILE_WRITER__
+#define __MIXO_XML_XML_FILE_WRITER__
 
 #include <cstdint>
 #include <string_view>

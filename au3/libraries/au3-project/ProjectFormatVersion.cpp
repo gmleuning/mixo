@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ProjectFormatVersion.cpp
 
@@ -50,7 +50,7 @@ bool ProjectFormatVersion::IsValid() const noexcept
 }
 
 // ProjectFormatVersion / PRAGMA user_version tracks the SQLite database schema (tables, columns, indexes).
-// For XML schema changes, bump AUDACITY_FILE_FORMAT_VERSION instead.
+// For XML schema changes, bump MIXO_FILE_FORMAT_VERSION instead.
 //
 // Schema revision 1: project_history table added
-const ProjectFormatVersion ProjectSchemaVersion = { AUDACITY_VERSION, AUDACITY_RELEASE, 0, 1 };
+const ProjectFormatVersion ProjectSchemaVersion = { MIXO_VERSION, MIXO_RELEASE, 0, 1 };

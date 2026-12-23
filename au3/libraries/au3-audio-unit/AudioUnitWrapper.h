@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file AudioUnitWrapper.h
 
@@ -10,8 +10,8 @@
   Paul Licameli split from AudioUnitEffect.h
 
 **********************************************************************/
-#ifndef AUDACITY_AUDIOUNIT_WRAPPER_H
-#define AUDACITY_AUDIOUNIT_WRAPPER_H
+#ifndef MIXO_AUDIOUNIT_WRAPPER_H
+#define MIXO_AUDIOUNIT_WRAPPER_H
 
 #include <optional>
 #include <map>

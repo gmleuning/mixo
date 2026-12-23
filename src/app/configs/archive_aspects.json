@@ -112,11 +112,11 @@
     {
         "title": "Home page",
         "description": "The page with recent projects, and the page buttons",
-        "keys": ["page:audacity://home"]
+        "keys": ["page:mixo://home"]
     },
     {
         "title": "Developer things",
         "description": "The Diagnostics menu and the DevTools page",
-        "keys": ["menu-diagnostic", "page:audacity://devtools", "command://diagnostics/*", "command://testflow/*", "command://extensions/open-apidump", "command://app/about-qt"]
+        "keys": ["menu-diagnostic", "page:mixo://devtools", "command://diagnostics/*", "command://testflow/*", "command://extensions/open-apidump", "command://app/about-qt"]
     }
 ]

@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file AudioGraphSink.h
   @brief abstract consumer of sample streams, taking Buffers as external context
@@ -11,8 +11,8 @@
   Paul Licameli split from PerTrackEffect.h
 
 **********************************************************************/
-#ifndef __AUDACITY_AUDIO_GRAPH_SINK__
-#define __AUDACITY_AUDIO_GRAPH_SINK__
+#ifndef __MIXO_AUDIO_GRAPH_SINK__
+#define __MIXO_AUDIO_GRAPH_SINK__
 
 #include <cstddef>
 

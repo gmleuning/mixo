@@ -1,8 +1,8 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-only
- * Audacity-Studio-CLA-applies
+ * mixo-Studio-CLA-applies
  *
- * Audacity Studio
+ * mixo Studio
  * A Digital Audio Editor
  *
  * Copyright (C) 2024 Audacity Limited

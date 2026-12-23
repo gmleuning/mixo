@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file ChannelAttachments.h
   @brief Adapts TrackAttachment interface with extra channel index argument
@@ -10,8 +10,8 @@
   Paul Licameli split from Track.h
 
 **********************************************************************/
-#ifndef __AUDACITY_CHANNEL_ATTACHMENTS__
-#define __AUDACITY_CHANNEL_ATTACHMENTS__
+#ifndef __MIXO_CHANNEL_ATTACHMENTS__
+#define __MIXO_CHANNEL_ATTACHMENTS__
 
 #include "Track.h"
 

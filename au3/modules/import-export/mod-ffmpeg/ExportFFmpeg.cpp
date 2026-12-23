@@ -1,6 +1,6 @@
 /**********************************************************************
 
-   Audacity: A Digital Audio Editor
+   mixo: A Digital Audio Editor
 
    ExportFFmpeg.cpp
 
@@ -418,7 +418,7 @@ FFmpegExporter::FFmpegExporter(std::shared_ptr<FFmpegFunctions> ffmpeg,
 }
 
 std::unique_ptr<Mixer> FFmpegExporter::CreateMixer(
-    const AudacityProject& project, bool selectionOnly, double startTime,
+    const MixoProject& project, bool selectionOnly, double startTime,
     double stopTime, MixerOptions::Downmix* mixerSpec)
 {
     return ExportPluginHelpers::CreateMixer(
@@ -603,7 +603,7 @@ ExportOptionsFFmpegCustomEditor::SampleRateList ExportOptionsFFmpegCustomEditor:
     return {};
 }
 
-void ExportOptionsFFmpegCustomEditor::Load(const audacity::BasicSettings& config)
+void ExportOptionsFFmpegCustomEditor::Load(const mixo::BasicSettings& config)
 {
     mValues[FELanguageID] = std::string(config.Read(wxT("/FileFormats/FFmpegLanguage"), wxT("")).ToUTF8());
     mValues[FESampleRateID] = static_cast<int>(config.Read(wxT("/FileFormats/FFmpegSampleRate"), 0L));
@@ -629,7 +629,7 @@ void ExportOptionsFFmpegCustomEditor::Load(const audacity::BasicSettings& config
     mValues[FEFormatID] = std::string(config.Read(wxT("/FileFormats/FFmpegFormat")));
 }
 
-void ExportOptionsFFmpegCustomEditor::Store(audacity::BasicSettings& settings) const
+void ExportOptionsFFmpegCustomEditor::Store(mixo::BasicSettings& settings) const
 {
 }
 
@@ -681,7 +681,7 @@ void ExportOptionsFFmpegCustomEditor::Store(audacity::BasicSettings& settings) c
 //  }
 
 bool FFmpegExporter::Init(const char* shortname,
-                          AudacityProject* project,
+                          MixoProject* project,
                           int sampleRate,
                           const Tags* metadata,
                           const ExportProcessor::Parameters& parameters)
@@ -712,7 +712,7 @@ bool FFmpegExporter::Init(const char* shortname,
     mEncFormatCtx->SetOutputFormat(mFFmpeg->CreateAVOutputFormatWrapper(mEncFormatDesc->GetWrappedValue()));
     mEncFormatCtx->SetFilename(OSINPUT(path));
 
-    // At the moment Audacity can export only one audio stream
+    // At the moment mixo can export only one audio stream
     if ((mEncAudioStream = mEncFormatCtx->CreateStream()) == nullptr) {
         //: %1 is the file path
         throw ExportException(TranslatableString("import-export", "FFmpeg : ERROR - Can’t add audio stream to output file “%1”.")
@@ -736,7 +736,7 @@ bool FFmpegExporter::Init(const char* shortname,
     mEncAudioStream->SetId(0);
 
     // Open the output file.
-    if (!(mEncFormatDesc->GetFlags() & AUDACITY_AVFMT_NOFILE)) {
+    if (!(mEncFormatDesc->GetFlags() & MIXO_AVFMT_NOFILE)) {
         AVIOContextWrapper::OpenResult result
             =mEncFormatCtx->OpenOutputContext(path);
 
@@ -836,7 +836,7 @@ bool FFmpegExporter::InitCodecs(int sampleRate,
         q = std::clamp(q, static_cast<int>(98 * mChannels), static_cast<int>(160 * mChannels));
         // Set bit rate to between 98 kbps and 320 kbps (if two channels)
         mEncAudioCodecCtx->SetBitRate(q * 1000);
-        mEncAudioCodecCtx->SetProfile(AUDACITY_FF_PROFILE_AAC_LOW);
+        mEncAudioCodecCtx->SetProfile(MIXO_FF_PROFILE_AAC_LOW);
         mEncAudioCodecCtx->SetCutoff(0);
 
         break;
@@ -970,22 +970,22 @@ bool FFmpegExporter::InitCodecs(int sampleRate,
 
     if (mEncAudioCodecCtx->GetGlobalQuality() >= 0) {
         mEncAudioCodecCtx->SetFlags(
-            mEncAudioCodecCtx->GetFlags() | AUDACITY_AV_CODEC_FLAG_QSCALE);
+            mEncAudioCodecCtx->GetFlags() | MIXO_AV_CODEC_FLAG_QSCALE);
     } else {
         mEncAudioCodecCtx->SetGlobalQuality(0);
     }
 
-    mEncAudioCodecCtx->SetGlobalQuality(mEncAudioCodecCtx->GetGlobalQuality() * AUDACITY_FF_QP2LAMBDA);
+    mEncAudioCodecCtx->SetGlobalQuality(mEncAudioCodecCtx->GetGlobalQuality() * MIXO_FF_QP2LAMBDA);
     mEncAudioCodecCtx->SetSampleRate(mSampleRate);
     mEncAudioCodecCtx->SetChannelLayout(mFFmpeg->CreateDefaultChannelLayout(mChannels).get());
     mEncAudioCodecCtx->SetTimeBase({ 1, mSampleRate });
-    mEncAudioCodecCtx->SetSampleFmt(static_cast<AVSampleFormatFwd>(AUDACITY_AV_SAMPLE_FMT_S16));
+    mEncAudioCodecCtx->SetSampleFmt(static_cast<AVSampleFormatFwd>(MIXO_AV_SAMPLE_FMT_S16));
     mEncAudioCodecCtx->SetStrictStdCompliance(
-        AUDACITY_FF_COMPLIANCE_EXPERIMENTAL);
+        MIXO_FF_COMPLIANCE_EXPERIMENTAL);
 
-    if (codecID == AUDACITY_AV_CODEC_ID_AC3) {
+    if (codecID == MIXO_AV_CODEC_ID_AC3) {
         // As of Jan 4, 2011, the default AC3 encoder only accept SAMPLE_FMT_FLT samples.
-        // But, currently, Audacity only supports SAMPLE_FMT_S16.  So, for now, look for the
+        // But, currently, mixo only supports SAMPLE_FMT_S16.  So, for now, look for the
         // "older" AC3 codec.  this is not a proper solution, but will suffice until other
         // encoders no longer support SAMPLE_FMT_S16.
         codec = mFFmpeg->CreateEncoder("ac3_fixed");
@@ -1005,24 +1005,24 @@ bool FFmpegExporter::InitCodecs(int sampleRate,
     }
 
     if (codec->GetSampleFmts()) {
-        for (int i = 0; codec->GetSampleFmts()[i] != AUDACITY_AV_SAMPLE_FMT_NONE; i++) {
+        for (int i = 0; codec->GetSampleFmts()[i] != MIXO_AV_SAMPLE_FMT_NONE; i++) {
             AVSampleFormatFwd fmt = codec->GetSampleFmts()[i];
 
             if (
-                fmt == AUDACITY_AV_SAMPLE_FMT_U8
-                || fmt == AUDACITY_AV_SAMPLE_FMT_U8P
-                || fmt == AUDACITY_AV_SAMPLE_FMT_S16
-                || fmt == AUDACITY_AV_SAMPLE_FMT_S16P
-                || fmt == AUDACITY_AV_SAMPLE_FMT_S32
-                || fmt == AUDACITY_AV_SAMPLE_FMT_S32P
-                || fmt == AUDACITY_AV_SAMPLE_FMT_FLT
-                || fmt == AUDACITY_AV_SAMPLE_FMT_FLTP) {
+                fmt == MIXO_AV_SAMPLE_FMT_U8
+                || fmt == MIXO_AV_SAMPLE_FMT_U8P
+                || fmt == MIXO_AV_SAMPLE_FMT_S16
+                || fmt == MIXO_AV_SAMPLE_FMT_S16P
+                || fmt == MIXO_AV_SAMPLE_FMT_S32
+                || fmt == MIXO_AV_SAMPLE_FMT_S32P
+                || fmt == MIXO_AV_SAMPLE_FMT_FLT
+                || fmt == MIXO_AV_SAMPLE_FMT_FLTP) {
                 mEncAudioCodecCtx->SetSampleFmt(fmt);
             }
 
             if (
-                fmt == AUDACITY_AV_SAMPLE_FMT_S16
-                || fmt == AUDACITY_AV_SAMPLE_FMT_S16P) {
+                fmt == MIXO_AV_SAMPLE_FMT_S16
+                || fmt == MIXO_AV_SAMPLE_FMT_S16P) {
                 break;
             }
         }
@@ -1030,7 +1030,7 @@ bool FFmpegExporter::InitCodecs(int sampleRate,
 
     if (codec->GetSupportedSamplerates()) {
         // Workaround for crash in bug #2378.  Proper fix is to get a newer version of FFmpeg.
-        if (codec->GetId() == mFFmpeg->GetAVCodecID(AUDACITY_AV_CODEC_ID_AAC)) {
+        if (codec->GetId() == mFFmpeg->GetAVCodecID(MIXO_AV_CODEC_ID_AAC)) {
             std::vector<int> rates;
             int i = 0;
 
@@ -1061,9 +1061,9 @@ bool FFmpegExporter::InitCodecs(int sampleRate,
         }
     }
 
-    if (mEncFormatCtx->GetOutputFormat()->GetFlags() & AUDACITY_AVFMT_GLOBALHEADER) {
-        mEncAudioCodecCtx->SetFlags(mEncAudioCodecCtx->GetFlags() | AUDACITY_AV_CODEC_FLAG_GLOBAL_HEADER);
-        mEncFormatCtx->SetFlags(mEncFormatCtx->GetFlags() | AUDACITY_AV_CODEC_FLAG_GLOBAL_HEADER);
+    if (mEncFormatCtx->GetOutputFormat()->GetFlags() & MIXO_AVFMT_GLOBALHEADER) {
+        mEncAudioCodecCtx->SetFlags(mEncAudioCodecCtx->GetFlags() | MIXO_AV_CODEC_FLAG_GLOBAL_HEADER);
+        mEncFormatCtx->SetFlags(mEncFormatCtx->GetFlags() | MIXO_AV_CODEC_FLAG_GLOBAL_HEADER);
     }
 
     // Open the codec.
@@ -1072,10 +1072,10 @@ bool FFmpegExporter::InitCodecs(int sampleRate,
         TranslatableString errmsg;
 
         switch (rc) {
-        case AUDACITY_AVERROR(EPERM):
+        case MIXO_AVERROR(EPERM):
             errmsg = TranslatableString("import-export", "The codec reported a generic error (EPERM)");
             break;
-        case AUDACITY_AVERROR(EINVAL):
+        case MIXO_AVERROR(EINVAL):
             errmsg = TranslatableString("import-export", "The codec reported an invalid parameter (EINVAL)");
             break;
         default:
@@ -1121,12 +1121,12 @@ void FFmpegExporter::WritePacket(AVPacketWrapper& pkt)
 {
     // Set presentation time of frame (currently in the codec's timebase) in the
     // stream timebase.
-    if (pkt.GetPresentationTimestamp() != AUDACITY_AV_NOPTS_VALUE) {
+    if (pkt.GetPresentationTimestamp() != MIXO_AV_NOPTS_VALUE) {
         pkt.RescalePresentationTimestamp(
             mEncAudioCodecCtx->GetTimeBase(), mEncAudioStream->GetTimeBase());
     }
 
-    if (pkt.GetDecompressionTimestamp() != AUDACITY_AV_NOPTS_VALUE) {
+    if (pkt.GetDecompressionTimestamp() != MIXO_AV_NOPTS_VALUE) {
         pkt.RescaleDecompressionTimestamp(
             mEncAudioCodecCtx->GetTimeBase(), mEncAudioStream->GetTimeBase());
     }
@@ -1158,7 +1158,7 @@ int FFmpegExporter::EncodeAudio(AVPacketWrapper& pkt, int16_t* audio_samples, in
         frame = mFFmpeg->CreateAVFrameWrapper();
 
         if (!frame) {
-            return AUDACITY_AVERROR(ENOMEM);
+            return MIXO_AVERROR(ENOMEM);
         }
 
         frame->SetSamplesCount(nb_samples);
@@ -1193,30 +1193,30 @@ int FFmpegExporter::EncodeAudio(AVPacketWrapper& pkt, int16_t* audio_samples, in
 
         for (ch = 0; ch < mEncAudioCodecCtx->GetChannels(); ch++) {
             for (i = 0; i < nb_samples; i++) {
-                switch (static_cast<AudacityAVSampleFormat>(
+                switch (static_cast<MixoAVSampleFormat>(
                             mEncAudioCodecCtx->GetSampleFmt())) {
-                case AUDACITY_AV_SAMPLE_FMT_U8:
+                case MIXO_AV_SAMPLE_FMT_U8:
                     ((uint8_t*)(frame->GetData(0)))[ch + i * channelsCount] = audio_samples[ch + i * channelsCount] / 258 + 128;
                     break;
-                case AUDACITY_AV_SAMPLE_FMT_U8P:
+                case MIXO_AV_SAMPLE_FMT_U8P:
                     ((uint8_t*)(frame->GetData(ch)))[i] = audio_samples[ch + i * channelsCount] / 258 + 128;
                     break;
-                case AUDACITY_AV_SAMPLE_FMT_S16:
+                case MIXO_AV_SAMPLE_FMT_S16:
                     ((int16_t*)(frame->GetData(0)))[ch + i * channelsCount] = audio_samples[ch + i * channelsCount];
                     break;
-                case AUDACITY_AV_SAMPLE_FMT_S16P:
+                case MIXO_AV_SAMPLE_FMT_S16P:
                     ((int16_t*)(frame->GetData(ch)))[i] = audio_samples[ch + i * channelsCount];
                     break;
-                case AUDACITY_AV_SAMPLE_FMT_S32:
+                case MIXO_AV_SAMPLE_FMT_S32:
                     ((int32_t*)(frame->GetData(0)))[ch + i * channelsCount] = audio_samples[ch + i * channelsCount] << 16;
                     break;
-                case AUDACITY_AV_SAMPLE_FMT_S32P:
+                case MIXO_AV_SAMPLE_FMT_S32P:
                     ((int32_t*)(frame->GetData(ch)))[i] = audio_samples[ch + i * channelsCount] << 16;
                     break;
-                case AUDACITY_AV_SAMPLE_FMT_FLT:
+                case MIXO_AV_SAMPLE_FMT_FLT:
                     ((float*)(frame->GetData(0)))[ch + i * channelsCount] = audio_samples[ch + i * channelsCount] / 32767.0;
                     break;
-                case AUDACITY_AV_SAMPLE_FMT_FLTP:
+                case MIXO_AV_SAMPLE_FMT_FLTP:
                     ((float*)(frame->GetData(ch)))[i] = audio_samples[ch + i * channelsCount] / 32767.;
                     break;
                 default:
@@ -1241,7 +1241,7 @@ int FFmpegExporter::EncodeAudio(AVPacketWrapper& pkt, int16_t* audio_samples, in
             ret = mFFmpeg->avcodec_receive_packet(
                 mEncAudioCodecCtx->GetWrappedValue(), pkt.GetWrappedValue());
 
-            if (ret == AUDACITY_AVERROR(EAGAIN) || ret == AUDACITY_AVERROR_EOF) {
+            if (ret == MIXO_AVERROR(EAGAIN) || ret == MIXO_AVERROR_EOF) {
                 ret = 0;
                 break;
             } else if (ret < 0) {
@@ -1262,7 +1262,7 @@ int FFmpegExporter::EncodeAudio(AVPacketWrapper& pkt, int16_t* audio_samples, in
         }
     }
 
-    if (ret < 0 && ret != AUDACITY_AVERROR_EOF) {
+    if (ret < 0 && ret != MIXO_AVERROR_EOF) {
         char buf[64];
         mFFmpeg->av_strerror(ret, buf, sizeof(buf));
         wxLogDebug("%s", buf);
@@ -1302,7 +1302,7 @@ bool FFmpegExporter::Finalize()
             int frame_size = mDefaultFrameSize;
             if (
                 mEncAudioCodecCtx->GetCodec()->GetCapabilities()
-                & AUDACITY_AV_CODEC_CAP_SMALL_LAST_FRAME
+                & MIXO_AV_CODEC_CAP_SMALL_LAST_FRAME
                 || frame_size == 1) {
                 frame_size = nFifoBytes
                              / (mEncAudioCodecCtx->GetChannels() * sizeof(int16_t));
@@ -1395,7 +1395,7 @@ FFmpegExportProcessor::FFmpegExportProcessor(std::shared_ptr<FFmpegFunctions> ff
     context.subformat = subformat;
 }
 
-bool FFmpegExportProcessor::Initialize(AudacityProject& project,
+bool FFmpegExportProcessor::Initialize(MixoProject& project,
                                        const Parameters& parameters,
                                        const wxFileNameWrapper& fName,
                                        double t0, double t1, bool selectionOnly,

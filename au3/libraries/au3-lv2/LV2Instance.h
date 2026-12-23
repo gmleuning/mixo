@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file LV2Instance.h
   @brief Holds non-UI processing state for an instance of an LV2 effect
@@ -12,8 +12,8 @@
 
 *********************************************************************/
 
-#ifndef __AUDACITY_LV2_INSTANCE__
-#define __AUDACITY_LV2_INSTANCE__
+#ifndef __MIXO_LV2_INSTANCE__
+#define __MIXO_LV2_INSTANCE__
 
 #include "LV2InstanceFeaturesList.h"
 #include "LV2Ports.h"

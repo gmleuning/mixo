@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   Languages.cpp
 
@@ -63,11 +63,11 @@ static void FindFilesInPathList(const wxString& pattern,
 static bool TranslationExists(const FilePaths& pathList, wxString code)
 {
     FilePaths results;
-    FindFilesInPathList(code + L"/audacity.mo", pathList, results);
+    FindFilesInPathList(code + L"/mixo.mo", pathList, results);
 #if defined(__WXMAC__)
-    FindFilesInPathList(code + L".lproj/audacity.mo", pathList, results);
+    FindFilesInPathList(code + L".lproj/mixo.mo", pathList, results);
 #endif
-    FindFilesInPathList(code + L"/LC_MESSAGES/audacity.mo", pathList, results);
+    FindFilesInPathList(code + L"/LC_MESSAGES/mixo.mo", pathList, results);
     return results.size() > 0;
 }
 
@@ -87,7 +87,7 @@ wxString GetSystemLanguageCode(const FilePaths& pathList)
     const wxLanguageInfo* info;
 
 #ifdef __WXMAC__
-    // https://github.com/audacity/audacity/issues/2493
+    // upstream issue 2493
     // It was observed, that macOS can have multiple `system default` languages,
     // depending on the application rather than the user preferences.
     // As a workaround, let's query the locale preferences for the application.
@@ -286,7 +286,7 @@ void GetLanguages(FilePaths pathList,
         }
     }
 
-    // JKC: Adding language for simplified audacity.
+    // JKC: Adding language for simplified mixo.
     {
         wxString code;
         code = wxT("en-simple");
@@ -363,7 +363,7 @@ wxString SetLang(const FilePaths& pathList, const wxString& lang)
     sLocale->AddCatalog(wxT("wxstd"));
 
     // Must match TranslationExists() in Languages.cpp
-    sLocale->AddCatalog("audacity");
+    sLocale->AddCatalog("mixo");
 
     // Initialize internationalisation (number formats etc.)
     //
@@ -374,7 +374,7 @@ wxString SetLang(const FilePaths& pathList, const wxString& lang)
 
     using future1 = decltype(
         // The file of unused strings is part of the source tree scanned by
-        // xgettext when compiling the catalog template audacity.pot.
+        // xgettext when compiling the catalog template mixo.pot.
         // Including it here doesn't change that but does make the C++ compiler
         // check for correct syntax, but also generate no object code for them.
 #include "FutureStrings.h"

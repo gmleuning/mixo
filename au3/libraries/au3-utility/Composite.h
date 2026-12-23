@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file Composite.h
  @brief Support for the Composite pattern
@@ -9,8 +9,8 @@
  Paul Licameli
 
  **********************************************************************/
-#ifndef __AUDACITY_COMPOSITE__
-#define __AUDACITY_COMPOSITE__
+#ifndef __MIXO_COMPOSITE__
+#define __MIXO_COMPOSITE__
 
 #include <algorithm>
 #include <cassert>

@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file TypeEnumerator.h
 
@@ -11,8 +11,8 @@
   Paul Licameli
 
 **********************************************************************/
-#ifndef __AUDACITY_TYPE_ENUMERATOR__
-#define __AUDACITY_TYPE_ENUMERATOR__
+#ifndef __MIXO_TYPE_ENUMERATOR__
+#define __MIXO_TYPE_ENUMERATOR__
 
 #include "TypeList.h"
 

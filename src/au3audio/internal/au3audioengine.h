@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -30,32 +30,32 @@ public:
 
     //! The AudioIO transport options of a project (the ProjectAudioIO::DefaultOptions hook).
     //! With `newDefault` the stream is driven by a DefaultPlaybackPolicy
-    static AudioIOStartTransportOptions defaultTransportOptions(AudacityProject& project, bool newDefault);
+    static AudioIOStartTransportOptions defaultTransportOptions(MixoProject& project, bool newDefault);
 
     bool isBusy() const override;
     bool isCapturing() const override;
-    bool isStreamActive(AudacityProject& project) const override;
+    bool isStreamActive(MixoProject& project) const override;
     double transportTime() const override;
     bool isSeekPending() const override;
     bool transportUsesDefaultPolicy() const override;
     bool isMonitoring() const override;
     std::optional<audio::AudioStreamDescriptor> currentStream() const override;
 
-    int startTransport(const TransportSequences& sequences, double startTime, double endTime, double mixerEndTime, AudacityProject& project,
+    int startTransport(const TransportSequences& sequences, double startTime, double endTime, double mixerEndTime, MixoProject& project,
                        const StartTransportOptions& options) override;
 
     void stopTransport() override;
     void pauseTransport(bool pause) override;
     void seek(double time) override;
 
-    std::shared_ptr<RealtimeEffectState> addRealtimeEffectState(AudacityProject& project, ChannelGroup* group,
+    std::shared_ptr<RealtimeEffectState> addRealtimeEffectState(MixoProject& project, ChannelGroup* group,
                                                                 const std::string& effectId) override;
-    void removeRealtimeEffectState(AudacityProject& project, ChannelGroup* group,
+    void removeRealtimeEffectState(MixoProject& project, ChannelGroup* group,
                                    const std::shared_ptr<RealtimeEffectState>& state) override;
-    std::shared_ptr<RealtimeEffectState> replaceRealtimeEffectState(AudacityProject& project, ChannelGroup* group, size_t effectListIndex,
+    std::shared_ptr<RealtimeEffectState> replaceRealtimeEffectState(MixoProject& project, ChannelGroup* group, size_t effectListIndex,
                                                                     const std::string& newEffectId) override;
 
-    void startMonitoring(AudacityProject& project) override;
+    void startMonitoring(MixoProject& project) override;
     void stopMonitoring() override;
     void setMonitoredTracks(const std::vector<audio::MonitoredTrack>& tracks) override;
 
@@ -67,7 +67,7 @@ public:
     void setPlaybackSpeed(double speed) override;
     void setPlaybackPreservePitch(bool preserve) override;
 
-    bool canStopTransport(AudacityProject& project) const override;
+    bool canStopTransport(MixoProject& project) const override;
 
     void handleDeviceChange() override;
     muse::String lastErrorString() const override;

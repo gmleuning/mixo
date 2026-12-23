@@ -101,12 +101,12 @@ set(MODULE_LINK
         audio # required for audiometer
         sqlite # static Factory init HACK for au3-project-file-io/SqliteSampleBlock.cpp included in au3project.cpp
         # TODO: fix Hack and remove sqlite dependency from au3wrap - tracked in
-        # https://github.com/audacity/audacity/issues/11806
+        # upstream issue 11806
         au3-mod-ffmpeg # au3wrapmodule.cpp calls FFmpegStartup()
         # Bulk link of all au3 libraries: no longer propagates includes/defines
         # (consumers declare their own deps), but still guarantees every enabled
         # au3 archive reaches the final link closure. Retiring it is tracked in
-        # https://github.com/audacity/audacity/issues/11806
+        # upstream issue 11806
         ${AU3_LIBRARIES_LIST}
 )
 
@@ -127,7 +127,7 @@ set(MODULE_LINK_PUBLIC
         # so this is the only path providing wx include dirs to the many AU4 files
         # that include au3 headers (which pull in wx/string.h etc.). Flipping it
         # requires removing wx from au3 public headers first - tracked in
-        # https://github.com/audacity/audacity/issues/11804
+        # upstream issue 11804
         wxBase
 )
 

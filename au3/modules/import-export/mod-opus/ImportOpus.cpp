@@ -2,7 +2,7 @@
 
    SPDX-License-Identifier: GPL-2.0-or-later
 
-   Audacity: A Digital Audio Editor
+   mixo: A Digital Audio Editor
 
    ImportOpus.cpp
 
@@ -70,11 +70,11 @@ private:
 
     // Opus internally uses 48kHz sample rate
     // The file header contains the sample rate of the original audio.
-    // We ignore it and let Audacity resample the audio to the project sample rate.
+    // We ignore it and let mixo resample the audio to the project sample rate.
     const double mSampleRate { 48000.0 };
 
     // Opus decodes to float samples internally, optionally converting them to int16.
-    // We let Audacity to convert the stream to the project sample format.
+    // We let mixo to convert the stream to the project sample format.
     const sampleFormat mFormat { floatSample };
 };
 
@@ -103,7 +103,7 @@ TranslatableString OpusImportPlugin::GetPluginFormatDescription()
     return DESC;
 }
 
-std::unique_ptr<ImportFileHandle> OpusImportPlugin::Open(const FilePath& filename, AudacityProject*)
+std::unique_ptr<ImportFileHandle> OpusImportPlugin::Open(const FilePath& filename, MixoProject*)
 {
     auto handle = std::make_unique<OpusImportFileHandle>(filename);
 
@@ -252,8 +252,8 @@ void OpusImportFileHandle::Import(
             const auto separator = tag.find('=');
 
             if (separator != std::string_view::npos) {
-                auto name = audacity::ToWXString(tag.substr(0, separator));
-                const auto value = audacity::ToWXString(tag.substr(separator + 1));
+                auto name = mixo::ToWXString(tag.substr(0, separator));
+                const auto value = mixo::ToWXString(tag.substr(separator + 1));
 
                 // See: ImportOGG.cpp tags parsing
                 if (name.Upper() == wxT("DATE") && !tags->HasTag(TAG_YEAR)) {

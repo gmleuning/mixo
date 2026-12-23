@@ -1,6 +1,6 @@
 /**********************************************************************
 
-   Audacity: A Digital Audio Editor
+   mixo: A Digital Audio Editor
 
    EqualizationCurves.cpp
 
@@ -52,8 +52,8 @@ void EQCurveReader::LoadCurves(const wxString& fileName, bool append)
     //
     // LLL:  Wouldn't you know that as of WX 2.6.2, there is a conflict
     //       between wxStandardPaths and wxConfig under Linux.  The latter
-    //       creates a normal file as "$HOME/.audacity", while the former
-    //       expects the ".audacity" portion to be a directory.
+    //       creates a normal file as "$HOME/.mixo", while the former
+    //       expects the ".mixo" portion to be a directory.
     // MJS:  I don't know what the above means, or if I have broken it.
     wxFileName fn;
 
@@ -128,7 +128,7 @@ void EQCurveReader::LoadCurves(const wxString& fileName, bool append)
 }
 
 //
-// Update presets to match Audacity version.
+// Update presets to match mixo version.
 //
 void EQCurveReader::UpdateDefaultCurves(bool updateAll /* false */)
 {
@@ -255,13 +255,6 @@ bool EQCurveReader::GetDefaultFileName(wxFileName& fileName)
         fileName = wxFileName(FileNames::ResourcesDir(), wxT("EQDefaultCurves.xml"));
     }
     if (!fileName.FileExists()) {
-        // LLL:  Is there really a need for an error message at all???
-        //auto errorMessage = XO("EQCurves.xml and EQDefaultCurves.xml were not found on your system.\nPlease press 'help' to visit the download page.\n\nSave the curves at %s")
-        //   .Format( FileNames::DataDir() );
-        //BasicUI::ShowErrorDialog( wxWidgetsWindowPlacement{ mUIParent },
-        //   XO("EQCurves.xml and EQDefaultCurves.xml missing"),
-        //   errorMessage, wxT("http://wiki.audacityteam.org/wiki/EQCurvesDownload"), false);
-
         // Have another go at finding EQCurves.xml in the data dir, in case 'help' helped
         fileName = wxFileName(FileNames::DataDir(), wxT("EQDefaultCurves.xml"));
     }
@@ -279,8 +272,8 @@ void EQCurveWriter::SaveCurves(const wxString& fileName)
         //
         // LLL:  Wouldn't you know that as of WX 2.6.2, there is a conflict
         //       between wxStandardPaths and wxConfig under Linux.  The latter
-        //       creates a normal file as "$HOME/.audacity", while the former
-        //       expects the ".audacity" portion to be a directory.
+        //       creates a normal file as "$HOME/.mixo", while the former
+        //       expects the ".mixo" portion to be a directory.
         fn = wxFileName(FileNames::DataDir(), wxT("EQCurves.xml"));
 
         // If the directory doesn't exist...

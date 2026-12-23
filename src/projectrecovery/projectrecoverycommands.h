@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -9,5 +9,5 @@
 namespace au::projectrecovery {
 inline static const muse::rcommand::Command PROJECT_RECOVERY_COMMAND("command://project/recovery");
 
-inline static const muse::Uri PROJECT_RECOVERY_URI("audacity://project/recovery");
+inline static const muse::Uri PROJECT_RECOVERY_URI("mixo://project/recovery");
 }

@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "trackcontextmenumodel.h"
 
@@ -8,7 +8,7 @@
 #include "framework/global/async/async.h"
 #include "framework/global/containers.h"
 
-#include "project/iaudacityproject.h"
+#include "project/imixoproject.h"
 #include "project/projectcommands.h"
 #include "projectscene/projectscenecommands.h"
 #include "record/recordcommands.h"
@@ -234,7 +234,7 @@ void TrackContextMenuModel::handleMenuItem(const QString& itemId)
         //! This crashes because QCoreApplication::processEvents() will now process an event that deletes the QML item that is at the origin of this very call...
         //! Qt then throws the message "Object 0x..... destroyed while one of its QML signal handlers is in progress."
         //!
-        //! https://github.com/audacity/audacity/issues/9530
+        //! upstream issue 9530
         muse::async::Async::call(this, [this, itemId]{ AbstractMenuModel::handleMenuItem(itemId); });
     }
 }
@@ -274,7 +274,7 @@ void TrackContextMenuModel::onCommandStateChanged(const Command& command, const 
 
 void TrackContextMenuModel::updateColorCheckedState()
 {
-    project::IAudacityProjectPtr project = globalContext()->currentProject();
+    project::IMixoProjectPtr project = globalContext()->currentProject();
     if (!project) {
         return;
     }
@@ -326,7 +326,7 @@ void TrackContextMenuModel::updateTrackHalfWaveCheckedState()
 
 void TrackContextMenuModel::updateTrackFormatState()
 {
-    project::IAudacityProjectPtr project = globalContext()->currentProject();
+    project::IMixoProjectPtr project = globalContext()->currentProject();
     if (!project) {
         return;
     }
@@ -354,7 +354,7 @@ void TrackContextMenuModel::updateTrackFormatState()
 
 void TrackContextMenuModel::updateTrackRateState()
 {
-    project::IAudacityProjectPtr project = globalContext()->currentProject();
+    project::IMixoProjectPtr project = globalContext()->currentProject();
     if (!project) {
         return;
     }
@@ -386,7 +386,7 @@ void TrackContextMenuModel::updateTrackRateState()
 
 void TrackContextMenuModel::updateTrackMonoState()
 {
-    project::IAudacityProjectPtr project = globalContext()->currentProject();
+    project::IMixoProjectPtr project = globalContext()->currentProject();
     if (!project) {
         return;
     }
@@ -421,7 +421,7 @@ void TrackContextMenuModel::updateTrackMonoState()
 
 void TrackContextMenuModel::updateTrackHeightState()
 {
-    const project::IAudacityProjectPtr project = globalContext()->currentProject();
+    const project::IMixoProjectPtr project = globalContext()->currentProject();
     const IProjectViewStatePtr viewState = project ? project->viewState() : nullptr;
     if (!viewState) {
         return;

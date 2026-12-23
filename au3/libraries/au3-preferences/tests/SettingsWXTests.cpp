@@ -14,26 +14,26 @@ TEST_CASE("SettingsWX implementations test", "")
 
     wxConfigBase::Set(config.get());
 
-    audacity::ApplicationSettings::Scope testScope {
+    mixo::ApplicationSettings::Scope testScope {
         [&] { return std::make_unique<SettingsWX>(config); }
     };
 
     SECTION("Application settings read/write")
     {
-        auto settings = audacity::ApplicationSettings::Call();
+        auto settings = mixo::ApplicationSettings::Call();
         TestRW(*settings);
     }
 
     SECTION("Application settings groups")
     {
-        auto settings = audacity::ApplicationSettings::Call();
+        auto settings = mixo::ApplicationSettings::Call();
         TestGroups(*settings);
     }
 
     SECTION("Application settings persistance")
     {
         {
-            auto settings = audacity::ApplicationSettings::Call();
+            auto settings = mixo::ApplicationSettings::Call();
             settings->Clear();
 
             settings->Write("Application Settings/Property1", "string");
@@ -43,7 +43,7 @@ TEST_CASE("SettingsWX implementations test", "")
         }
 
         {
-            auto settings = audacity::ApplicationSettings::Call();
+            auto settings = mixo::ApplicationSettings::Call();
             REQUIRE(settings->Read("Application Settings/Property1") == "string");
             REQUIRE(settings->Read("Application Settings/Component1/Property1", 0) == 1);
             REQUIRE(settings->Read("Application Settings/Component1/Property2", false) == true);

@@ -1,6 +1,6 @@
 /*!********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file CodeConversions.cpp
  @brief Define functions to perform UTF-8 to std::wstring conversions.
@@ -13,7 +13,7 @@
 #include <locale>
 #include <codecvt>
 
-namespace audacity {
+namespace mixo {
 std::string ToUTF8(const std::wstring& wstr)
 {
     return std::wstring_convert<std::codecvt_utf8<wchar_t> > ().to_bytes(wstr);

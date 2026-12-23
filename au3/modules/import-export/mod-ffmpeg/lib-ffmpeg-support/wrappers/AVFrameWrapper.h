@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   AVFrameWrapper.h
 
@@ -56,7 +56,7 @@ public:
 
     virtual int GetKeyFrame() const noexcept = 0;
 
-    virtual AudacityAVRational GetSampleAspectRatio() const noexcept = 0;
+    virtual MixoAVRational GetSampleAspectRatio() const noexcept = 0;
     virtual int64_t GetPresentationTimestamp() const noexcept = 0;
     virtual int64_t GetPacketPresentationTimestamp() const noexcept = 0;
     virtual int64_t GetPacketDecompressionTimestamp() const noexcept = 0;

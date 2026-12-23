@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "recordcontroller.h"
 
@@ -306,7 +306,7 @@ Ret RecordController::openSoundActivationLevelDialog()
         return make_ret(Ret::Code::NotAllowed);
     }
 
-    interactive()->open("audacity://record/sound-activation-level");
+    interactive()->open("mixo://record/sound-activation-level");
     return make_ok();
 }
 
@@ -347,7 +347,7 @@ void RecordController::setCurrentRecordStatus(RecordStatus status)
 
 void RecordController::onProjectChanged()
 {
-    au::project::IAudacityProjectPtr prj = globalContext()->currentProject();
+    au::project::IMixoProjectPtr prj = globalContext()->currentProject();
     if (prj) {
         prj->aboutCloseBegin().onNotify(this, [this]() {
             stop();

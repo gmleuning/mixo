@@ -8,7 +8,7 @@ Maintainers: Dmitry Makarenko, Igor Korsukov
 
 ## Context
 
-Audacity requires the use of plugins with native code (for example, using OpenVino, libraries for audio processing, effects).      
+mixo requires the use of plugins with native code (for example, using OpenVino, libraries for audio processing, effects).      
 The framework has an extension system that assumes the use of Qml for creating user interfaces and Js for creating logic. There is no support for calling native code.  
 
 ## Decision

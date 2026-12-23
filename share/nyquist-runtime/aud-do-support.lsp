@@ -1,4 +1,4 @@
-;;; A collection of helper functions and macros to make scripting Audacity commands
+;;; A collection of helper functions and macros to make scripting mixo commands
 ;;; easier and more Lisp-like.
 ;;;
 ;;; Copyright 2018 - 2020 Audacity Team

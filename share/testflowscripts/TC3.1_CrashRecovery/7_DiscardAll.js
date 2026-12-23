@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  *
  * TC3.1 step 7: the project that was not recovered was kept, next to the
  * recovered one, left behind again. Discarding all projects closes the dialog.

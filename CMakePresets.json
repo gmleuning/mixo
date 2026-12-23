@@ -19,8 +19,8 @@
       }
     },
     {
-      "name": "audacity-debug",
-      "displayName": "Audacity [Debug]",
+      "name": "mixo-debug",
+      "displayName": "mixo [Debug]",
       "description": "Debug profile with debug symbols and no optimizations.",
       "inherits": "base",
       "cacheVariables": {
@@ -29,17 +29,17 @@
       }
     },
     {
-      "name": "audacity-asan",
-      "displayName": "Audacity [ASan]",
+      "name": "mixo-asan",
+      "displayName": "mixo [ASan]",
       "description": "Debug profile with AddressSanitizer enabled.",
-      "inherits": "audacity-debug",
+      "inherits": "mixo-debug",
       "cacheVariables": {
         "MUSE_COMPILE_ASAN": "ON"
       }
     },
     {
-      "name": "audacity-release",
-      "displayName": "Audacity [RelWithDebInfo]",
+      "name": "mixo-release",
+      "displayName": "mixo [RelWithDebInfo]",
       "description": "Release profile with optimizations and debug information.",
       "inherits": "base",
       "cacheVariables": {

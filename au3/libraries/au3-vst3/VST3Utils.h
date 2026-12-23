@@ -1,12 +1,12 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file VSTUtils.h
 
   @author Vitaly Sverchinsky
 
-  @brief Part of Audacity VST3 module
+  @brief Part of mixo VST3 module
 
 **********************************************************************/
 
@@ -29,7 +29,7 @@ struct ParameterInfo;
 }
 
 /**
- * \brief Provides a set of useful functions, used across the Audacity VST3 module
+ * \brief Provides a set of useful functions, used across the mixo VST3 module
  */
 class VST3_API VST3Utils final
 {
@@ -55,7 +55,7 @@ public:
     //Returns empty string if units cannot be determined or if conversion fails
     static std::string GetParameterUnitStdString(Steinberg::Vst::IEditController* controller, const Steinberg::Vst::ParameterInfo& info);
 
-    //Builds a string key suitable to use as an Audacity macro param
+    //Builds a string key suitable to use as an mixo macro param
     //key, which is guaranteed to be unique, and most likely be in
     //a human-readable form.
     static wxString MakeAutomationParameterKey(const Steinberg::Vst::ParameterInfo& info);

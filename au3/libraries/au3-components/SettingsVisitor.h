@@ -1,14 +1,14 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   SettingsVisitor.h
 
   James Crook
 
 **********************************************************************/
-#ifndef __AUDACITY_SETTINGS_VISITOR__
-#define __AUDACITY_SETTINGS_VISITOR__
+#ifndef __MIXO_SETTINGS_VISITOR__
+#define __MIXO_SETTINGS_VISITOR__
 
 #include <type_traits>
 

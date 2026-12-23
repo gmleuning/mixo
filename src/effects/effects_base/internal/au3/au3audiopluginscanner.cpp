@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 
 #include "au3audiopluginscanner.h"
@@ -20,7 +20,7 @@
 
 namespace au::effects {
 namespace {
-//! Adapter exposing a muse::Progress as a BasicUI::ProgressDialog, so Audacity
+//! Adapter exposing a muse::Progress as a BasicUI::ProgressDialog, so mixo
 //! backend modules (VST3 / AU / LV2) which expect a real BasicUI::ProgressDialog*
 //! can drive cancellation through the host-supplied muse::Progress.
 class FrameworkProgressAsBasicUIDialog final : public BasicUI::ProgressDialog

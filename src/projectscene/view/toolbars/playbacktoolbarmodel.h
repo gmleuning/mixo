@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -18,7 +18,7 @@
 #include "record/irecordcontroller.h"
 
 namespace au::project {
-class IAudacityProject;
+class IMixoProject;
 }
 
 namespace au::projectscene {
@@ -72,7 +72,7 @@ signals:
 
 private:
     void reload();
-    void setupProjectConnections(project::IAudacityProject& project);
+    void setupProjectConnections(project::IMixoProject& project);
 
     void onCommandStateChanged(const muse::rcommand::Command& command, const muse::rcommand::CommandState& state) override;
 

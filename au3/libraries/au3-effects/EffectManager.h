@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   EffectManager.h
 
@@ -9,8 +9,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECTMANAGER__
-#define __AUDACITY_EFFECTMANAGER__
+#ifndef __MIXO_EFFECTMANAGER__
+#define __MIXO_EFFECTMANAGER__
 
 #include "au3-components/EffectInterface.h"
 #include "au3-strings/Identifier.h"
@@ -21,7 +21,7 @@
 #include <variant>
 #include <vector>
 
-class AudacityProject;
+class MixoProject;
 class CommandContext;
 class ComponentInterfaceSymbol;
 class wxString;

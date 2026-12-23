@@ -13,8 +13,6 @@ $copyright (_ "GNU General Public License v2.0")
 ;; http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 ;; based on 'Delay' by David R. Sky
 ;;
-;; For information about writing and modifying Nyquist plug-ins:
-;; https://wiki.audacityteam.org/wiki/Nyquist_Plug-ins_Reference
 
 
 $control DELAY-TYPE (_ "Delay type") choice ((_ "Regular")
@@ -34,10 +32,10 @@ $control CONSTRAIN (_ "Allow duration to change") choice ((_ "Yes")(_ "No")) 0
 ;;
 ;; "High-quality Pitch Shift" is accomplished with a phase vocoder.
 ;; "Pitch/Tempo" and "Low-quality Pitch Shift" remain identical
-;; to previous version of Audacity.
+;; to previous version of mixo.
 ;;
 ;; "Pitch/Tempo" is simple resampling, so both pitch and tempo
-;; of the delayed audio will change (as in Audacity's
+;; of the delayed audio will change (as in mixo's
 ;; "Change Speed" effect).
 ;;
 ;; "Low-quality Pitch Shift" changes the pitch without changing

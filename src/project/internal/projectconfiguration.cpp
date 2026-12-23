@@ -111,7 +111,7 @@ void ProjectConfiguration::setLastSavedProjectsPath(const muse::io::path_t& path
     muse::settings()->setSharedValue(LAST_SAVED_PROJECTS_PATH, muse::Val(path));
 }
 
-muse::io::path_t ProjectConfiguration::defaultSavingFilePath(IAudacityProjectPtr project, const std::string& filenameAddition,
+muse::io::path_t ProjectConfiguration::defaultSavingFilePath(IMixoProjectPtr project, const std::string& filenameAddition,
                                                              const std::string& suffix) const
 {
     muse::io::path_t folderPath;

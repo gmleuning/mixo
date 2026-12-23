@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file Track.h
   @brief declares abstract base class Track, TrackList, and iterators over TrackList
@@ -8,8 +8,8 @@
   Dominic Mazzoni
 
 **********************************************************************/
-#ifndef __AUDACITY_TRACK__
-#define __AUDACITY_TRACK__
+#ifndef __MIXO_TRACK__
+#define __MIXO_TRACK__
 
 #include <algorithm>
 #include <atomic>
@@ -35,7 +35,7 @@
 
 class wxTextFile;
 class Track;
-class AudacityProject;
+class MixoProject;
 
 using TrackArray = std::vector< Track* >;
 
@@ -214,7 +214,7 @@ public:
         if an existing track is found in the project instead
      @return A smart pointer to a track
      */
-    virtual Holder PasteInto(AudacityProject& project, TrackList& list)
+    virtual Holder PasteInto(MixoProject& project, TrackList& list)
     const = 0;
 
 public:
@@ -906,15 +906,15 @@ public:
         Synchronous, Asynchronous
     };
 
-    static TrackList& Get(AudacityProject& project);
-    static const TrackList& Get(const AudacityProject& project);
+    static TrackList& Get(MixoProject& project);
+    static const TrackList& Get(const MixoProject& project);
 
     // Create an empty TrackList
     // Don't call directly -- use Create() instead
-    explicit TrackList(AudacityProject* pOwner);
+    explicit TrackList(MixoProject* pOwner);
 
     // Create an empty TrackList
-    static TrackListHolder Create(AudacityProject* pOwner);
+    static TrackListHolder Create(MixoProject* pOwner);
 
     /*!
      * @brief Creates a copy without an owner.
@@ -932,8 +932,8 @@ public:
     virtual ~TrackList();
 
     // Find the owning project, which may be null
-    AudacityProject* GetOwner() { return mOwner; }
-    const AudacityProject* GetOwner() const { return mOwner; }
+    MixoProject* GetOwner() { return mOwner; }
+    const MixoProject* GetOwner() const { return mOwner; }
 
     /**
      * \brief Returns string that contains baseTrackName,
@@ -1154,7 +1154,7 @@ public:
     /*!
      @pre `pTrack == nullptr || pTrack->GetOwner() == nullptr`
      */
-    static TrackListHolder Temporary(AudacityProject* pProject, const Track::Holder& pTrack = {});
+    static TrackListHolder Temporary(MixoProject* pProject, const Track::Holder& pTrack = {});
 
     //! Assigns a new unique non-persistent id to a track
     static void AssignUniqueId(const Track::Holder& track);
@@ -1275,7 +1275,7 @@ private:
     // Used to assign ids to added tracks.
     static long sCounter;
 
-    AudacityProject* mOwner;
+    MixoProject* mOwner;
     //! Needed for debugging purposes - see use in TrackList::QueueEvent
     const std::thread::id mCtorThread;
 

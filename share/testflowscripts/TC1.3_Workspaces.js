@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  *
  * NOTE Needs a fresh profile: a customised toolbar has whatever the user put there.
  */

@@ -12,7 +12,7 @@
 		<!-- mixo documents -->
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>org.mixoteam.aup4</string>
+			<string>io.github.gmleuning.mixo.aup4</string>
 			<key>UTTypeDescription</key>
 			<string>mixo File</string>
 			<key>UTTypeConformsTo</key>
@@ -272,7 +272,7 @@
             <key>CFBundleTypeRole</key>
             <string>Editor</string>
             <key>CFBundleURLName</key>
-            <string>org.mixoteam.mixo.mixourl</string>
+            <string>io.github.gmleuning.mixo.url</string>
             <key>CFBundleURLSchemes</key>
             <array>
                 <string>mixo</string>

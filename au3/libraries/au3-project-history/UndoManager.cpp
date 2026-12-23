@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   UndoManager.cpp
 
@@ -32,7 +32,7 @@ UndoManager
 
 UndoStateExtension::~UndoStateExtension() = default;
 
-bool UndoStateExtension::CanUndoOrRedo(const AudacityProject&)
+bool UndoStateExtension::CanUndoOrRedo(const MixoProject&)
 {
     return true;
 }
@@ -43,7 +43,7 @@ UndoRedoExtensionRegistry::Savers& UndoRedoExtensionRegistry::GetSavers()
     return theSavers;
 }
 
-UndoState::Extensions UndoRedoExtensionRegistry::GetExtensions(AudacityProject& project)
+UndoState::Extensions UndoRedoExtensionRegistry::GetExtensions(MixoProject& project)
 {
     UndoState::Extensions result;
     for (auto& [typeIndex, saver] : GetSavers()) {
@@ -56,22 +56,22 @@ UndoState::Extensions UndoRedoExtensionRegistry::GetExtensions(AudacityProject& 
 
 using SampleBlockID = long long;
 
-static const AudacityProject::AttachedObjects::RegisteredFactory key{
-    [](AudacityProject& project)
+static const MixoProject::AttachedObjects::RegisteredFactory key{
+    [](MixoProject& project)
     { return std::make_unique<UndoManager>(project); }
 };
 
-UndoManager& UndoManager::Get(AudacityProject& project)
+UndoManager& UndoManager::Get(MixoProject& project)
 {
     return project.AttachedObjects::Get< UndoManager >(key);
 }
 
-const UndoManager& UndoManager::Get(const AudacityProject& project)
+const UndoManager& UndoManager::Get(const MixoProject& project)
 {
-    return Get(const_cast< AudacityProject& >(project));
+    return Get(const_cast< MixoProject& >(project));
 }
 
-UndoManager::UndoManager(AudacityProject& project)
+UndoManager::UndoManager(MixoProject& project)
     : mProject{project}
 {
     current = -1;

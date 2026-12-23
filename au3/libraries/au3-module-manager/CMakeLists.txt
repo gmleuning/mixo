@@ -44,6 +44,6 @@ PRIVATE
    au3-preferences
    wxBase
 )
-audacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
+mixo_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

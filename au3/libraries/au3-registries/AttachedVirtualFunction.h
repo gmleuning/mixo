@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 @file AttachedVirtualFunction.h
 @brief Utility for non-intrusive definition of a new method on a base class
@@ -9,8 +9,8 @@ Paul Licameli
 
 **********************************************************************/
 
-#ifndef __AUDACITY_ATTACHED_VIRTUAL_FUNCTION__
-#define __AUDACITY_ATTACHED_VIRTUAL_FUNCTION__
+#ifndef __MIXO_ATTACHED_VIRTUAL_FUNCTION__
+#define __MIXO_ATTACHED_VIRTUAL_FUNCTION__
 
 #include <functional>
 #include <mutex>
@@ -72,7 +72,7 @@ AttachedVirtualFunction<
    int, double // other arguments
 >;
 // Allow correct linkage for overrides defined in dynamically loaded modules:
-DECLARE_EXPORTED_ATTACHED_VIRTUAL(AUDACITY_DLL_API, DoSomething);
+DECLARE_EXPORTED_ATTACHED_VIRTUAL(MIXO_DLL_API, DoSomething);
 ```
 
 Definitions needed:

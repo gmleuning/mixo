@@ -1,6 +1,6 @@
 /**********************************************************************
 
-   Audacity: A Digital Audio Editor
+   mixo: A Digital Audio Editor
    Audacity(R) is copyright (c) 1999-2013 Audacity Team.
    License: GPL v2 or later.  See License.txt.
 
@@ -14,8 +14,8 @@
 
 *//*******************************************************************/
 
-#ifndef __AUDACITY_PITCHNAME__
-#define __AUDACITY_PITCHNAME__
+#ifndef __MIXO_PITCHNAME__
+#define __MIXO_PITCHNAME__
 
 class TranslatableString;
 
@@ -60,4 +60,4 @@ double PitchToMIDInote(const unsigned int nPitchIndex, const int nPitchOctave);
 UTILITY_API
 double PitchToFreq(const unsigned int nPitchIndex, const int nPitchOctave);
 
-#endif      // __AUDACITY_PITCHNAME__
+#endif      // __MIXO_PITCHNAME__

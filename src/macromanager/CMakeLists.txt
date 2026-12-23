@@ -1,5 +1,5 @@
 #
-# Audacity: A Digital Audio Editor
+# mixo: A Digital Audio Editor
 #
 
 muse_create_module(macromanager)
@@ -43,7 +43,7 @@ target_sources(macromanager PRIVATE
 
 target_link_libraries(macromanager PRIVATE shared)
 
-add_subdirectory(qml/Audacity/MacroManager)
+add_subdirectory(qml/Mixo/MacroManager)
 
 if (AU_BUILD_MACROMANAGER_TESTS)
     add_subdirectory(tests)

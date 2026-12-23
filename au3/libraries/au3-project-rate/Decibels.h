@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 @file Decibels.h
 
@@ -11,8 +11,8 @@ Paul Licameli
    Split from GUISettings.h
 
 **********************************************************************/
-#ifndef __AUDACITY_DECIBELS__
-#define __AUDACITY_DECIBELS__
+#ifndef __MIXO_DECIBELS__
+#define __MIXO_DECIBELS__
 
 #include "au3-preferences/Prefs.h"
 

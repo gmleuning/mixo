@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   NumericConverter.h
 
@@ -13,8 +13,8 @@
   Paul Licameli split from NumericTextCtrl.h
 
 **********************************************************************/
-#ifndef __AUDACITY_NUMERIC_CONVERTER__
-#define __AUDACITY_NUMERIC_CONVERTER__
+#ifndef __MIXO_NUMERIC_CONVERTER__
+#define __MIXO_NUMERIC_CONVERTER__
 
 #include <memory>
 #include <numeric>
@@ -108,4 +108,4 @@ protected:
 private:
     int GetSafeFocusedDigit(int focusedDigit) const noexcept;
 };
-#endif // __AUDACITY_NUMERIC_CONVERTER__
+#endif // __MIXO_NUMERIC_CONVERTER__

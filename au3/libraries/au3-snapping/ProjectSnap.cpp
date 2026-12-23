@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ProjectSnap.cpp
 
@@ -16,25 +16,25 @@
 #include "au3-project-rate/ProjectRate.h"
 #include "au3-numeric-formats/ProjectTimeSignature.h"
 
-static const AudacityProject::AttachedObjects::RegisteredFactory sKey {
-    [](AudacityProject& project)
+static const MixoProject::AttachedObjects::RegisteredFactory sKey {
+    [](MixoProject& project)
     {
         auto result = std::make_shared<ProjectSnap>(project);
         return result;
     }
 };
 
-ProjectSnap& ProjectSnap::Get(AudacityProject& project)
+ProjectSnap& ProjectSnap::Get(MixoProject& project)
 {
     return project.AttachedObjects::Get<ProjectSnap>(sKey);
 }
 
-const ProjectSnap& ProjectSnap::Get(const AudacityProject& project)
+const ProjectSnap& ProjectSnap::Get(const MixoProject& project)
 {
-    return Get(const_cast<AudacityProject&>(project));
+    return Get(const_cast<MixoProject&>(project));
 }
 
-ProjectSnap::ProjectSnap(const AudacityProject& project)
+ProjectSnap::ProjectSnap(const MixoProject& project)
     : mProject(project)
 {}
 
@@ -91,7 +91,7 @@ SnapResult ProjectSnap::SingleStep(double time, bool upwards) const
 }
 
 static ProjectFileIORegistry::AttributeWriterEntry entry {
-    [](const AudacityProject& project, XMLWriter& xmlFile)
+    [](const MixoProject& project, XMLWriter& xmlFile)
     {
         // Keep this attr for compatibility
         auto& snapSettings = ProjectSnap::Get(project);
@@ -104,7 +104,7 @@ static ProjectFileIORegistry::AttributeWriterEntry entry {
 
 static ProjectFileIORegistry::AttributeReaderEntries entries {
     // Just a pointer to function, but needing overload resolution as non-const:
-    (ProjectSnap & (*)(AudacityProject&)) & ProjectSnap::Get,
+    (ProjectSnap & (*)(MixoProject&)) & ProjectSnap::Get,
     {
         // PRL:  The following has persisted as a per-project setting for long.
         // Maybe that should be abandoned.  Enough to save changes in the user

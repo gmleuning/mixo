@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   PlainExportOptionsEditor.h
 
@@ -42,8 +42,8 @@ public:
     bool GetValue(int id, ExportValue& value) const override;
     bool SetValue(int id, const ExportValue& value) override;
 
-    void Load(const audacity::BasicSettings& config) override;
-    void Store(audacity::BasicSettings&) const override;
+    void Load(const mixo::BasicSettings& config) override;
+    void Store(mixo::BasicSettings&) const override;
 
     SampleRateList GetSampleRateList() const override;
 

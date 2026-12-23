@@ -1,12 +1,12 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 #pragma once
-#include "iaudacityproject.h"
+#include "imixoproject.h"
 
 #include "modularity/imoduleinterface.h"
-#include "iaudacityproject.h"
+#include "imixoproject.h"
 
 namespace au::project {
 class IProjectCreator : MODULE_EXPORT_INTERFACE
@@ -16,7 +16,7 @@ class IProjectCreator : MODULE_EXPORT_INTERFACE
 public:
     virtual ~IProjectCreator() = default;
 
-    virtual IAudacityProjectPtr newProject() const = 0;
-    virtual muse::RetVal<IAudacityProjectPtr> loadProject(const muse::io::path_t& path) const = 0;
+    virtual IMixoProjectPtr newProject() const = 0;
+    virtual muse::RetVal<IMixoProjectPtr> loadProject(const muse::io::path_t& path) const = 0;
 };
 }

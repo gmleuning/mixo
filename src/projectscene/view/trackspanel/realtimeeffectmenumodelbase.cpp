@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "realtimeeffectmenumodelbase.h"
 #include "effects/effects_base/effectscommands.h"

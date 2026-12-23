@@ -1,8 +1,7 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-only
- * Audacity-CLA-applies
  *
- * Audacity
+ * mixo
  * A Digital Audio Editor
  *
  * Copyright (C) 2024 Audacity BVBA and others
@@ -180,7 +179,7 @@ void ApplicationActionController::onDropEvent(QDropEvent* event)
             continue;
         }
 
-        if (au::project::isAudacityFile(muse::io::path_t(url))) {
+        if (au::project::isMixoFile(muse::io::path_t(url))) {
             projectUrls << url;
         } else {
             mediaFiles << url.toLocalFile();
@@ -410,7 +409,7 @@ muse::Ret ApplicationActionController::zoomWindow()
 
 muse::Ret ApplicationActionController::openAboutDialog()
 {
-    interactive()->open("audacity://about/audacity");
+    interactive()->open("mixo://about/mixo");
     return make_ok();
 }
 
@@ -442,7 +441,7 @@ muse::Ret ApplicationActionController::openPreferencesDialog(const std::string& 
     //     return;
     // }
 
-    muse::UriQuery preferencesUri("audacity://preferences");
+    muse::UriQuery preferencesUri("mixo://preferences");
     if (!pageId.empty()) {
         preferencesUri.addParam("currentPageId", muse::Val(pageId));
     }

@@ -1,6 +1,6 @@
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file UndoTracks.cpp
 
@@ -15,12 +15,12 @@
 // Undo/redo handling of selection changes
 namespace {
 struct TrackListRestorer final : UndoStateExtension {
-    TrackListRestorer(AudacityProject& project)
+    TrackListRestorer(MixoProject& project)
         : mpTracks{TrackList::Get(project).Duplicate()}
     {
     }
 
-    void RestoreUndoRedoState(AudacityProject& project) override
+    void RestoreUndoRedoState(MixoProject& project) override
     {
         auto& dstTracks = TrackList::Get(project);
         const auto& pendingTracks = PendingTracks::Get(project);
@@ -60,7 +60,7 @@ struct TrackListRestorer final : UndoStateExtension {
         dstTracks.EndUndoRedo(synchrony);
     }
 
-    bool CanUndoOrRedo(const AudacityProject& project) override
+    bool CanUndoOrRedo(const MixoProject& project) override
     {
         return !PendingTracks::Get(project).HasPendingTracks();
     }
@@ -68,7 +68,7 @@ struct TrackListRestorer final : UndoStateExtension {
     const std::shared_ptr<TrackList> mpTracks;
 };
 
-UndoRedoExtensionRegistry::Entry<TrackListRestorer> sEntry { [] (AudacityProject& project)->std::shared_ptr<UndoStateExtension> {
+UndoRedoExtensionRegistry::Entry<TrackListRestorer> sEntry { [] (MixoProject& project)->std::shared_ptr<UndoStateExtension> {
         return std::make_shared<TrackListRestorer>(project);
     }
 };

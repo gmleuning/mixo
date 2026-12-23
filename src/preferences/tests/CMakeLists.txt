@@ -1,5 +1,5 @@
 #
-# Audacity: A Digital Audio Editor
+# mixo: A Digital Audio Editor
 #
 
 set(MODULE_TEST preferences_tests)
@@ -7,8 +7,8 @@ set(MODULE_TEST preferences_tests)
 set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/commonaudioapiconfigurationmodel_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/rawsettings_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/../qml/Audacity/Preferences/commonaudioapiconfigurationmodel.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/../qml/Audacity/Preferences/commonaudioapiconfigurationmodel.h
+    ${CMAKE_CURRENT_LIST_DIR}/../qml/Mixo/Preferences/commonaudioapiconfigurationmodel.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../qml/Mixo/Preferences/commonaudioapiconfigurationmodel.h
     )
 
 set(MODULE_TEST_LINK

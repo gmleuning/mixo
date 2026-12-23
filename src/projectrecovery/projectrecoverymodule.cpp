@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "projectrecoverymodule.h"
 
@@ -32,7 +32,7 @@ void ProjectRecoveryModule::resolveImports()
 {
     auto ir = globalIoc()->resolve<muse::interactive::IInteractiveUriRegister>(mname);
     if (ir) {
-        ir->registerQmlUri(PROJECT_RECOVERY_URI, "Audacity.ProjectRecovery", "ProjectRecoveryDialog");
+        ir->registerQmlUri(PROJECT_RECOVERY_URI, "Mixo.ProjectRecovery", "ProjectRecoveryDialog");
     }
 
     auto cr = globalIoc()->resolve<muse::rcommand::ICommandsRegister>(mname);

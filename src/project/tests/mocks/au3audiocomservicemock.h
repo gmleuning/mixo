@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 #pragma once
@@ -22,11 +22,11 @@ public:
     MOCK_METHOD((muse::async::Channel<std::string, muse::io::path_t>), audioThumbnailFileUpdated, (), (const, override));
 
     MOCK_METHOD(muse::RetVal<muse::ProgressPtr>, uploadProject,
-                (au::project::IAudacityProjectPtr, const std::string&, LocalState, UploadMode), (override));
-    MOCK_METHOD(muse::RetVal<muse::ProgressPtr>, updateAudioPreview, (au::project::IAudacityProjectPtr), (override));
+                (au::project::IMixoProjectPtr, const std::string&, LocalState, UploadMode), (override));
+    MOCK_METHOD(muse::RetVal<muse::ProgressPtr>, updateAudioPreview, (au::project::IMixoProjectPtr), (override));
     MOCK_METHOD(muse::RetVal<muse::ProgressPtr>, openCloudProject,
                 (const muse::io::path_t&, const std::string&, const std::string&, bool), (override));
-    MOCK_METHOD(muse::RetVal<muse::ProgressPtr>, resumeProjectSync, (au::project::IAudacityProjectPtr), (override));
+    MOCK_METHOD(muse::RetVal<muse::ProgressPtr>, resumeProjectSync, (au::project::IMixoProjectPtr), (override));
     MOCK_METHOD(muse::ValCh<bool>, syncingInProgressChanged, (), (const, override));
     MOCK_METHOD(void, stopProjectSync, (), (override));
 

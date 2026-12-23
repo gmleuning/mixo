@@ -225,7 +225,10 @@ RetVal<Manifest> ExtensionsLoader::parseManifest(const ByteArray& data) const
                     contribution.push_back(jsonMap(item.toObject()));
                 }
             }
-            m.contributes.emplace(name, std::move(contribution));
+            //! NOTE Extensions made for Audacity work too: "audacity.effects" is "mixo.effects"
+            static const std::string FOREIGN_PREFIX = "audacity.";
+            const bool isForeign = name.compare(0, FOREIGN_PREFIX.size(), FOREIGN_PREFIX) == 0;
+            m.contributes.emplace(isForeign ? "mixo." + name.substr(FOREIGN_PREFIX.size()) : name, std::move(contribution));
         }
     }
 

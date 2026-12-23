@@ -3,7 +3,7 @@
 # After editing, run this command to check for errors: $ desktop-file-validate [filename]
 Name=@DESKTOP_LAUNCHER_NAME@
 Type=Application
-# Version of Desktop Entry Spec, not Audacity version. Don't upgrade prematurely.
+# Version of Desktop Entry Spec, not mixo version. Don't upgrade prematurely.
 Version=1.0
 Icon=mixo@MUSE_APP_INSTALL_SUFFIX@
 Exec=mixo@MUSE_APP_INSTALL_SUFFIX@ %U

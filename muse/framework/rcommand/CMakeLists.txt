@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# MuseScore/Audacity CLA applies
 #
 # Copyright (C) MuseScore/Audacity and others
 #

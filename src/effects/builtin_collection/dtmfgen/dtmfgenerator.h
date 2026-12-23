@@ -9,7 +9,7 @@
 namespace au::effects {
 struct DtmfSettings
 {
-    static constexpr char DefaultSequence[] = "audacity";
+    static constexpr char DefaultSequence[] = "mixo";
     static constexpr double DefaultDutyCycle = 55.0;
     static constexpr double DefaultAmplitude = 0.8;
     static constexpr double AmplitudeMin = 0.0;

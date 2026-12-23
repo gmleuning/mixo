@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -11,11 +11,11 @@
 
 #include "framework/global/io/path.h"
 #include "framework/global/types/val.h"
-#include "project/iaudacityproject.h"
+#include "project/imixoproject.h"
 
 namespace au::importexport {
 QString stepDefaultFolder(const muse::io::path_t& exportDir);
-QString stepOutputPreview(const muse::io::path_t& exportDir, const project::IAudacityProjectPtr& project, const std::string& folder,
+QString stepOutputPreview(const muse::io::path_t& exportDir, const project::IMixoProjectPtr& project, const std::string& folder,
                           const std::string& fileName, std::string_view extension);
 QString stepFileNameWarning(const std::string& fileName);
 

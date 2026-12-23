@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -7,7 +7,7 @@
 
 #include <memory>
 
-class AudacityProject;
+class MixoProject;
 class WaveTrack;
 
 namespace au::context {
@@ -22,7 +22,7 @@ class Au3TrackSpectrogramConfiguration final : public ITrackSpectrogramConfigura
 public:
     static std::shared_ptr<Au3TrackSpectrogramConfiguration> create(int trackId, const context::IGlobalContext& globalContext);
 
-    Au3TrackSpectrogramConfiguration(int trackId, AudacityProject& project);
+    Au3TrackSpectrogramConfiguration(int trackId, MixoProject& project);
     ~Au3TrackSpectrogramConfiguration() override = default;
 
     double minFreq() override;
@@ -65,7 +65,7 @@ private:
     bool maybeReloadSettings();
 
     const int m_trackId;
-    std::weak_ptr<AudacityProject> m_weakProject;
+    std::weak_ptr<MixoProject> m_weakProject;
     std::weak_ptr<WaveTrack> m_weakWaveTrack;
     Au3SpectrogramSettings* m_settings = nullptr;
 };

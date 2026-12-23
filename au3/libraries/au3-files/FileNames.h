@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   FileNames.h
 
@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_FILE_NAMES__
-#define __AUDACITY_FILE_NAMES__
+#ifndef __MIXO_FILE_NAMES__
+#define __MIXO_FILE_NAMES__
 
 #include "au3-strings/Identifier.h"
 #include "au3-preferences/Prefs.h"
@@ -65,7 +65,7 @@ struct FileType {
 // Frequently used types
 extern FILES_API const FileType
     AllFiles,    // *
-    AudacityProjects,    // *.aup3
+    MixoProjects,    // *.aup3
     DynamicLibraries,    // depends on the operating system
     TextFiles,    // *.txt
     XMLFiles;     // *.xml, *.XML
@@ -88,42 +88,41 @@ bool HardLinkFile(const FilePath& file1, const FilePath& file2);
 
 FILES_API wxString MkDir(const wxString& Str);
 
-/** \brief A list of directories that should be searched for Audacity files
+/** \brief A list of directories that should be searched for mixo files
     * (plug-ins, help files, etc.).
     *
-    * On Unix this will include the directory Audacity was installed into,
-    * plus the current user's .audacity-data/Plug-Ins directory.  Additional
-    * directories can be specified using the AUDACITY_PATH environment
+    * On Unix this will include the directory mixo was installed into,
+    * plus the current user's .mixo-data/Plug-Ins directory.  Additional
+    * directories can be specified using the MIXO_PATH environment
     * variable.  On Windows or Mac OS, this will include the directory
-    * which contains the Audacity program. */
-FILES_API const FilePaths& AudacityPathList();
-FILES_API void SetAudacityPathList(FilePaths list);
+    * which contains the mixo program. */
+FILES_API const FilePaths& MixoPathList();
+FILES_API void SetMixoPathList(FilePaths list);
 
 // originally an ExportMultipleDialog method. Append suffix if newName appears in otherNames.
 FILES_API void MakeNameUnique(
     FilePaths& otherNames, wxFileName& newName);
 
-FILES_API wxString LowerCaseAppNameInPath(const wxString& dirIn);
 
-/** \brief Audacity user cache directory
+/** \brief mixo user cache directory
     *
-    * Where audacity keeps its cache squirreled away, by default ~/.cache/audacity/
-    * on Unix, Application Data/Audacity on windows system */
+    * Where mixo keeps its cache squirreled away, by default ~/.cache/mixo/
+    * on Unix, Application Data/mixo on windows system */
 FILES_API FilePath CacheDir();
-/** \brief Audacity user config directory
+/** \brief mixo user config directory
     *
-    * Where audacity keeps its settigns squirreled away, by default ~/.config/audacity/
-    * on Unix, Application Data/Audacity on windows system */
+    * Where mixo keeps its settigns squirreled away, by default ~/.config/mixo/
+    * on Unix, Application Data/mixo on windows system */
 FILES_API FilePath ConfigDir();
-/** \brief Audacity user data directory
+/** \brief mixo user data directory
     *
-    * Where audacity keeps its user data squirreled away, by default ~/.local/share/mixo/
-    * on Unix, Application Data/Audacity on windows system */
+    * Where mixo keeps its user data squirreled away, by default ~/.local/share/mixo/
+    * on Unix, Application Data/mixo on windows system */
 FILES_API FilePath DataDir();
-/** \brief Audacity user state directory
+/** \brief mixo user state directory
     *
-    * Where audacity keeps its user state squirreled away, by default ~/.local/state/audacity/
-    * on Unix, Application Data/Audacity on windows system */
+    * Where mixo keeps its user state squirreled away, by default ~/.local/state/mixo/
+    * on Unix, Application Data/mixo on windows system */
 FILES_API FilePath StateDir();
 /** \brief Use one directory as the cache, config, data and state directory */
 FILES_API void OverrideUserDirs(const FilePath& dir);

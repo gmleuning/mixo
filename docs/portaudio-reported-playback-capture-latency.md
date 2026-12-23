@@ -1,6 +1,6 @@
 Imagine there were an audio cable plugged from your output back to your input. You press play, and at some stage, the project audio will reach back the input and become recorded. Latency compensation simply consists of discarding all incoming audio until the project audio arrives. Then users could play their project, record themselves on the fly and the incoming audio would be in sync without further manual adjustment required.
 
-Audacity already has a latency-compensation setting for the user to adjust manually. Automatically adjusting this setting optimally would be trivial as soon as we knew the round-trip latency of the audio device.
+mixo already has a latency-compensation setting for the user to adjust manually. Automatically adjusting this setting optimally would be trivial as soon as we knew the round-trip latency of the audio device.
 
 PortAudio reports these latencies, but experiments showed that they weren't reliable. Here I make an experiment that I believe to provide exact estimates of round-trip latency.
 
@@ -12,7 +12,7 @@ PortAudio reports these latencies, but experiments showed that they weren't reli
     - overwrite the output buffer with one second of silence, then with a sine wave
     - write the samples of the input buffer to the wav file.
 - When recording stops, close the wav file.
-- Open the file in Audacity and observe the latency.
+- Open the file in mixo and observe the latency.
 
 ## Results
 

@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file Observer.h
   @brief Publisher-subscriber pattern, also known as Observer
@@ -8,8 +8,8 @@
   Paul Licameli
 
 **********************************************************************/
-#ifndef __AUDACITY_OBSERVER__
-#define __AUDACITY_OBSERVER__
+#ifndef __MIXO_OBSERVER__
+#define __MIXO_OBSERVER__
 
 #include <cassert>
 #include <functional>

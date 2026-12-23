@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ExportOGG.cpp
 
@@ -43,8 +43,8 @@ public:
     bool GetValue(ExportOptionID, ExportValue& value) const override;
     bool SetValue(ExportOptionID, const ExportValue& value) override;
     SampleRateList GetSampleRateList() const override;
-    void Load(const audacity::BasicSettings& config) override;
-    void Store(audacity::BasicSettings& config) const override;
+    void Load(const mixo::BasicSettings& config) override;
+    void Store(mixo::BasicSettings& config) const override;
 
 private:
     int mQualityUnscaled;
@@ -77,13 +77,13 @@ class OGGExportProcessor final : public ExportProcessor
 public:
     ~OGGExportProcessor() override;
 
-    bool Initialize(AudacityProject& project, const Parameters& parameters, const wxFileNameWrapper& filename, double t0, double t1,
+    bool Initialize(MixoProject& project, const Parameters& parameters, const wxFileNameWrapper& filename, double t0, double t1,
                     bool selectedOnly, double sampleRate, unsigned channels, MixerOptions::Downmix* mixerSpec, const Tags* tags) override;
 
     ExportResult Process(ExportProcessorDelegate& delegate) override;
 
 private:
-    static void FillComment(AudacityProject* project, vorbis_comment* comment, const Tags* metadata);
+    static void FillComment(MixoProject* project, vorbis_comment* comment, const Tags* metadata);
 };
 
 namespace {
@@ -181,12 +181,12 @@ ExportOptionOGGEditor::SampleRateList ExportOptionOGGEditor::GetSampleRateList()
     return {};
 }
 
-void ExportOptionOGGEditor::Load(const audacity::BasicSettings& config)
+void ExportOptionOGGEditor::Load(const mixo::BasicSettings& config)
 {
     mQualityUnscaled = config.Read(wxT("/FileFormats/OGG/Bitrate"), 50) / 10;
 }
 
-void ExportOptionOGGEditor::Store(audacity::BasicSettings& config) const
+void ExportOptionOGGEditor::Store(mixo::BasicSettings& config) const
 {
     config.Write(wxT("/FileFormats/OGG/Bitrate"), mQualityUnscaled * 10);
 }
@@ -220,7 +220,7 @@ OGGExportProcessor::~OGGExportProcessor()
     vorbis_info_clear(&context.info);
 }
 
-bool OGGExportProcessor::Initialize(AudacityProject& project,
+bool OGGExportProcessor::Initialize(MixoProject& project,
                                     const Parameters& parameters,
                                     const wxFileNameWrapper& fName,
                                     double t0, double t1, bool selectionOnly,
@@ -407,7 +407,7 @@ std::unique_ptr<ExportProcessor> ExportOGG::CreateProcessor(int format) const
     return std::make_unique<OGGExportProcessor>();
 }
 
-void OGGExportProcessor::FillComment(AudacityProject* project, vorbis_comment* comment, const Tags* metadata)
+void OGGExportProcessor::FillComment(MixoProject* project, vorbis_comment* comment, const Tags* metadata)
 {
     // Retrieve tags from project if not over-ridden
     if (metadata == NULL) {

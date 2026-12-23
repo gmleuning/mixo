@@ -1,5 +1,5 @@
 #[[
-Nyquist plug-ins (.ny files) for Audacity.
+Nyquist plug-ins (.ny files) for mixo.
 
 This CMakeLists.txt handles:
 1. Installing nyquist-plug-ins for release builds

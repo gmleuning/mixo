@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file MixerSource.h
   @brief Fetches from tracks, applies envelopes, warps time, and resamples
@@ -11,8 +11,8 @@
   Paul Licameli split from Mix.h
 
 ***********************************************************************/
-#ifndef __AUDACITY_MIXER_SOURCE__
-#define __AUDACITY_MIXER_SOURCE__
+#ifndef __MIXO_MIXER_SOURCE__
+#define __MIXO_MIXER_SOURCE__
 
 #include "au3-audio-graph/AudioGraphSource.h"
 #include "MixerOptions.h"

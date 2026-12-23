@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   FFmpegFunctions.cpp
 
@@ -238,7 +238,7 @@ struct FFmpegFunctions::Private final
         }
 
         functions.GetAVCodecID = codecResolvers.GetAVCodecID;
-        functions.GetAudacityCodecID = codecResolvers.GetAudacityCodecID;
+        functions.GetMixoCodecID = codecResolvers.GetMixoCodecID;
 
         if (!FFmpegAPIResolver::Get().GetAVUtilFactories(
                 functions.AVUtilVersion.Major, UtilFactories)) {

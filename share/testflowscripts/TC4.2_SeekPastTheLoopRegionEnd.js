@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  *
  * TC4.2: Seeks past the loop region end (issues #13028, #13021, #13035, #12171; PR #12755)
  *
@@ -23,7 +23,7 @@ var Home = require("steps/Home.js")
 var Create = require("steps/Create.js")
 var u = require("steps/TestUtils.js")
 var T = require("steps/Transport.js")
-var Playback = require("Audacity.Playback")
+var Playback = require("Mixo.Playback")
 
 var CLIP_END = 4.0
 var LOOP_START = 1.0

@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "au3wrapmodule.h"
 
@@ -15,7 +15,7 @@
 #include "au3-module-manager/ModuleManager.h"
 
 #include "context/iglobalcontext.h"
-#include "project/iaudacityproject.h"
+#include "project/imixoproject.h"
 
 #include "modularity/ioc.h"
 
@@ -55,7 +55,7 @@ void Au3WrapModule::onPreInit(const muse::IApplication::RunMode&)
 
     // Make sure the logger is initialized before other modules.
     // Note: ownership is transferred to wxLog via SetActiveTarget.
-    // AudacityLogger::Get() may later replace and delete this target,
+    // MixoLogger::Get() may later replace and delete this target,
     // so we only keep a non-owning pointer to check identity in onDeinit.
     m_wxLog = new WxLogWrap();
     wxLog::SetActiveTarget(m_wxLog);
@@ -76,10 +76,10 @@ void Au3WrapModule::onInit(const muse::IApplication::RunMode&)
     m_au3BasicUi = std::make_shared<Au3BasicUI>(application.get());
     (void)BasicUI::Install(m_au3BasicUi.get());
 
-    // Map AudacityProject to context for WindowPlacement
+    // Map MixoProject to context for WindowPlacement
     auto app = application.get();
     static WindowPlacementFactory::Scope scope {
-        [app](AudacityProject& project) -> std::unique_ptr<const BasicUI::WindowPlacement> {
+        [app](MixoProject& project) -> std::unique_ptr<const BasicUI::WindowPlacement> {
             auto projectAddr = reinterpret_cast<uintptr_t>(&project);
             for (const auto& ctx : app->contexts()) {
                 auto gc = muse::modularity::ioc(ctx)->resolve<au::context::IGlobalContext>("au3wrap");

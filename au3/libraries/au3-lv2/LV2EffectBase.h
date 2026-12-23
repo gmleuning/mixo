@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   LV2EffectBase.h
 
@@ -10,8 +10,8 @@
   License: GPL v2 or later.  See License.txt.
 
 *********************************************************************/
-#ifndef __AUDACITY_LV2_EFFECT_BASE__
-#define __AUDACITY_LV2_EFFECT_BASE__
+#ifndef __MIXO_LV2_EFFECT_BASE__
+#define __MIXO_LV2_EFFECT_BASE__
 
 #include "LV2FeaturesList.h"
 #include "LV2Ports.h"

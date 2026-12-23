@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -10,7 +10,7 @@
 
 namespace au::spectrogram {
 /**
- * @brief Models Audacity's frequency selection.
+ * @brief Models mixo's frequency selection.
  *
  * @details Spectral selection spans one track at a time. (May be extended in the future.)
  * Call `beginSelection` to get started.

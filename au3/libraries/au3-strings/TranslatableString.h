@@ -1,6 +1,6 @@
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file TranslatableString.h
 
@@ -9,14 +9,14 @@
  (lupdate/.ts/lrelease/.qm + QTranslator) is the single source of truth.
 
  wxString interop lives in WxMuseStringCompat.h, included at the end.
- Audacity-i18n helpers (au3::trc, au3::argDecay, au3::wxToQt, au3::qtToWx,
+ mixo-i18n helpers (au3::trc, au3::argDecay, au3::wxToQt, au3::qtToWx,
  au3::untranslatable(wxString)) stay in the au3:: namespace; the class
  itself is at global scope.
 
  **********************************************************************/
 
-#ifndef __AUDACITY_TRANSLATABLE_STRING__
-#define __AUDACITY_TRANSLATABLE_STRING__
+#ifndef __MIXO_TRANSLATABLE_STRING__
+#define __MIXO_TRANSLATABLE_STRING__
 
 #include <QCoreApplication>
 #include <QString>

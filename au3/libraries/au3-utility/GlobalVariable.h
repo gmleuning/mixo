@@ -1,14 +1,14 @@
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file GlobalVariable.h
 
  Paul Licameli
 
  **********************************************************************/
-#ifndef __AUDACITY_GLOBAL_VARIABLE__
-#define __AUDACITY_GLOBAL_VARIABLE__
+#ifndef __MIXO_GLOBAL_VARIABLE__
+#define __MIXO_GLOBAL_VARIABLE__
 
 #include <functional>
 #include <memory>

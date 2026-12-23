@@ -1,12 +1,12 @@
 #
-# Audacity: A Digital Audio Editor
+# mixo: A Digital Audio Editor
 #
 
-declare_module(audacity_extensions)
+declare_module(mixo_extensions)
 
 set(MODULE_SRC
-    ${CMAKE_CURRENT_LIST_DIR}/audacityextensionsmodule.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/audacityextensionsmodule.h
+    ${CMAKE_CURRENT_LIST_DIR}/mixoextensionsmodule.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/mixoextensionsmodule.h
     ${CMAKE_CURRENT_LIST_DIR}/extensionpreferences.cpp
     ${CMAKE_CURRENT_LIST_DIR}/extensionpreferences.h
     ${CMAKE_CURRENT_LIST_DIR}/api/audiotransformapi.cpp

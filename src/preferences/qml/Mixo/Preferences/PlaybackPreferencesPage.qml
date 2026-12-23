@@ -1,0 +1,132 @@
+/*
+ * mixo: A Digital Audio Editor
+ */
+import QtQuick
+
+import Muse.UiComponents
+
+import Mixo.AppShell
+import Mixo.Playback
+import Mixo.Record
+
+PreferencesPage {
+    id: root
+
+    property int navigationOrderStart: 0
+
+    PlaybackPreferencesModel {
+        id: playbackPreferencesModel
+    }
+
+    RecordingPreferencesModel {
+        id: recordingPreferencesModel
+    }
+
+    PlaybackStateModel {
+        id: playbackState
+    }
+
+    Component.onCompleted: {
+        playbackState.init()
+        playbackPreferencesModel.init()
+    }
+
+    Column {
+        width: parent.width
+        spacing: root.sectionsSpacing
+
+        PlaybackPerformanceSection {
+            id: playbackPerformanceSection
+
+            playbackPreferencesModel: playbackPreferencesModel
+
+            enabled: !(playbackState.isPaused || playbackState.isPlaying)
+
+            navigation.section: root.navigationSection
+            navigation.order: root.navigationOrderStart
+
+            onFocusChanged: {
+                if (activeFocus) {
+                    root.ensureContentVisibleRequested(Qt.rect(x, y, width, height))
+                }
+            }
+        }
+
+        CursorSection {
+            id: cursorSection
+
+            playbackPreferencesModel: playbackPreferencesModel
+
+            enabled: !(playbackState.isPaused || playbackState.isPlaying)
+
+            navigation.section: root.navigationSection
+            navigation.order: root.navigationOrderStart + 2
+
+            onFocusChanged: {
+                if (activeFocus) {
+                    root.ensureContentVisibleRequested(Qt.rect(x, y, width, height))
+                }
+            }
+        }
+
+        PlayAtSpeedSection {
+            playbackPreferencesModel: playbackPreferencesModel
+
+            navigation.section: root.navigationSection
+            navigation.order: root.navigationOrderStart + 3
+
+            onFocusChanged: {
+                if (activeFocus) {
+                    root.ensureContentVisibleRequested(Qt.rect(x, y, width, height))
+                }
+            }
+        }
+
+        RecordingBehaviorSection {
+            id: recordingBehaviorSection
+
+            recordingPreferencesModel: recordingPreferencesModel
+
+            enabled: !(playbackState.isPaused || playbackState.isPlaying)
+
+            navigation.section: root.navigationSection
+            navigation.order: root.navigationOrderStart + 4
+
+            onFocusChanged: {
+                if (activeFocus) {
+                    root.ensureContentVisibleRequested(Qt.rect(x, y, width, height))
+                }
+            }
+        }
+
+        LeadInRecordingSection {
+            recordingPreferencesModel: recordingPreferencesModel
+
+            enabled: !(playbackState.isPaused || playbackState.isPlaying)
+
+            navigation.section: root.navigationSection
+            navigation.order: root.navigationOrderStart + 5
+
+            onFocusChanged: {
+                if (activeFocus) {
+                    root.ensureContentVisibleRequested(Qt.rect(x, y, width, height))
+                }
+            }
+        }
+
+        SoundActivatedRecordingSection {
+            recordingPreferencesModel: recordingPreferencesModel
+
+            enabled: !(playbackState.isPaused || playbackState.isPlaying || playbackState.isRecording)
+
+            navigation.section: root.navigationSection
+            navigation.order: root.navigationOrderStart + 6
+
+            onFocusChanged: {
+                if (activeFocus) {
+                    root.ensureContentVisibleRequested(Qt.rect(x, y, width, height))
+                }
+            }
+        }
+    }
+}

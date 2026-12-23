@@ -10,7 +10,7 @@
 
 class TranslatableString;
 
-namespace audacity::sqlite {
+namespace mixo::sqlite {
 //! A class representing an error in SQLite
 class SQLITE_HELPERS_API Error final
 {
@@ -39,4 +39,4 @@ public:
 private:
     int mCode;
 };
-} // namespace audacity::sqlite
+} // namespace mixo::sqlite

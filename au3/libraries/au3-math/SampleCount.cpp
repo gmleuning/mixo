@@ -1,10 +1,10 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file SampleCount.cpp
 
-  Paul Licameli split from audacity/Types.h
+  Paul Licameli split from mixo/Types.h
 
 **********************************************************************/
 #include "SampleCount.h"

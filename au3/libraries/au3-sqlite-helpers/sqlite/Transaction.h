@@ -11,7 +11,7 @@
 
 #include "Error.h"
 
-namespace audacity::sqlite {
+namespace mixo::sqlite {
 class Connection;
 
 //! A class representing a transaction in SQLite
@@ -53,4 +53,4 @@ private:
     Error mBeginResult {};
     bool mCommitted {};
 };
-} // namespace audacity::sqlite
+} // namespace mixo::sqlite

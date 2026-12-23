@@ -1,7 +1,7 @@
 #[[
 Provides time-stretching and pitch-shifting functionality.
 
-Based on the more versatile time-stretching from StaffPad, but tailored for the needs of Audacity.
+Based on the more versatile time-stretching from StaffPad, but tailored for the needs of mixo.
 ]]
 
 set( TARGET au3-time-and-pitch )
@@ -57,6 +57,6 @@ PRIVATE
    pffft
    wxBase
 )
-audacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
+mixo_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

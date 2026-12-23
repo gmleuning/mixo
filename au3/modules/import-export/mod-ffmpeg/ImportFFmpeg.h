@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 #pragma once
@@ -17,5 +17,5 @@ public:
     TranslatableString FailureHint() const override;
 
     std::unique_ptr<ImportFileHandle> Open(
-        const FilePath& Filename, AudacityProject*) override;
+        const FilePath& Filename, MixoProject*) override;
 };

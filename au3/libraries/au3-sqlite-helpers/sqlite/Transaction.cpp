@@ -6,7 +6,7 @@
 
 #include "Transaction.h"
 
-namespace audacity::sqlite {
+namespace mixo::sqlite {
 Transaction::Transaction(
     Connection& connection, TransactionHandler handler,
     std::string_view name) noexcept
@@ -57,4 +57,4 @@ Error Transaction::Abort() noexcept
 
     return mHandler(mConnection, TransactionOperation::RollbackOp, *this);
 }
-} // namespace audacity::sqlite
+} // namespace mixo::sqlite

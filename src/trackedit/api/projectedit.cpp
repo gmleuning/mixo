@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "projectedit.h"
 
@@ -30,7 +30,7 @@
 
 namespace au::trackedit::api::detail {
 namespace {
-std::set<AudacityProject*> activeEdits;
+std::set<MixoProject*> activeEdits;
 }
 
 EditState::~EditState()
@@ -372,7 +372,7 @@ bool rollbackChanges(EditState& state, AppliedChanges& applied, std::string& err
 }
 
 std::shared_ptr<EditState> currentState(
-    AudacityProject* project, double start, double end, const ClipKeyList& selectedClips, bool allTracks)
+    MixoProject* project, double start, double end, const ClipKeyList& selectedClips, bool allTracks)
 {
     auto state = std::make_shared<EditState>();
     if (project) {
@@ -575,13 +575,13 @@ void throwProjectError(QObject* object, const QString& message)
 }
 
 QObject* makeCurrentProjectSelection(
-    AudacityProject* project, double start, double end, const ClipKeyList& selectedClips, QObject* parent)
+    MixoProject* project, double start, double end, const ClipKeyList& selectedClips, QObject* parent)
 {
     return detail::makeProjectSelection(detail::currentState(project, start, end, selectedClips, false), parent);
 }
 
 QObject* beginRootProjectEdit(
-    AudacityProject* project, double start, double end, const ClipKeyList& selectedClips, const QString& name, IProjectHistoryPtr history,
+    MixoProject* project, double start, double end, const ClipKeyList& selectedClips, const QString& name, IProjectHistoryPtr history,
     std::function<bool()> projectAvailable, std::function<void(double, double, const std::vector<int64_t>&)> setSelection, QObject* parent)
 {
     auto state = detail::currentState(project, start, end, selectedClips, true);

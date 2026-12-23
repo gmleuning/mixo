@@ -1,9 +1,9 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
-#include "uicomponents/qml/Audacity/UiComponents/tablesortfilterproxymodel.h"
+#include "uicomponents/qml/Mixo/UiComponents/tablesortfilterproxymodel.h"
 
 namespace au::effects {
 class PluginManagerTableViewModel;

@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #ifndef AU_APP_BACKGROUNDPROCESS_H
 #define AU_APP_BACKGROUNDPROCESS_H

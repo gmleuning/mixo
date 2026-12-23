@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -94,7 +94,7 @@ struct EditState {
     bool hasSelectedClips() const;
     bool hasSelectedLabels() const;
 
-    std::shared_ptr<AudacityProject> project;
+    std::shared_ptr<MixoProject> project;
     std::function<bool()> projectAvailable;
     std::function<void(double, double, const std::vector<int64_t>&)> setSelection;
     IProjectHistoryPtr history;

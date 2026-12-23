@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file TypeList.cpp
   @brief Examples as a compile-time unit test of metaprogramming utilities

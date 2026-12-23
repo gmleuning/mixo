@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file NumericConverterFormatterContext.cpp
 
@@ -13,7 +13,7 @@
 #include "au3-project/Project.h"
 #include "au3-project-rate/ProjectRate.h"
 
-FormatterContext::FormatterContext(const AudacityProject& project)
+FormatterContext::FormatterContext(const MixoProject& project)
     : mProject(project.weak_from_this())
 {
 }
@@ -29,7 +29,7 @@ FormatterContext FormatterContext::EmptyContext()
 }
 
 FormatterContext
-FormatterContext::ProjectContext(const AudacityProject& project)
+FormatterContext::ProjectContext(const MixoProject& project)
 {
     return FormatterContext { project };
 }
@@ -48,7 +48,7 @@ bool FormatterContext::HasProject() const
     return !mProject.expired();
 }
 
-std::shared_ptr<const AudacityProject> FormatterContext::GetProject() const
+std::shared_ptr<const MixoProject> FormatterContext::GetProject() const
 {
     return mProject.lock();
 }

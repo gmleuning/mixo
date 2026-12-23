@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -36,7 +36,7 @@ struct TestTrack {
 
 struct TestProject {
     std::vector<TestTrack> tracks;
-    //! False: blocks without the length attribute, as before Audacity 4.0.0
+    //! False: blocks without the length attribute, as before version 4.0.0
     bool blockLengths = true;
 };
 

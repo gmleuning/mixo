@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ModuleConstants.cpp
 
@@ -10,5 +10,5 @@
 
 #include "ModuleConstants.h"
 
-// We want Audacity with a capital 'A'
+// We want mixo with a capital 'A'
 const std::wstring AppName = L"mixo";

@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "extensionpreferences.h"
 
@@ -50,7 +50,7 @@ QVariant extensionPreferenceDefault(const muse::ValMap& preference)
 
 void registerExtensionPreferenceDefaults(const muse::extensions::Manifest& manifest)
 {
-    const auto contribution = manifest.contributes.find("audacity.preferences");
+    const auto contribution = manifest.contributes.find("mixo.preferences");
     if (contribution == manifest.contributes.end()) {
         return;
     }

@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -23,15 +23,15 @@ public:
     void clearAudioListCache() override;
     muse::async::Channel<std::string, muse::io::path_t> audioThumbnailFileUpdated() const override;
 
-    muse::RetVal<muse::ProgressPtr> uploadProject(au::project::IAudacityProjectPtr project, const std::string& name, LocalState localState,
+    muse::RetVal<muse::ProgressPtr> uploadProject(au::project::IMixoProjectPtr project, const std::string& name, LocalState localState,
                                                   UploadMode uploadMode = UploadMode::NormalUpdate) override;
-    muse::RetVal<muse::ProgressPtr> updateAudioPreview(au::project::IAudacityProjectPtr project) override;
+    muse::RetVal<muse::ProgressPtr> updateAudioPreview(au::project::IMixoProjectPtr project) override;
     muse::RetVal<muse::ProgressPtr> shareAudio(const std::string& title) override;
     muse::RetVal<muse::ProgressPtr> downloadAudioFile(const std::string& audioId) override;
 
     muse::RetVal<muse::ProgressPtr> openCloudProject(const muse::io::path_t& localPath, const std::string& projectId = {},
                                                      const std::string& snapshotId = {}, bool forceOverwrite = false) override;
-    muse::RetVal<muse::ProgressPtr> resumeProjectSync(au::project::IAudacityProjectPtr project) override;
+    muse::RetVal<muse::ProgressPtr> resumeProjectSync(au::project::IMixoProjectPtr project) override;
     muse::ValCh<bool> syncingInProgressChanged() const override;
     void stopProjectSync() override;
 

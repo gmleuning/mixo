@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "projectcommandsstate.h"
 
@@ -89,7 +89,7 @@ void ProjectCommandsState::deinit()
         prj->hasLabels().ch.disconnect(this);
     }
 
-    if (const IAudacityProjectPtr prj = globalContext()->currentProject()) {
+    if (const IMixoProjectPtr prj = globalContext()->currentProject()) {
         prj->isCloudProjectChanged().disconnect(this);
     }
 }
@@ -106,7 +106,7 @@ void ProjectCommandsState::listenProjectChanges()
         }, muse::async::Asyncable::Mode::SetReplace);
     }
 
-    if (const IAudacityProjectPtr prj = globalContext()->currentProject()) {
+    if (const IMixoProjectPtr prj = globalContext()->currentProject()) {
         prj->isCloudProjectChanged().onNotify(this, [this]() {
             updateCommandStates(cloudProjectCommands);
         }, muse::async::Asyncable::Mode::SetReplace);
@@ -132,7 +132,7 @@ void ProjectCommandsState::updateCommandStates(const std::vector<Command>& comma
 
 CommandState ProjectCommandsState::commandState(const Command& command) const
 {
-    const IAudacityProjectPtr project = globalContext()->currentProject();
+    const IMixoProjectPtr project = globalContext()->currentProject();
     if (!project) {
         return CommandState(muse::contains(commandsAllowedWithoutProject, command));
     }

@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "PlayableSequenceImpl.h"
 #include "sequence-graph/ISequenceProcessingNode.h"

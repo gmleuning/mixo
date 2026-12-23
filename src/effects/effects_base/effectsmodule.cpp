@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "effectsmodule.h"
 
@@ -75,11 +75,11 @@ void EffectsModule::resolveImports()
 {
     auto ir = globalIoc()->resolve<muse::interactive::IInteractiveUriRegister>(mname);
     if (ir) {
-        ir->registerQmlUri(muse::Uri("audacity://effects/destructive_viewer"), "Audacity/Effects/DestructiveEffectsViewerDialog.qml");
-        ir->registerQmlUri(muse::Uri("audacity://effects/missing_plugins"), "Audacity/Effects/MissingPluginsDialog.qml");
-        ir->registerQmlUri(muse::Uri("audacity://effects/realtime_viewer"), "Audacity/Effects/RealtimeEffectViewerDialog.qml");
-        ir->registerQmlUri(muse::Uri("audacity://effects/presets/input_name"), "Audacity/Effects/PresetNameDialog.qml");
-        ir->registerQmlUri(muse::Uri("audacity://effects/plugin_manager"), "Audacity/Effects/PluginManagerDialog.qml");
+        ir->registerQmlUri(muse::Uri("mixo://effects/destructive_viewer"), "Mixo/Effects/DestructiveEffectsViewerDialog.qml");
+        ir->registerQmlUri(muse::Uri("mixo://effects/missing_plugins"), "Mixo/Effects/MissingPluginsDialog.qml");
+        ir->registerQmlUri(muse::Uri("mixo://effects/realtime_viewer"), "Mixo/Effects/RealtimeEffectViewerDialog.qml");
+        ir->registerQmlUri(muse::Uri("mixo://effects/presets/input_name"), "Mixo/Effects/PresetNameDialog.qml");
+        ir->registerQmlUri(muse::Uri("mixo://effects/plugin_manager"), "Mixo/Effects/PluginManagerDialog.qml");
     }
 
     // must run before the audioplugins cache loads in onInit
@@ -100,21 +100,21 @@ void EffectsModule::registerResources()
 
 void EffectsModule::registerUiTypes()
 {
-    qmlRegisterType<EffectPresetsBarModel>("Audacity.Effects", 1, 0, "EffectPresetsBarModel");
-    qmlRegisterType<DestructiveEffectViewerDialogModel>("Audacity.Effects", 1, 0, "DestructiveEffectViewerDialogModel");
-    qmlRegisterType<RealtimeEffectViewerDialogModel>("Audacity.Effects", 1, 0, "RealtimeEffectViewerDialogModel");
-    REGISTER_AUDACITY_EFFECTS_SINGLETON_TYPE(GeneratedEffectViewerModelFactory);
-    qmlRegisterUncreatableType<EffectFamilies>("Audacity.Effects", 1, 0, "EffectFamily", "Not creatable from QML");
-    qmlRegisterUncreatableType<ViewerComponentTypes>("Audacity.Effects", 1, 0, "ViewerComponentType", "Not creatable from QML");
-    qmlRegisterType<DropdownOptionsModel>("Audacity.Effects", 1, 0, "DropdownOptionsModel");
-    qmlRegisterType<PluginManagerTableViewModel>("Audacity.Effects", 1, 0, "PluginManagerTableViewModel");
-    qmlRegisterUncreatableMetaObject(PluginManagerTableViewCellType::staticMetaObject, "Audacity.Effects", 1, 0,
+    qmlRegisterType<EffectPresetsBarModel>("Mixo.Effects", 1, 0, "EffectPresetsBarModel");
+    qmlRegisterType<DestructiveEffectViewerDialogModel>("Mixo.Effects", 1, 0, "DestructiveEffectViewerDialogModel");
+    qmlRegisterType<RealtimeEffectViewerDialogModel>("Mixo.Effects", 1, 0, "RealtimeEffectViewerDialogModel");
+    REGISTER_MIXO_EFFECTS_SINGLETON_TYPE(GeneratedEffectViewerModelFactory);
+    qmlRegisterUncreatableType<EffectFamilies>("Mixo.Effects", 1, 0, "EffectFamily", "Not creatable from QML");
+    qmlRegisterUncreatableType<ViewerComponentTypes>("Mixo.Effects", 1, 0, "ViewerComponentType", "Not creatable from QML");
+    qmlRegisterType<DropdownOptionsModel>("Mixo.Effects", 1, 0, "DropdownOptionsModel");
+    qmlRegisterType<PluginManagerTableViewModel>("Mixo.Effects", 1, 0, "PluginManagerTableViewModel");
+    qmlRegisterUncreatableMetaObject(PluginManagerTableViewCellType::staticMetaObject, "Mixo.Effects", 1, 0,
                                      "PluginManagerTableViewCellType", "Not creatable from QML");
 }
 
 void EffectsModule::onPreInit(const muse::IApplication::RunMode&)
 {
-    auto configFactory = [](const FilePath& localFileName) -> std::unique_ptr<audacity::BasicSettings> {
+    auto configFactory = [](const FilePath& localFileName) -> std::unique_ptr<mixo::BasicSettings> {
         return std::make_unique<au3::EffectConfigSettings>(au::au3::wxToStdString(localFileName));
     };
 

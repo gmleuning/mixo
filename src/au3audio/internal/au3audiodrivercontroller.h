@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -62,8 +62,8 @@ private:
     bool streamNeedsSuspension(const audio::AudioConfigurationDelta& delta, uint64_t defaultSampleRate,
                                const muse::modularity::ContextPtr& requester,
                                const std::optional<audio::AudioStreamDescriptor>& stream) const;
-    AudacityProject* projectForContext(const muse::modularity::ContextPtr& context) const;
-    muse::modularity::ContextPtr contextForProject(const AudacityProject* project) const;
+    MixoProject* projectForContext(const muse::modularity::ContextPtr& context) const;
+    muse::modularity::ContextPtr contextForProject(const MixoProject* project) const;
     audio::AudioStreamRestorer suspend(const audio::AudioStreamDescriptor& stream) const;
     audio::AudioStreamRestorer suspendOrForceStop(const audio::AudioStreamDescriptor& stream) const;
     void writeConfiguration(const audio::AudioConfiguration& value, const audio::AudioConfigurationDelta& delta,

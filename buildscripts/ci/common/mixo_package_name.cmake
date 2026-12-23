@@ -1,26 +1,26 @@
 
-# Public file names of Audacity's packages, as published on GitHub releases and
+# Public file names of mixo's packages, as published on GitHub releases and
 # in the updater feed (4.0.0 and 4.0.1 set the scheme):
 #
-#   audacity-<os>-<version>-<arch>.<ext>        audacity-linux-4.0.1-x86_64.AppImage
-#                                               audacity-macOS-4.0.1-universal.dmg
-#                                               audacity-win-4.0.1-arm64.msi
+#   mixo-<os>-<version>-<arch>.<ext>        mixo-linux-4.0.1-x86_64.AppImage
+#                                               mixo-macOS-4.0.1-universal.dmg
+#                                               mixo-win-4.0.1-arm64.msi
 #
 # <version> is MUSE_APP_VERSION from version.cmake, followed by -<label> for a
 # pre-release (MUSE_APP_VERSION_LABEL). Nightly builds get a "nightly" marker and
 # the build number, so that every nightly has a name of its own:
 #
-#   audacity-nightly-<os>-<version>.<build number>-<arch>.<ext>
+#   mixo-nightly-<os>-<version>.<build number>-<arch>.<ext>
 #
 # <arch> is the PACKARCH of the build, except that Windows on ARM is published
 # as arm64 (Linux keeps aarch64).
 #
-# This file holds what is Audacity's; the composing is muse_package_name() in
+# This file holds what is mixo's; the composing is muse_package_name() in
 # package_name.cmake, which has nothing app-specific in it.
 #
 # Usage, from a package script run with cmake -P:
-#   include(${CMAKE_CURRENT_LIST_DIR}/../common/audacity_package_name.cmake)
-#   audacity_package_name(ARTIFACT_NAME linux ${PACKARCH} AppImage)
+#   include(${CMAKE_CURRENT_LIST_DIR}/../common/mixo_package_name.cmake)
+#   mixo_package_name(ARTIFACT_NAME linux ${PACKARCH} AppImage)
 
 include(${CMAKE_CURRENT_LIST_DIR}/package_name.cmake)
 

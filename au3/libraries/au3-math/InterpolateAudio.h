@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   InterpolateAudio.h
 
@@ -22,8 +22,8 @@
 
 *//*******************************************************************/
 
-#ifndef __AUDACITY_INTERPOLATE_AUDIO__
-#define __AUDACITY_INTERPOLATE_AUDIO__
+#ifndef __MIXO_INTERPOLATE_AUDIO__
+#define __MIXO_INTERPOLATE_AUDIO__
 
 #include <cstddef>
 
@@ -37,4 +37,4 @@
 // the other.
 void MATH_API InterpolateAudio(float* buffer, size_t len, size_t firstBad, size_t numBad);
 
-#endif // __AUDACITY_INTERPOLATE_AUDIO__
+#endif // __MIXO_INTERPOLATE_AUDIO__

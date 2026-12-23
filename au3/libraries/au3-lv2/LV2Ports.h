@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file LV2Ports.h
   @brief Immutable descriptions of LV2 ports; associated state structures
@@ -12,8 +12,8 @@
 
 *********************************************************************/
 
-#ifndef __AUDACITY_LV2_PORTS__
-#define __AUDACITY_LV2_PORTS__
+#ifndef __MIXO_LV2_PORTS__
+#define __MIXO_LV2_PORTS__
 
 #include <functional>
 #include <optional>

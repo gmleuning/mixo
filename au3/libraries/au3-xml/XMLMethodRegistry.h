@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   XMLMethodRegistry.h
 
@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_XML_METHOD_REGISTRY__
-#define __AUDACITY_XML_METHOD_REGISTRY__
+#ifndef __MIXO_XML_METHOD_REGISTRY__
+#define __MIXO_XML_METHOD_REGISTRY__
 
 #include <forward_list>
 #include <string>

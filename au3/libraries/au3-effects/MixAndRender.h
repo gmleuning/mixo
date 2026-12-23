@@ -1,6 +1,6 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 MixAndRender.h
 @brief Generate mono or stereo track mixing other given tracks
@@ -9,14 +9,14 @@ Paul Licameli split from Mix.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_MIX_AND_RENDER_H
-#define __AUDACITY_MIX_AND_RENDER_H
+#ifndef __MIXO_MIX_AND_RENDER_H
+#define __MIXO_MIX_AND_RENDER_H
 
 #include "au3-mixer/Mix.h"
 #include "au3-math/SampleFormat.h"
 #include "au3-track/Track.h"
 
-class AudacityProject;
+class MixoProject;
 class WaveTrack;
 class WaveTrackFactory;
 
@@ -52,6 +52,6 @@ GetEffectStages(const WaveTrack& track);
 
 EFFECTS_API
 std::vector<MixerOptions::StageSpecification>
-GetMasterEffectStages(const AudacityProject& project);
+GetMasterEffectStages(const MixoProject& project);
 
 #endif

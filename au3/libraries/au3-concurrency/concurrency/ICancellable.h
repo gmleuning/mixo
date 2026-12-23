@@ -6,7 +6,7 @@
 
 #pragma once
 
-namespace audacity::concurrency {
+namespace mixo::concurrency {
 class CONCURRENCY_API ICancellable
 {
 public:
@@ -14,4 +14,4 @@ public:
 
     virtual void Cancel() = 0;
 };
-} // namespace audacity::concurrency
+} // namespace mixo::concurrency

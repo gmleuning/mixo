@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -54,7 +54,7 @@ struct WaveTrack {
 
 struct ProjectDocument {
     std::string version;
-    std::string audacityVersion;
+    std::string mixoVersion;
     double rate = 0;
     //! ProjectTimeSignature uses 120 when the attribute is absent
     double tempo = 120;

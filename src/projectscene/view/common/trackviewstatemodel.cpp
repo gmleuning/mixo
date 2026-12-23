@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "trackviewstatemodel.h"
 
@@ -13,7 +13,7 @@ TrackViewStateModel::TrackViewStateModel(QObject* parent)
 
 IProjectViewStatePtr TrackViewStateModel::viewState() const
 {
-    IAudacityProjectPtr prj = globalContext()->currentProject();
+    IMixoProjectPtr prj = globalContext()->currentProject();
     return prj ? prj->viewState() : nullptr;
 }
 

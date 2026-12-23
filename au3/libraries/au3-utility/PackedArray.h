@@ -1,6 +1,6 @@
 /*!********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file PackedArray.h
 
@@ -11,8 +11,8 @@
 
  **********************************************************************/
 
-#ifndef __AUDACITY_PACKED_ARRAY__
-#define __AUDACITY_PACKED_ARRAY__
+#ifndef __MIXO_PACKED_ARRAY__
+#define __MIXO_PACKED_ARRAY__
 
 #include <type_traits>
 

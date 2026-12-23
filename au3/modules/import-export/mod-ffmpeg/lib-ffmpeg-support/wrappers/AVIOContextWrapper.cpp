@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   AVIOContextWrapper.cpp
 
@@ -90,7 +90,7 @@ int AVIOContextWrapper::FileRead(void* opaque, uint8_t* buf, int size)
     AVIOContextWrapper* wrapper = static_cast<AVIOContextWrapper*>(opaque);
 
     if (wrapper == nullptr) {
-        return AUDACITY_AVERROR(EINVAL);
+        return MIXO_AVERROR(EINVAL);
     }
 
     return wrapper->Read(buf, size);

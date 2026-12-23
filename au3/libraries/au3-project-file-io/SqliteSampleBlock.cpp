@@ -1,6 +1,6 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 SqliteSampleBlock.cpp
 
@@ -133,7 +133,7 @@ sSilentBlocks;
 class SqliteSampleBlockFactory final : public SampleBlockFactory, public std::enable_shared_from_this<SqliteSampleBlockFactory>
 {
 public:
-    explicit SqliteSampleBlockFactory(AudacityProject& project);
+    explicit SqliteSampleBlockFactory(MixoProject& project);
 
     ~SqliteSampleBlockFactory() override;
 
@@ -163,7 +163,7 @@ private:
 
     friend SqliteSampleBlock;
 
-    AudacityProject& mProject;
+    MixoProject& mProject;
     Observer::Subscription mUndoSubscription;
     std::function<void()> mSampleBlockDeletionCallback;
     const std::shared_ptr<ConnectionPtr> mppConnection;
@@ -177,7 +177,7 @@ private:
     AllBlocksMap mAllBlocks;
 };
 
-SqliteSampleBlockFactory::SqliteSampleBlockFactory(AudacityProject& project)
+SqliteSampleBlockFactory::SqliteSampleBlockFactory(MixoProject& project)
     : mProject{project}
     , mppConnection{ConnectionPtr::Get(project).shared_from_this()}
 {
@@ -473,7 +473,7 @@ bool SqliteSampleBlock::GetSummary(float* dest,
                     numframes * fields * SAMPLE_SIZE(floatSample));
             return true;
         }
-        catch (const AudacityException&) {
+        catch (const MixoException&) {
         }
     }
     memset(dest, 0, 3 * numframes * sizeof(float));
@@ -996,7 +996,7 @@ void SqliteSampleBlock::CalcSummary(Sizes sizes)
 //! Just to find a denominator for a progress indicator.
 /*! This estimate procedure should in fact be exact */
 static size_t EstimateRemovedBlocks(
-    AudacityProject& project, size_t begin, size_t end)
+    MixoProject& project, size_t begin, size_t end)
 {
     using namespace WaveTrackUtilities;
     auto& manager = UndoManager::Get(project);
@@ -1070,7 +1070,7 @@ void SqliteSampleBlockFactory::OnEndPurge()
 }
 
 // Inject our database implementation at startup
-static SampleBlockFactory::Factory::Scope scope{ []( AudacityProject& project )
+static SampleBlockFactory::Factory::Scope scope{ []( MixoProject& project )
     {
         return std::make_shared<SqliteSampleBlockFactory>(project);
     } };

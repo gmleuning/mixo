@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   DeviceManager.h
 
@@ -11,12 +11,12 @@
 ******************************************************************//**
 
 \class DeviceManager
-\brief A singleton that manages the audio devices known to Audacity
+\brief A singleton that manages the audio devices known to mixo
 
 *//*******************************************************************/
 
-#ifndef __AUDACITY_DEVICEMANAGER__
-#define __AUDACITY_DEVICEMANAGER__
+#ifndef __MIXO_DEVICEMANAGER__
+#define __MIXO_DEVICEMANAGER__
 
 #include <chrono>
 #include <string>

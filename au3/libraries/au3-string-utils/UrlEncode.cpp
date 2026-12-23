@@ -1,6 +1,6 @@
 /*!********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file UrlEncode.cpp
  @brief Define a function to perform URL encoding of a string.
@@ -10,7 +10,7 @@
 
 #include "UrlEncode.h"
 
-namespace audacity {
+namespace mixo {
 std::string UrlEncode(const std::string& url)
 {
     std::string escaped;

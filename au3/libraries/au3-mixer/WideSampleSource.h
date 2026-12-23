@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file WideSampleSource.h
   @brief Adapter of WideSampleSequence to the interface AudioGraph::Source
@@ -11,8 +11,8 @@
   Paul Licameli split from PerTrackEffect.h
 
 **********************************************************************/
-#ifndef __AUDACITY_WIDE_SAMPLE_SOURCE__
-#define __AUDACITY_WIDE_SAMPLE_SOURCE__
+#ifndef __MIXO_WIDE_SAMPLE_SOURCE__
+#define __MIXO_WIDE_SAMPLE_SOURCE__
 
 #include "au3-audio-graph/AudioGraphSource.h" // to inherit
 #include "au3-math/SampleCount.h"

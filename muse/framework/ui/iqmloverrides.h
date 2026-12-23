@@ -19,7 +19,7 @@ class QQmlEngine;
 //! The overrides are read once, when the program starts. If the main window can't be loaded with them, or if the program
 //! didn't get that far the last time, it goes on without them (see isSuspended), so that a mistake can be corrected.
 //!
-//! File ids are relative paths: "Audacity/AppShell/Main.qml"
+//! File ids are relative paths: "Mixo/AppShell/Main.qml"
 
 namespace muse::ui {
 class IQmlOverrides : MODULE_GLOBAL_INTERFACE

@@ -60,6 +60,6 @@ In this situation, the sequence will just do this: refill the buffer and have it
 ### Looping
 The most common situation where random access is necessary is looping.
 
-If the sequence could be told the loop boundaries, its implementation could be extended to avoid those state resets each time the cursor loops over.<br/>Quality-wise, if the raw audio looped without a click, then so would the stretched loop. (This would leave the responsibility on to the user to have smooth loops, though, which maybe isn't the best Audacity can do to ease the user experience. We may want to offer automated cross-fading, and not only for looping, but also to smoothly join clips together.)
+If the sequence could be told the loop boundaries, its implementation could be extended to avoid those state resets each time the cursor loops over.<br/>Quality-wise, if the raw audio looped without a click, then so would the stretched loop. (This would leave the responsibility on to the user to have smooth loops, though, which maybe isn't the best mixo can do to ease the user experience. We may want to offer automated cross-fading, and not only for looping, but also to smoothly join clips together.)
 
 Computationally, we explained above why a loop-unaware implementation would perform suboptimally. This may not be noticeable, though, in which case we may be better off with simpler code and more time to do something else.

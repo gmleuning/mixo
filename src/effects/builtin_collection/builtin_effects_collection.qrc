@@ -1,11 +1,11 @@
 <RCC>
     <qresource prefix="/">
-        <file>qml/Audacity/BuiltinEffectsCollection/qmldir</file>
-        <file>qml/Audacity/BuiltinEffectsCollection/DynamicsEffectBase.qml</file>
-        <file>qml/Audacity/BuiltinEffectsCollection/SliderWithTextInput.qml</file>
-        <file>qml/Audacity/BuiltinEffectsCollection/ParameterKnob.qml</file>
-        <file>qml/Audacity/BuiltinEffectsCollection/BigParameterKnob.qml</file>
-        <file>qml/Audacity/BuiltinEffectsCollection/SettingKnob.qml</file>
+        <file>qml/Mixo/BuiltinEffectsCollection/qmldir</file>
+        <file>qml/Mixo/BuiltinEffectsCollection/DynamicsEffectBase.qml</file>
+        <file>qml/Mixo/BuiltinEffectsCollection/SliderWithTextInput.qml</file>
+        <file>qml/Mixo/BuiltinEffectsCollection/ParameterKnob.qml</file>
+        <file>qml/Mixo/BuiltinEffectsCollection/BigParameterKnob.qml</file>
+        <file>qml/Mixo/BuiltinEffectsCollection/SettingKnob.qml</file>
 
         <file>amplify/AmplifyView.qml</file>
         <file>autoduck/AutoDuckView.qml</file>

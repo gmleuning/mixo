@@ -1,6 +1,6 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 ProjectHistory.cpp
 
@@ -13,20 +13,20 @@ Paul Licameli split from ProjectManager.cpp
 #include "au3-project/Project.h"
 #include "UndoManager.h"
 
-static AudacityProject::AttachedObjects::RegisteredFactory sProjectHistoryKey {
-    []( AudacityProject& project ) {
+static MixoProject::AttachedObjects::RegisteredFactory sProjectHistoryKey {
+    []( MixoProject& project ) {
         return std::make_shared< ProjectHistory >(project);
     }
 };
 
-ProjectHistory& ProjectHistory::Get(AudacityProject& project)
+ProjectHistory& ProjectHistory::Get(MixoProject& project)
 {
     return project.AttachedObjects::Get< ProjectHistory >(sProjectHistoryKey);
 }
 
-const ProjectHistory& ProjectHistory::Get(const AudacityProject& project)
+const ProjectHistory& ProjectHistory::Get(const MixoProject& project)
 {
-    return Get(const_cast< AudacityProject& >(project));
+    return Get(const_cast< MixoProject& >(project));
 }
 
 ProjectHistory::~ProjectHistory() = default;

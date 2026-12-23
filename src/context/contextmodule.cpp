@@ -87,7 +87,7 @@ void ContextModuleContext::onInit(const muse::IApplication::RunMode& mode)
 
 void ContextModuleContext::onDeinit()
 {
-    au::project::IAudacityProjectPtr prj = m_globalContext->currentProject();
+    au::project::IMixoProjectPtr prj = m_globalContext->currentProject();
     if (prj) {
         prj->close();
     }

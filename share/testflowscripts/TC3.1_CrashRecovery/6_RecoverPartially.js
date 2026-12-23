@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  *
  * TC3.1 step 6: the discarded project is gone. Recovering one of the two
  * opens it; the other is kept for the next run.

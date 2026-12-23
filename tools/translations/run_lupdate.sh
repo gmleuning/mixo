@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-only
-# Audacity-CLA-applies
 #
-# Audacity
+# mixo
 # A Digital Audio Editor
 #
 # Copyright (C) 2026 Audacity
@@ -84,7 +83,7 @@ run_indented python3 tools/translations/extract_nyquist_strings.py \
 # We only need to update one ts file per "resource", that will be sent to Transifex.
 # We get .ts files for other languages from Transifex.
 
-echo "Audacity:"
+echo "mixo:"
 echo "Running" "${LUPDATE}" "${DEFAULT_LUPDATE_ARGS[@]}" ${LUPDATE_ARGS} "${SRC_DIRS[@]}" -ts "${TS_FILE}"
 run_indented "${LUPDATE}" "${DEFAULT_LUPDATE_ARGS[@]}" ${LUPDATE_ARGS} "${SRC_DIRS[@]}" -ts "${TS_FILE}"
 

@@ -1,14 +1,14 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   Steve Harris
   Markus Meyer
 
 **********************************************************************/
 
-#ifndef __AUDACITY_DITHER_H__
-#define __AUDACITY_DITHER_H__
+#ifndef __MIXO_DITHER_H__
+#define __MIXO_DITHER_H__
 
 #include "SampleFormat.h"
 
@@ -42,4 +42,4 @@ public:
                unsigned int len, unsigned int sourceStride = 1, unsigned int destStride = 1);
 };
 
-#endif /* __AUDACITY_DITHER_H__ */
+#endif /* __MIXO_DITHER_H__ */

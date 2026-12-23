@@ -1,6 +1,6 @@
 /**********************************************************************
 
-   Audacity: A Digital Audio Editor
+   mixo: A Digital Audio Editor
 
    ExportFFmpegOptions.h
 
@@ -41,7 +41,7 @@ struct ApplicableFor
 {
     bool enable;                 //!< true if this control should be enabled, false otherwise
     int control;                 //!< control ID
-    AudacityAVCodecID codec;     //!< Codec ID
+    MixoAVCodecID codec;     //!< Codec ID
     const char* format;          //!< Format short name
 };
 
@@ -49,7 +49,7 @@ struct ApplicableFor
 struct CompatibilityEntry
 {
     const wxChar* fmt; //!< format, recognizable by guess_format()
-    AudacityAVCodecID codec; //!< codec ID
+    MixoAVCodecID codec; //!< codec ID
 };
 
 /// Describes export type
@@ -63,7 +63,7 @@ struct ExposedFormat
     const int canmetadata;          //!< !=0 if format supports metadata, AV_CANMETA any avformat version, otherwise version support added
     bool canutf8;             //!< true if format supports metadata in UTF-8, false otherwise
     const TranslatableString description; //!< format description (will be shown in export dialog)
-    AudacityAVCodecID codecid;        //!< codec ID (see libavcodec/avcodec.h)
+    MixoAVCodecID codecid;        //!< codec ID (see libavcodec/avcodec.h)
     bool compiledIn;          //!< support for this codec/format is compiled in (checked at runtime)
 };
 
@@ -80,7 +80,7 @@ public:
     //     ///\param id Codec ID
     //     ///\param selfmt format selected at the moment
     //     ///\return index of the selfmt in NEW format list or -1 if it is not in the list
-    int FetchCompatibleFormatList(AudacityAVCodecID id, const wxString* selfmt);
+    int FetchCompatibleFormatList(MixoAVCodecID id, const wxString* selfmt);
     void FetchCompatibleFormatList(const std::string& format, const std::string& codec);
 
     //     /// Retrieves codec list from libavcodec
@@ -92,7 +92,7 @@ public:
     //     ///\param fmt Format short name
     //     ///\param id id of the codec selected at the moment
     //     ///\return index of the id in NEW codec list or -1 if it is not in the list
-    int FetchCompatibleCodecList(AudacityAVCodecID id, const wxChar* fmt);
+    int FetchCompatibleCodecList(MixoAVCodecID id, const wxChar* fmt);
     void FetchCompatibleCodecList(const std::string& format, const std::string& codec);
 
     std::vector<std::string> GetProfiles() const;

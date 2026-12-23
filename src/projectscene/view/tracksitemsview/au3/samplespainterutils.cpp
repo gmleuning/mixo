@@ -179,7 +179,7 @@ int getWaveYPos(float value, float min, float max,
     return (int)(value * (height - 1) + 0.5);
 }
 
-std::optional<int> hitChannelIndex(std::shared_ptr<project::IAudacityProject> project, const trackedit::ClipKey& clipKey,
+std::optional<int> hitChannelIndex(std::shared_ptr<project::IMixoProject> project, const trackedit::ClipKey& clipKey,
                                    const QPoint& position, const IWavePainter::Params& params)
 {
     au::au3::Au3Project* au3Project = reinterpret_cast<au::au3::Au3Project*>(project->au3ProjectPtr());
@@ -208,7 +208,7 @@ std::optional<int> hitChannelIndex(std::shared_ptr<project::IAudacityProject> pr
     return std::nullopt;
 }
 
-std::optional<int> hitNearestSampleChannelIndex(std::shared_ptr<au::project::IAudacityProject> project, const trackedit::ClipKey& clipKey,
+std::optional<int> hitNearestSampleChannelIndex(std::shared_ptr<au::project::IMixoProject> project, const trackedit::ClipKey& clipKey,
                                                 const QPoint& position, const IWavePainter::Params& params)
 {
     au::au3::Au3Project* au3Project = reinterpret_cast<au::au3::Au3Project*>(project->au3ProjectPtr());
@@ -303,7 +303,7 @@ std::optional<int> hitNearestSampleChannelIndex(std::shared_ptr<au::project::IAu
 }
 
 void setIsolatedPoint(const unsigned int currentChannel, const trackedit::ClipKey& clipKey,
-                      std::shared_ptr<au::project::IAudacityProject> project, const QPoint& isolatedPoint,
+                      std::shared_ptr<au::project::IMixoProject> project, const QPoint& isolatedPoint,
                       const QPoint& currentPosition, const IWavePainter::Params& params)
 {
     au::au3::Au3Project* au3Project = reinterpret_cast<au::au3::Au3Project*>(project->au3ProjectPtr());
@@ -367,7 +367,7 @@ void setIsolatedPoint(const unsigned int currentChannel, const trackedit::ClipKe
     WaveChannelUtilities::SetFloatAtTime(*waveChannel, isolatedPointTime + clip->GetPlayStartTime(), newValue, narrowestSampleFormat);
 }
 
-void setLastClickPos(const unsigned int currentChannel, std::shared_ptr<au::project::IAudacityProject> project,
+void setLastClickPos(const unsigned int currentChannel, std::shared_ptr<au::project::IMixoProject> project,
                      const trackedit::ClipKey& clipKey, const QPoint& lastPosition, const QPoint& currentPosition,
                      const IWavePainter::Params& params)
 {
@@ -463,7 +463,7 @@ void setLastClickPos(const unsigned int currentChannel, std::shared_ptr<au::proj
                                             PlaybackDirection::forward);
 }
 
-void smoothLastClickPos(const unsigned int currentChannel, std::shared_ptr<au::project::IAudacityProject> project,
+void smoothLastClickPos(const unsigned int currentChannel, std::shared_ptr<au::project::IMixoProject> project,
                         const trackedit::ClipKey& clipKey, const QPoint& currentPosition, const IWavePainter::Params& params)
 {
     // Get the region size around the selected point (one central sample plus some kernel radius on both sides)

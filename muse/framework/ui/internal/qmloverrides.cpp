@@ -32,7 +32,7 @@ static const QStringList ROOTS { MODULES_ROOT, QRC_MODULES_ROOT, OTHERS_ROOT };
 //! NOTE Qt and other libraries keep their files there too
 static bool isOwn(const QString& root, const QString& file)
 {
-    static const QStringList OWN_MODULES { "Audacity", "Muse" };
+    static const QStringList OWN_MODULES { "Mixo", "Muse" };
     static const QStringList NOT_OTHERS { "qt", "qml", "qt-project.org" };
 
     const QString topFolder = file.section('/', 0, 0);
@@ -279,7 +279,7 @@ QString QmlOverrides::startupError() const
 QString QmlOverrides::prepareFilesInUse(const QStringList& overridden) const
 {
     static const auto moduleOf = [](const QString& file) {
-        const bool hasPrefix = file.startsWith("Audacity/") || file.startsWith("Muse/");
+        const bool hasPrefix = file.startsWith("Mixo/") || file.startsWith("Muse/");
         return file.section('/', 0, hasPrefix ? 1 : 0);
     };
 

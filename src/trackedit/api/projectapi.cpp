@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "projectapi.h"
 
@@ -26,10 +26,10 @@ ProjectApi::ProjectApi(muse::api::IApiEngine* e)
 {
 }
 
-AudacityProject* ProjectApi::project() const
+MixoProject* ProjectApi::project() const
 {
     const auto current = globalContext() ? globalContext()->currentProject() : nullptr;
-    return current ? reinterpret_cast<AudacityProject*>(current->au3ProjectPtr()) : nullptr;
+    return current ? reinterpret_cast<MixoProject*>(current->au3ProjectPtr()) : nullptr;
 }
 
 QObject* ProjectApi::selection()
@@ -148,7 +148,7 @@ QObject* ProjectApi::beginEdit(const QString& name, QObject* session)
         selectionController()->selectedClips(), name, projectHistory(),
         [appContext, target, current] {
         const auto active = appContext->currentProject();
-        return active == target && active && reinterpret_cast<AudacityProject*>(active->au3ProjectPtr()) == current;
+        return active == target && active && reinterpret_cast<MixoProject*>(active->au3ProjectPtr()) == current;
     },
         [selection](double start, double end, const std::vector<int64_t>& tracks) {
         selection->resetSelectedClips();

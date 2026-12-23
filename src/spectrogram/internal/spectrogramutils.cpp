@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "spectrogramutils.h"
 #include "ispectrogramconfiguration.h"

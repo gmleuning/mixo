@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ExportUtils.cpp
 
@@ -30,7 +30,7 @@ TrackIterRange<const WaveTrack> ExportUtils::FindExportWaveTracks(const TrackLis
            - (anySolo ? &WaveTrack::GetNotSolo : &WaveTrack::GetMute);
 }
 
-bool ExportUtils::HasSelectedAudio(const AudacityProject& project)
+bool ExportUtils::HasSelectedAudio(const MixoProject& project)
 {
     return !FindExportWaveTracks(TrackList::Get(project), true).empty()
            && !ViewInfo::Get(project).selectedRegion.isPoint();
@@ -75,7 +75,7 @@ void ExportUtils::RegisterExportHook(ExportHook hook, Priority priority)
 }
 
 void ExportUtils::PerformInteractiveExport(
-    AudacityProject& project, const FileExtension& format, AudiocomTrace trace,
+    MixoProject& project, const FileExtension& format, AudiocomTrace trace,
     bool selectedOnly)
 {
     auto& hooks = ExportHooks();

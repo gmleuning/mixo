@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   TruncSilenceBase.cpp
 
@@ -95,7 +95,7 @@ TruncSilenceBase::TruncSilenceBase()
 
     SetLinearEffectFlag(false);
 
-    // This used to be changeable via the audacity.cfg/registry.  Doubtful that
+    // This used to be changeable via the mixo.cfg/registry.  Doubtful that
     // was ever done.
     //
     // Original comment:

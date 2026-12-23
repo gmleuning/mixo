@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ViewInfo.h
 
@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_VIEWINFO__
-#define __AUDACITY_VIEWINFO__
+#ifndef __MIXO_VIEWINFO__
+#define __MIXO_VIEWINFO__
 
 #include <utility>
 #include <vector>
@@ -195,8 +195,8 @@ extern TIME_FREQUENCY_SELECTION_API const TranslatableString LoopToggleText;
 class TIME_FREQUENCY_SELECTION_API ViewInfo final : public ZoomInfo, public PrefsListener, public ClientData::Base
 {
 public:
-    static ViewInfo& Get(AudacityProject& project);
-    static const ViewInfo& Get(const AudacityProject& project);
+    static ViewInfo& Get(MixoProject& project);
+    static const ViewInfo& Get(const MixoProject& project);
 
     ViewInfo(double start, double pixelsPerSecond);
     ViewInfo(const ViewInfo&) = delete;

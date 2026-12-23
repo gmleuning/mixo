@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #include "extensionparameterextractor.h"
 
@@ -12,7 +12,7 @@ namespace au::effects::extensions {
 namespace {
 const muse::String& durationId()
 {
-    static const muse::String id{ u"audacity.generator-duration" };
+    static const muse::String id{ u"mixo.generator-duration" };
     return id;
 }
 

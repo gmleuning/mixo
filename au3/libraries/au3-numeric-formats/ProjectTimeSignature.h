@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file ProjectTimeSignature.h
 
@@ -13,7 +13,7 @@
 #include "au3-registries/ClientData.h"
 #include "au3-utility/Observer.h"
 
-class AudacityProject;
+class MixoProject;
 
 struct TimeSignatureChangedMessage final
 {
@@ -25,8 +25,8 @@ struct TimeSignatureChangedMessage final
 class NUMERIC_FORMATS_API ProjectTimeSignature final : public ClientData::Base, public Observer::Publisher<TimeSignatureChangedMessage>
 {
 public:
-    static ProjectTimeSignature& Get(AudacityProject& project);
-    static const ProjectTimeSignature& Get(const AudacityProject& project);
+    static ProjectTimeSignature& Get(MixoProject& project);
+    static const ProjectTimeSignature& Get(const MixoProject& project);
 
     ProjectTimeSignature();
     ~ProjectTimeSignature() override;

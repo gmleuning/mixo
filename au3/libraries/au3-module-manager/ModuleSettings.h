@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file ModuleSettings.h
 
@@ -8,17 +8,17 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_MODULE_SETTINGS__
-#define __AUDACITY_MODULE_SETTINGS__
+#ifndef __MIXO_MODULE_SETTINGS__
+#define __MIXO_MODULE_SETTINGS__
 
 #include "au3-strings/Identifier.h"
 
 enum {
     kModuleDisabled = 0,
     kModuleEnabled = 1,
-    kModuleAsk = 2,    // Will ask, each time, when audacity starts.
-    kModuleFailed = 3, // Audacity thinks this is a bad module.
-    kModuleNew = 4     // Audacity will ask once, and remember the answer.
+    kModuleAsk = 2,    // Will ask, each time, when mixo starts.
+    kModuleFailed = 3, // mixo thinks this is a bad module.
+    kModuleNew = 4     // mixo will ask once, and remember the answer.
 };
 
 namespace ModuleSettings {

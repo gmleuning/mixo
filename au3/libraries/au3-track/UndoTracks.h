@@ -1,14 +1,14 @@
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file UndoTracks.h
 
  Paul Licameli
 
  **********************************************************************/
-#ifndef __AUDACITY_UNDO_TRACKS__
-#define __AUDACITY_UNDO_TRACKS__
+#ifndef __MIXO_UNDO_TRACKS__
+#define __MIXO_UNDO_TRACKS__
 
 class TrackList;
 struct UndoStackElem;

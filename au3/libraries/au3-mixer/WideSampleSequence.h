@@ -1,14 +1,14 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 WideSampleSequence.h
 
 Paul Licameli split from SampleFrame.h
 
 **********************************************************************/
-#ifndef __AUDACITY_WIDE_SAMPLE_SEQUENCE_
-#define __AUDACITY_WIDE_SAMPLE_SEQUENCE_
+#ifndef __MIXO_WIDE_SAMPLE_SEQUENCE_
+#define __MIXO_WIDE_SAMPLE_SEQUENCE_
 
 #include "au3-audio-graph/AudioGraphChannel.h"
 #include "au3-math/SampleCount.h"

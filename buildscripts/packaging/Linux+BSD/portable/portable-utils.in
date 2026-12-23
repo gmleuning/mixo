@@ -335,8 +335,8 @@ function checkDependencies() {
   # Remaining dependencies must be system:
   sed -ri 's/^(.*[^(not found|package|both)])$/\1 => system/' "${tmp}/deps.txt"
 
-  # TODO: Might want to ignore some indirect dependencies. E.g. Audacity depends on libX.so,
-  # and libX.so depends on libY.so, but Audacity doesn't need any features from libY.so.
+  # TODO: Might want to ignore some indirect dependencies. E.g. mixo depends on libX.so,
+  # and libX.so depends on libY.so, but mixo doesn't need any features from libY.so.
 
   num_package=$(prepResult "${tmp}/deps.txt" ' => package$'   "${tmp}/package.txt")
   num_system=$(prepResult  "${tmp}/deps.txt" ' => system$'    "${tmp}/system.txt")

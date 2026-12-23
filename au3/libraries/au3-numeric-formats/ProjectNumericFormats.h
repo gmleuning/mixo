@@ -1,21 +1,21 @@
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  @file ProjectNumericFormats.cpp
 
  Paul Licameli split from ProjectSettings.cpp
 
  **********************************************************************/
-#ifndef __AUDACITY_PROJECT_NUMERIC_FORMATS__
-#define __AUDACITY_PROJECT_NUMERIC_FORMATS__
+#ifndef __MIXO_PROJECT_NUMERIC_FORMATS__
+#define __MIXO_PROJECT_NUMERIC_FORMATS__
 
 #include "au3-registries/ClientData.h"
 #include "au3-components/ComponentInterfaceSymbol.h"
 #include "NumericConverterType.h"
 #include "au3-utility/Observer.h"
 
-class AudacityProject;
+class MixoProject;
 
 struct ProjectNumericFormatsEvent {
     const enum Type : int {
@@ -31,10 +31,10 @@ struct ProjectNumericFormatsEvent {
 class NUMERIC_FORMATS_API ProjectNumericFormats final : public ClientData::Base, public Observer::Publisher<ProjectNumericFormatsEvent>
 {
 public:
-    static ProjectNumericFormats& Get(AudacityProject& project);
-    static const ProjectNumericFormats& Get(const AudacityProject& project);
+    static ProjectNumericFormats& Get(MixoProject& project);
+    static const ProjectNumericFormats& Get(const MixoProject& project);
 
-    explicit ProjectNumericFormats(const AudacityProject& project);
+    explicit ProjectNumericFormats(const MixoProject& project);
     ~ProjectNumericFormats() override;
 
     // Selection Format
@@ -55,7 +55,7 @@ public:
     NumericFormatSymbol LookupFormat(const NumericConverterType& type, const wxString& identifier);
 
 private:
-    const AudacityProject& mProject;
+    const MixoProject& mProject;
 
     NumericFormatID mSelectionFormat;
     NumericFormatID mFrequencySelectionFormatName;

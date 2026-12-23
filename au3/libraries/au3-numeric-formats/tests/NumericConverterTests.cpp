@@ -1,7 +1,7 @@
 /*  SPDX-License-Identifier: GPL-2.0-or-later */
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   NumericConverterTests.cpp
 
@@ -71,7 +71,7 @@ TEST_CASE("BeatsNumericConverterFormatter", "")
     MockedPrefs mockedPrefs;
     MockedAudio mockedAudio;
 
-    auto project = AudacityProject::Create();
+    auto project = MixoProject::Create();
     auto& timeSignature = ProjectTimeSignature::Get(*project);
 
     timeSignature.SetTempo(120.0);

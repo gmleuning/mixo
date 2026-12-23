@@ -1,6 +1,6 @@
 /*!********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file TransactionScope.cpp
 
@@ -15,7 +15,7 @@
 TransactionScopeImpl::~TransactionScopeImpl() = default;
 
 TransactionScope::TransactionScope(
-    AudacityProject& project, const char* name)
+    MixoProject& project, const char* name)
     :  mName(name)
 {
     mpImpl = Factory::Call(project);

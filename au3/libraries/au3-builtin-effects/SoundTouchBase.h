@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   SoundTouchBase.h
 
@@ -14,8 +14,8 @@
 
 #if USE_SOUNDTOUCH
 
-#ifndef __AUDACITY_EFFECT_SOUNDTOUCH__
-#define __AUDACITY_EFFECT_SOUNDTOUCH__
+#ifndef __MIXO_EFFECT_SOUNDTOUCH__
+#define __MIXO_EFFECT_SOUNDTOUCH__
 
 #include "au3-effects/StatefulEffect.h"
 

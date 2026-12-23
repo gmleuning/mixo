@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -14,7 +14,7 @@ public:
     ProjectCreator(const muse::modularity::ContextPtr& ctx)
         : muse::Contextable(ctx) {}
 
-    IAudacityProjectPtr newProject() const override;
-    muse::RetVal<IAudacityProjectPtr> loadProject(const muse::io::path_t& path) const override;
+    IMixoProjectPtr newProject() const override;
+    muse::RetVal<IMixoProjectPtr> loadProject(const muse::io::path_t& path) const override;
 };
 }

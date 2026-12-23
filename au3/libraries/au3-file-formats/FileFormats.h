@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   FileFormats.h
 
@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_FILE_FORMATS__
-#define __AUDACITY_FILE_FORMATS__
+#ifndef __MIXO_FILE_FORMATS__
+#define __MIXO_FILE_FORMATS__
 
 #include "au3-strings/Identifier.h"
 #include "au3-math/SampleFormat.h"

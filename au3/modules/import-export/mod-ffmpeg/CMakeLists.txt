@@ -1,7 +1,7 @@
 #[[
 FFmpeg import/export (FFmpeg is loaded dynamically at runtime).
 Note: FFmpeg.cpp does #include "ImportFFmpeg.cpp" and #include "ExportFFmpeg.cpp"
-(as Audacity 3 does), so those two files must not be listed as sources here.
+(as version 3 does), so those two files must not be listed as sources here.
 ]]
 
 set( TARGET au3-mod-ffmpeg )
@@ -36,6 +36,6 @@ PRIVATE
    wxBase
 )
 
-audacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
+mixo_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

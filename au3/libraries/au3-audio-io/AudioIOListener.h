@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   AudioIOListener.h
 
@@ -9,8 +9,8 @@
   Use the PortAudio library to play and record sound
 
 **********************************************************************/
-#ifndef __AUDACITY_AUDIO_IO_LISTENER__
-#define __AUDACITY_AUDIO_IO_LISTENER__
+#ifndef __MIXO_AUDIO_IO_LISTENER__
+#define __MIXO_AUDIO_IO_LISTENER__
 
 #include <memory>
 #include <vector>

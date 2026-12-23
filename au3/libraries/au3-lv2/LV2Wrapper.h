@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file LV2Wrapper.h
   @brief manager for a handle to an lv2 plug-in instance and request and
@@ -13,8 +13,8 @@
 
 *********************************************************************/
 
-#ifndef __AUDACITY_LV2_WRAPPER__
-#define __AUDACITY_LV2_WRAPPER__
+#ifndef __MIXO_LV2_WRAPPER__
+#define __MIXO_LV2_WRAPPER__
 
 #include "LV2Utils.h"
 #include "LV2FeaturesList.h"

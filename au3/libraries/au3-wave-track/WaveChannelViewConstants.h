@@ -1,6 +1,6 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 WaveChannelViewConstants.h
 
@@ -8,8 +8,8 @@ Paul Licameli split from class WaveTrack
 
 **********************************************************************/
 
-#ifndef __AUDACITY_WAVE_TRACK_VIEW_CONSTANTS__
-#define __AUDACITY_WAVE_TRACK_VIEW_CONSTANTS__
+#ifndef __MIXO_WAVE_TRACK_VIEW_CONSTANTS__
+#define __MIXO_WAVE_TRACK_VIEW_CONSTANTS__
 
 #include "au3-components/ComponentInterfaceSymbol.h" // for EnumValueSymbol
 

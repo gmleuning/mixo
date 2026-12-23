@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #include "runonfilesstarter.h"
 
@@ -7,7 +7,7 @@ using namespace au::macromanager;
 using namespace muse;
 
 namespace {
-const Uri RUN_ON_FILES_URI("audacity://macromanager/runonfiles");
+const Uri RUN_ON_FILES_URI("mixo://macromanager/runonfiles");
 }
 
 void RunOnFilesStarter::init()

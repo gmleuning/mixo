@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   TwoPassSimpleMono.cpp
 
@@ -31,7 +31,7 @@ bool EffectTwoPassSimpleMono::Process(
     InitPass1();
     EffectOutputTracks outputs { *mTracks, GetType(), { { mT0, mT1 } } };
 
-    mWorkTracks = TrackList::Create(const_cast<AudacityProject*>(FindProject()));
+    mWorkTracks = TrackList::Create(const_cast<MixoProject*>(FindProject()));
     for (auto track : outputs.Get().Selected<WaveTrack>()) {
         auto pNewTrack = WaveTrackUtilities::EmptyCopy(*track, WaveTrackUtilities::RealtimeEffectsCopy::Ref);
         mWorkTracks->Add(pNewTrack);

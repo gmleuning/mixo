@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -16,21 +16,21 @@
 #include "binaryxml.h"
 
 namespace au::projectrecovery {
-//! 'AUDY', the application_id of every Audacity project file
-constexpr int64_t AUDACITY_APPLICATION_ID = 1096107097;
+//! 'AUDY', the application_id of every mixo project file
+constexpr int64_t MIXO_APPLICATION_ID = 1096107097;
 
 enum class Problem {
     //! SQLite cannot open the file, or the file has no sampleblocks table
     DatabaseNotReadable,
     //! Unknown application_id
-    NotAudacityProject,
+    NotMixoProject,
     //! The project was created in a newer version, for safety refuse to open it
     NewerProjectVersion,
     //! Sidecar was not applied for some reason
     WalNotApplied,
     //! The file has no project and no autosave document
     NoDocument,
-    //! The document that Audacity could not decode
+    //! The document that mixo could not decode
     DocumentNotReadable,
     //! The document that contains references to blocks that are missing from the database
     MissingBlocks,
@@ -65,7 +65,7 @@ struct DocumentInfo {
     std::string source;
     bool readable = false;
     std::string error;
-    std::string audacityVersion;
+    std::string mixoVersion;
     double rate = 0;
     size_t waveTracks = 0;
     size_t clips = 0;
@@ -88,7 +88,7 @@ struct MissingBlock {
 struct Inspection {
     DatabaseInfo database;
     std::vector<DocumentInfo> documents;
-    //! The document that used by Audacity: "autosave" if present, "project" otherwise
+    //! The document that used by mixo: "autosave" if present, "project" otherwise
     std::string activeDocument;
     std::vector<MissingBlock> missingBlocks;
     std::vector<Problem> problems;
@@ -97,7 +97,7 @@ struct Inspection {
     bool has(Problem problem) const;
 };
 
-//! The decoded document that Audacity loads, which the repair steps edit
+//! The decoded document that mixo loads, which the repair steps edit
 struct ProjectState {
     //! "autosave" or "project"
     std::string table;
@@ -108,7 +108,7 @@ struct ProjectState {
 
 struct InspectedProject {
     Inspection inspection;
-    //! None when Audacity loads no readable document
+    //! None when mixo loads no readable document
     std::optional<ProjectState> state;
 };
 

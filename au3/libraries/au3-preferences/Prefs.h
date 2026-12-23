@@ -1,17 +1,17 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   Prefs.h
 
   Dominic Mazzoni
   Markus Meyer
 
-  Audacity uses wxWidgets' wxFileConfig class to handle preferences.
-  In Audacity versions prior to 1.3.1, it used wxConfig, which would
+  mixo uses wxWidgets' wxFileConfig class to handle preferences.
+  In mixo versions prior to 1.3.1, it used wxConfig, which would
   store the prefs in a platform-dependent way (e.g. in the registry
   on Windows). Now it always stores the settings in a configuration file
-  in the Audacity Data Directory.
+  in the mixo Data Directory.
 
   Every time we read a preference, we need to specify the default
   value for that preference, to be used if the preference hasn't
@@ -26,8 +26,8 @@
   track of...
 
 **********************************************************************/
-#ifndef __AUDACITY_PREFS__
-#define __AUDACITY_PREFS__
+#ifndef __MIXO_PREFS__
+#define __MIXO_PREFS__
 
 #include <functional>
 #include <set>
@@ -36,7 +36,7 @@
 // Increment this every time the prefs need to be reset
 // the first part (before the r) indicates the version the reset took place
 // the second part (after the r) indicates the number of times the prefs have been reset within the same version
-#define AUDACITY_PREFS_VERSION_STRING "1.1.1r1"
+#define MIXO_PREFS_VERSION_STRING "1.1.1r1"
 
 #include <functional>
 
@@ -51,7 +51,7 @@
 #include "BasicSettings.h"
 #include "au3-utility/MemoryX.h"
 
-PREFERENCES_API void InitPreferences(std::unique_ptr<audacity::BasicSettings> uPrefs);
+PREFERENCES_API void InitPreferences(std::unique_ptr<mixo::BasicSettings> uPrefs);
 PREFERENCES_API void GetPreferencesVersion(int& vMajor, int& vMinor, int& vMicro);
 PREFERENCES_API void SetPreferencesVersion(int vMajor, int vMinor, int vMicor);
 //! Call this to reset preferences to an (almost)-"new" default state
@@ -62,7 +62,7 @@ PREFERENCES_API void SetPreferencesVersion(int vMajor, int vMinor, int vMicor);
 PREFERENCES_API void ResetPreferences();
 PREFERENCES_API void FinishPreferences();
 
-extern PREFERENCES_API audacity::BasicSettings* gPrefs;
+extern PREFERENCES_API mixo::BasicSettings* gPrefs;
 extern int gMenusDirty;
 
 struct ByColumns_t {};
@@ -87,7 +87,7 @@ public:
     SettingBase(const wxString& path)
         : mPath{path} {}
 
-    audacity::BasicSettings* GetConfig() const;
+    mixo::BasicSettings* GetConfig() const;
 
     const SettingPath& GetPath() const { return mPath; }
 

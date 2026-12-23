@@ -16,7 +16,7 @@ struct sqlite3;
 struct sqlite3_value;
 struct sqlite3_context;
 
-namespace audacity::sqlite {
+namespace mixo::sqlite {
 namespace details {
 using SQLiteFunctorWithArgs
     =std::function<void (sqlite3_context*, int, sqlite3_value**)>;
@@ -210,4 +210,4 @@ private:
     details::SQLiteFunctor mFinalFunctor;
     friend class Connection;
 };
-} // namespace audacity::sqlite
+} // namespace mixo::sqlite

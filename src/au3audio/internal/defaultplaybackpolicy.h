@@ -1,12 +1,12 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
 #include "au3-audio-io/PlaybackSchedule.h"
 
 namespace au::au3audio {
-//! The PlaybackPolicy used by Audacity for most playback.
+//! The PlaybackPolicy used by mixo for most playback.
 /*! It subscribes to messages from ViewInfo and PlayRegion for loop bounds
  adjustment.  Therefore it is not a low-level class that can be defined with
  the playback engine.
@@ -14,7 +14,7 @@ namespace au::au3audio {
 class DefaultPlaybackPolicy final : public PlaybackPolicy, public NonInterferingBase
 {
 public:
-    DefaultPlaybackPolicy(AudacityProject& project, double playableEndTime, double loopEndTime, bool loopEnabled);
+    DefaultPlaybackPolicy(MixoProject& project, double playableEndTime, double loopEndTime, bool loopEnabled);
     ~DefaultPlaybackPolicy() override = default;
 
     void Initialize(PlaybackSchedule& schedule, double rate) override;
@@ -40,7 +40,7 @@ private:
     bool RevertToOldDefault(const PlaybackSchedule& schedule) const;
     void WriteMessage();
 
-    AudacityProject& mProject;
+    MixoProject& mProject;
 
     // The main thread writes changes in response to user events, and
     // the audio thread later reads, and changes the playback.

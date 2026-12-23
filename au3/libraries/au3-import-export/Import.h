@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   Import.h
 
@@ -21,7 +21,7 @@
 #include "au3-registries/Registry.h"
 
 class wxArrayString;
-class AudacityProject;
+class MixoProject;
 class Tags;
 class WaveTrackFactory;
 class Track;
@@ -174,7 +174,7 @@ public:
 
     // if false, the import failed and errorMessage will be set.
     bool Import(
-        AudacityProject& project, const FilePath& fName, ImportProgressListener* importProgressListener, WaveTrackFactory* trackFactory,
+        MixoProject& project, const FilePath& fName, ImportProgressListener* importProgressListener, WaveTrackFactory* trackFactory,
         TrackHolders& tracks, Tags* tags, std::optional<LibFileFormats::AcidizerTags>& outAcidTags, TranslatableString& errorMessage);
 
     static ImportPluginList& sImportPluginList();

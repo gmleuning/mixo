@@ -1,6 +1,6 @@
 /**********************************************************************
 
-Audacity: A Digital Audio Editor
+mixo: A Digital Audio Editor
 
 Registry.h
 
@@ -8,8 +8,8 @@ Paul Licameli split from CommandManager.h
 
 **********************************************************************/
 
-#ifndef __AUDACITY_REGISTRY__
-#define __AUDACITY_REGISTRY__
+#ifndef __MIXO_REGISTRY__
+#define __MIXO_REGISTRY__
 
 #include "au3-preferences/Prefs.h"
 #include "au3-utility/Composite.h"

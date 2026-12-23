@@ -8,19 +8,19 @@ using namespace au::au3;
 
 static const AttachedProjectObjects::RegisteredFactory key
 {
-    [](AudacityProject&) {
+    [](MixoProject&) {
         return std::make_shared<ProjectSnap>();
     }
 };
 
-ProjectSnap& ProjectSnap::Get(AudacityProject& project)
+ProjectSnap& ProjectSnap::Get(MixoProject& project)
 {
     return project.AttachedObjects::Get<ProjectSnap&>(key);
 }
 
-const ProjectSnap& ProjectSnap::Get(const AudacityProject& project)
+const ProjectSnap& ProjectSnap::Get(const MixoProject& project)
 {
-    return Get(const_cast<AudacityProject&>(project));
+    return Get(const_cast<MixoProject&>(project));
 }
 
 ProjectSnap::ProjectSnap() {}
@@ -64,7 +64,7 @@ void ProjectSnap::setSnapTriplets(bool triplets)
 }
 
 static ProjectFileIORegistry::AttributeWriterEntry entry {
-    [](const AudacityProject& project, XMLWriter& xmlFile){
+    [](const MixoProject& project, XMLWriter& xmlFile){
         auto& snap = ProjectSnap::Get(project);
         xmlFile.WriteAttr(wxT("snap_enabled"), snap.isSnapEnabled());
         xmlFile.WriteAttr(wxT("snap_type"), snap.snapType());
@@ -73,7 +73,7 @@ static ProjectFileIORegistry::AttributeWriterEntry entry {
 };
 
 static ProjectFileIORegistry::AttributeReaderEntries entries {
-    (ProjectSnap & (*)(AudacityProject&)) & ProjectSnap::Get, {
+    (ProjectSnap & (*)(MixoProject&)) & ProjectSnap::Get, {
         { "snap_enabled", [](auto& snap, auto value) {
                 const bool enabled = value.Get(snap.isSnapEnabled());
                 snap.enableSnap(enabled);

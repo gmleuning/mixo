@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -44,7 +44,7 @@ public:
     //! Reports false as soon as the stream has played out its last buffer (or was stopped),
     //! even before stopTransport() has been called — whereas currentStream() also covers the
     //! busy window that lasts until stopTransport() releases the stream.
-    virtual bool isStreamActive(AudacityProject& project) const = 0;
+    virtual bool isStreamActive(MixoProject& project) const = 0;
     //! Playback time of the active stream.
     virtual double transportTime() const = 0;
     //! Whether a seek() is requested that the stream has not applied yet (transportTime() still runs on from before it)
@@ -65,20 +65,20 @@ public:
     //! Returns a positive stream token on success, 0 otherwise.
     //! On success the token is recorded as the project's audio IO token.
     virtual int startTransport(const TransportSequences& sequences, double startTime, double endTime, double mixerEndTime, // Time at which mixer stops producing, maybe > endTime
-                               AudacityProject& project, const StartTransportOptions& options) = 0;
+                               MixoProject& project, const StartTransportOptions& options) = 0;
     virtual void stopTransport() = 0;
     virtual void pauseTransport(bool pause) = 0;
     virtual void seek(double time) = 0;
 
     // Realtime effect stack of the live stream
-    virtual std::shared_ptr<RealtimeEffectState> addRealtimeEffectState(AudacityProject& project, ChannelGroup* group,
+    virtual std::shared_ptr<RealtimeEffectState> addRealtimeEffectState(MixoProject& project, ChannelGroup* group,
                                                                         const std::string& effectId) = 0;
-    virtual void removeRealtimeEffectState(AudacityProject& project, ChannelGroup* group,
+    virtual void removeRealtimeEffectState(MixoProject& project, ChannelGroup* group,
                                            const std::shared_ptr<RealtimeEffectState>& state) = 0;
-    virtual std::shared_ptr<RealtimeEffectState> replaceRealtimeEffectState(AudacityProject& project, ChannelGroup* group,
+    virtual std::shared_ptr<RealtimeEffectState> replaceRealtimeEffectState(MixoProject& project, ChannelGroup* group,
                                                                             size_t effectListIndex, const std::string& newEffectId) = 0;
 
-    virtual void startMonitoring(AudacityProject& project) = 0;
+    virtual void startMonitoring(MixoProject& project) = 0;
     virtual void stopMonitoring() = 0;
     //! The tracks whose meters show the input while monitoring, in the order they would be recorded into
     virtual void setMonitoredTracks(const std::vector<MonitoredTrack>& tracks) = 0;
@@ -92,7 +92,7 @@ public:
     virtual void setPlaybackSpeed(double speed) = 0;
     virtual void setPlaybackPreservePitch(bool preserve) = 0;
 
-    virtual bool canStopTransport(AudacityProject& project) const = 0;
+    virtual bool canStopTransport(MixoProject& project) const = 0;
 
     virtual void handleDeviceChange() = 0;
 

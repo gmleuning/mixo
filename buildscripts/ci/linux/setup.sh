@@ -95,7 +95,7 @@ apt_packages_ffmpeg=(
   )
 
 apt_packages_au3=(
-    # For Audacity
+    # For mixo
     libasound2-dev
     libgtk2.0-dev
     libjack-jackd2-dev

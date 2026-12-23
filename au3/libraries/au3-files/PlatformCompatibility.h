@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   PlatformCompatibility.h
 
@@ -17,8 +17,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_COMPATIBILITY__
-#define __AUDACITY_COMPATIBILITY__
+#ifndef __MIXO_COMPATIBILITY__
+#define __MIXO_COMPATIBILITY__
 
 #include "au3-strings/Identifier.h"
 #include <vector>

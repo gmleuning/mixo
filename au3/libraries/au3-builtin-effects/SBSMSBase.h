@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   SBSMSBase.h
 
@@ -11,8 +11,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_EFFECT_SBSMS__
-#define __AUDACITY_EFFECT_SBSMS__
+#ifndef __MIXO_EFFECT_SBSMS__
+#define __MIXO_EFFECT_SBSMS__
 
 #if USE_SBSMS
 

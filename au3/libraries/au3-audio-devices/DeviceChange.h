@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   DeviceChange.h
 
@@ -8,8 +8,8 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_DEVICECHANGE_H__
-#define __AUDACITY_DEVICECHANGE_H__
+#ifndef __MIXO_DEVICECHANGE_H__
+#define __MIXO_DEVICECHANGE_H__
 
 #include "au3-utility/Observer.h"
 

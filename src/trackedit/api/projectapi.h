@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -15,7 +15,7 @@
 #include "trackedit/iprojecthistory.h"
 #include "trackedit/itrackeditproject.h"
 
-class AudacityProject;
+class MixoProject;
 
 namespace au::trackedit::api {
 class ProjectApi : public muse::api::ApiObject
@@ -48,7 +48,7 @@ public:
     Q_INVOKABLE QObject* beginEdit(const QString& name, QObject* session = nullptr);
 
 private:
-    AudacityProject* project() const;
+    MixoProject* project() const;
     ITrackeditProjectPtr trackeditProject() const;
     Clips sortedClips(int trackIndex) const;
 };

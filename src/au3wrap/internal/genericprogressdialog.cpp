@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 
 #include <QCoreApplication>
@@ -10,7 +10,7 @@
 
 using namespace au::au3;
 
-static const muse::Uri GENERIC_PROGRESS_URI("audacity://genericprogress");
+static const muse::Uri GENERIC_PROGRESS_URI("mixo://genericprogress");
 static constexpr std::chrono::milliseconds OPEN_DELAY(500);
 
 GenericProgressDialog::GenericProgressDialog(const muse::modularity::ContextPtr& ctx, const ::TranslatableString& title,

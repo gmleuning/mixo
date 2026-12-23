@@ -1,10 +1,10 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file PathList.cpp
 
-  Paul Licameli split from AudacityApp.cpp
+  Paul Licameli split from MixoApp.cpp
   Rewritten to use PlatformCompatibility (Qt-free)
 
 **********************************************************************/
@@ -89,8 +89,8 @@ void FileNames::InitializePathList()
 #endif
     }
 
-    // Add AUDACITY_PATH environment variable paths
-    addMultiplePaths(searchPaths, PC::GetEnvironmentVar("AUDACITY_PATH"));
+    // Add MIXO_PATH environment variable paths
+    addMultiplePaths(searchPaths, PC::GetEnvironmentVar("MIXO_PATH"));
 
     // Current working directory
     addUniquePath(searchPaths, PC::GetCurrentDir());
@@ -150,5 +150,5 @@ void FileNames::InitializePathList()
 
 #endif
 
-    FileNames::SetAudacityPathList(std::move(searchPaths));
+    FileNames::SetMixoPathList(std::move(searchPaths));
 }

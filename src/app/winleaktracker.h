@@ -1,5 +1,5 @@
 /*
- * Audacity: A Digital Audio Editor
+ * mixo: A Digital Audio Editor
  */
 #pragma once
 
@@ -10,8 +10,8 @@ namespace au::app::winleaktracker {
 // installs an allocation hook that captures a call stack per allocation,
 // and registers an at-exit dump of leaks aggregated by top call-stack
 // frames. Writes two files to the current working directory:
-//   - audacity_crt_leaks.log     (raw CRT dump, one line per unfreed block)
-//   - audacity_leak_stacks.log   (our aggregated report with symbolicated
+//   - mixo_crt_leaks.log     (raw CRT dump, one line per unfreed block)
+//   - mixo_leak_stacks.log   (our aggregated report with symbolicated
 //                                  stacks, grouped by call site)
 void install();
 }

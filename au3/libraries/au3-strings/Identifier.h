@@ -1,6 +1,6 @@
 /**********************************************************************
 
- Audacity: A Digital Audio Editor
+ mixo: A Digital Audio Editor
 
  Identifier.h
 
@@ -8,8 +8,8 @@
 
  **********************************************************************/
 
-#ifndef __AUDACITY_IDENTIFIER__
-#define __AUDACITY_IDENTIFIER__
+#ifndef __MIXO_IDENTIFIER__
+#define __MIXO_IDENTIFIER__
 
 #include <vector>
 #include <wx/string.h>

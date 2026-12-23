@@ -1,13 +1,13 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ContrastBase.h
 
 **********************************************************************/
 #pragma once
 
-class AudacityProject;
+class MixoProject;
 
 class BUILTIN_EFFECTS_API ContrastBase
 {
@@ -35,5 +35,5 @@ protected:
     double length;
 
 private:
-    virtual AudacityProject& GetProject() = 0;
+    virtual MixoProject& GetProject() = 0;
 };

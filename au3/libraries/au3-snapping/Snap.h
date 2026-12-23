@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   Snap.h
 
@@ -12,14 +12,14 @@
 
 **********************************************************************/
 
-#ifndef __AUDACITY_SNAP__
-#define __AUDACITY_SNAP__
+#ifndef __MIXO_SNAP__
+#define __MIXO_SNAP__
 
 #include <vector>
 #include <wx/defs.h>
 #include "au3-components/ComponentInterfaceSymbol.h"
 
-class AudacityProject;
+class MixoProject;
 class Track;
 class TrackList;
 class ZoomInfo;
@@ -56,12 +56,12 @@ class SNAPPING_API SnapManager
 {
 public:
     //! Construct only for specified candidate points
-    SnapManager(const AudacityProject& project, SnapPointArray candidates, const ZoomInfo& zoomInfo, bool noTimeSnap = false,
+    SnapManager(const MixoProject& project, SnapPointArray candidates, const ZoomInfo& zoomInfo, bool noTimeSnap = false,
                 int pixelTolerance = kPixelTolerance);
 
     //! Construct for (optionally) specified points, plus significant points
     //! on the tracks in the given list
-    SnapManager(const AudacityProject& project, const TrackList& tracks, const ZoomInfo& zoomInfo, SnapPointArray candidates = {},
+    SnapManager(const MixoProject& project, const TrackList& tracks, const ZoomInfo& zoomInfo, SnapPointArray candidates = {},
                 bool noTimeSnap = false, int pixelTolerance = kPixelTolerance);
 
     ~SnapManager();
@@ -84,7 +84,7 @@ private:
 
 private:
 
-    const AudacityProject* mProject;
+    const MixoProject* mProject;
     const ZoomInfo* mZoomInfo;
     int mPixelTolerance;
     bool mNoTimeSnap;

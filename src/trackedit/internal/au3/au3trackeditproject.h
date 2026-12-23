@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -114,8 +114,8 @@ public:
 
 struct TimeSignatureRestorer final : UndoStateExtension
 {
-    explicit TimeSignatureRestorer(AudacityProject& project);
-    void RestoreUndoRedoState(AudacityProject& project) override;
+    explicit TimeSignatureRestorer(MixoProject& project);
+    void RestoreUndoRedoState(MixoProject& project) override;
     static void reg();
 
     double mTempo;

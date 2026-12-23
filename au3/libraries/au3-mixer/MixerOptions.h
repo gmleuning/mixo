@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   @file MixerOptions.h
   @brief supporting classes for Mixer
@@ -12,8 +12,8 @@
 
 ***********************************************************************/
 
-#ifndef __AUDACITY_MIXER_OPTIONS__
-#define __AUDACITY_MIXER_OPTIONS__
+#ifndef __MIXO_MIXER_OPTIONS__
+#define __MIXO_MIXER_OPTIONS__
 
 #include "au3-components/EffectInterface.h" // for EffectSettings
 #include "au3-utility/GlobalVariable.h"
@@ -21,7 +21,7 @@
 #include <functional>
 #include <vector>
 
-class AudacityProject;
+class MixoProject;
 class BoundedEnvelope;
 class EffectInstanceEx;
 class WideSampleSequence;
@@ -56,11 +56,11 @@ public:
 struct MIXER_API Warp final {
     //! Hook function for default time warp
     struct MIXER_API DefaultWarp : GlobalHook<DefaultWarp,
-                                              const BoundedEnvelope* (const AudacityProject*)
+                                              const BoundedEnvelope* (const MixoProject*)
                                               > {};
 
     //! Construct using the default warp function
-    explicit Warp(const AudacityProject* pProject);
+    explicit Warp(const MixoProject* pProject);
 
     //! Construct with an explicit warp
     explicit Warp(const BoundedEnvelope* e);

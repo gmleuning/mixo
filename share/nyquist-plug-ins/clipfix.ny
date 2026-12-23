@@ -11,8 +11,6 @@ $copyright (_ "GNU General Public License v2.0")
 ;; License: GPL v2
 ;; http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 ;;
-;; For information about writing and modifying Nyquist plug-ins:
-;; https://wiki.audacityteam.org/wiki/Nyquist_Plug-ins_Reference
 
 ;; Algorithm by Benjamin Schwartz
 ;; Clip Fix is a simple, stupid (but not blind) digital-clipping-corrector
@@ -104,5 +102,5 @@ $control GAIN (_ "Reduce amplitude to allow for restored peaks (dB)") float "" -
            (* (- j t0) (- j t1) (+ (* m j) b)))))))
 
 
-;; (get '*selection* 'peak) introduced in Audacity 2.1.3
+;; (get '*selection* 'peak) introduced in version 2.1.3
 (multichan-expand #'declip *track* thresh-ratio (get '*selection* 'peak))

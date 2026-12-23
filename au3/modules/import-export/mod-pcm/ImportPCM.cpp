@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   ImportPCM.cpp
 
@@ -115,7 +115,7 @@ TranslatableString PCMImportPlugin::GetPluginFormatDescription()
 }
 
 std::unique_ptr<ImportFileHandle> PCMImportPlugin::Open(
-    const FilePath& filename, AudacityProject*)
+    const FilePath& filename, MixoProject*)
 {
     SF_INFO info;
     wxFile f;  // will be closed when it goes out of scope
@@ -126,7 +126,7 @@ std::unique_ptr<ImportFileHandle> PCMImportPlugin::Open(
 #ifdef __WXGTK__
     if (filename.Lower().EndsWith(wxT("mp3"))) {
         // There is a bug in libsndfile where mp3s with duplicated metadata tags
-        // will crash libsndfile and thus audacity.
+        // will crash libsndfile and thus mixo.
         // We have patched the lib-src version of libsndfile, but
         // for linux the user can build against the system libsndfile which
         // still has this bug.

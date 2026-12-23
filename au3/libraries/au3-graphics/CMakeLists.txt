@@ -1,5 +1,5 @@
 #[[
-A library responsible for custom rendering in Audacity
+A library responsible for custom rendering in mixo
 ]]
 
 set( TARGET au3-graphics )
@@ -17,6 +17,6 @@ set( LIBRARIES
 PUBLIC
    au3-utility
 )
-audacity_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
+mixo_library( ${TARGET} "${SOURCES}" "${LIBRARIES}"
    "" ""
 )

@@ -1,6 +1,6 @@
 /**********************************************************************
 
-  Audacity: A Digital Audio Editor
+  mixo: A Digital Audio Editor
 
   Snap.cpp
 
@@ -29,7 +29,7 @@ inline bool operator <(SnapPoint s1, SnapPoint s2)
     return s1.t < s2.t;
 }
 
-SnapManager::SnapManager(const AudacityProject& project,
+SnapManager::SnapManager(const MixoProject& project,
                          SnapPointArray candidates,
                          const ZoomInfo& zoomInfo,
                          bool noTimeSnap,
@@ -60,7 +60,7 @@ SnapPointArray FindCandidates(
 }
 }
 
-SnapManager::SnapManager(const AudacityProject& project,
+SnapManager::SnapManager(const MixoProject& project,
                          const TrackList& tracks,
                          const ZoomInfo& zoomInfo,
                          SnapPointArray candidates,

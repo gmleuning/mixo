@@ -1,5 +1,5 @@
 /*
-* Audacity: A Digital Audio Editor
+* mixo: A Digital Audio Editor
 */
 #pragma once
 
@@ -15,25 +15,25 @@ public:
     MOCK_METHOD(bool, isCapturing, (), (const, override));
     MOCK_METHOD(bool, isMonitoring, (), (const, override));
     MOCK_METHOD(std::optional<AudioStreamDescriptor>, currentStream, (), (const, override));
-    MOCK_METHOD(bool, isStreamActive, (AudacityProject &), (const, override));
+    MOCK_METHOD(bool, isStreamActive, (MixoProject &), (const, override));
     MOCK_METHOD(double, transportTime, (), (const, override));
     MOCK_METHOD(bool, isSeekPending, (), (const, override));
     MOCK_METHOD(bool, transportUsesDefaultPolicy, (), (const, override));
 
     MOCK_METHOD(int, startTransport, (const TransportSequences& sequences, double startTime, double endTime, double mixerEndTime,
-                                      AudacityProject & project, const StartTransportOptions& options), (override));
+                                      MixoProject & project, const StartTransportOptions& options), (override));
     MOCK_METHOD(void, stopTransport, (), (override));
     MOCK_METHOD(void, pauseTransport, (bool pause), (override));
     MOCK_METHOD(void, seek, (double time), (override));
 
     MOCK_METHOD(std::shared_ptr<RealtimeEffectState>, addRealtimeEffectState,
-                (AudacityProject&, ChannelGroup*, const std::string&), (override));
+                (MixoProject&, ChannelGroup*, const std::string&), (override));
     MOCK_METHOD(void, removeRealtimeEffectState,
-                (AudacityProject&, ChannelGroup*, const std::shared_ptr<RealtimeEffectState>&), (override));
+                (MixoProject&, ChannelGroup*, const std::shared_ptr<RealtimeEffectState>&), (override));
     MOCK_METHOD(std::shared_ptr<RealtimeEffectState>, replaceRealtimeEffectState,
-                (AudacityProject&, ChannelGroup*, size_t, const std::string&), (override));
+                (MixoProject&, ChannelGroup*, size_t, const std::string&), (override));
 
-    MOCK_METHOD(void, startMonitoring, (AudacityProject & project), (override));
+    MOCK_METHOD(void, startMonitoring, (MixoProject & project), (override));
     MOCK_METHOD(void, stopMonitoring, (), (override));
     MOCK_METHOD(void, setMonitoredTracks, (const std::vector<MonitoredTrack>& tracks), (override));
     MOCK_METHOD(void, setInputVolume, (float newInputVolume), (override));
@@ -43,7 +43,7 @@ public:
     MOCK_METHOD(void, setPlaybackSpeed, (double speed), (override));
     MOCK_METHOD(void, setPlaybackPreservePitch, (bool preserve), (override));
 
-    MOCK_METHOD(bool, canStopTransport, (AudacityProject & project), (const, override));
+    MOCK_METHOD(bool, canStopTransport, (MixoProject & project), (const, override));
 
     MOCK_METHOD(void, handleDeviceChange, (), (override));
 
